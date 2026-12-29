@@ -1,0 +1,62 @@
+{
+  "build_id": "75d1c375c1971c0c9e61175132a07c24f8247237",
+  "changed": [],
+  "compiler": "#define LINUX_COMPILER\t\t\"gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44\"",
+  "config": "fd732cbfa9d294160e2edd4128ef1788c0311561d8b1ac611ba3c7920864ebbc",
+  "delta": {
+    "@build/arch/x86/entry/vdso/vdso-image-32.c": "aff272dd1b23d64f23faa39fc020a8e977504fb7c66b050405a3e7309333157a",
+    "@build/arch/x86/entry/vdso/vdso-image-64.c": "800f4833cfeada2f069bf66fe7106feb8750c84041b743d31eb508b916a722fc"
+  },
+  "elf": "903d012130882ccc255ec089f086937c3876548580a3506f36015e90372a8d30",
+  "functions": 77238,
+  "image": "dee47195831a7f9a54e609bbd11dcf0cc705607ed366b2809d038b546c659101",
+  "image_bytes": 22095360,
+  "index_hash": "589ad9346f4ea611e909c9e0f5dd86ecf0bc485586f47311b11fe673e5a66845",
+  "mapped": 74314,
+  "mapped_paths": 3231,
+  "modules": {
+    "drivers/thermal/intel/x86_pkg_temp_thermal.ko": {
+      "build_id": "136ac9c0706ff4b26e644b2c3a15eb49c8bef7b7",
+      "sha256": "1f2f67efe65d731a74edc215191182f634f567476afbc727df1f4e3e66dc82a4"
+    },
+    "fs/efivarfs/efivarfs.ko": {
+      "build_id": "536a2314f6ddc785e15d6104923b529061eb3d81",
+      "sha256": "7e0e313e4457e2c9494ec9aff5fe3f8d32229d2bd6fce3cdcc1c3e20cdc7f293"
+    },
+    "net/ipv4/netfilter/iptable_nat.ko": {
+      "build_id": "f90ffe70d5cc5e10420ee342cc192a661d2deed1",
+      "sha256": "7f79759fe4c5d73bf9c3c5568c9f3462622e80d328354a4b8c124163948774f1"
+    },
+    "net/netfilter/nf_log_syslog.ko": {
+      "build_id": "7b33b50cafd61c871b5fdf16fdc80e66724cd00c",
+      "sha256": "e1388aba9ebea9e6680711d8d27442e269a5a618af4aebe34c920c6c9d58aa59"
+    },
+    "net/netfilter/xt_LOG.ko": {
+      "build_id": "419eda96f8e5d17603edd8f9aa20263e1e50d927",
+      "sha256": "3fc8a77bc597fb86a4937a69e1d474da8694c1a8e33c20504656bf43b8afcaf2"
+    },
+    "net/netfilter/xt_MASQUERADE.ko": {
+      "build_id": "f6314fd80df7dd3f02cb586e7142929db3892d0e",
+      "sha256": "1f45851e64354e6a14d07ece955141fad1f4d034b0c38b5f08a6a91b16bfe740"
+    },
+    "net/netfilter/xt_addrtype.ko": {
+      "build_id": "d5e884f6c2539f3e7049d3bb1554cf69f4626518",
+      "sha256": "d7aa2cdf382531f3d54e10bc140bdd3a55acbc2700fac510a97a49d89f2ffc21"
+    },
+    "net/netfilter/xt_mark.ko": {
+      "build_id": "e3fbf028ee2f47cb5dab7f2adfb918fe59d3a414",
+      "sha256": "c62ad8b9d082f7d4b9cfeea72de53a72fdf42529b2cc26abec08dec757a7b175"
+    },
+    "net/netfilter/xt_nat.ko": {
+      "build_id": "d0d2074bcf8067fe0fa2332656d2bb6e4031a1b4",
+      "sha256": "09cd5a42df8b74148b0e86c75b04e5b4b324be594705cfd1e93b261b7be1260b"
+    }
+  },
+  "objects": 2984,
+  "release": "linux-6.12.123",
+  "release_sha": "392e4f76ff9c70efabf4dc6d35ed340934b8b8c58e1c02fe8e19c53d842d37d5",
+  "schema": 1,
+  "source_versions": 3376,
+  "text": "fa6cd9e03aa6806322dae3924664f7a5c01b3d232e7643fdce51698b432e2362",
+  "text_bytes": 27262976
+}
