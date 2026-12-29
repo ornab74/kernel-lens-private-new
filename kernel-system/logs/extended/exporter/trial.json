@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "mode": "coverage",
+  "cpus": 1,
+  "image": "dee47195831a7f9a54e609bbd11dcf0cc705607ed366b2809d038b546c659101",
+  "qemu": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+  "qemu_sha256": "d3c1a558ad220e77a4412048c8d96b44f8c2b41c7ad2a4ecfe522a4b122fe067",
+  "firmware": "5c9c4b12c4438e3cf11d087263afe6519c8c05dd5896727b8b169b8f5dbf9877",
+  "suite": "exporter",
+  "runtime": {
+    "counter.so": "1f098b27e73a5f997487079442bf8e7f08b99c8d4292d01c5160401ab03a56a5",
+    "ext4.raw": "ead2890b2d9fa327628c42b60f9e7c7a60c22dba315b6a90b480b3163cccdf1c",
+    "guest.cpio": "0eb92accc6c3069da9b60377705c505d397d97e7389499fc86b94f12643b08d0",
+    "manifest.json": "2598147f388acaa76e7c2add524aab1e04bdb6e48e517e82d69a083e79c4dc6a",
+    "run": "9bd0216b723c480446e513aebd0b49717e7df538681413bfa4c329cc02fc9ade"
+  },
+  "host_elapsed_s": 743.94,
+  "checks": {
+    "prepare": "5715811",
+    "invariants": "ed1ccc64dbec0eef183111aea012950a8f3d987bb2db2fcd72a67673b64b0037",
+    "netprobe": "40",
+    "hostprobe": "20",
+    "fullprobe": "8"
+  },
+  "cases": {
+    "noop": {
+      "status": 0,
+      "virtual_ns": 2440026,
+      "minor_faults": 49,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 1272
+    },
+    "netprobe": {
+      "status": 0,
+      "virtual_ns": 2193738140,
+      "minor_faults": 3028,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 20124
+    },
+    "hostprobe": {
+      "status": 0,
+      "virtual_ns": 2152392820,
+      "minor_faults": 3023,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 19804
+    },
+    "fullprobe": {
+      "status": 0,
+      "virtual_ns": 2190595990,
+      "minor_faults": 3029,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 20128
+    }
+  },
+  "gcda": 2796,
+  "artifacts": {
+    "coverage.tar.gz": "a5c18396a85d0c0798d42a6df197df3673719f18ebf14813b3b0b623933a34bd",
+    "serial.txt": "4b795881de78fca9cebdc52e55f3c8c460bf64ba1c5ad8e869bb5cf1f6fcc9f5"
+  }
+}

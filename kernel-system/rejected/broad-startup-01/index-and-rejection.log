@@ -1,0 +1,47 @@
+BEGIN broadcov Mon Dec 28 22:30:39 UTC 2026
+verified boot image 234388e29a76d3b0efbaa2fad75341699b88161a
+95837 vmlinux functions
+broadcov Kbuild inputs 7962 edges 2317882 config references 2440278
+95837 function records, 92328 mapped, 3776 objects, 0 modules
+: ok: memset() memset_startat()
+[   28.481339]     ok 1 memset_test
+[   28.482921]     # memcpy_test: ok: memcpy() static initializers
+[   28.484028]     # memcpy_test: ok: memcpy() direct assignment
+[   28.485117]     # memcpy_test: ok: memcpy() complete overwrite
+[   28.486063]     # memcpy_test: ok: memcpy() middle overwrite
+[   28.486558]     # memcpy_test: ok: memcpy() argument side-effects
+[   28.488024]     ok 2 memcpy_test
+[   36.483967]     # memcpy_large_test.speed: slow
+[   36.485294]     ok 3 memcpy_large_test
+[   36.487325]     # memmove_test: ok: memmove() static initializers
+[   36.488272]     # memmove_test: ok: memmove() direct assignment
+[   36.489181]     # memmove_test: ok: memmove() complete overwrite
+[   36.490008]     # memmove_test: ok: memmove() middle overwrite
+[   36.490478]     # memmove_test: ok: memmove() argument side-effects
+[   36.491104]     # memmove_test: ok: memmove() overlapping write
+[   36.492996]     # memmove_test.speed: slow
+[   36.493053]     ok 4 memmove_test
+[   42.868358]     # memmove_large_test.speed: slow
+[   42.870099]     ok 5 memmove_large_test
+[   49.380547] hrtimer: interrupt took 28457470 ns
+[   77.111273]     # memmove_overlap_test.speed: slow
+[   77.114482]     ok 6 memmove_overlap_test
+[   77.115934] # memcpy: pass:6 fail:0 skip:0 total:6
+[   77.116133] # Totals: pass:6 fail:0 skip:0 total:6
+[   77.116305] ok 13 memcpy
+[   77.141118] cfg80211: failed to load regulatory.db
+[   77.151999] ACPI: PM: Preparing to enter system sleep state S5
+[   77.155335] reboot: Restarting system
+[   77.155964] reboot: machine restart
+
+Traceback (most recent call last):
+  File "/workspace/work/kernel-system/tools/broad_coverage.py", line 167, in <module>
+    measure(a.runtime)
+  File "/workspace/work/kernel-system/tools/broad_coverage.py", line 114, in measure
+    boot(ROOT/"builds"/KEY/"bzImage",runtime,path,mode,subset,timeout=8500)
+  File "/workspace/work/kernel-system/tools/run.py", line 209, in boot
+    meta.update(validate(log.read_text(errors="replace"), selected, mode, out))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/kernel-system/tools/run.py", line 50, in validate
+    raise ValueError("guest reported " + bad)
+ValueError: guest reported WARNING:

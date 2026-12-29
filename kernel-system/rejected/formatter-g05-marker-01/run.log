@@ -1,0 +1,130 @@
+Formatter comparison policy b991239a7856dc66e2646f2fb0c5e35f29bbc670f4882276f862136049c5e1a3
+Selected netstat 3767494821da31ac4d24826f1d6bde9ee51e5bcbba4b7be70e0dc1da47a882e1
+Frozen predictions 12eb9fb8f6cfa3f62684ec96329fce3e2bce1557b50bd6c3b300ee7307424e5b
+digits measure group-01-digits checked 36 332.76 s
+base measure group-01-base checked 36 350.73 s
+pairwrite measure group-01-pairwrite checked 36 287.43 s
+stack measure group-01-stack checked 36 300.34 s
+reportpair measure group-01-reportpair checked 36 210.67 s
+Verified full group 1
+digits measure group-02-digits checked 36 235.61 s
+pairwrite measure group-02-pairwrite checked 36 315.9 s
+stack measure group-02-stack checked 36 370.82 s
+reportpair measure group-02-reportpair checked 36 346.28 s
+base measure group-02-base checked 36 266.79 s
+Verified full group 2
+stack measure group-03-stack checked 36 249.77 s
+pairwrite measure group-03-pairwrite checked 36 303.61 s
+reportpair measure group-03-reportpair checked 36 290.38 s
+base measure group-03-base checked 36 311.25 s
+digits measure group-03-digits checked 36 393.74 s
+Verified full group 3
+stack measure group-04-stack checked 36 346.13 s
+reportpair measure group-04-reportpair checked 36 355.64 s
+digits measure group-04-digits checked 36 334.34 s
+base measure group-04-base checked 36 383.81 s
+pairwrite measure group-04-pairwrite checked 36 246.13 s
+Verified full group 4
+p 0 241205176 2858 1 0 4096 13584
+BEGIN pipes
+CHECK pipes 6291456
+RESULT pipes 0 1326466918 1041 0 0 0 2000
+BEGIN fork
+CHECK fork 40
+RESULT fork 0 113089572 3310 0 0 0 1868
+BEGIN unix
+CHECK unix 1024
+RESULT unix 0 670602070 2861 0 0 0 15356
+BEGIN redis
+CHECK redis 513+513
+RESULT redis 0 347116020 5863 0 0 0 14380
+BEGIN redissync
+CHECK redissync 513+513
+RESULT redissync 0 393429798 5881 0 0 0 14440
+BEGIN http
+CHECK http 445608
+RESULT http 0 1714816750 4167 0 0 0 19824
+BEGIN udp
+CHECK udp 1024
+RESULT udp 0 686746400 2859 0 0 0 15236
+BEGIN memstat
+CHECK memstat 192
+RESULT memstat 0 180782984 1316 0 0 0 9508
+BEGIN procstat
+CHECK procstat 384
+RESULT procstat 0 188732230 1311 0 0 0 9460
+BEGIN smaps
+CHECK smaps 72
+RESULT smaps 0 220832206 1314 0 0 0 9572
+BEGIN netstat
+CHECK netstat 96
+RESULT netstat 0 191536036 1317 0 0 0 9472
+BEGIN snmp
+CHECK snmp 96
+RESULT snmp 0 177796672 1315 0 0 0 9472
+BEGIN interfaces
+CHECK interfaces 320
+RESULT interfaces 0 194408878 1316 0 0 0 9544
+BEGIN sysstat
+CHECK sysstat 480
+RESULT sysstat 0 206195828 1317 0 0 0 9600
+BEGIN free
+CHECK free 8
+RESULT free 0 177620984 4622 0 0 0 2692
+BEGIN ps
+CHECK ps 8
+RESULT ps 0 238015206 4012 0 0 0 3596
+BEGIN pidstat
+CHECK pidstat 8
+RESULT pidstat 0 304114766 3156 0 0 0 2412
+BEGIN iostat
+CHECK iostat 8
+RESULT iostat 0 77117932 1995 0 0 0 1892
+BEGIN nettools
+CHECK nettools 8
+RESULT nettools 0 80161242 2089 0 0 0 2200
+BEGIN netdev
+CHECK netdev 8
+RESULT netdev 0 76418660 2078 0 0 0 2216
+BEGIN collector
+CHECK collector 340
+RESULT collector 0 248259240 1319 0 0 0 9664
+LENS COMPLETE
+[   27.583006] reboot: Restarting system
+
+reportpair measure group-05-reportpair checked 36 264.07 s
+pairwrite measure group-05-pairwrite checked 36 204.01 s
+digits measure group-05-digits checked 36 244.62 s
+Traceback (most recent call last):
+  File "/workspace/work/kernel-system/tools/formatter_transfer.py", line 224, in <module>
+    execute(opt.phase,opt.runtime,opt.j)
+  File "/workspace/work/kernel-system/tools/formatter_transfer.py", line 202, in execute
+    controlled=dict(zip(order,results))
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/kernel-system/tools/formatter_transfer.py", line 201, in <lambda>
+    results=pool.map(lambda key:guest(s,key,f"group-{i:02d}-{key}",runtime if writing else None),order)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/kernel-system/tools/formatter_transfer.py", line 119, in guest
+    boot(root/"builds"/key/"bzImage",runtime,dest,"measure",
+  File "/workspace/work/kernel-system/tools/run.py", line 209, in boot
+    meta.update(validate(log.read_text(errors="replace"), selected, mode, out))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/kernel-system/tools/run.py", line 83, in validate
+    check_interval(name,rec)
+  File "/workspace/work/kernel-system/tools/run.py", line 39, in check_interval
+    raise ValueError("marker interval does not contain the expected control")
+ValueError: marker interval does not contain the expected control

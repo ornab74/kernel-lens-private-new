@@ -1,0 +1,30 @@
+{
+  "binary": "c4afeb81feb98a6fb9a9d123d413230c0da150657e121423af707b25de43a653",
+  "code": "f38e55da869a6c4408d9fcc9bf2d7ffc0686313693c1f1887a162979f8cb1772",
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "flags": [
+    "-std=gnu11",
+    "-O2",
+    "-Wall",
+    "-Werror",
+    "-fno-strict-aliasing",
+    "-fno-tree-vectorize",
+    "-fno-ipa-icf",
+    "-fno-toplevel-reorder",
+    "-no-pie",
+    "-fno-pie"
+  ],
+  "order": [
+    "pairwrite",
+    "digits",
+    "control",
+    "original"
+  ],
+  "sizes": {
+    "control": 269,
+    "digits": 333,
+    "original": 269,
+    "pairwrite": 327
+  },
+  "target": "x86_64-linux-gnu"
+}

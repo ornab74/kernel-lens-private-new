@@ -1,0 +1,1169 @@
+   Linux version 6.12.123 (lab@offline) (gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44) #1 SMP PREEMPT_DYNAMIC 2026-12-24 00:00:00 UTC
+   Command line: console=ttyS0,115200 panic=1 kunit.enable=1 kunit_shutdown=reboot loglevel=7
+   BIOS-provided physical RAM map:
+   BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff] usable
+   BIOS-e820: [mem 0x000000000009fc00-0x000000000009ffff] reserved
+   BIOS-e820: [mem 0x00000000000d0000-0x00000000000effff] ACPI NVS
+   BIOS-e820: [mem 0x00000000000f0000-0x00000000000fffff] reserved
+   BIOS-e820: [mem 0x0000000000100000-0x000000005fffffff] usable
+   BIOS-e820: [mem 0x000000fd00000000-0x000000ffffffffff] reserved
+   NX (Execute Disable) protection: active
+   APIC: Static calls initialized
+   SMBIOS 2.8 present.
+   DMI: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 0.1 11/11/2019
+   DMI: Memory slots populated: 1/1
+   tsc: Fast TSC calibration failed
+   last_pfn = 0x60000 max_arch_pfn = 0x10000000000
+   MTRRs disabled by BIOS
+   x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+   found SMP MP-table at [mem 0x0009fc00-0x0009fc0f]
+   Using GB pages for direct mapping
+   ACPI: Early table checksum verification disabled
+   ACPI: RSDP 0x00000000000F5E00 000014 (v00 BOCHS )
+   ACPI: RSDT 0x00000000000D230C 000034 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+   ACPI: FACP 0x00000000000D21C0 000074 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+   ACPI: DSDT 0x00000000000D0040 002180 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+   ACPI: FACS 0x00000000000D0000 000040
+   ACPI: APIC 0x00000000000D2234 000078 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+   ACPI: HPET 0x00000000000D22AC 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+   ACPI: WAET 0x00000000000D22E4 000028 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+   ACPI: Reserving FACP table memory at [mem 0xd21c0-0xd2233]
+   ACPI: Reserving DSDT table memory at [mem 0xd0040-0xd21bf]
+   ACPI: Reserving FACS table memory at [mem 0xd0000-0xd003f]
+   ACPI: Reserving APIC table memory at [mem 0xd2234-0xd22ab]
+   ACPI: Reserving HPET table memory at [mem 0xd22ac-0xd22e3]
+   ACPI: Reserving WAET table memory at [mem 0xd22e4-0xd230b]
+   No NUMA configuration found
+   Faking a node at [mem 0x0000000000000000-0x000000005fffffff]
+   NODE_DATA(0) allocated [mem 0x5fff84c0-0x5fffc37f]
+   Zone ranges:
+     DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+     DMA32    [mem 0x0000000001000000-0x000000005fffffff]
+     Normal   empty
+   Movable zone start for each node
+   Early memory node ranges
+     node   0: [mem 0x0000000000001000-0x000000000009efff]
+     node   0: [mem 0x0000000000100000-0x000000005fffffff]
+   Initmem setup node 0 [mem 0x0000000000001000-0x000000005fffffff]
+   On node 0, zone DMA: 1 pages in unavailable ranges
+   On node 0, zone DMA: 97 pages in unavailable ranges
+   ACPI: PM-Timer IO Port: 0x608
+   ACPI: LAPIC_NMI (acpi_id[0xff] dfl dfl lint[0x1])
+   IOAPIC[0]: apic_id 0, version 32, address 0xfec00000, GSI 0-23
+   ACPI: INT_SRC_OVR (bus 0 bus_irq 0 global_irq 2 dfl dfl)
+   ACPI: INT_SRC_OVR (bus 0 bus_irq 5 global_irq 5 high level)
+   ACPI: INT_SRC_OVR (bus 0 bus_irq 9 global_irq 9 high level)
+   ACPI: INT_SRC_OVR (bus 0 bus_irq 10 global_irq 10 high level)
+   ACPI: INT_SRC_OVR (bus 0 bus_irq 11 global_irq 11 high level)
+   ACPI: Using ACPI (MADT) for SMP configuration information
+   ACPI: HPET id: 0x8086a201 base: 0xfed00000
+   CPU topo: Max. logical packages:   1
+   CPU topo: Max. logical dies:       1
+   CPU topo: Max. dies per package:   1
+   CPU topo: Max. threads per core:   1
+   CPU topo: Num. cores per package:     1
+   CPU topo: Num. threads per package:   1
+   CPU topo: Allowing 1 present CPUs plus 0 hotplug CPUs
+   PM: hibernation: Registered nosave memory: [mem 0x00000000-0x00000fff]
+   PM: hibernation: Registered nosave memory: [mem 0x0009f000-0x000fffff]
+   [mem 0x60000000-0xffffffff] available for PCI devices
+   Booting paravirtualized kernel on bare hardware
+   clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1910969940391419 ns
+   setup_percpu: NR_CPUS:64 nr_cpumask_bits:1 nr_cpu_ids:1 nr_node_ids:1
+   percpu: Embedded 59 pages/cpu s202840 r8192 d30632 u2097152
+   Kernel command line: console=ttyS0,115200 panic=1 kunit.enable=1 kunit_shutdown=reboot loglevel=7
+   random: crng init done
+   Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+   Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+   Fallback order for Node 0: 0 
+   Built 1 zonelists, mobility grouping on.  Total pages: 393118
+   Policy zone: DMA32
+   mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+   SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+   ftrace: allocating 71275 entries in 280 pages
+   ftrace: allocated 280 pages with 3 groups
+   Dynamic Preempt: voluntary
+   rcu: Preemptible hierarchical RCU implementation.
+   rcu: 	RCU event tracing is enabled.
+   rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=1.
+   	Trampoline variant of Tasks RCU enabled.
+   	Rude variant of Tasks RCU enabled.
+   	Tracing variant of Tasks RCU enabled.
+   rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+   rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+   RCU Tasks: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+   RCU Tasks Rude: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+   RCU Tasks Trace: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+   NR_IRQS: 4352, nr_irqs: 256, preallocated irqs: 16
+   rcu: srcu_init: Setting srcu_struct sizes based on contention.
+   clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+   Console: colour *CGA 80x25
+   printk: legacy console [ttyS0] enabled
+   ACPI: Core revision 20240827
+   clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns
+   APIC: Switch to symmetric I/O mode setup
+   ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+   ..MP-BIOS bug: 8254 timer not connected to IO-APIC
+   ...trying to set up timer (IRQ0) through the 8259A ...
+   ..... (found apic 0 pin 2) ...
+   ....... works.
+   tsc: Unable to calibrate against PIT
+   tsc: using HPET reference calibration
+   tsc: Detected 2300.104 MHz processor
+   clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2127975a010, max_idle_ns: 440795241276 ns
+   Calibrating delay loop (skipped), value calculated using timer frequency.. 4600.20 BogoMIPS (lpj=2300104)
+   x86/cpu: User Mode Instruction Prevention (UMIP) activated
+   Last level iTLB entries: 4KB 0, 2MB 0, 4MB 0
+   Last level dTLB entries: 4KB 0, 2MB 0, 4MB 0, 1GB 0
+   Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+   Spectre V2 : Mitigation: Retpolines
+   Spectre V2 : Spectre v2 / SpectreRSB: Filling RSB on context switch and VMEXIT
+   Speculative Store Bypass: Vulnerable
+   x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+   x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+   x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+   x86/fpu: Supporting XSAVE feature 0x008: 'MPX bounds registers'
+   x86/fpu: Supporting XSAVE feature 0x010: 'MPX CSR'
+   x86/fpu: Supporting XSAVE feature 0x200: 'Protection Keys User registers'
+   x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+   x86/fpu: xstate_offset[3]:  960, xstate_sizes[3]:   64
+   x86/fpu: xstate_offset[4]: 1024, xstate_sizes[4]:   64
+   x86/fpu: xstate_offset[9]: 2688, xstate_sizes[9]:    8
+   x86/fpu: Enabled xstate features 0x21f, context size is 2696 bytes, using 'standard' format.
+   Freeing SMP alternatives memory: 48K
+   pid_max: default: 32768 minimum: 301
+   LSM: initializing lsm=capability,selinux
+   SELinux:  Initializing.
+   stackdepot: allocating hash table of 131072 entries via kvcalloc
+   VFS: Disk quotas dquot_6.6.0
+   VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+   Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+   Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+   smpboot: CPU0: AMD QEMU TCG CPU version 2.5+ (family: 0x6, model: 0x6, stepping: 0x3)
+   Performance Events: PMU not available due to virtualization, using software events only.
+   signal: max sigframe size: 3632
+   rcu: Hierarchical SRCU implementation.
+   rcu: 	Max phase no-delay instances is 400.
+   smp: Bringing up secondary CPUs ...
+   smp: Brought up 1 node, 1 CPU
+   smpboot: Total of 1 processors activated (4600.20 BogoMIPS)
+   Memory: 1449784K/1572472K available (32768K kernel code, 12248K rwdata, 14968K rodata, 4944K init, 12016K bss, 115644K reserved, 0K cma-reserved)
+   devtmpfs: initialized
+   version magic: 0x4234322a
+   ACPI: PM: Registering ACPI NVS region [mem 0x000d0000-0x000effff] (131072 bytes)
+   futex hash table entries: 256 (order: 2, 16384 bytes, linear)
+   pinctrl core: initialized pinctrl subsystem
+   
+   *************************************************************
+   **     NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE    **
+   **                                                         **
+   **  IOMMU DebugFS SUPPORT HAS BEEN ENABLED IN THIS KERNEL  **
+   **                                                         **
+   ** This means that this kernel is built to expose internal **
+   ** IOMMU data structures, which may compromise security on **
+   ** your system.                                            **
+   **                                                         **
+   ** If you see this message and you are not debugging the   **
+   ** kernel, report this immediately to your vendor!         **
+   **                                                         **
+   **     NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE    **
+   *************************************************************
+   PM: RTC time: 00:00:14, date: 2026-12-24
+   NET: Registered PF_NETLINK/PF_ROUTE protocol family
+   audit: initializing netlink subsys (disabled)
+   audit: type=2000 audit(1798070410.645:1): state=initialized audit_enabled=0 res=1
+   thermal_sys: Registered thermal governor 'fair_share'
+   thermal_sys: Registered thermal governor 'bang_bang'
+   thermal_sys: Registered thermal governor 'step_wise'
+   thermal_sys: Registered thermal governor 'user_space'
+   cpuidle: using governor ladder
+   cpuidle: using governor menu
+   acpiphp: ACPI Hot Plug PCI Controller Driver version: 0.5
+   PCI: Using configuration type 1 for base access
+   kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+   HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+   HugeTLB: 16380 KiB vmemmap can be freed for a 1.00 GiB page
+   HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+   HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page
+   ACPI: Added _OSI(Module Device)
+   ACPI: Added _OSI(Processor Device)
+   ACPI: Added _OSI(Processor Aggregator Device)
+   ACPI: 1 ACPI AML tables successfully acquired and loaded
+   ACPI: Interpreter enabled
+   ACPI: PM: (supports S0 S3 S4 S5)
+   ACPI: Using IOAPIC for interrupt routing
+   PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+   PCI: Using E820 reservations for host bridge windows
+   ACPI: Enabled 2 GPEs in block 00 to 0F
+   ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00-ff])
+   acpi PNP0A03:00: _OSC: OS supports [ASPM ClockPM Segments MSI EDR HPX-Type3]
+   acpi PNP0A03:00: _OSC: not requesting OS control; OS requires [ExtendedConfig ASPM ClockPM MSI]
+   acpi PNP0A03:00: fail to add MMCONFIG information, can't access extended configuration space under this bridge
+   acpiphp: Slot [2] registered
+   acpiphp: Slot [3] registered
+   acpiphp: Slot [4] registered
+   acpiphp: Slot [5] registered
+   acpiphp: Slot [6] registered
+   acpiphp: Slot [7] registered
+   acpiphp: Slot [8] registered
+   acpiphp: Slot [9] registered
+   acpiphp: Slot [10] registered
+   acpiphp: Slot [11] registered
+   acpiphp: Slot [12] registered
+   acpiphp: Slot [13] registered
+   acpiphp: Slot [14] registered
+   acpiphp: Slot [15] registered
+   acpiphp: Slot [16] registered
+   acpiphp: Slot [17] registered
+   acpiphp: Slot [18] registered
+   acpiphp: Slot [19] registered
+   acpiphp: Slot [20] registered
+   acpiphp: Slot [21] registered
+   acpiphp: Slot [22] registered
+   acpiphp: Slot [23] registered
+   acpiphp: Slot [24] registered
+   acpiphp: Slot [25] registered
+   acpiphp: Slot [26] registered
+   acpiphp: Slot [27] registered
+   acpiphp: Slot [28] registered
+   acpiphp: Slot [29] registered
+   acpiphp: Slot [30] registered
+   acpiphp: Slot [31] registered
+   PCI host bridge to bus 0000:00
+   pci_bus 0000:00: root bus resource [io  0x0000-0x0cf7 window]
+   pci_bus 0000:00: root bus resource [io  0x0d00-0xffff window]
+   pci_bus 0000:00: root bus resource [mem 0x000a0000-0x000bffff window]
+   pci_bus 0000:00: root bus resource [mem 0x60000000-0xfebfffff window]
+   pci_bus 0000:00: root bus resource [mem 0x100000000-0x17fffffff window]
+   pci_bus 0000:00: root bus resource [bus 00-ff]
+   pci 0000:00:00.0: [8086:1237] type 00 class 0x060000 conventional PCI endpoint
+   pci 0000:00:01.0: [8086:7000] type 00 class 0x060100 conventional PCI endpoint
+   pci 0000:00:01.1: [8086:7010] type 00 class 0x010180 conventional PCI endpoint
+   pci 0000:00:01.1: BAR 4 [io  0x0000-0x000f]
+   pci 0000:00:01.1: BAR 0 [io  0x01f0-0x01f7]: legacy IDE quirk
+   pci 0000:00:01.1: BAR 1 [io  0x03f6]: legacy IDE quirk
+   pci 0000:00:01.1: BAR 2 [io  0x0170-0x0177]: legacy IDE quirk
+   pci 0000:00:01.1: BAR 3 [io  0x0376]: legacy IDE quirk
+   pci 0000:00:01.3: [8086:7113] type 00 class 0x068000 conventional PCI endpoint
+   pci 0000:00:01.3: quirk: [io  0x0600-0x063f] claimed by PIIX4 ACPI
+   pci 0000:00:01.3: quirk: [io  0x0700-0x070f] claimed by PIIX4 SMB
+   pci 0000:00:02.0: [1b36:0005] type 00 class 0x00ff00 conventional PCI endpoint
+   pci 0000:00:02.0: BAR 0 [mem 0x00000000-0x00000fff]
+   pci 0000:00:02.0: BAR 1 [io  0x0000-0x00ff]
+   ACPI: PCI: Interrupt link LNKA configured for IRQ 10
+   ACPI: PCI: Interrupt link LNKB configured for IRQ 10
+   ACPI: PCI: Interrupt link LNKC configured for IRQ 11
+   ACPI: PCI: Interrupt link LNKD configured for IRQ 11
+   ACPI: PCI: Interrupt link LNKS configured for IRQ 9
+   iommu: Default domain type: Translated
+   iommu: DMA domain TLB invalidation policy: lazy mode
+   SCSI subsystem initialized
+   ACPI: bus type USB registered
+   usbcore: registered new interface driver usbfs
+   usbcore: registered new interface driver hub
+   usbcore: registered new device driver usb
+   pps_core: LinuxPPS API ver. 1 registered
+   pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+   PTP clock support registered
+   Advanced Linux Sound Architecture Driver Initialized.
+   NetLabel: Initializing
+   NetLabel:  domain hash size = 128
+   NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+   NetLabel:  unlabeled traffic allowed by default
+   mctp: management component transport protocol core
+   NET: Registered PF_MCTP protocol family
+   PCI: Using ACPI for IRQ routing
+   vgaarb: loaded
+   hpet0: at MMIO 0xfed00000, IRQs 2, 8, 0
+   hpet0: 3 comparators, 64-bit 100.000000 MHz counter
+   clocksource: Switched to clocksource tsc-early
+   netfs: FS-Cache loaded
+   pnp: PnP ACPI init
+   pnp: PnP ACPI: found 5 devices
+   clocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns
+   NET: Registered PF_INET protocol family
+   IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
+   tcp_listen_portaddr_hash hash table entries: 1024 (order: 2, 16384 bytes, linear)
+   TCP established hash table entries: 16384 (order: 5, 131072 bytes, linear)
+   TCP bind hash table entries: 16384 (order: 7, 524288 bytes, linear)
+   TCP: Hash tables configured (established 16384 bind 16384)
+   MPTCP token hash table entries: 2048 (order: 4, 49152 bytes, linear)
+   UDP hash table entries: 1024 (order: 3, 32768 bytes, linear)
+   UDP-Lite hash table entries: 1024 (order: 3, 32768 bytes, linear)
+   NET: Registered PF_UNIX/PF_LOCAL protocol family
+   RPC: Registered named UNIX socket transport module.
+   RPC: Registered udp transport module.
+   RPC: Registered tcp transport module.
+   RPC: Registered tcp-with-tls transport module.
+   RPC: Registered tcp NFSv4.1 backchannel transport module.
+   NET: Registered PF_XDP protocol family
+   pci 0000:00:02.0: BAR 0 [mem 0x60000000-0x60000fff]: assigned
+   pci 0000:00:02.0: BAR 1 [io  0x1000-0x10ff]: assigned
+   pci 0000:00:01.1: BAR 4 [io  0x1400-0x140f]: assigned
+   pci_bus 0000:00: resource 4 [io  0x0000-0x0cf7 window]
+   pci_bus 0000:00: resource 5 [io  0x0d00-0xffff window]
+   pci_bus 0000:00: resource 6 [mem 0x000a0000-0x000bffff window]
+   pci_bus 0000:00: resource 7 [mem 0x60000000-0xfebfffff window]
+   pci_bus 0000:00: resource 8 [mem 0x100000000-0x17fffffff window]
+   pci 0000:00:01.0: PIIX3: Enabling Passive Release
+   pci 0000:00:00.0: Limiting direct PCI/PCI transfers
+   PCI: CLS 0 bytes, default 64
+   tsc: Refined TSC clocksource calibration: 2300.098 MHz
+   clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x212791b7446, max_idle_ns: 440795252287 ns
+   clocksource: Switched to clocksource tsc
+   Initialise system trusted keyrings
+   workingset: timestamp_bits=56 max_order=19 bucket_order=0
+   NFS: Registering the id_resolver key type
+   Key type id_resolver registered
+   Key type id_legacy registered
+   nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+   nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+   9p: Installing v9fs 9p2000 file system support
+   Key type asymmetric registered
+   Asymmetric key parser 'x509' registered
+   Block layer SCSI generic (bsg) driver version 0.4 loaded (major 244)
+   io scheduler mq-deadline registered
+   io scheduler kyber registered
+   ledtrig-cpu: registered to indicate activity on CPUs
+   shpchp: Standard Hot Plug PCI Controller Driver version: 0.4
+   input: Power Button as /devices/LNXSYSTM:00/LNXPWRBN:00/input/input0
+   ACPI: button: Power Button [PWRF]
+   Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+   00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+   Non-volatile memory driver v1.3
+   Linux agpgart interface v0.103
+   ACPI: bus type drm_connector registered
+   loop: module loaded
+   ata_piix 0000:00:01.1: enabling device (0000 -> 0001)
+   scsi host0: ata_piix
+   scsi host1: ata_piix
+   ata1: PATA max MWDMA2 cmd 0x1f0 ctl 0x3f6 bmdma 0x1400 irq 14 lpm-pol 0
+   ata2: PATA max MWDMA2 cmd 0x170 ctl 0x376 bmdma 0x1408 irq 15 lpm-pol 0
+   e100: Intel(R) PRO/100 Network Driver
+   e100: Copyright(c) 1999-2006 Intel Corporation
+   e1000: Intel(R) PRO/1000 Network Driver
+   e1000: Copyright (c) 1999-2006 Intel Corporation.
+   e1000e: Intel(R) PRO/1000 Network Driver
+   e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
+   sky2: driver version 1.30
+   usbcore: registered new interface driver usblp
+   usbcore: registered new interface driver usb-storage
+   i8042: PNP: PS/2 Controller [PNP0303:KBD,PNP0f13:MOU] at 0x60,0x64 irq 1,12
+   serio: i8042 KBD port at 0x60,0x64 irq 1
+   serio: i8042 AUX port at 0x60,0x64 irq 12
+   rtc_cmos 00:04: RTC can wake from S4
+   hpet: Lost 1 RTC interrupts
+   input: AT Raw Set 2 keyboard as /devices/platform/i8042/serio0/input/input1
+   rtc_cmos 00:04: registered as rtc0
+   rtc_cmos 00:04: setting system clock to 2026-12-24T00:00:31 UTC (1798070431)
+   rtc_cmos 00:04: alarms up to one day, y3k, 242 bytes nvram, hpet irqs
+   device-mapper: uevent: version 1.0.3
+   device-mapper: ioctl: 4.48.0-ioctl (2023-03-01) initialised: dm-devel@lists.linux.dev
+   amd_pstate: the _CPC object is not present in SBIOS or ACPI disabled
+   hid: raw HID events driver (C) Jiri Kosina
+   usbcore: registered new interface driver usbhid
+   usbhid: USB HID core driver
+   Initializing XFRM netlink socket
+   NET: Registered PF_INET6 protocol family
+   kworker/u4:0 (60) used greatest stack depth: 14544 bytes left
+   Segment Routing with IPv6
+   RPL Segment Routing with IPv6
+   In-situ OAM (IOAM) with IPv6
+   sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+   NET: Registered PF_PACKET protocol family
+   9pnet: Installing 9P2000 support
+   Key type dns_resolver registered
+   IPI shorthand broadcast: enabled
+   sched_clock: Marking stable (16851081322, -16005984)->(21362594011, -4527518673)
+   registered taskstats version 1
+   Loading compiled-in X.509 certificates
+   Demotion targets for Node 0: null
+   Key type .fscrypt registered
+   Key type fscrypt-provisioning registered
+   PM:   Magic number: 6:798:1
+   tty ttye9: hash matches
+   tty ttybc: hash matches
+   printk: legacy console [netcon0] enabled
+   netconsole: network logging started
+-> ### dt-test ### start of unittest - you will see error messages
+ok Duplicate name in testcase-data, renamed to "duplicate-name#1"
+   ### dt-test ### pass of_unittest_check_tree_linkage():272
+   ### dt-test ### pass of_unittest_check_tree_linkage():273
+   ### dt-test ### pass of_unittest_check_phandles():381
+   ### dt-test ### pass of_unittest_find_node_by_name():87
+   ### dt-test ### pass of_unittest_find_node_by_name():94
+   ### dt-test ### pass of_unittest_find_node_by_name():98
+   ### dt-test ### pass of_unittest_find_node_by_name():105
+   ### dt-test ### pass of_unittest_find_node_by_name():112
+   ### dt-test ### pass of_unittest_find_node_by_name():116
+   ### dt-test ### pass of_unittest_find_node_by_name():122
+   ### dt-test ### pass of_unittest_find_node_by_name():126
+   ### dt-test ### pass of_unittest_find_node_by_name():130
+   ### dt-test ### pass of_unittest_find_node_by_name():134
+   ### dt-test ### pass of_unittest_find_node_by_name():139
+   ### dt-test ### pass of_unittest_find_node_by_name():144
+   ### dt-test ### pass of_unittest_find_node_by_name():149
+   ### dt-test ### pass of_unittest_find_node_by_name():154
+   ### dt-test ### pass of_unittest_find_node_by_name():160
+   ### dt-test ### pass of_unittest_find_node_by_name():165
+   ### dt-test ### pass of_unittest_find_node_by_name():170
+   ### dt-test ### pass of_unittest_find_node_by_name():175
+   ### dt-test ### pass of_unittest_dynamic():201
+   ### dt-test ### pass of_unittest_dynamic():208
+   ### dt-test ### pass of_unittest_dynamic():214
+   ### dt-test ### pass of_unittest_dynamic():222
+   ### dt-test ### pass of_unittest_dynamic():226
+   ### dt-test ### pass of_unittest_dynamic():234
+   ### dt-test ### pass of_unittest_dynamic():236
+   ### dt-test ### pass of_unittest_parse_phandle_with_args():404
+   ### dt-test ### pass of_unittest_parse_phandle_with_args():458
+   ### dt-test ### pass of_unittest_parse_phandle_with_args():458
+   ### dt-test ### pass of_unittest_parse_phandle_with_args():458
+   ### dt-test ### pass of_unittest_parse_phandle_with_args():458
+   ### dt-test ### pass of_unittest_parse_phandle_with_args():458
+   ### dt-test ### pass of_unittest_parse_phandle_with_args():458
+   ### dt-test ### pass of_unittest_parse_phandle_with_args():458
+   ### dt-test ### pass of_unittest_parse_phandle_with_args():458
+   ### dt-test ### pass of_unittest_parse_phandle_with_args():469
+   ### dt-test ### pass of_unittest_parse_phandle_with_args():472
+ok OF: /testcase-data/phandle-tests/consumer-a: could not get #phandle-cells-missing for /testcase-data/phandle-tests/provider1
+   ### dt-test ### pass of_unittest_parse_phandle_with_args():486
+ok OF: /testcase-data/phandle-tests/consumer-a: could not get #phandle-cells-missing for /testcase-data/phandle-tests/provider1
+   ### dt-test ### pass of_unittest_parse_phandle_with_args():497
+ok OF: /testcase-data/phandle-tests/consumer-a: could not find phandle 12345678
+   ### dt-test ### pass of_unittest_parse_phandle_with_args():511
+ok OF: /testcase-data/phandle-tests/consumer-a: could not find phandle 12345678
+   ### dt-test ### pass of_unittest_parse_phandle_with_args():522
+ok OF: /testcase-data/phandle-tests/consumer-a: #phandle-cells = 3 found 1
+   ### dt-test ### pass of_unittest_parse_phandle_with_args():536
+ok OF: /testcase-data/phandle-tests/consumer-a: #phandle-cells = 3 found 1
+   ### dt-test ### pass of_unittest_parse_phandle_with_args():547
+   ### dt-test ### pass of_unittest_parse_phandle_with_args_map():578
+   ### dt-test ### pass of_unittest_parse_phandle_with_args_map():644
+   ### dt-test ### pass of_unittest_parse_phandle_with_args_map():644
+   ### dt-test ### pass of_unittest_parse_phandle_with_args_map():644
+   ### dt-test ### pass of_unittest_parse_phandle_with_args_map():644
+   ### dt-test ### pass of_unittest_parse_phandle_with_args_map():644
+   ### dt-test ### pass of_unittest_parse_phandle_with_args_map():644
+   ### dt-test ### pass of_unittest_parse_phandle_with_args_map():644
+   ### dt-test ### pass of_unittest_parse_phandle_with_args_map():644
+   ### dt-test ### pass of_unittest_parse_phandle_with_args_map():644
+   ### dt-test ### pass of_unittest_parse_phandle_with_args_map():655
+ok OF: /testcase-data/phandle-tests/consumer-b: could not get #phandle-missing-cells for /testcase-data/phandle-tests/provider1
+   ### dt-test ### pass of_unittest_parse_phandle_with_args_map():668
+ok OF: /testcase-data/phandle-tests/consumer-b: could not find phandle 12345678
+   ### dt-test ### pass of_unittest_parse_phandle_with_args_map():681
+ok OF: /testcase-data/phandle-tests/consumer-b: #phandle-cells = 2 found 1
+   ### dt-test ### pass of_unittest_parse_phandle_with_args_map():694
+   ### dt-test ### pass of_unittest_parse_phandle_with_args_map():697
+   ### dt-test ### pass of_unittest_parse_phandle_with_args_map():697
+   ### dt-test ### pass of_unittest_parse_phandle_with_args_map():697
+   ### dt-test ### pass of_unittest_parse_phandle_with_args_map():697
+   ### dt-test ### pass of_unittest_parse_phandle_with_args_map():697
+   ### dt-test ### pass of_unittest_parse_phandle_with_args_map():697
+   ### dt-test ### pass of_unittest_printf_one():296
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():296
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():296
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():296
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():296
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():296
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():296
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():296
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():296
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():296
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():296
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():296
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():296
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():296
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():296
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():296
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():296
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_property_string():717
+   ### dt-test ### pass of_unittest_property_string():719
+   ### dt-test ### pass of_unittest_property_string():721
+   ### dt-test ### pass of_unittest_property_string():723
+   ### dt-test ### pass of_unittest_property_string():725
+   ### dt-test ### pass of_unittest_property_string():727
+   ### dt-test ### pass of_unittest_property_string():729
+   ### dt-test ### pass of_unittest_property_string():733
+   ### dt-test ### pass of_unittest_property_string():735
+   ### dt-test ### pass of_unittest_property_string():737
+   ### dt-test ### pass of_unittest_property_string():739
+   ### dt-test ### pass of_unittest_property_string():743
+   ### dt-test ### pass of_unittest_property_string():746
+   ### dt-test ### pass of_unittest_property_string():748
+   ### dt-test ### pass of_unittest_property_string():750
+   ### dt-test ### pass of_unittest_property_string():752
+   ### dt-test ### pass of_unittest_property_string():755
+   ### dt-test ### pass of_unittest_property_string():758
+   ### dt-test ### pass of_unittest_property_string():760
+   ### dt-test ### pass of_unittest_property_string():763
+   ### dt-test ### pass of_unittest_property_string():768
+   ### dt-test ### pass of_unittest_property_string():770
+   ### dt-test ### pass of_unittest_property_string():772
+   ### dt-test ### pass of_unittest_property_string():775
+   ### dt-test ### pass of_unittest_property_string():779
+   ### dt-test ### pass of_unittest_property_string():782
+   ### dt-test ### pass of_unittest_property_copy():797
+   ### dt-test ### pass of_unittest_property_copy():802
+   ### dt-test ### pass of_unittest_changeset():825
+   ### dt-test ### pass of_unittest_changeset():828
+   ### dt-test ### pass of_unittest_changeset():831
+   ### dt-test ### pass of_unittest_changeset():835
+   ### dt-test ### pass of_unittest_changeset():838
+   ### dt-test ### pass of_unittest_changeset():841
+   ### dt-test ### pass of_unittest_changeset():844
+   ### dt-test ### pass of_unittest_changeset():847
+   ### dt-test ### pass of_unittest_changeset():850
+   ### dt-test ### pass of_unittest_changeset():858
+   ### dt-test ### pass of_unittest_changeset():862
+   ### dt-test ### pass of_unittest_changeset():863
+   ### dt-test ### pass of_unittest_changeset():865
+   ### dt-test ### pass of_unittest_changeset():866
+   ### dt-test ### pass of_unittest_changeset():868
+   ### dt-test ### pass of_unittest_changeset():869
+   ### dt-test ### pass of_unittest_changeset():871
+   ### dt-test ### pass of_unittest_changeset():873
+   ### dt-test ### pass of_unittest_changeset():874
+   ### dt-test ### pass of_unittest_changeset():875
+   ### dt-test ### pass of_unittest_changeset():877
+   ### dt-test ### pass of_unittest_changeset():878
+   ### dt-test ### pass of_unittest_changeset():880
+   ### dt-test ### pass of_unittest_changeset():884
+   ### dt-test ### pass of_unittest_changeset():888
+   ### dt-test ### pass of_unittest_changeset():891
+   ### dt-test ### pass of_unittest_changeset():894
+   ### dt-test ### pass of_unittest_changeset():898
+   ### dt-test ### pass of_unittest_changeset():900
+   ### dt-test ### pass of_unittest_changeset():903
+   ### dt-test ### pass of_unittest_changeset():907
+   ### dt-test ### pass of_unittest_changeset():909
+   ### dt-test ### pass of_unittest_changeset_prop():1038
+   ### dt-test ### pass of_unittest_changeset_prop():1042
+   ### dt-test ### pass of_unittest_changeset_prop():1046
+   ### dt-test ### pass of_unittest_changeset_prop():1049
+   ### dt-test ### pass of_unittest_changeset_prop():1053
+   ### dt-test ### pass of_unittest_changeset_prop():1056
+   ### dt-test ### pass of_unittest_changeset_prop():1061
+   ### dt-test ### pass of_unittest_changeset_prop():1065
+   ### dt-test ### pass changeset_check_string():929
+   ### dt-test ### pass changeset_check_string():932
+   ### dt-test ### pass changeset_check_string_array():948
+   ### dt-test ### pass changeset_check_string_array():951
+   ### dt-test ### pass changeset_check_string_array():958
+   ### dt-test ### pass changeset_check_string_array():961
+   ### dt-test ### pass changeset_check_string_array():958
+   ### dt-test ### pass changeset_check_string_array():961
+   ### dt-test ### pass changeset_check_string_array():958
+   ### dt-test ### pass changeset_check_string_array():961
+   ### dt-test ### pass changeset_check_u32():975
+   ### dt-test ### pass changeset_check_u32():978
+   ### dt-test ### pass changeset_check_u32_array():994
+   ### dt-test ### pass changeset_check_u32_array():997
+   ### dt-test ### pass changeset_check_u32_array():1004
+   ### dt-test ### pass changeset_check_u32_array():1007
+   ### dt-test ### pass changeset_check_u32_array():1004
+   ### dt-test ### pass changeset_check_u32_array():1007
+   ### dt-test ### pass changeset_check_u32_array():1004
+   ### dt-test ### pass changeset_check_u32_array():1007
+   ### dt-test ### pass changeset_check_u32_array():1004
+   ### dt-test ### pass changeset_check_u32_array():1007
+   ### dt-test ### pass changeset_check_u32_array():1004
+   ### dt-test ### pass changeset_check_u32_array():1007
+   ### dt-test ### pass changeset_check_bool():1016
+   ### dt-test ### pass of_unittest_changeset_prop():1078
+   ### dt-test ### pass of_unittest_parse_interrupts():1479
+   ### dt-test ### pass of_unittest_parse_interrupts():1479
+   ### dt-test ### pass of_unittest_parse_interrupts():1479
+   ### dt-test ### pass of_unittest_parse_interrupts():1479
+   ### dt-test ### pass of_unittest_parse_interrupts():1525
+   ### dt-test ### pass of_unittest_parse_interrupts():1525
+   ### dt-test ### pass of_unittest_parse_interrupts():1525
+   ### dt-test ### pass of_unittest_parse_interrupts():1525
+   ### dt-test ### pass of_unittest_parse_interrupts_extended():1605
+   ### dt-test ### pass of_unittest_parse_interrupts_extended():1605
+   ### dt-test ### pass of_unittest_parse_interrupts_extended():1605
+   ### dt-test ### pass of_unittest_parse_interrupts_extended():1605
+   ### dt-test ### pass of_unittest_parse_interrupts_extended():1605
+   ### dt-test ### pass of_unittest_parse_interrupts_extended():1605
+   ### dt-test ### pass of_unittest_parse_interrupts_extended():1605
+   ### dt-test ### pass of_unittest_dma_get_max_cpu_address():1101
+   ### dt-test ### pass of_unittest_dma_ranges_one():1122
+   ### dt-test ### pass of_unittest_dma_ranges_one():1140
+   ### dt-test ### pass of_unittest_dma_ranges_one():1143
+   ### dt-test ### pass of_unittest_dma_ranges_one():1122
+   ### dt-test ### pass of_unittest_dma_ranges_one():1140
+   ### dt-test ### pass of_unittest_dma_ranges_one():1143
+   ### dt-test ### pass of_unittest_dma_ranges_one():1122
+   ### dt-test ### pass of_unittest_dma_ranges_one():1140
+   ### dt-test ### pass of_unittest_dma_ranges_one():1143
+   ### dt-test ### pass of_unittest_pci_dma_ranges():1191
+   ### dt-test ### pass of_unittest_pci_dma_ranges():1194
+   ### dt-test ### pass of_unittest_pci_dma_ranges():1197
+   ### dt-test ### pass of_unittest_pci_dma_ranges():1201
+   ### dt-test ### pass of_unittest_pci_dma_ranges():1204
+   ### dt-test ### pass of_unittest_pci_dma_ranges():1207
+   ### dt-test ### pass of_unittest_bus_ranges():1237
+   ### dt-test ### pass of_unittest_bus_ranges():1239
+   ### dt-test ### pass of_unittest_bus_ranges():1242
+   ### dt-test ### pass of_unittest_bus_ranges():1245
+   ### dt-test ### pass of_unittest_bus_ranges():1250
+   ### dt-test ### pass of_unittest_bus_ranges():1258
+   ### dt-test ### pass of_unittest_bus_ranges():1262
+   ### dt-test ### pass of_unittest_bus_ranges():1265
+   ### dt-test ### pass of_unittest_bus_ranges():1268
+   ### dt-test ### pass of_unittest_bus_ranges():1258
+   ### dt-test ### pass of_unittest_bus_ranges():1272
+   ### dt-test ### pass of_unittest_bus_ranges():1275
+   ### dt-test ### pass of_unittest_bus_ranges():1278
+   ### dt-test ### pass of_unittest_bus_3cell_ranges():1311
+   ### dt-test ### pass of_unittest_bus_3cell_ranges():1314
+   ### dt-test ### pass of_unittest_bus_3cell_ranges():1317
+   ### dt-test ### pass of_unittest_bus_3cell_ranges():1320
+   ### dt-test ### pass of_unittest_bus_3cell_ranges():1324
+   ### dt-test ### pass of_unittest_bus_3cell_ranges():1327
+   ### dt-test ### pass of_unittest_bus_3cell_ranges():1330
+   ### dt-test ### pass of_unittest_bus_3cell_ranges():1333
+   ### dt-test ### pass of_unittest_reg():1357
+   ### dt-test ### pass of_unittest_reg():1359
+   ### dt-test ### pass of_unittest_reg():1371
+   ### dt-test ### pass of_unittest_check_addr():1406
+   ### dt-test ### pass of_unittest_check_addr():1408
+   ### dt-test ### pass of_unittest_check_addr():1406
+   ### dt-test ### pass of_unittest_check_addr():1408
+   ### dt-test ### pass of_unittest_check_addr():1406
+   ### dt-test ### pass of_unittest_check_addr():1408
+   ### dt-test ### pass of_unittest_check_addr():1406
+   ### dt-test ### pass of_unittest_check_addr():1408
+   ### dt-test ### pass of_unittest_check_addr():1406
+   ### dt-test ### pass of_unittest_check_addr():1408
+   ### dt-test ### pass of_unittest_check_addr():1406
+   ### dt-test ### pass of_unittest_check_addr():1408
+   ### dt-test ### pass of_unittest_check_addr():1406
+   ### dt-test ### pass of_unittest_check_addr():1408
+   ### dt-test ### pass of_unittest_check_addr():1406
+   ### dt-test ### pass of_unittest_check_addr():1408
+   ### dt-test ### pass of_unittest_check_addr():1406
+   ### dt-test ### pass of_unittest_check_addr():1408
+   ### dt-test ### pass of_unittest_check_addr():1406
+   ### dt-test ### pass of_unittest_check_addr():1408
+   ### dt-test ### pass of_unittest_check_addr():1406
+   ### dt-test ### pass of_unittest_check_addr():1408
+   ### dt-test ### pass of_unittest_match_node():1673
+   ### dt-test ### pass of_unittest_match_node():1673
+   ### dt-test ### pass of_unittest_match_node():1673
+   ### dt-test ### pass of_unittest_match_node():1673
+   ### dt-test ### pass of_unittest_match_node():1673
+   ### dt-test ### pass of_unittest_match_node():1673
+   ### dt-test ### pass of_unittest_match_node():1673
+   ### dt-test ### pass of_unittest_match_node():1673
+   ### dt-test ### pass of_unittest_match_node():1673
+   ### dt-test ### pass of_unittest_match_node():1673
+   ### dt-test ### pass of_unittest_match_node():1673
+   ### dt-test ### pass of_unittest_match_node():1673
+   ### dt-test ### pass of_unittest_platform_populate():1697
+   ### dt-test ### pass of_unittest_platform_populate():1701
+   ### dt-test ### pass of_unittest_platform_populate():1707
+ok platform testcase-data:testcase-device2: error -ENXIO: IRQ index 0 not found
+   ### dt-test ### pass of_unittest_platform_populate():1717
+   ### dt-test ### pass of_unittest_platform_populate():1722
+   ### dt-test ### pass of_unittest_platform_populate():1728
+   ### dt-test ### pass of_unittest_platform_populate():1748
+   ### dt-test ### pass of_unittest_platform_populate():1748
+   ### dt-test ### pass of_unittest_platform_populate():1758
+   ### dt-test ### pass of_unittest_platform_populate():1758
+   ### dt-test ### pass of_unittest_overlay():3360
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /testcase-data/overlay-node/test-bus/test-unittest0/status
+   ### dt-test ### pass of_unittest_overlay_0():2498
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /testcase-data/overlay-node/test-bus/test-unittest1/status
+   ### dt-test ### pass of_unittest_overlay_1():2518
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /testcase-data/overlay-node/test-bus/test-unittest2/status
+   ### dt-test ### pass of_unittest_overlay_2():2538
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /testcase-data/overlay-node/test-bus/test-unittest3/status
+   ### dt-test ### pass of_unittest_overlay_3():2558
+   ### dt-test ### pass of_unittest_overlay_4():2568
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /testcase-data/overlay-node/test-bus/test-unittest5/status
+   ### dt-test ### pass of_unittest_overlay_5():2588
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /testcase-data/overlay-node/test-bus/test-unittest5/status
+   ### dt-test ### pass of_unittest_overlay_5():2588
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /testcase-data/overlay-node/test-bus/test-unittest5/status
+   ### dt-test ### pass of_unittest_overlay_5():2588
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /testcase-data/overlay-node/test-bus/test-unittest6/status
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /testcase-data/overlay-node/test-bus/test-unittest7/status
+   ### dt-test ### pass of_unittest_overlay_6():2689
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /testcase-data/overlay-node/test-bus/test-unittest8/status
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /testcase-data/overlay-node/test-bus/test-unittest8/property-foo
+ok OF: overlay: node_overlaps_later_cs: #6 overlaps with #7 @/testcase-data/overlay-node/test-bus/test-unittest8
+ok OF: overlay: overlay #6 is not topmost
+   ### dt-test ### pass of_unittest_overlay_8():2782
+   ### dt-test ### pass of_unittest_overlay_10():2794
+   ### dt-test ### pass of_unittest_overlay_10():2800
+   ### dt-test ### pass of_unittest_overlay_10():2806
+   ### dt-test ### pass of_unittest_overlay_11():2818
+   ### dt-test ### pass of_unittest_overlay_i2c_init():3037
+   ### dt-test ### pass of_unittest_overlay_i2c_init():3043
+   ### dt-test ### pass of_unittest_overlay():3377
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /testcase-data/overlay-node/test-bus/i2c-test-bus/test-unittest12/status
+   ### dt-test ### pass of_unittest_overlay_i2c_12():3090
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /testcase-data/overlay-node/test-bus/i2c-test-bus/test-unittest13/status
+   ### dt-test ### pass of_unittest_overlay_i2c_13():3110
+** ERROR: EXPECT end without matching EXPECT begin:
+       end ---> ### dt-test ### EXPECT / : i2c i2c-1: Added multiplexed i2c bus 3
+   ### dt-test ### pass of_unittest_overlay_i2c_15():3134
+   ### dt-test ### pass of_unittest_overlay_gpio():2132
+   ### dt-test ### pass of_unittest_overlay_gpio():2135
+   ### dt-test ### pass of_unittest_overlay_gpio():2138
+   ### dt-test ### pass unittest_gpio_probe():2061
+   ### dt-test ### pass unittest_gpio_probe():2061
+   ### dt-test ### pass of_unittest_overlay_gpio():2142
+   ### dt-test ### pass of_unittest_overlay_gpio():2145
+   ### dt-test ### pass of_unittest_overlay_gpio():2148
+   ### dt-test ### pass unittest_gpio_probe():2061
+   ### dt-test ### pass of_unittest_overlay_gpio():2171
+   ### dt-test ### pass of_unittest_overlay_gpio():2174
+   ### dt-test ### pass of_unittest_overlay_gpio():2177
+   ### dt-test ### pass unittest_gpio_probe():2061
+   ### dt-test ### pass of_unittest_overlay_gpio():2195
+   ### dt-test ### pass of_unittest_overlay_gpio():2198
+   ### dt-test ### pass of_unittest_overlay_gpio():2212
+   ### dt-test ### pass of_unittest_overlay_gpio():2215
+   ### dt-test ### pass of_unittest_overlay_notify():3222
+ok OF: overlay: overlay changeset pre-apply notifier error -16, target: /testcase-data/overlay-node/test-bus
+   ### dt-test ### pass of_unittest_overlay_notify():3243
+   ### dt-test ### pass of_unittest_overlay_notify():3248
+ok OF: overlay: overlay changeset post-apply notifier error -17, target: /testcase-data/overlay-node/test-bus
+   ### dt-test ### pass of_unittest_overlay_notify():3254
+   ### dt-test ### pass of_unittest_overlay_notify():3259
+   ### dt-test ### pass of_unittest_overlay_notify():3263
+   ### dt-test ### pass of_unittest_overlay_notify():3266
+ok OF: overlay: overlay changeset pre-remove notifier error -18, target: /testcase-data/overlay-node/test-bus
+   ### dt-test ### pass of_unittest_overlay_notify():3277
+   ### dt-test ### pass of_unittest_overlay_notify():3285
+   ### dt-test ### pass of_unittest_overlay_notify():3289
+   ### dt-test ### pass of_unittest_overlay_notify():3292
+ok OF: overlay: overlay changeset post-remove notifier error -19, target: /testcase-data/overlay-node/test-bus
+   ### dt-test ### pass of_unittest_overlay_notify():3299
+   ### dt-test ### pass of_unittest_overlay_notify():3306
+   ### dt-test ### pass of_unittest_overlay_notify():3311
+   ### dt-test ### pass of_unittest_overlay_notify():3323
+   ### dt-test ### pass of_unittest_lifecycle():3425
+   ### dt-test ### pass of_unittest_lifecycle():3450
+ok OF: ERROR: of_node_release() detected bad of_node_put() on /testcase-data/refcount-node
+   ### dt-test ### pass of_unittest_lifecycle():3470
+ok ------------[ cut here ]------------
+ok refcount_t: underflow; use-after-free.
+   WARNING: CPU: 0 PID: 1 at lib/refcount.c:28 refcount_warn_saturate+0x1ee/0x2f0
+   Modules linked in:
+   CPU: 0 UID: 0 PID: 1 Comm: swapper/0 Tainted: G                 N 6.12.123 #1
+   Tainted: [N]=TEST
+   Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 0.1 11/11/2019
+   RIP: 0010:refcount_warn_saturate+0x1ee/0x2f0
+   Code: 01 90 f0 48 83 05 81 9a 28 04 01 48 c7 c7 08 08 2d 97 e8 f5 f5 71 ff f0 48 83 05 74 9a 28 04 01 90 f0 48 83 05 72 9a 28 04 01 <0f> 0b f0 48 83 05 6f 9a 28 04 01 90 f0 48 83 05 6d 9a 28 04 01 90
+   RSP: 0018:ff62207cc0013e38 EFLAGS: 00010202
+   RAX: 0000000000000000 RBX: ff26dc7442a3cf90 RCX: 0000000000000003
+   RDX: 0000000000000000 RSI: ff62207cc0013d08 RDI: 0000000000000001
+   RBP: 0000000000000009 R08: 0000000000000000 R09: ff62207cc0013c28
+   R10: ffffffff977d0c08 R11: ff62207cc0013b70 R12: 0000000000000000
+   R13: 0000000000000001 R14: 0000000000000000 R15: 0000000000000000
+   FS:  0000000000000000(0000) GS:ff26dc749e400000(0000) knlGS:0000000000000000
+   CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+   CR2: ff26dc7499601000 CR3: 0000000057254000 CR4: 0000000000751ef0
+   PKRU: 55555554
+   Call Trace:
+    <TASK>
+    kobject_put+0x12c/0x150
+    of_node_put+0x20/0x40
+    of_unittest+0xf36/0x2020
+    ? __pfx_of_unittest+0x10/0x10
+    do_one_initcall+0x88/0x420
+    kernel_init_freeable+0x3a5/0x450
+    ? __pfx_kernel_init+0x10/0x10
+    kernel_init+0x2c/0x270
+    ret_from_fork+0x5d/0x70
+    ? __pfx_kernel_init+0x10/0x10
+    ret_from_fork_asm+0x1a/0x30
+    </TASK>
+ok ---[ end trace 0000000000000000 ]---
+   ### dt-test ### pass of_unittest_lifecycle():3487
+   ### dt-test ### pass of_unittest_lifecycle():3513
+   ### dt-test ### pass of_unittest_lifecycle():3514
+   pci_dt_testdrv 0000:00:02.0: does not find bus endpoint
+   pci_dt_testdrv 0000:00:02.0: probe with driver pci_dt_testdrv failed with error -22
+   ### dt-test ### pass of_unittest_pci_node():4212
+   ### dt-test ### pass of_unittest_pci_node():4217
+>> ### dt-test ### FAIL of_unittest_pci_node_verify():4169 Failed creating PCI dt node
+   ### dt-test ### pass of_unittest_pci_node():4229
+>> ### dt-test ### FAIL of_unittest_pci_node():4231 Child device number 0 is not expected 1
+>> ### dt-test ### FAIL of_unittest_pci_node_verify():4169 Failed creating PCI dt node
+   ### dt-test ### pass of_unittest_check_tree_linkage():272
+   ### dt-test ### pass of_unittest_check_tree_linkage():273
+   Duplicate name in __symbols__, renamed to "electric_1#1"
+   Duplicate name in __symbols__, renamed to "hvac_1#1"
+   Duplicate name in __symbols__, renamed to "spin_ctrl_1#1"
+   Duplicate name in __symbols__, renamed to "spin_ctrl_2#1"
+   Duplicate name in __symbols__, renamed to "rides_1#1"
+   Duplicate name in __symbols__, renamed to "lights_1#1"
+   Duplicate name in __symbols__, renamed to "lights_2#1"
+   Duplicate name in __symbols__, renamed to "retail_1#1"
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /testcase-data-2/substation@100/status
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /testcase-data-2/fairway-1/status
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /testcase-data-2/fairway-1/ride@100/track@30/incline-up
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /testcase-data-2/fairway-1/ride@100/track@40/incline-up
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /testcase-data-2/lights@40000/status
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /testcase-data-2/lights@40000/color
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /testcase-data-2/lights@40000/rate
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /__symbols__/hvac_2
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /__symbols__/ride_200
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /__symbols__/ride_200_left
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /__symbols__/ride_200_right
+   ### dt-test ### pass of_unittest_overlay_high_level():3968
+ok OF: overlay: ERROR: multiple fragments add and/or delete node /testcase-data-2/substation@100/motor-1/controller
+ok OF: overlay: ERROR: multiple fragments add, update, and/or delete property /testcase-data-2/substation@100/motor-1/controller/name
+ok OF: changeset: apply failed: REMOVE_PROPERTY /testcase-data-2/substation@100/motor-1/controller:name
+ok OF: Error reverting changeset (-19)
+   ### dt-test ### pass of_unittest_overlay_high_level():3981
+ok OF: overlay: ERROR: multiple fragments add and/or delete node /testcase-data-2/substation@100/motor-1/electric
+ok OF: overlay: ERROR: multiple fragments add, update, and/or delete property /testcase-data-2/substation@100/motor-1/electric/rpm_avail
+ok OF: overlay: ERROR: multiple fragments add, update, and/or delete property /testcase-data-2/substation@100/motor-1/electric/name
+ok OF: changeset: apply failed: REMOVE_PROPERTY /testcase-data-2/substation@100/motor-1/electric:name
+ok OF: Error reverting changeset (-19)
+   ### dt-test ### pass of_unittest_overlay_high_level():4006
+   ### dt-test ### pass of_unittest_overlay_high_level():4022
+ok OF: changeset: apply failed: REMOVE_PROPERTY /testcase-data-2/substation@100/hvac-medium-2:name
+ok OF: Error reverting changeset (-19)
+   ### dt-test ### pass of_unittest_overlay_high_level():4032
+ok OF: resolver: node label 'this_label_does_not_exist' not found in live devicetree symbols table
+   ### dt-test ### pass of_unittest_overlay_high_level():4047
+** of_unittest_expect WARNING - not found ---> OF: resolver: overlay phandle fixup failed: -22
+** of_unittest_expect WARNING - not found ---> OF: resolver: node label 'this_label_does_not_exist' not found in live devicetree symbols table
+-> ### dt-test ### end of unittest - 379 passed, 3 failed
+   cfg80211: Loading compiled-in X.509 certificates for regulatory database
+   Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+   Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+   clk: Disabling unused clocks
+   PM: genpd: Disabling unused power domains
+   ALSA device list:
+     No soundcards found.
+   KTAP version 1
+   1..13
+       KTAP version 1
+       # Subtest: resource
+       # module: resource_kunit
+       1..3
+   platform regulatory.0: Direct firmware load for regulatory.db failed with error -2
+   platform regulatory.0: Falling back to sysfs fallback for: regulatory.db
+       ok 1 resource_test_union
+       ok 2 resource_test_intersection
+       ok 3 resource_test_region_intersects
+   # resource: pass:3 fail:0 skip:0 total:3
+   # Totals: pass:3 fail:0 skip:0 total:3
+   ok 1 resource
+       KTAP version 1
+       # Subtest: sysctl_test
+       # module: sysctl_test
+       1..11
+       ok 1 sysctl_test_api_dointvec_null_tbl_data
+   input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input3
+       ok 2 sysctl_test_api_dointvec_table_maxlen_unset
+       ok 3 sysctl_test_api_dointvec_table_len_is_zero
+       ok 4 sysctl_test_api_dointvec_table_read_but_position_set
+       ok 5 sysctl_test_dointvec_read_happy_single_positive
+       ok 6 sysctl_test_dointvec_read_happy_single_negative
+       ok 7 sysctl_test_dointvec_write_happy_single_positive
+       ok 8 sysctl_test_dointvec_write_happy_single_negative
+       ok 9 sysctl_test_api_dointvec_write_single_less_int_min
+       ok 10 sysctl_test_api_dointvec_write_single_greater_int_max
+   sysctl table check failed: foo/foo range value too large for proc_dou8vec_minmax
+   sysctl table check failed: foo/bar range value too large for proc_dou8vec_minmax
+   kunit_try_catch (97) used greatest stack depth: 14456 bytes left
+       ok 11 sysctl_test_register_sysctl_sz_invalid_extra_value
+   # sysctl_test: pass:11 fail:0 skip:0 total:11
+   # Totals: pass:11 fail:0 skip:0 total:11
+   ok 2 sysctl_test
+       KTAP version 1
+       # Subtest: string
+       # module: string_kunit
+       1..20
+       ok 1 string_test_memset16
+       # string_test_memset32: Test should be marked slow (runtime: 2.174633411s)
+       ok 2 string_test_memset32
+       ok 3 string_test_memset64
+       ok 4 string_test_strchr
+       ok 5 string_test_strnchr
+       ok 6 string_test_strspn
+       ok 7 string_test_strcmp
+       ok 8 string_test_strcmp_long_strings
+       ok 9 string_test_strncmp
+       ok 10 string_test_strncmp_long_strings
+       ok 11 string_test_strcasecmp
+       ok 12 string_test_strcasecmp_long_strings
+       ok 13 string_test_strncasecmp
+       ok 14 string_test_strncasecmp_long_strings
+       ok 15 string_test_strscpy
+       ok 16 string_test_strcat
+       ok 17 string_test_strncat
+       ok 18 string_test_strlcat
+       ok 19 string_test_strtomem
+       ok 20 string_test_memtostr
+   # string: pass:20 fail:0 skip:0 total:20
+   # Totals: pass:20 fail:0 skip:0 total:20
+   ok 3 string
+       KTAP version 1
+       # Subtest: string_helpers
+       # module: string_helpers_kunit
+       1..3
+       ok 1 test_get_size
+       ok 2 test_upper_lower
+       ok 3 test_unescape
+   # string_helpers: pass:3 fail:0 skip:0 total:3
+   # Totals: pass:3 fail:0 skip:0 total:3
+   ok 4 string_helpers
+       KTAP version 1
+       # Subtest: cpumask
+       # module: cpumask_kunit
+       1..6
+       ok 1 test_cpumask_weight
+       ok 2 test_cpumask_first
+       ok 3 test_cpumask_last
+       ok 4 test_cpumask_next
+       ok 5 test_cpumask_iterators
+       ok 6 test_cpumask_iterators_builtin
+   # cpumask: pass:6 fail:0 skip:0 total:6
+   # Totals: pass:6 fail:0 skip:0 total:6
+   ok 5 cpumask
+       KTAP version 1
+       # Subtest: lib_sort
+       # module: test_sort
+       1..1
+       ok 1 test_sort
+   ok 6 lib_sort
+       KTAP version 1
+       # Subtest: rational
+       # module: rational_test
+       1..1
+           KTAP version 1
+           # Subtest: rational_test
+           ok 1 Exceeds bounds, semi-convergent term > 1/2 last term
+           ok 2 Exceeds bounds, semi-convergent term < 1/2 last term
+           ok 3 Closest to zero
+           ok 4 Closest to smallest non-zero
+           ok 5 Use convergent
+           ok 6 Exact answer
+           ok 7 Semiconvergent, numerator limit
+           ok 8 Semiconvergent, denominator limit
+       # rational_test: pass:8 fail:0 skip:0 total:8
+       ok 1 rational_test
+   # Totals: pass:8 fail:0 skip:0 total:8
+   ok 7 rational
+       KTAP version 1
+       # Subtest: list-kunit-test
+       # module: list_test
+       1..39
+       ok 1 list_test_list_init
+       ok 2 list_test_list_add
+       ok 3 list_test_list_add_tail
+       ok 4 list_test_list_del
+       ok 5 list_test_list_replace
+       ok 6 list_test_list_replace_init
+       ok 7 list_test_list_swap
+       ok 8 list_test_list_del_init
+       ok 9 list_test_list_del_init_careful
+       ok 10 list_test_list_move
+       ok 11 list_test_list_move_tail
+       ok 12 list_test_list_bulk_move_tail
+       ok 13 list_test_list_is_head
+       ok 14 list_test_list_is_first
+       ok 15 list_test_list_is_last
+       ok 16 list_test_list_empty
+       ok 17 list_test_list_empty_careful
+       ok 18 list_test_list_rotate_left
+       ok 19 list_test_list_rotate_to_front
+       ok 20 list_test_list_is_singular
+       ok 21 list_test_list_cut_position
+       ok 22 list_test_list_cut_before
+       ok 23 list_test_list_splice
+       ok 24 list_test_list_splice_tail
+       ok 25 list_test_list_splice_init
+       ok 26 list_test_list_splice_tail_init
+       ok 27 list_test_list_entry
+       ok 28 list_test_list_entry_is_head
+       ok 29 list_test_list_first_entry
+       ok 30 list_test_list_last_entry
+       ok 31 list_test_list_first_entry_or_null
+       ok 32 list_test_list_next_entry
+       ok 33 list_test_list_prev_entry
+       ok 34 list_test_list_for_each
+       ok 35 list_test_list_for_each_prev
+       ok 36 list_test_list_for_each_safe
+       ok 37 list_test_list_for_each_prev_safe
+       ok 38 list_test_list_for_each_entry
+       ok 39 list_test_list_for_each_entry_reverse
+   # list-kunit-test: pass:39 fail:0 skip:0 total:39
+   # Totals: pass:39 fail:0 skip:0 total:39
+   ok 8 list-kunit-test
+       KTAP version 1
+       # Subtest: hlist
+       # module: list_test
+       1..18
+       ok 1 hlist_test_init
+       ok 2 hlist_test_unhashed
+       ok 3 hlist_test_unhashed_lockless
+       ok 4 hlist_test_del
+       ok 5 hlist_test_del_init
+       ok 6 hlist_test_add
+       ok 7 hlist_test_fake
+       ok 8 hlist_test_is_singular_node
+       ok 9 hlist_test_empty
+       ok 10 hlist_test_move_list
+       ok 11 hlist_test_entry
+       ok 12 hlist_test_entry_safe
+       ok 13 hlist_test_for_each
+       ok 14 hlist_test_for_each_safe
+       ok 15 hlist_test_for_each_entry
+       ok 16 hlist_test_for_each_entry_continue
+       ok 17 hlist_test_for_each_entry_from
+       ok 18 hlist_test_for_each_entry_safe
+   # hlist: pass:18 fail:0 skip:0 total:18
+   # Totals: pass:18 fail:0 skip:0 total:18
+   ok 9 hlist
+       KTAP version 1
+       # Subtest: klist
+       # module: list_test
+       1..8
+       ok 1 klist_test_add_tail
+       ok 2 klist_test_add_head
+       ok 3 klist_test_add_behind
+       ok 4 klist_test_add_before
+       ok 5 klist_test_del_refcount_greater_than_zero
+       ok 6 klist_test_del_refcount_zero
+       ok 7 klist_test_remove
+       ok 8 klist_test_node_attached
+   # klist: pass:8 fail:0 skip:0 total:8
+   # Totals: pass:8 fail:0 skip:0 total:8
+   ok 10 klist
+       KTAP version 1
+       # Subtest: hashtable
+       # module: hashtable_test
+       1..9
+       ok 1 hashtable_test_hash_init
+       ok 2 hashtable_test_hash_empty
+       ok 3 hashtable_test_hash_hashed
+       ok 4 hashtable_test_hash_add
+       ok 5 hashtable_test_hash_del
+       ok 6 hashtable_test_hash_for_each
+       ok 7 hashtable_test_hash_for_each_safe
+       ok 8 hashtable_test_hash_for_each_possible
+       ok 9 hashtable_test_hash_for_each_possible_safe
+   # hashtable: pass:9 fail:0 skip:0 total:9
+   # Totals: pass:9 fail:0 skip:0 total:9
+   ok 11 hashtable
+       KTAP version 1
+       # Subtest: cmdline
+       # module: cmdline_kunit
+       1..8
+       ok 1 cmdline_test_noint
+       ok 2 cmdline_test_lead_int
+       ok 3 cmdline_test_tail_int
+       ok 4 cmdline_test_range
+       ok 5 cmdline_test_range_overflow
+       ok 6 cmdline_test_next_arg_quoted_value
+       ok 7 cmdline_test_next_arg_bare_quote_regression
+       ok 8 cmdline_test_next_arg_mixed_tokens
+   # cmdline: pass:8 fail:0 skip:0 total:8
+   # Totals: pass:8 fail:0 skip:0 total:8
+   ok 12 cmdline
+       KTAP version 1
+       # Subtest: memcpy
+       # module: memcpy_kunit
+       1..6
+       # memset_test: ok: memset() direct assignment
+       # memset_test: ok: memset() complete overwrite
+       # memset_test: ok: memset() middle overwrite
+       # memset_test: ok: memset() argument side-effects
+       # memset_test: ok: memset() memset_after()
+       # memset_test: ok: memset() memset_startat()
+       ok 1 memset_test
+       # memcpy_test: ok: memcpy() static initializers
+       # memcpy_test: ok: memcpy() direct assignment
+       # memcpy_test: ok: memcpy() complete overwrite
+       # memcpy_test: ok: memcpy() middle overwrite
+       # memcpy_test: ok: memcpy() argument side-effects
+       ok 2 memcpy_test
+       # memcpy_large_test.speed: slow
+       ok 3 memcpy_large_test
+       # memmove_test: ok: memmove() static initializers
+       # memmove_test: ok: memmove() direct assignment
+       # memmove_test: ok: memmove() complete overwrite
+       # memmove_test: ok: memmove() middle overwrite
+       # memmove_test: ok: memmove() argument side-effects
+       # memmove_test: ok: memmove() overlapping write
+       # memmove_test.speed: slow
+       ok 4 memmove_test
+       # memmove_large_test.speed: slow
+       ok 5 memmove_large_test
+       # memmove_overlap_test.speed: slow
+       ok 6 memmove_overlap_test
+   # memcpy: pass:6 fail:0 skip:0 total:6
+   # Totals: pass:6 fail:0 skip:0 total:6
+   ok 13 memcpy
+   cfg80211: failed to load regulatory.db
+   ACPI: PM: Preparing to enter system sleep state S5
+   reboot: Restarting system
+   reboot: machine restart
+
+** EXPECT statistics:
+**
+**   non-zero values expected:
+**
+**     EXPECT found              :   57
+**     EXPECT_NOT not found      :    4
+**
+**   zero values expected:
+**
+**     EXPECT not found          :    2
+**     missing EXPECT begin      :    1
+**     missing EXPECT end        :    0
+**
+**     EXPECT_NOT found          :    0
+**     missing EXPECT_NOT begin  :    0
+**     missing EXPECT_NOT end    :    0
+**
+**     unittest FAIL             :    3
+**     internal error            :    0
+** ERROR: EXPECT begin without matching EXPECT end:
+          This list may be misleading.
+       begin ---> OF: resolver: overlay phandle fixup failed: -22

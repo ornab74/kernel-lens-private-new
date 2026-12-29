@@ -1,0 +1,263 @@
+Z_START 6.12.123 trace
+Z_LOAD zsmalloc
+Z_LOAD lz4_compress
+Z_LOAD lz4hc_compress
+Z_LOAD 842_compress
+Z_LOAD 842_decompress
+Z_LOAD zstd_compress
+Z_LOAD zram
+Z_CASE tree lz4hc 1277952
+Z_INTERVAL write 1277952 302572830
+Z_INTERVAL read 1277952 10993865
+Z_READBACK 1277952
+Z_CALL zs_unmap_object 624
+Z_CALL zs_map_object 624
+Z_CALL zcomp_stream_put 623
+Z_CALL zcomp_stream_get 623
+Z_CALL zram_read_from_zspool 312
+Z_CALL zram_free_page 312
+Z_CALL zs_get_total_pages 312
+Z_CALL obj_malloc 312
+Z_CALL zs_malloc 312
+Z_CALL LZ4HC_compress_generic 312
+Z_CALL LZ4_compress_HC 312
+Z_CALL lz4hc_compress 312
+Z_CALL zcomp_compress 312
+Z_CALL lz4hc_decompress 311
+Z_CALL zcomp_decompress 311
+Z_CALL fix_fullness_group 241
+Z_CALL create_page_chain 71
+Z_CALL zram_submit_bio 40
+Z_CALL zram_open 1
+Z_STATS 1277952 642129 1081344 0 1081344 0 0 1 1
+Z_IO 0 0 0 0
+Z_END tree
+Z_CASE catalog lzo 11141120
+Z_INTERVAL write 11141120 440849720
+Z_INTERVAL read 11141120 81550440
+Z_READBACK 11141120
+Z_CALL zs_unmap_object 5440
+Z_CALL zs_map_object 5440
+Z_CALL zcomp_stream_put 5362
+Z_CALL zcomp_stream_get 5362
+Z_CALL zram_read_from_zspool 2720
+Z_CALL zram_free_page 2720
+Z_CALL zs_get_total_pages 2720
+Z_CALL obj_malloc 2720
+Z_CALL zs_malloc 2720
+Z_CALL zcomp_compress 2720
+Z_CALL zcomp_decompress 2642
+Z_CALL fix_fullness_group 2203
+Z_CALL create_page_chain 517
+Z_CALL zram_submit_bio 340
+Z_CALL zram_open 1
+Z_STATS 11141120 8402395 8908800 0 8908800 0 0 78 78
+Z_IO 0 0 0 0
+Z_END catalog
+Z_CASE pruned lzo 11141120
+Z_INTERVAL write 11141120 141769270
+Z_INTERVAL read 11141120 36213894
+Z_READBACK 11141120
+Z_CALL fix_fullness_group 3460
+Z_CALL zram_read_from_zspool 2720
+Z_CALL obj_free 2720
+Z_CALL zs_free 2720
+Z_CALL zram_free_page 2720
+Z_CALL zs_unmap_object 1558
+Z_CALL zs_map_object 1558
+Z_CALL zcomp_stream_put 1556
+Z_CALL zcomp_stream_get 1556
+Z_CALL zs_get_total_pages 779
+Z_CALL obj_malloc 779
+Z_CALL zs_malloc 779
+Z_CALL zcomp_compress 779
+Z_CALL zcomp_decompress 777
+Z_CALL __free_zspage 389
+Z_CALL free_zspage 389
+Z_CALL zram_submit_bio 340
+Z_CALL create_page_chain 39
+Z_CALL zram_open 1
+Z_STATS 11141120 2150523 3260416 0 8998912 1941 0 2 80
+Z_IO 0 0 0 0
+Z_END pruned
+Z_CASE volume lz4 16777216
+Z_INTERVAL write 16777216 79107848
+Z_INTERVAL read 16777216 37186167
+Z_READBACK 16777216
+Z_CALL zram_read_from_zspool 4096
+Z_CALL zram_free_page 4096
+Z_CALL zs_unmap_object 750
+Z_CALL zs_map_object 750
+Z_CALL zcomp_stream_put 749
+Z_CALL zcomp_stream_get 749
+Z_CALL zram_submit_bio 512
+Z_CALL zs_get_total_pages 375
+Z_CALL obj_malloc 375
+Z_CALL zs_malloc 375
+Z_CALL LZ4_compress_fast_extState 375
+Z_CALL LZ4_compress_fast 375
+Z_CALL lz4_compress 375
+Z_CALL zcomp_compress 375
+Z_CALL lz4_decompress 374
+Z_CALL zcomp_decompress 374
+Z_CALL fix_fullness_group 261
+Z_CALL create_page_chain 114
+Z_CALL zram_open 1
+Z_STATS 16777216 704683 1982464 0 1982464 3721 0 1 1
+Z_IO 0 0 0 0
+Z_FILES 96 912f8106cc6683085265ade256627ebddfa48f69f8a126596eafad30f929b911
+Z_END volume
+Z_CASE packed zstd 471040
+Z_INTERVAL write 471040 19420553
+Z_INTERVAL read 471040 1310241
+Z_READBACK 471040
+Z_CALL ZSTD_CCtxParams_setParameter 1150
+Z_CALL ZSTD_CCtx_setParameter 1150
+Z_CALL ZSTD_cParam_getBounds 805
+Z_CALL zs_unmap_object 230
+Z_CALL zs_map_object 230
+Z_CALL ZSTD_ldm_getMaxNbSeq 230
+Z_CALL ZSTD_adjustCParams_internal 230
+Z_CALL zcomp_stream_put 117
+Z_CALL zcomp_stream_get 117
+Z_CALL zram_read_from_zspool 115
+Z_CALL zram_free_page 115
+Z_CALL zs_get_total_pages 115
+Z_CALL obj_malloc 115
+Z_CALL create_page_chain 115
+Z_CALL zs_malloc 115
+Z_CALL HIST_count_wksp 115
+Z_CALL HUF_compress_internal 115
+Z_CALL ZSTD_compressLiterals 115
+Z_CALL ZSTD_compressBlock_doubleFast 115
+Z_CALL ZSTD_buildSeqStore 115
+Z_CALL ZSTD_compressBlock_internal 115
+Z_CALL ZSTD_overflowCorrectIfNeeded 115
+Z_CALL ZSTD_writeFrameHeader 115
+Z_CALL ZSTD_compressContinue_internal 115
+Z_CALL ZSTD_compressEnd 115
+Z_CALL ZSTD_compress_insertDictionary 115
+Z_CALL ZSTD_reset_matchState 115
+Z_CALL ZSTD_ldm_getTableSize 115
+Z_CALL ZSTD_sizeof_matchState 115
+Z_CALL ZSTD_resetCCtx_internal 115
+Z_CALL ZSTD_compressBegin_internal 115
+Z_CALL ZSTD_getCParams_internal 115
+Z_CALL ZSTD_getCParamsFromCCtxParams 115
+Z_CALL ZSTD_CCtx_init_compressStream2 115
+Z_CALL ZSTD_compressStream2 115
+Z_CALL ZSTD_compress2 115
+Z_CALL zstd_cctx_init.part.0 115
+Z_CALL ZSTD_CCtx_setPledgedSrcSize 115
+Z_CALL ZSTD_freeCDict 115
+Z_CALL ZSTD_clearAllDicts 115
+Z_CALL ZSTD_CCtx_reset 115
+Z_CALL zstd_compress_cctx 115
+Z_CALL zstd_compress 115
+Z_CALL zcomp_compress 115
+Z_CALL ZSTD_noCompressLiterals 114
+Z_CALL HIST_count_parallel_wksp 114
+Z_CALL HUF_compress4X_repeat 114
+Z_CALL HIST_count_simple 27
+Z_CALL FSE_buildCTable_wksp 26
+Z_CALL ZSTD_buildCTable 21
+Z_CALL ZSTD_selectEncodingType 21
+Z_CALL HIST_countFast_wksp 21
+Z_CALL zram_submit_bio 16
+Z_CALL FSE_writeNCount_generic 8
+Z_CALL FSE_writeNCount 8
+Z_CALL FSE_normalizeCount 8
+Z_CALL FSE_optimalTableLog 8
+Z_CALL ZSTD_encodeSequences_bmi2 7
+Z_CALL ZSTD_encodeSequences 7
+Z_CALL ZSTD_seqToCodes 7
+Z_CALL ZSTD_buildSequencesStatistics 7
+Z_CALL HUF_compress4X_usingCTable_int 5
+Z_CALL HUF_compressCTable_internal 5
+Z_CALL FSE_compress_usingCTable_gener 5
+Z_CALL FSE_compress_usingCTable 5
+Z_CALL HUF_writeCTable_wksp 5
+Z_CALL HUF_buildCTable_wksp 5
+Z_CALL FSE_optimalTableLog_internal 5
+Z_CALL zstd_decompress 2
+Z_CALL zcomp_decompress 2
+Z_CALL HUF_compress1X_repeat 1
+Z_CALL zram_open 1
+Z_STATS 471040 466151 503808 0 503808 0 0 113 113
+Z_IO 0 0 0 0
+Z_END packed
+Z_CASE erofs 842 1720320
+Z_INTERVAL write 1720320 615318513
+Z_INTERVAL read 1720320 152927750
+Z_READBACK 1720320
+Z_CALL add_bits 706646
+Z_CALL next_bits 354898
+Z_CALL __do_index 124901
+Z_CALL __split_next_bits 19155
+Z_CALL zs_unmap_object 840
+Z_CALL zs_map_object 840
+Z_CALL add_repeat_template 814
+Z_CALL zcomp_stream_put 664
+Z_CALL zcomp_stream_get 664
+Z_CALL zram_read_from_zspool 420
+Z_CALL zram_free_page 420
+Z_CALL zs_get_total_pages 420
+Z_CALL obj_malloc 420
+Z_CALL zs_malloc 420
+Z_CALL sw842_compress 420
+Z_CALL compress_842 420
+Z_CALL zcomp_compress 420
+Z_CALL create_page_chain 254
+Z_CALL sw842_decompress 244
+Z_CALL decompress_842 244
+Z_CALL zcomp_decompress 244
+Z_CALL fix_fullness_group 166
+Z_CALL zram_submit_bio 54
+Z_CALL zram_open 1
+Z_STATS 1720320 1298280 2154496 0 2154496 0 0 176 176
+Z_IO 0 0 0 0
+Z_END erofs
+Z_CASE offsets deflate 2097152
+Z_INTERVAL write 2097152 593369091
+Z_INTERVAL read 2097152 34163544
+Z_READBACK 2097152
+Z_CALL zs_unmap_object 1024
+Z_CALL zcomp_stream_put 1024
+Z_CALL zs_map_object 1024
+Z_CALL zcomp_stream_get 1024
+Z_CALL deflate_decompress 512
+Z_CALL zcomp_decompress 512
+Z_CALL zram_read_from_zspool 512
+Z_CALL zram_free_page 512
+Z_CALL zs_get_total_pages 512
+Z_CALL obj_malloc 512
+Z_CALL zs_malloc 512
+Z_CALL deflate_compress 512
+Z_CALL zcomp_compress 512
+Z_CALL fix_fullness_group 509
+Z_CALL zram_submit_bio 64
+Z_CALL create_page_chain 3
+Z_CALL zram_open 1
+Z_STATS 2097152 13735 28672 0 28672 0 0 0 0
+Z_IO 0 0 0 0
+Z_END offsets
+Z_CASE nonzero lz4hc 4194304
+Z_INTERVAL write 4194304 8212400
+Z_INTERVAL read 4194304 6818401
+Z_READBACK 4194304
+Z_CALL zram_read_from_zspool 1024
+Z_CALL zram_free_page 1024
+Z_CALL zram_submit_bio 128
+Z_CALL zram_open 1
+Z_STATS 4194304 0 0 0 0 1024 0 0 0
+Z_IO 0 0 0 0
+Z_END nonzero
+Z_DROP zram
+Z_DROP zstd_compress
+Z_DROP 842_decompress
+Z_DROP 842_compress
+Z_DROP lz4hc_compress
+Z_DROP lz4_compress
+Z_DROP zsmalloc
+Z_COMPLETE
+[   17.725278] reboot: Restarting system

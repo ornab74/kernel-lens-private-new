@@ -1,0 +1,30 @@
+BEGIN devices Mon Dec 28 23:28:11 UTC 2026
+broadbase verify broadbase checked 5 74.04 s
+Traceback (most recent call last):
+  File "/workspace/work/kernel-system/tools/hardware.py", line 189, in <module>
+    list(pool.map(lambda n:validate(n,args.runtime),args.checks))
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/kernel-system/tools/hardware.py", line 189, in <lambda>
+    list(pool.map(lambda n:validate(n,args.runtime),args.checks))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/kernel-system/tools/hardware.py", line 143, in validate
+    t=observe(key,runtime)
+      ^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/kernel-system/tools/hardware.py", line 44, in observe
+    compare_runtime(ref,t,partial=name=="boot")
+  File "/workspace/work/kernel-system/tools/surface.py", line 95, in compare_runtime
+    raise ValueError("behavior mismatch " + name)
+ValueError: behavior mismatch invariants

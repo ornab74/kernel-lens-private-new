@@ -1,0 +1,16 @@
+BEGIN storage Mon Dec 28 23:27:14 UTC 2026
+broadbase ext4 385 traced entries, 27 files, 797714 mapped calls, git tree 55fbecfc0dfa
+broadbase xfs 922 traced entries, 77 files, 1653442 mapped calls, git tree 55fbecfc0dfa
+broadbase f2fs 382 traced entries, 21 files, 1044918 mapped calls, git tree 55fbecfc0dfa
+broadbase btrfs 852 traced entries, 52 files, 2924759 mapped calls, git tree 55fbecfc0dfa
+Traceback (most recent call last):
+  File "/workspace/work/kernel-system/tools/storage.py", line 237, in <module>
+    continue
+^^^^^^^^^^^^^
+  File "/workspace/work/kernel-system/tools/storage.py", line 195, in record
+    drivers=driver_order(root,key,meta,TARGETS[kind])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/kernel-system/tools/storage.py", line 94, in parse
+    def resolve(symbols,kind,drivers):
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: guest diagnostic in storage check

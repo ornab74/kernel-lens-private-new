@@ -1,0 +1,157 @@
+{
+  "artifacts": {
+    "counters.csv": "cefb863ccdb00ed9fb51e79b9a1d7c5e6c3489da4527b4a11acf218dfff62aea",
+    "inputs.json": "2c361d96cef888b28a52458afb1ea067f9c39a9d0d3124665ec524ea1a855629",
+    "serial.txt": "c0cbccb27e3b7e6724ef6abefa13eb292210215e8a69b49756101bf087b840da"
+  },
+  "build": "zpages",
+  "calls": {},
+  "cases": {
+    "early-read": {
+      "bytes": 4194304,
+      "job": "early",
+      "kernel": 2010842,
+      "step": "read",
+      "total": 2013533,
+      "user": 2691,
+      "virtual_ns": 4027230
+    },
+    "early-write": {
+      "bytes": 4194304,
+      "job": "early",
+      "kernel": 20007966,
+      "step": "write",
+      "total": 20010657,
+      "user": 2691,
+      "virtual_ns": 40034260
+    },
+    "edges-read": {
+      "bytes": 4194304,
+      "job": "edges",
+      "kernel": 2060601,
+      "step": "read",
+      "total": 2063292,
+      "user": 2691,
+      "virtual_ns": 4126748
+    },
+    "edges-write": {
+      "bytes": 4194304,
+      "job": "edges",
+      "kernel": 19941843,
+      "step": "write",
+      "total": 19944534,
+      "user": 2691,
+      "virtual_ns": 39902014
+    },
+    "empty-read": {
+      "bytes": 4194304,
+      "job": "empty",
+      "kernel": 1397046,
+      "step": "read",
+      "total": 1399737,
+      "user": 2691,
+      "virtual_ns": 2799636
+    },
+    "empty-write": {
+      "bytes": 4194304,
+      "job": "empty",
+      "kernel": 2435501,
+      "step": "write",
+      "total": 2438192,
+      "user": 2691,
+      "virtual_ns": 4889297
+    },
+    "middle-read": {
+      "bytes": 4194304,
+      "job": "middle",
+      "kernel": 2060515,
+      "step": "read",
+      "total": 2063206,
+      "user": 2691,
+      "virtual_ns": 4126576
+    },
+    "middle-write": {
+      "bytes": 4194304,
+      "job": "middle",
+      "kernel": 20801380,
+      "step": "write",
+      "total": 20804071,
+      "user": 2691,
+      "virtual_ns": 41621090
+    }
+  },
+  "checks": {
+    "early": {
+      "bytes": 4194304,
+      "compressed": 46080,
+      "huge": 0,
+      "io_errors": [
+        0,
+        0,
+        0
+      ],
+      "sha256": "767fb625000d19f3b4c2927ee4aa315fbcfb3dd9d6df97a957f45316318f0f46",
+      "uniform": 0
+    },
+    "edges": {
+      "bytes": 4194304,
+      "compressed": 41984,
+      "huge": 0,
+      "io_errors": [
+        0,
+        0,
+        0
+      ],
+      "sha256": "7e7b295e155237df2b5a30aa6739a5502cff7ea6f063ae6767b79b7593f63558",
+      "uniform": 0
+    },
+    "empty": {
+      "bytes": 4194304,
+      "compressed": 0,
+      "huge": 0,
+      "io_errors": [
+        0,
+        0,
+        0
+      ],
+      "sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+      "uniform": 1024
+    },
+    "middle": {
+      "bytes": 4194304,
+      "compressed": 43008,
+      "huge": 0,
+      "io_errors": [
+        0,
+        0,
+        0
+      ],
+      "sha256": "d6e290d6b0de4adaec571c628b314d72c748ba5e5a4af1fdddc2e787501e8f3d",
+      "uniform": 0
+    }
+  },
+  "cpus": 1,
+  "environment": "6a39d5a4d3439ff5e9c0a1c144f306ed91bedcbbe8cdfe28c72a91fb642ee5e8",
+  "functions": null,
+  "image": "908c2e351c7313d495dc0f4b7c330b1611731ae258293f40222455aa98606453",
+  "jobs": [
+    "edges",
+    "early",
+    "middle",
+    "empty"
+  ],
+  "mode": "zram",
+  "modules": {
+    "842_compress": "0c8428a1fe316ae6d35dd3ba29d0dc4cc550d7e60efd95d57f8d06e8d759e8a1",
+    "842_decompress": "222823e2d5ea02e5a8cb1a4592e7b99ab6e258a27884b0b81b756faf01185946",
+    "lz4_compress": "8dfde6fa387f1673903cdbc6b29ec0f4ae95ed1f924996a1bd90af52cd92ac6c",
+    "lz4hc_compress": "6db8b7619edc74093f6616c195504f94a23903e2358f1de97d732298cb0960f4",
+    "zram": "c6c0563782e301dc44816580f3e804aae57ac38a0b9afa9cf5909d306232baba",
+    "zsmalloc": "dc967ff70c96236d4bca3bbee4f8695cea6fa0e75e928aba75d3e7b3a70d9d27",
+    "zstd_compress": "2d3f90567fc4ac743767136af838eaa28a42bddb43caa112e152c32b4e379742"
+  },
+  "panel": "c25394b06a6afbf671ca777dcb240aca66294f1cf93264a22882ff7cbfd67669",
+  "schema": 1,
+  "suite": "zram",
+  "trial": "probe-03-zpages"
+}

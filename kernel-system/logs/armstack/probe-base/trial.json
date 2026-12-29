@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "mode": "measure",
+  "cpus": 1,
+  "image": "a7d9d7762b06dea3fad473394c7c8c801c36c2e7c5b6870e53801eee0cf33760",
+  "qemu": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+  "qemu_sha256": "2e7fe3008a900980493a85e606036793fd162153edac0228477579988c53e1f5",
+  "firmware": "virt-direct",
+  "arch": "arm64",
+  "cpu": "cortex-a72",
+  "runtime": {
+    "counter.so": "f1c601b34eeb8581eb2190ffaa970d7ed654463d3c2c13f18d89056d0aaf323e",
+    "ext4.raw": "ead2890b2d9fa327628c42b60f9e7c7a60c22dba315b6a90b480b3163cccdf1c",
+    "guest.cpio": "6e857ef061827f4109d25b89f5be0f25d9a838b8f373186e18a323631b58a46b",
+    "manifest.json": "59423b2dd3660c6cd3289bddb7ae0b5695f9ea73ea36042f56545e69fcc7e91e",
+    "run": "f78727a3a5c246ca180577bd59d3638c10546e7723c9f55657842fbb48337920"
+  },
+  "host_elapsed_s": 123.97,
+  "checks": {
+    "prepare": "5715811",
+    "invariants": "cea1c0e93fafecc294f5c572eaf3afae866b09da2cf0487d3cc1f6c47259289d",
+    "memstat": "192",
+    "smaps": "72",
+    "netstat": "96",
+    "snmp": "96"
+  },
+  "cases": {
+    "noop": {
+      "status": 0,
+      "virtual_ns": 1979968,
+      "minor_faults": 52,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 1220,
+      "kernel": 794839,
+      "user": 191301
+    },
+    "memstat": {
+      "status": 0,
+      "virtual_ns": 172992320,
+      "minor_faults": 1278,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 8836,
+      "kernel": 18417428,
+      "user": 68076605
+    },
+    "smaps": {
+      "status": 0,
+      "virtual_ns": 214504160,
+      "minor_faults": 1277,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 8840,
+      "kernel": 41657991,
+      "user": 65591964
+    },
+    "netstat": {
+      "status": 0,
+      "virtual_ns": 182876432,
+      "minor_faults": 1276,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 8840,
+      "kernel": 25388192,
+      "user": 66047880
+    },
+    "snmp": {
+      "status": 0,
+      "virtual_ns": 169250560,
+      "minor_faults": 1273,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 8832,
+      "kernel": 18717983,
+      "user": 65905166
+    }
+  },
+  "artifacts": {
+    "counters.csv": "5a12dfa55714f23374154969e30faad75ec4609659b75491d3a6a4186038a9ac",
+    "serial.txt": "3ff5c021da7cc6076ebeb9fa30b0cabd91a753a6dba52ad1217235d71ea9dc00"
+  }
+}

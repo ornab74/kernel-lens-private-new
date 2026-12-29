@@ -1,0 +1,9 @@
+STORAGE_BEGIN f2fs 6.12.123
+STORAGE_LOAD lz4hc_compress
+STORAGE_LOAD zstd_compress
+STORAGE_LOAD lz4_compress
+STORAGE_LOAD f2fs
+[    6.100893] F2FS-fs (vda): Cannot load crc32 driver.
+mount: mounting /dev/vda on /data failed: No such file or directory
+STORAGE_ERROR
+[    6.113794] reboot: Restarting system

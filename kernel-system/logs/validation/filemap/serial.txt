@@ -1,0 +1,34 @@
+[    1.799314] acpi PNP0A03:00: fail to add MMCONFIG information, can't access extended configuration space under this bridge
+[    5.151952] amd_pstate: the _CPC object is not present in SBIOS or ACPI disabled
+[    7.448613] platform regulatory.0: Direct firmware load for regulatory.db failed with error -2
+[    8.716475] hrtimer: interrupt took 48766100 ns
+LENS BOOT 6.12.123 0-1
+CHECK prepare 5715811
+CHECK invariants ed1ccc64dbec0eef183111aea012950a8f3d987bb2db2fcd72a67673b64b0037
+LENS READY audit noop,mmap,fork,cc,redis,metadata,collector
+BEGIN noop
+RESULT noop 0 29523186 48 0 0 0 1272
+BEGIN metadata
+CHECK metadata 346
+RESULT metadata 0 1295104730 2700 0 0 0 2560
+BEGIN cc
+CHECK cc b9c760c25f192d0a-6b48d8411a7c681b-
+RESULT cc 0 21385815435 11629 0 0 144 31308
+BEGIN mmap
+CHECK mmap 2097152
+RESULT mmap 0 2342846913 2860 1 0 4096 13560
+BEGIN fork
+CHECK fork 40
+RESULT fork 0 1677095154 3312 0 0 0 1864
+BEGIN redis
+CHECK redis 513+513
+RESULT redis 0 2906964416 6647 0 0 0 14456
+BEGIN collector
+CHECK collector 340
+RESULT collector 0 1747063802 1322 0 0 0 9600
+Setting up swapspace version 1, size = 335540224 bytes
+UUID=696351f7-f437-4ba2-b500-02f9ddb1d467
+AUDIT {"chunk_reads":12,"mappings":11,"rollup_ok":true,"schema":"cb1c69a3ffdba0ad4f81414eb75037a28534f747c866fcc2461c433de08aca43"}
+AUDIT {"available_kb":303504,"bytes":100663296,"swap_in":22852,"swap_out":36947,"verified_pages":24576,"working_set":360710144}
+LENS COMPLETE
+[  102.115206] reboot: Restarting system

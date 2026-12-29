@@ -1,0 +1,9 @@
+make: Entering directory '/workspace/scratch/kernel-system/linux-6.12.123'
+make[1]: Entering directory '/workspace/scratch/kernel-system/skbcheck'
+  GEN     Makefile
+  DESCEND objtool
+  CALL    /workspace/scratch/kernel-system/linux-6.12.123/scripts/checksyscalls.sh
+  INSTALL libsubcmd_headers
+  CC      net/core/skbuff.o
+make[1]: Leaving directory '/workspace/scratch/kernel-system/skbcheck'
+make: Leaving directory '/workspace/scratch/kernel-system/linux-6.12.123'

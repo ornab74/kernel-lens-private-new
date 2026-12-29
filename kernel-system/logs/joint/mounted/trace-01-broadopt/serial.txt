@@ -1,0 +1,158 @@
+ZD_BEGIN 6.12.123 profile 0
+ZD_LOAD zsmalloc
+ZD_LOAD lz4_compress
+ZD_LOAD lz4hc_compress
+ZD_LOAD 842_compress
+ZD_LOAD 842_decompress
+ZD_LOAD zstd_compress
+ZD_LOAD zram
+CHECK prepare 4bf17079b84808874de85d168256b142b41ee231d5e4a9a2724c5af55cceced5
+CHECK invariants 4096 16777216 11141120
+LENS READY profile
+ZD_ACCOUNT start      804        0   196896       36    24577        0   196616      156        0      192      192        0        0        0        0        0        0
+ZD_RAM start 100663296     2075    73728        0    77824    24532        0        0        0
+ZD_IO start        0        0 0        0
+ZD_JOB noop
+RESULT noop 0 2044344 50 0 0 0 1272
+ZD_ACCOUNT noop      804        0   196896       36    24577        0   196616      156        0      192      192        0        0        0        0        0        0
+ZD_RAM noop 100663296     2075    73728        0    77824    24532        0        0        0
+ZD_IO noop        0        0 0        0
+ZD_JOB za_disk
+RESULT za_disk 0 332085544 226 0 24 32768 1540
+ZD_HIT za_disk zram_free_page 4111
+ZD_HIT za_disk zs_unmap_object 393
+ZD_HIT za_disk zcomp_stream_put 393
+ZD_HIT za_disk zs_map_object 393
+ZD_HIT za_disk zcomp_stream_get 393
+ZD_HIT za_disk zs_get_total_pages 390
+ZD_HIT za_disk obj_malloc 390
+ZD_HIT za_disk zs_malloc 390
+ZD_HIT za_disk LZ4_compress_fast_extState 390
+ZD_HIT za_disk LZ4_compress_fast 390
+ZD_HIT za_disk lz4_compress 390
+ZD_HIT za_disk zcomp_compress 390
+ZD_HIT za_disk fix_fullness_group 288
+ZD_HIT za_disk create_page_chain 109
+ZD_HIT za_disk zram_submit_bio 34
+ZD_HIT za_disk obj_free 7
+ZD_HIT za_disk zs_free 7
+ZD_HIT za_disk lz4_decompress 3
+ZD_HIT za_disk zcomp_decompress 3
+ZD_HIT za_disk zram_read_from_zspool 3
+ZD_HIT za_disk __free_zspage 1
+ZD_HIT za_disk free_zspage 1
+ZD_ACCOUNT za_disk      807        0   196920       37    24608        0   229504      228        0      265      265        0        0        0        0        0        0
+ZD_RAM za_disk 100663296   708077  1982464        0  2002944    24149        0        1        1
+ZD_IO za_disk        0        0 0        0
+CHECK za_disk 16777216 32768
+ZD_JOB zb_sparse
+RESULT zb_sparse 0 151060024 220 0 0 3000 1484
+ZD_HIT zb_sparse zram_free_page 387
+ZD_HIT zb_sparse zs_unmap_object 387
+ZD_HIT zb_sparse zcomp_stream_put 387
+ZD_HIT zb_sparse zs_map_object 387
+ZD_HIT zb_sparse zs_get_total_pages 387
+ZD_HIT zb_sparse obj_malloc 387
+ZD_HIT zb_sparse zs_malloc 387
+ZD_HIT zb_sparse LZ4_compress_fast_extState 387
+ZD_HIT zb_sparse LZ4_compress_fast 387
+ZD_HIT zb_sparse lz4_compress 387
+ZD_HIT zb_sparse zcomp_compress 387
+ZD_HIT zb_sparse zcomp_stream_get 387
+ZD_HIT zb_sparse fix_fullness_group 347
+ZD_HIT zb_sparse create_page_chain 45
+ZD_HIT zb_sparse zram_submit_bio 16
+ZD_HIT zb_sparse obj_free 5
+ZD_HIT zb_sparse zs_free 5
+ZD_ACCOUNT zb_sparse      807        0   196920       37    24624        0   232600      275        0      312      312        0        0        0        0        0        0
+ZD_RAM zb_sparse 100663296  1413949  2584576        0  2584576    23767        0        2        2
+ZD_IO zb_sparse        0        0 0        0
+CHECK zb_sparse 16777216 3000
+ZD_JOB zc_copy
+RESULT zc_copy 0 626954534 225 0 0 21760 1624
+ZD_HIT zc_copy zram_free_page 2732
+ZD_HIT zc_copy zs_unmap_object 2732
+ZD_HIT zc_copy zcomp_stream_put 2732
+ZD_HIT zc_copy zs_map_object 2732
+ZD_HIT zc_copy zs_get_total_pages 2732
+ZD_HIT zc_copy obj_malloc 2732
+ZD_HIT zc_copy zs_malloc 2732
+ZD_HIT zc_copy LZ4_compress_fast_extState 2732
+ZD_HIT zc_copy LZ4_compress_fast 2732
+ZD_HIT zc_copy lz4_compress 2732
+ZD_HIT zc_copy zcomp_compress 2732
+ZD_HIT zc_copy zcomp_stream_get 2732
+ZD_HIT zc_copy fix_fullness_group 2259
+ZD_HIT zc_copy create_page_chain 478
+ZD_HIT zc_copy zram_submit_bio 16
+ZD_HIT zc_copy obj_free 5
+ZD_HIT zc_copy zs_free 5
+ZD_ACCOUNT zc_copy      807        0   196920       37    24640        0   254456      726        0      763      763        0        0        0        0        0        0
+ZD_RAM zc_copy 100663296  9667462 11141120        0 11141120    21040        0       31       31
+ZD_IO zc_copy        0        0 0        0
+CHECK zc_copy 11141120 21760
+ZD_JOB zd_sql
+RESULT zd_sql 0 2002204177 2275 0 0 33088 14568
+ZD_HIT zd_sql zram_free_page 4177
+ZD_HIT zd_sql fix_fullness_group 3928
+ZD_HIT zd_sql zs_unmap_object 2236
+ZD_HIT zd_sql zcomp_stream_put 2236
+ZD_HIT zd_sql zs_map_object 2236
+ZD_HIT zd_sql zs_get_total_pages 2236
+ZD_HIT zd_sql obj_malloc 2236
+ZD_HIT zd_sql zs_malloc 2236
+ZD_HIT zd_sql LZ4_compress_fast_extState 2236
+ZD_HIT zd_sql LZ4_compress_fast 2236
+ZD_HIT zd_sql lz4_compress 2236
+ZD_HIT zd_sql zcomp_compress 2236
+ZD_HIT zd_sql zcomp_stream_get 2236
+ZD_HIT zd_sql obj_free 2076
+ZD_HIT zd_sql zs_free 2076
+ZD_HIT zd_sql create_page_chain 384
+ZD_HIT zd_sql __free_zspage 351
+ZD_HIT zd_sql free_zspage 351
+ZD_HIT zd_sql zram_submit_bio 61
+ZD_ACCOUNT zd_sql      807        0   196920       37    24701        0   287872     1103        0     1140     1140        0        0        0        0        0        0
+ZD_RAM zd_sql 100663296  9940933 11706368        0 17715200    20880        0       32       61
+ZD_IO zd_sql        0        0 0        0
+CHECK zd_sql 11141120 21760
+ZD_JOB ze_pack
+RESULT ze_pack 0 3942816122 18166 0 0 11408 5256
+ZD_HIT ze_pack fix_fullness_group 1753
+ZD_HIT ze_pack zram_free_page 1512
+ZD_HIT ze_pack zs_unmap_object 1512
+ZD_HIT ze_pack zcomp_stream_put 1512
+ZD_HIT ze_pack zs_map_object 1512
+ZD_HIT ze_pack zs_get_total_pages 1512
+ZD_HIT ze_pack obj_malloc 1512
+ZD_HIT ze_pack zs_malloc 1512
+ZD_HIT ze_pack LZ4_compress_fast_extState 1512
+ZD_HIT ze_pack LZ4_compress_fast 1512
+ZD_HIT ze_pack lz4_compress 1512
+ZD_HIT ze_pack zcomp_compress 1512
+ZD_HIT ze_pack zcomp_stream_get 1512
+ZD_HIT ze_pack zram_submit_bio 891
+ZD_HIT ze_pack obj_free 548
+ZD_HIT ze_pack zs_free 548
+ZD_HIT ze_pack create_page_chain 307
+ZD_HIT ze_pack __free_zspage 81
+ZD_HIT ze_pack free_zspage 81
+ZD_ACCOUNT ze_pack      807        0   196920       37    25592        0   299968     1259        0     1296     1296        0        0        0        0        0        0
+ZD_RAM ze_pack 100663296 10623806 12591104        0 17715200    19916        0      216      246
+ZD_IO ze_pack        0        0 0        0
+CHECK ze_pack 55fbecfc0dfab11b972dffd79450dd7e199a6edb
+ZD_SAME 2fb3cf80dfdf7dcc5e4edcc4ed9824c46a4163590f08e552aa647b6c19bdafe7
+ZD_SQL 21670 7063 101588877
+ZD_TREE 55fbecfc0dfab11b972dffd79450dd7e199a6edb
+ZD_ACCOUNT remount     1846        0   241376       78    25598        0   300016     1260        0     1338     1338        0        0        0        0        0        0
+ZD_RAM remount 100663296 10623819 12591104        0 17715200    19916        0      216      246
+ZD_IO remount        0        0 0        0
+ZD_DROP zram
+ZD_DROP zstd_compress
+ZD_DROP 842_decompress
+ZD_DROP 842_compress
+ZD_DROP lz4hc_compress
+ZD_DROP lz4_compress
+ZD_DROP zsmalloc
+LENS COMPLETE
+[   32.006189] reboot: Restarting system

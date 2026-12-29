@@ -1,0 +1,33 @@
+make: Entering directory '/workspace/scratch/kernel-system/linux-6.12.123'
+make[1]: Entering directory '/workspace/scratch/kernel-system/arm/objects'
+  GEN     Makefile
+  CALL    /workspace/scratch/kernel-system/linux-6.12.123/scripts/checksyscalls.sh
+  CC      fs/seq_file.o
+  CC      fs/proc/task_mmu.o
+  AR      fs/proc/built-in.a
+  AR      fs/built-in.a
+  CC      net/ipv4/proc.o
+  AR      net/ipv4/built-in.a
+  AR      net/built-in.a
+  AR      built-in.a
+  AR      vmlinux.a
+  LD      vmlinux.o
+  OBJCOPY modules.builtin.modinfo
+  GEN     modules.builtin
+  MODPOST Module.symvers
+  KSYMS   .tmp_vmlinux0.kallsyms.S
+  AS      .tmp_vmlinux0.kallsyms.o
+  LD      .tmp_vmlinux1
+  NM      .tmp_vmlinux1.syms
+  KSYMS   .tmp_vmlinux1.kallsyms.S
+  AS      .tmp_vmlinux1.kallsyms.o
+  LD      .tmp_vmlinux2
+  NM      .tmp_vmlinux2.syms
+  KSYMS   .tmp_vmlinux2.kallsyms.S
+  AS      .tmp_vmlinux2.kallsyms.o
+  LD      vmlinux
+  NM      System.map
+  SORTTAB vmlinux
+  OBJCOPY arch/arm64/boot/Image
+make[1]: Leaving directory '/workspace/scratch/kernel-system/arm/objects'
+make: Leaving directory '/workspace/scratch/kernel-system/linux-6.12.123'

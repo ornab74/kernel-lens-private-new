@@ -1,0 +1,13 @@
+make: Entering directory '/workspace/scratch/kernel-system/linux-6.12.123'
+make[1]: Entering directory '/workspace/scratch/kernel-system/broad-objects'
+  GEN     Makefile
+  DESCEND objtool
+  CALL    /workspace/scratch/kernel-system/linux-6.12.123/scripts/checksyscalls.sh
+  INSTALL libsubcmd_headers
+  CC [M]  drivers/block/zram/zram_drv.o
+  LD [M]  drivers/block/zram/zram.o
+  MODPOST Module.symvers
+Kernel: arch/x86/boot/bzImage is ready  (#1)
+  LD [M]  drivers/block/zram/zram.ko
+make[1]: Leaving directory '/workspace/scratch/kernel-system/broad-objects'
+make: Leaving directory '/workspace/scratch/kernel-system/linux-6.12.123'

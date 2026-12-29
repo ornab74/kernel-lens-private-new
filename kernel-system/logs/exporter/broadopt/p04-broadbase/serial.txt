@@ -1,0 +1,25 @@
+[    1.167084] acpi PNP0A03:00: fail to add MMCONFIG information, can't access extended configuration space under this bridge
+[    4.689781] amd_pstate: the _CPC object is not present in SBIOS or ACPI disabled
+[    4.752406] platform regulatory.0: Direct firmware load for regulatory.db failed with error -2
+[    4.752446] platform regulatory.0: Falling back to sysfs fallback for: regulatory.db
+LENS BOOT 6.12.123 0
+CHECK prepare 5715811
+CHECK invariants e49b7e3182ffd63412904216d4e1c3ec2dea5ed233e5e7bcc9f853b063f5b277
+LENS READY measure all
+BEGIN noop
+RESULT noop 0 2127166 49 0 0 0 1272
+BEGIN netprobe
+SCRAPES netprobe 40 262085 1
+CHECK netprobe 40
+RESULT netprobe 0 2236933755 3026 0 0 0 20012
+BEGIN hostprobe
+SCRAPES hostprobe 20 411962 5
+CHECK hostprobe 20
+RESULT hostprobe 0 2178773685 3025 0 0 0 19972
+BEGIN fullprobe
+SCRAPES fullprobe 8 456347 37
+CHECK fullprobe 8
+RESULT fullprobe 0 2197800414 3024 0 0 0 20004
+Terminated
+LENS COMPLETE
+[   24.699917] reboot: Restarting system

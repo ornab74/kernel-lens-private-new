@@ -1,0 +1,133 @@
+[    1.023936] 
+[    1.023950] *************************************************************
+[    1.023980] **     NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE    **
+[    1.024010] **                                                         **
+[    1.024040] **  IOMMU DebugFS SUPPORT HAS BEEN ENABLED IN THIS KERNEL  **
+[    1.024070] **                                                         **
+[    1.024100] ** This means that this kernel is built to expose internal **
+[    1.024130] ** IOMMU data structures, which may compromise security on **
+[    1.024160] ** your system.                                            **
+[    1.024190] **                                                         **
+[    1.024226] ** If you see this message and you are not debugging the   **
+[    1.024256] ** kernel, report this immediately to your vendor!         **
+[    1.024286] **                                                         **
+[    1.024316] **     NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE    **
+[    1.024346] *************************************************************
+[    1.496837] acpi PNP0A03:00: fail to add MMCONFIG information, can't access extended configuration space under this bridge
+[   12.204484] amd_pstate: the _CPC object is not present in SBIOS or ACPI disabled
+[   12.282606] platform regulatory.0: Direct firmware load for regulatory.db failed with error -2
+[   12.282656] platform regulatory.0: Falling back to sysfs fallback for: regulatory.db
+LENS BOOT 6.12.123 0
+CHECK prepare 5715811
+CHECK invariants e49b7e3182ffd63412904216d4e1c3ec2dea5ed233e5e7bcc9f853b063f5b277
+LENS READY coverage all
+BEGIN noop
+RESULT noop 0 2439164 49 0 0 0 1272
+BEGIN copy
+CHECK copy 346
+RESULT copy 0 191911185 2039 0 0 6200 2404
+BEGIN archive
+CHECK archive 346
+RESULT archive 0 692897329 988 0 0 6200 2496
+BEGIN metadata
+CHECK metadata 346
+RESULT metadata 0 102354022 2689 0 0 0 2520
+BEGIN du
+CHECK du 2401387
+RESULT du 0 100074961 2676 0 0 0 2228
+BEGIN grep
+CHECK grep 4856
+RESULT grep 0 123318198 1366 0 0 0 2184
+BEGIN gitindex
+CHECK gitindex 55fbecfc0dfab11b972dffd79450dd7e199a6edb
+RESULT gitindex 0 1161496275 10257 0 0 9888 4792
+BEGIN gitdiff
+CHECK gitdiff one-addition
+RESULT gitdiff 0 87803530 1715 0 0 0 4824
+BEGIN cc
+CHECK cc b9c760c25f192d0a-6b48d8411a7c681b-
+RESULT cc 0 2387190617 11612 0 0 144 31660
+BEGIN pycompile
+CHECK pycompile 6
+RESULT pycompile 0 1712842990 4732 0 0 0 19596
+BEGIN sqlwal
+CHECK sqlwal 5715811
+RESULT sqlwal 0 668254525 2351 0 0 1840 14316
+BEGIN sqlread
+CHECK sqlread 5715811
+RESULT sqlread 0 538033751 2340 0 0 0 14376
+BEGIN sqltemp
+CHECK sqltemp 5715811
+RESULT sqltemp 0 529528903 2338 0 0 0 14328
+BEGIN disk
+CHECK disk 8388608
+RESULT disk 0 218062316 480 0 0 16384 2028
+BEGIN mmap
+CHECK mmap 2097152
+RESULT mmap 0 415017266 2859 1 0 4096 13696
+BEGIN pipes
+CHECK pipes 6291456
+RESULT pipes 0 1344670072 1055 0 0 0 2036
+BEGIN fork
+CHECK fork 40
+RESULT fork 0 127828576 3323 0 0 0 1976
+BEGIN unix
+CHECK unix 1024
+RESULT unix 0 680665323 2858 0 0 0 15344
+BEGIN redis
+CHECK redis 513+513
+RESULT redis 0 379741778 5876 0 0 0 14680
+BEGIN redissync
+CHECK redissync 513+513
+RESULT redissync 0 436750240 5851 0 0 0 14396
+BEGIN http
+CHECK http 445608
+RESULT http 0 1736257842 4166 0 0 0 19744
+BEGIN udp
+CHECK udp 1024
+RESULT udp 0 701527905 2856 0 0 0 15148
+BEGIN memstat
+CHECK memstat 192
+RESULT memstat 0 187268493 1315 0 0 0 9476
+BEGIN procstat
+CHECK procstat 384
+RESULT procstat 0 195170905 1318 0 0 0 9472
+BEGIN smaps
+CHECK smaps 72
+RESULT smaps 0 232952394 1312 0 0 0 9556
+BEGIN netstat
+CHECK netstat 96
+RESULT netstat 0 215995658 1316 0 0 0 9576
+BEGIN snmp
+CHECK snmp 96
+RESULT snmp 0 184366700 1316 0 0 0 9552
+BEGIN interfaces
+CHECK interfaces 320
+RESULT interfaces 0 218045917 1316 0 0 0 9472
+BEGIN sysstat
+CHECK sysstat 480
+RESULT sysstat 0 215613590 1317 0 0 0 9476
+BEGIN free
+CHECK free 8
+RESULT free 0 200862226 4612 0 0 0 2632
+BEGIN ps
+CHECK ps 8
+RESULT ps 0 281809705 4024 0 0 0 3560
+BEGIN pidstat
+CHECK pidstat 8
+RESULT pidstat 0 376995291 3342 0 0 0 2516
+BEGIN iostat
+CHECK iostat 8
+RESULT iostat 0 91659999 1994 0 0 0 1888
+BEGIN nettools
+CHECK nettools 8
+RESULT nettools 0 93655777 2093 0 0 0 2200
+BEGIN netdev
+CHECK netdev 8
+RESULT netdev 0 90057454 2098 0 0 0 2216
+BEGIN collector
+CHECK collector 340
+RESULT collector 0 267447175 1320 0 0 0 9604
+GCOV FILES 3575
+LENS COMPLETE
+[   46.863488] reboot: Restarting system

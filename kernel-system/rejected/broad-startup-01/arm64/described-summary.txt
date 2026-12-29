@@ -1,0 +1,722 @@
+   Booting Linux on physical CPU 0x0000000000 [0x410fd083]
+   Linux version 6.12.123 (lab@offline) (aarch64-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44) #1 SMP 2026-12-24 00:00:00 UTC
+   random: crng init done
+   Machine model: linux,dummy-virt
+   OF: reserved mem: Reserved memory: No reserved-memory node in the DT
+   Zone ranges:
+     Normal   [mem 0x0000000040000000-0x000000007fffffff]
+   Movable zone start for each node
+   Early memory node ranges
+     node   0: [mem 0x0000000040000000-0x000000007fffffff]
+   Initmem setup node 0 [mem 0x0000000040000000-0x000000007fffffff]
+   psci: probing for conduit method from DT.
+   psci: PSCIv1.1 detected in firmware.
+   psci: Using standard PSCI v0.2 function IDs
+   psci: Trusted OS migration not required
+   psci: SMC Calling Convention v1.0
+   percpu: Embedded 16 pages/cpu s36512 r0 d29024 u65536
+   pcpu-alloc: s36512 r0 d29024 u65536 alloc=16*4096
+   pcpu-alloc: [0] 0 
+   Detected PIPT I-cache on CPU0
+   CPU features: detected: GIC system register CPU interface
+   CPU features: detected: Spectre-v2
+   CPU features: detected: Spectre-v4
+   CPU features: detected: Spectre-BHB
+   CPU features: kernel page table isolation disabled by kernel configuration
+   alternatives: applying boot alternatives
+   Kernel command line: console=ttyAMA0,115200 panic=1 kunit.enable=1 kunit_shutdown=reboot loglevel=8
+   Dentry cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+   Inode-cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
+   Built 1 zonelists, mobility grouping on.  Total pages: 262144
+   mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+   software IO TLB: SWIOTLB bounce buffer size adjusted to 1MB
+   software IO TLB: area num 1.
+   software IO TLB: mapped [mem 0x000000007ed00000-0x000000007ee00000] (1MB)
+   SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+   rcu: Hierarchical RCU implementation.
+   rcu: 	RCU restricting CPUs from NR_CPUS=512 to nr_cpu_ids=1.
+   rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+   rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+   NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+   GICv3: 256 SPIs implemented
+   GICv3: 0 Extended SPIs implemented
+   Root IRQ handler: 0xffff800080010088
+   GICv3: GICv3 features: 16 PPIs
+   GICv3: GICD_CTRL.DS=1, SCR_EL3.FIQ=0
+   GICv3: CPU0: found redistributor 0 region 0:0x00000000080a0000
+   ITS [mem 0x08080000-0x0809ffff]
+   ITS@0x0000000008080000: allocated 8192 Devices @40830000 (indirect, esz 8, psz 64K, shr 1)
+   ITS@0x0000000008080000: allocated 8192 Interrupt Collections @40840000 (flat, esz 8, psz 64K, shr 1)
+   GICv3: using LPI property table @0x0000000040850000
+   GICv3: CPU0: using allocated LPI pending table @0x0000000040860000
+   rcu: srcu_init: Setting srcu_struct sizes based on contention.
+   clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+   arch_timer: cp15 timer(s) running at 62.50MHz (virt).
+   clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
+   sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
+   Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=250000)
+   pid_max: default: 32768 minimum: 301
+   Mount-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+   Mountpoint-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+   rcu: Hierarchical SRCU implementation.
+   rcu: 	Max phase no-delay instances is 1000.
+   smp: Bringing up secondary CPUs ...
+   smp: Brought up 1 node, 1 CPU
+   SMP: Total of 1 processors activated.
+   CPU: All CPU(s) started at EL1
+   CPU features: detected: 32-bit EL0 Support
+   CPU features: detected: CRC32 instructions
+   alternatives: applying system-wide alternatives
+   Memory: 1023412K/1048576K available (1664K kernel code, 588K rwdata, 352K rodata, 384K init, 356K bss, 22728K reserved, 0K cma-reserved)
+   DMA: preallocated 128 KiB GFP_KERNEL pool for atomic allocations
+   ASID allocator initialised with 65536 entries
+   Serial: AMBA PL011 UART driver
+   9000000.pl011: ttyAMA0 at MMIO 0x9000000 (irq = 13, base_baud = 0) is a PL011 rev1
+   printk: legacy console [ttyAMA0] enabled
+   clocksource: Switched to clocksource arch_sys_counter
+   workingset: timestamp_bits=62 max_order=18 bucket_order=0
+   pci-host-generic 4010000000.pcie: host bridge /pcie@10000000 ranges:
+   pci-host-generic 4010000000.pcie:       IO 0x003eff0000..0x003effffff -> 0x0000000000
+   pci-host-generic 4010000000.pcie:      MEM 0x0010000000..0x003efeffff -> 0x0010000000
+   pci-host-generic 4010000000.pcie:      MEM 0x8000000000..0xffffffffff -> 0x8000000000
+   pci-host-generic 4010000000.pcie: Memory resource size exceeds max for 32 bits
+   pci-host-generic 4010000000.pcie: ECAM at [mem 0x4010000000-0x401fffffff] for [bus 00-ff]
+   pci-host-generic 4010000000.pcie: PCI host bridge to bus 0000:00
+   pci_bus 0000:00: root bus resource [bus 00-ff]
+   pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+   pci_bus 0000:00: root bus resource [mem 0x10000000-0x3efeffff]
+   pci_bus 0000:00: root bus resource [mem 0x8000000000-0xffffffffff]
+   pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000 conventional PCI endpoint
+   pci 0000:00:02.0: [1b36:0005] type 00 class 0x00ff00 conventional PCI endpoint
+   pci 0000:00:02.0: BAR 0 [mem 0x00000000-0x00000fff]
+   pci 0000:00:02.0: BAR 1 [io  0x0000-0x00ff]
+   pci 0000:00:02.0: BAR 0 [mem 0x10000000-0x10000fff]: assigned
+   pci 0000:00:02.0: BAR 1 [io  0x1000-0x10ff]: assigned
+   pci_bus 0000:00: resource 4 [io  0x0000-0xffff]
+   pci_bus 0000:00: resource 5 [mem 0x10000000-0x3efeffff]
+   pci_bus 0000:00: resource 6 [mem 0x8000000000-0xffffffffff]
+-> ### dt-test ### start of unittest - you will see error messages
+ok Duplicate name in testcase-data, renamed to "duplicate-name#1"
+   ### dt-test ### pass of_unittest_check_tree_linkage():272
+   ### dt-test ### pass of_unittest_check_tree_linkage():273
+   ### dt-test ### pass of_unittest_check_phandles():381
+   ### dt-test ### pass of_unittest_find_node_by_name():87
+   ### dt-test ### pass of_unittest_find_node_by_name():94
+   ### dt-test ### pass of_unittest_find_node_by_name():98
+   ### dt-test ### pass of_unittest_find_node_by_name():105
+   ### dt-test ### pass of_unittest_find_node_by_name():112
+   ### dt-test ### pass of_unittest_find_node_by_name():116
+   ### dt-test ### pass of_unittest_find_node_by_name():122
+   ### dt-test ### pass of_unittest_find_node_by_name():126
+   ### dt-test ### pass of_unittest_find_node_by_name():130
+   ### dt-test ### pass of_unittest_find_node_by_name():134
+   ### dt-test ### pass of_unittest_find_node_by_name():139
+   ### dt-test ### pass of_unittest_find_node_by_name():144
+   ### dt-test ### pass of_unittest_find_node_by_name():149
+   ### dt-test ### pass of_unittest_find_node_by_name():154
+   ### dt-test ### pass of_unittest_find_node_by_name():160
+   ### dt-test ### pass of_unittest_find_node_by_name():165
+   ### dt-test ### pass of_unittest_find_node_by_name():170
+   ### dt-test ### pass of_unittest_find_node_by_name():175
+   ### dt-test ### pass of_unittest_dynamic():201
+   ### dt-test ### pass of_unittest_dynamic():208
+   ### dt-test ### pass of_unittest_dynamic():214
+   ### dt-test ### pass of_unittest_dynamic():222
+   ### dt-test ### pass of_unittest_dynamic():226
+   ### dt-test ### pass of_unittest_dynamic():234
+   ### dt-test ### pass of_unittest_dynamic():236
+   ### dt-test ### pass of_unittest_parse_phandle_with_args():404
+   ### dt-test ### pass of_unittest_parse_phandle_with_args():458
+   ### dt-test ### pass of_unittest_parse_phandle_with_args():458
+   ### dt-test ### pass of_unittest_parse_phandle_with_args():458
+   ### dt-test ### pass of_unittest_parse_phandle_with_args():458
+   ### dt-test ### pass of_unittest_parse_phandle_with_args():458
+   ### dt-test ### pass of_unittest_parse_phandle_with_args():458
+   ### dt-test ### pass of_unittest_parse_phandle_with_args():458
+   ### dt-test ### pass of_unittest_parse_phandle_with_args():458
+   ### dt-test ### pass of_unittest_parse_phandle_with_args():469
+   ### dt-test ### pass of_unittest_parse_phandle_with_args():472
+ok OF: /testcase-data/phandle-tests/consumer-a: could not get #phandle-cells-missing for /testcase-data/phandle-tests/provider1
+   ### dt-test ### pass of_unittest_parse_phandle_with_args():486
+ok OF: /testcase-data/phandle-tests/consumer-a: could not get #phandle-cells-missing for /testcase-data/phandle-tests/provider1
+   ### dt-test ### pass of_unittest_parse_phandle_with_args():497
+ok OF: /testcase-data/phandle-tests/consumer-a: could not find phandle 12345678
+   ### dt-test ### pass of_unittest_parse_phandle_with_args():511
+ok OF: /testcase-data/phandle-tests/consumer-a: could not find phandle 12345678
+   ### dt-test ### pass of_unittest_parse_phandle_with_args():522
+ok OF: /testcase-data/phandle-tests/consumer-a: #phandle-cells = 3 found 1
+   ### dt-test ### pass of_unittest_parse_phandle_with_args():536
+ok OF: /testcase-data/phandle-tests/consumer-a: #phandle-cells = 3 found 1
+   ### dt-test ### pass of_unittest_parse_phandle_with_args():547
+   ### dt-test ### pass of_unittest_parse_phandle_with_args_map():578
+   ### dt-test ### pass of_unittest_parse_phandle_with_args_map():644
+   ### dt-test ### pass of_unittest_parse_phandle_with_args_map():644
+   ### dt-test ### pass of_unittest_parse_phandle_with_args_map():644
+   ### dt-test ### pass of_unittest_parse_phandle_with_args_map():644
+   ### dt-test ### pass of_unittest_parse_phandle_with_args_map():644
+   ### dt-test ### pass of_unittest_parse_phandle_with_args_map():644
+   ### dt-test ### pass of_unittest_parse_phandle_with_args_map():644
+   ### dt-test ### pass of_unittest_parse_phandle_with_args_map():644
+   ### dt-test ### pass of_unittest_parse_phandle_with_args_map():644
+   ### dt-test ### pass of_unittest_parse_phandle_with_args_map():655
+ok OF: /testcase-data/phandle-tests/consumer-b: could not get #phandle-missing-cells for /testcase-data/phandle-tests/provider1
+   ### dt-test ### pass of_unittest_parse_phandle_with_args_map():668
+ok OF: /testcase-data/phandle-tests/consumer-b: could not find phandle 12345678
+   ### dt-test ### pass of_unittest_parse_phandle_with_args_map():681
+ok OF: /testcase-data/phandle-tests/consumer-b: #phandle-cells = 2 found 1
+   ### dt-test ### pass of_unittest_parse_phandle_with_args_map():694
+   ### dt-test ### pass of_unittest_parse_phandle_with_args_map():697
+   ### dt-test ### pass of_unittest_parse_phandle_with_args_map():697
+   ### dt-test ### pass of_unittest_parse_phandle_with_args_map():697
+   ### dt-test ### pass of_unittest_parse_phandle_with_args_map():697
+   ### dt-test ### pass of_unittest_parse_phandle_with_args_map():697
+   ### dt-test ### pass of_unittest_parse_phandle_with_args_map():697
+   ### dt-test ### pass of_unittest_printf_one():296
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():296
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():296
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():296
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():296
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():296
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():296
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():296
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():296
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():296
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():296
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():296
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():296
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():296
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():296
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():296
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():296
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_printf_one():306
+   ### dt-test ### pass of_unittest_property_string():717
+   ### dt-test ### pass of_unittest_property_string():719
+   ### dt-test ### pass of_unittest_property_string():721
+   ### dt-test ### pass of_unittest_property_string():723
+   ### dt-test ### pass of_unittest_property_string():725
+   ### dt-test ### pass of_unittest_property_string():727
+   ### dt-test ### pass of_unittest_property_string():729
+   ### dt-test ### pass of_unittest_property_string():733
+   ### dt-test ### pass of_unittest_property_string():735
+   ### dt-test ### pass of_unittest_property_string():737
+   ### dt-test ### pass of_unittest_property_string():739
+   ### dt-test ### pass of_unittest_property_string():743
+   ### dt-test ### pass of_unittest_property_string():746
+   ### dt-test ### pass of_unittest_property_string():748
+   ### dt-test ### pass of_unittest_property_string():750
+   ### dt-test ### pass of_unittest_property_string():752
+   ### dt-test ### pass of_unittest_property_string():755
+   ### dt-test ### pass of_unittest_property_string():758
+   ### dt-test ### pass of_unittest_property_string():760
+   ### dt-test ### pass of_unittest_property_string():763
+   ### dt-test ### pass of_unittest_property_string():768
+   ### dt-test ### pass of_unittest_property_string():770
+   ### dt-test ### pass of_unittest_property_string():772
+   ### dt-test ### pass of_unittest_property_string():775
+   ### dt-test ### pass of_unittest_property_string():779
+   ### dt-test ### pass of_unittest_property_string():782
+   ### dt-test ### pass of_unittest_property_copy():797
+   ### dt-test ### pass of_unittest_property_copy():802
+   ### dt-test ### pass of_unittest_changeset():825
+   ### dt-test ### pass of_unittest_changeset():828
+   ### dt-test ### pass of_unittest_changeset():831
+   ### dt-test ### pass of_unittest_changeset():835
+   ### dt-test ### pass of_unittest_changeset():838
+   ### dt-test ### pass of_unittest_changeset():841
+   ### dt-test ### pass of_unittest_changeset():844
+   ### dt-test ### pass of_unittest_changeset():847
+   ### dt-test ### pass of_unittest_changeset():850
+   ### dt-test ### pass of_unittest_changeset():858
+   ### dt-test ### pass of_unittest_changeset():862
+   ### dt-test ### pass of_unittest_changeset():863
+   ### dt-test ### pass of_unittest_changeset():865
+   ### dt-test ### pass of_unittest_changeset():866
+   ### dt-test ### pass of_unittest_changeset():868
+   ### dt-test ### pass of_unittest_changeset():869
+   ### dt-test ### pass of_unittest_changeset():871
+   ### dt-test ### pass of_unittest_changeset():873
+   ### dt-test ### pass of_unittest_changeset():874
+   ### dt-test ### pass of_unittest_changeset():875
+   ### dt-test ### pass of_unittest_changeset():877
+   ### dt-test ### pass of_unittest_changeset():878
+   ### dt-test ### pass of_unittest_changeset():880
+   ### dt-test ### pass of_unittest_changeset():884
+   ### dt-test ### pass of_unittest_changeset():888
+   ### dt-test ### pass of_unittest_changeset():891
+   ### dt-test ### pass of_unittest_changeset():894
+   ### dt-test ### pass of_unittest_changeset():898
+   ### dt-test ### pass of_unittest_changeset():900
+   ### dt-test ### pass of_unittest_changeset():903
+   ### dt-test ### pass of_unittest_changeset():907
+   ### dt-test ### pass of_unittest_changeset():909
+   ### dt-test ### pass of_unittest_changeset_prop():1038
+   ### dt-test ### pass of_unittest_changeset_prop():1042
+   ### dt-test ### pass of_unittest_changeset_prop():1046
+   ### dt-test ### pass of_unittest_changeset_prop():1049
+   ### dt-test ### pass of_unittest_changeset_prop():1053
+   ### dt-test ### pass of_unittest_changeset_prop():1056
+   ### dt-test ### pass of_unittest_changeset_prop():1061
+   ### dt-test ### pass of_unittest_changeset_prop():1065
+   ### dt-test ### pass changeset_check_string():929
+   ### dt-test ### pass changeset_check_string():932
+   ### dt-test ### pass changeset_check_string_array():948
+   ### dt-test ### pass changeset_check_string_array():951
+   ### dt-test ### pass changeset_check_string_array():958
+   ### dt-test ### pass changeset_check_string_array():961
+   ### dt-test ### pass changeset_check_string_array():958
+   ### dt-test ### pass changeset_check_string_array():961
+   ### dt-test ### pass changeset_check_string_array():958
+   ### dt-test ### pass changeset_check_string_array():961
+   ### dt-test ### pass changeset_check_u32():975
+   ### dt-test ### pass changeset_check_u32():978
+   ### dt-test ### pass changeset_check_u32_array():994
+   ### dt-test ### pass changeset_check_u32_array():997
+   ### dt-test ### pass changeset_check_u32_array():1004
+   ### dt-test ### pass changeset_check_u32_array():1007
+   ### dt-test ### pass changeset_check_u32_array():1004
+   ### dt-test ### pass changeset_check_u32_array():1007
+   ### dt-test ### pass changeset_check_u32_array():1004
+   ### dt-test ### pass changeset_check_u32_array():1007
+   ### dt-test ### pass changeset_check_u32_array():1004
+   ### dt-test ### pass changeset_check_u32_array():1007
+   ### dt-test ### pass changeset_check_u32_array():1004
+   ### dt-test ### pass changeset_check_u32_array():1007
+   ### dt-test ### pass changeset_check_bool():1016
+   ### dt-test ### pass of_unittest_changeset_prop():1078
+   ### dt-test ### pass of_unittest_parse_interrupts():1479
+   ### dt-test ### pass of_unittest_parse_interrupts():1479
+   ### dt-test ### pass of_unittest_parse_interrupts():1479
+   ### dt-test ### pass of_unittest_parse_interrupts():1479
+   ### dt-test ### pass of_unittest_parse_interrupts():1525
+   ### dt-test ### pass of_unittest_parse_interrupts():1525
+   ### dt-test ### pass of_unittest_parse_interrupts():1525
+   ### dt-test ### pass of_unittest_parse_interrupts():1525
+   ### dt-test ### pass of_unittest_parse_interrupts_extended():1605
+   ### dt-test ### pass of_unittest_parse_interrupts_extended():1605
+   ### dt-test ### pass of_unittest_parse_interrupts_extended():1605
+   ### dt-test ### pass of_unittest_parse_interrupts_extended():1605
+   ### dt-test ### pass of_unittest_parse_interrupts_extended():1605
+   ### dt-test ### pass of_unittest_parse_interrupts_extended():1605
+   ### dt-test ### pass of_unittest_parse_interrupts_extended():1605
+   ### dt-test ### pass of_unittest_dma_get_max_cpu_address():1101
+   ### dt-test ### pass of_unittest_dma_ranges_one():1122
+   ### dt-test ### pass of_unittest_dma_ranges_one():1140
+   ### dt-test ### pass of_unittest_dma_ranges_one():1143
+   ### dt-test ### pass of_unittest_dma_ranges_one():1122
+   ### dt-test ### pass of_unittest_dma_ranges_one():1140
+   ### dt-test ### pass of_unittest_dma_ranges_one():1143
+   ### dt-test ### pass of_unittest_dma_ranges_one():1122
+   ### dt-test ### pass of_unittest_dma_ranges_one():1140
+   ### dt-test ### pass of_unittest_dma_ranges_one():1143
+   ### dt-test ### pass of_unittest_pci_dma_ranges():1191
+   ### dt-test ### pass of_unittest_pci_dma_ranges():1194
+   ### dt-test ### pass of_unittest_pci_dma_ranges():1197
+   ### dt-test ### pass of_unittest_pci_dma_ranges():1201
+   ### dt-test ### pass of_unittest_pci_dma_ranges():1204
+   ### dt-test ### pass of_unittest_pci_dma_ranges():1207
+   ### dt-test ### pass of_unittest_bus_ranges():1237
+   ### dt-test ### pass of_unittest_bus_ranges():1239
+   ### dt-test ### pass of_unittest_bus_ranges():1242
+   ### dt-test ### pass of_unittest_bus_ranges():1245
+   ### dt-test ### pass of_unittest_bus_ranges():1250
+   ### dt-test ### pass of_unittest_bus_ranges():1258
+   ### dt-test ### pass of_unittest_bus_ranges():1262
+   ### dt-test ### pass of_unittest_bus_ranges():1265
+   ### dt-test ### pass of_unittest_bus_ranges():1268
+   ### dt-test ### pass of_unittest_bus_ranges():1258
+   ### dt-test ### pass of_unittest_bus_ranges():1272
+   ### dt-test ### pass of_unittest_bus_ranges():1275
+   ### dt-test ### pass of_unittest_bus_ranges():1278
+   ### dt-test ### pass of_unittest_bus_3cell_ranges():1311
+   ### dt-test ### pass of_unittest_bus_3cell_ranges():1314
+   ### dt-test ### pass of_unittest_bus_3cell_ranges():1317
+   ### dt-test ### pass of_unittest_bus_3cell_ranges():1320
+   ### dt-test ### pass of_unittest_bus_3cell_ranges():1324
+   ### dt-test ### pass of_unittest_bus_3cell_ranges():1327
+   ### dt-test ### pass of_unittest_bus_3cell_ranges():1330
+   ### dt-test ### pass of_unittest_bus_3cell_ranges():1333
+   ### dt-test ### pass of_unittest_reg():1357
+   ### dt-test ### pass of_unittest_reg():1359
+   ### dt-test ### pass of_unittest_reg():1371
+   ### dt-test ### pass of_unittest_check_addr():1406
+   ### dt-test ### pass of_unittest_check_addr():1408
+   ### dt-test ### pass of_unittest_check_addr():1406
+   ### dt-test ### pass of_unittest_check_addr():1408
+   ### dt-test ### pass of_unittest_check_addr():1406
+   ### dt-test ### pass of_unittest_check_addr():1408
+   ### dt-test ### pass of_unittest_check_addr():1406
+   ### dt-test ### pass of_unittest_check_addr():1408
+   ### dt-test ### pass of_unittest_check_addr():1406
+   ### dt-test ### pass of_unittest_check_addr():1408
+   ### dt-test ### pass of_unittest_check_addr():1406
+   ### dt-test ### pass of_unittest_check_addr():1408
+   ### dt-test ### pass of_unittest_check_addr():1406
+   ### dt-test ### pass of_unittest_check_addr():1408
+   ### dt-test ### pass of_unittest_check_addr():1406
+   ### dt-test ### pass of_unittest_check_addr():1408
+   ### dt-test ### pass of_unittest_check_addr():1406
+   ### dt-test ### pass of_unittest_check_addr():1408
+   ### dt-test ### pass of_unittest_check_addr():1406
+   ### dt-test ### pass of_unittest_check_addr():1408
+   ### dt-test ### pass of_unittest_check_addr():1406
+   ### dt-test ### pass of_unittest_check_addr():1408
+   ### dt-test ### pass of_unittest_match_node():1673
+   ### dt-test ### pass of_unittest_match_node():1673
+   ### dt-test ### pass of_unittest_match_node():1673
+   ### dt-test ### pass of_unittest_match_node():1673
+   ### dt-test ### pass of_unittest_match_node():1673
+   ### dt-test ### pass of_unittest_match_node():1673
+   ### dt-test ### pass of_unittest_match_node():1673
+   ### dt-test ### pass of_unittest_match_node():1673
+   ### dt-test ### pass of_unittest_match_node():1673
+   ### dt-test ### pass of_unittest_match_node():1673
+   ### dt-test ### pass of_unittest_match_node():1673
+   ### dt-test ### pass of_unittest_match_node():1673
+   ### dt-test ### pass of_unittest_platform_populate():1697
+   ### dt-test ### pass of_unittest_platform_populate():1701
+   ### dt-test ### pass of_unittest_platform_populate():1707
+   platform testcase-data:testcase-device2: error -6: IRQ index 0 not found
+** ERROR: EXPECT end without matching EXPECT begin:
+       end ---> ### dt-test ### EXPECT / : platform testcase-data:testcase-device2: error -ENXIO: IRQ index 0 not found
+   ### dt-test ### pass of_unittest_platform_populate():1717
+   ### dt-test ### pass of_unittest_platform_populate():1722
+   ### dt-test ### pass of_unittest_platform_populate():1728
+   ### dt-test ### pass of_unittest_platform_populate():1748
+   ### dt-test ### pass of_unittest_platform_populate():1748
+   ### dt-test ### pass of_unittest_platform_populate():1758
+   ### dt-test ### pass of_unittest_platform_populate():1758
+   ### dt-test ### pass of_unittest_overlay():3360
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /testcase-data/overlay-node/test-bus/test-unittest0/status
+   ### dt-test ### pass of_unittest_overlay_0():2498
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /testcase-data/overlay-node/test-bus/test-unittest1/status
+   ### dt-test ### pass of_unittest_overlay_1():2518
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /testcase-data/overlay-node/test-bus/test-unittest2/status
+   ### dt-test ### pass of_unittest_overlay_2():2538
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /testcase-data/overlay-node/test-bus/test-unittest3/status
+   ### dt-test ### pass of_unittest_overlay_3():2558
+   ### dt-test ### pass of_unittest_overlay_4():2568
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /testcase-data/overlay-node/test-bus/test-unittest5/status
+   ### dt-test ### pass of_unittest_overlay_5():2588
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /testcase-data/overlay-node/test-bus/test-unittest5/status
+   ### dt-test ### pass of_unittest_overlay_5():2588
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /testcase-data/overlay-node/test-bus/test-unittest5/status
+   ### dt-test ### pass of_unittest_overlay_5():2588
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /testcase-data/overlay-node/test-bus/test-unittest6/status
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /testcase-data/overlay-node/test-bus/test-unittest7/status
+   ### dt-test ### pass of_unittest_overlay_6():2689
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /testcase-data/overlay-node/test-bus/test-unittest8/status
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /testcase-data/overlay-node/test-bus/test-unittest8/property-foo
+ok OF: overlay: node_overlaps_later_cs: #6 overlaps with #7 @/testcase-data/overlay-node/test-bus/test-unittest8
+ok OF: overlay: overlay #6 is not topmost
+   ### dt-test ### pass of_unittest_overlay_8():2782
+   ### dt-test ### pass of_unittest_overlay_10():2794
+   ### dt-test ### pass of_unittest_overlay_10():2800
+   ### dt-test ### pass of_unittest_overlay_10():2806
+   ### dt-test ### pass of_unittest_overlay_11():2818
+   ### dt-test ### pass of_unittest_overlay_i2c_init():3037
+   ### dt-test ### pass of_unittest_overlay_i2c_init():3043
+   i2c i2c-0: Added multiplexed i2c bus 1
+** of_unittest_expect WARNING - not found ---> i2c i2c-1: Added multiplexed i2c bus 2
+   ### dt-test ### pass of_unittest_overlay_i2c_init():3057
+   ### dt-test ### pass of_unittest_overlay():3377
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /testcase-data/overlay-node/test-bus/i2c-test-bus/test-unittest12/status
+   ### dt-test ### pass of_unittest_overlay_i2c_12():3090
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /testcase-data/overlay-node/test-bus/i2c-test-bus/test-unittest13/status
+   ### dt-test ### pass of_unittest_overlay_i2c_13():3110
+   i2c i2c-0: Added multiplexed i2c bus 2
+** of_unittest_expect WARNING - not found ---> i2c i2c-1: Added multiplexed i2c bus 3
+   ### dt-test ### pass of_unittest_overlay_i2c_15():3134
+   ### dt-test ### pass of_unittest_overlay_gpio():2132
+   ### dt-test ### pass of_unittest_overlay_gpio():2135
+   ### dt-test ### pass of_unittest_overlay_gpio():2138
+   ### dt-test ### pass unittest_gpio_probe():2061
+   ### dt-test ### pass unittest_gpio_probe():2061
+   ### dt-test ### pass of_unittest_overlay_gpio():2142
+   ### dt-test ### pass of_unittest_overlay_gpio():2145
+   ### dt-test ### pass of_unittest_overlay_gpio():2148
+   ### dt-test ### pass unittest_gpio_probe():2061
+   ### dt-test ### pass of_unittest_overlay_gpio():2171
+   ### dt-test ### pass of_unittest_overlay_gpio():2174
+   ### dt-test ### pass of_unittest_overlay_gpio():2177
+   ### dt-test ### pass unittest_gpio_probe():2061
+   ### dt-test ### pass of_unittest_overlay_gpio():2195
+   ### dt-test ### pass of_unittest_overlay_gpio():2198
+   ### dt-test ### pass of_unittest_overlay_gpio():2212
+   ### dt-test ### pass of_unittest_overlay_gpio():2215
+   ### dt-test ### pass of_unittest_overlay_notify():3222
+ok OF: overlay: overlay changeset pre-apply notifier error -16, target: /testcase-data/overlay-node/test-bus
+   ### dt-test ### pass of_unittest_overlay_notify():3243
+   ### dt-test ### pass of_unittest_overlay_notify():3248
+ok OF: overlay: overlay changeset post-apply notifier error -17, target: /testcase-data/overlay-node/test-bus
+   ### dt-test ### pass of_unittest_overlay_notify():3254
+   ### dt-test ### pass of_unittest_overlay_notify():3259
+   ### dt-test ### pass of_unittest_overlay_notify():3263
+   ### dt-test ### pass of_unittest_overlay_notify():3266
+ok OF: overlay: overlay changeset pre-remove notifier error -18, target: /testcase-data/overlay-node/test-bus
+   ### dt-test ### pass of_unittest_overlay_notify():3277
+   ### dt-test ### pass of_unittest_overlay_notify():3285
+   ### dt-test ### pass of_unittest_overlay_notify():3289
+   ### dt-test ### pass of_unittest_overlay_notify():3292
+ok OF: overlay: overlay changeset post-remove notifier error -19, target: /testcase-data/overlay-node/test-bus
+   ### dt-test ### pass of_unittest_overlay_notify():3299
+   ### dt-test ### pass of_unittest_overlay_notify():3306
+   ### dt-test ### pass of_unittest_overlay_notify():3311
+   ### dt-test ### pass of_unittest_overlay_notify():3323
+   ### dt-test ### pass of_unittest_lifecycle():3425
+   ### dt-test ### pass of_unittest_lifecycle():3450
+ok OF: ERROR: of_node_release() detected bad of_node_put() on /testcase-data/refcount-node
+   ### dt-test ### pass of_unittest_lifecycle():3470
+** of_unittest_expect WARNING - not found ---> ---[ end trace <<int>> ]---
+** ERROR: EXPECT end without matching EXPECT begin:
+       end ---> ### dt-test ### EXPECT / : refcount_t: underflow; use-after-free.
+** ERROR: EXPECT end without matching EXPECT begin:
+       end ---> ### dt-test ### EXPECT / : WARNING: <<all>>
+** ERROR: EXPECT end without matching EXPECT begin:
+       end ---> ### dt-test ### EXPECT / : ------------[ cut here ]------------
+   ### dt-test ### pass of_unittest_lifecycle():3487
+   ### dt-test ### pass of_unittest_lifecycle():3513
+   ### dt-test ### pass of_unittest_lifecycle():3514
+   ### dt-test ### pass of_unittest_pci_node():4212
+   ### dt-test ### pass unittest_pci_probe():4139
+   ### dt-test ### pass of_unittest_pci_node():4217
+   ### dt-test ### pass of_unittest_pci_node_verify():4169
+   ### dt-test ### pass of_unittest_pci_node_verify():4176
+   ### dt-test ### pass of_unittest_pci_node_verify():4183
+   ### dt-test ### pass of_unittest_pci_node():4229
+   ### dt-test ### pass of_unittest_pci_node():4231
+   ### dt-test ### pass of_unittest_pci_node_verify():4169
+   ### dt-test ### pass of_unittest_pci_node_verify():4189
+   ### dt-test ### pass of_unittest_pci_node_verify():4191
+   ### dt-test ### pass of_unittest_check_tree_linkage():272
+   ### dt-test ### pass of_unittest_check_tree_linkage():273
+   Duplicate name in __symbols__, renamed to "electric_1#1"
+   Duplicate name in __symbols__, renamed to "hvac_1#1"
+   Duplicate name in __symbols__, renamed to "spin_ctrl_1#1"
+   Duplicate name in __symbols__, renamed to "spin_ctrl_2#1"
+   Duplicate name in __symbols__, renamed to "rides_1#1"
+   Duplicate name in __symbols__, renamed to "lights_1#1"
+   Duplicate name in __symbols__, renamed to "lights_2#1"
+   Duplicate name in __symbols__, renamed to "retail_1#1"
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /testcase-data-2/substation@100/status
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /testcase-data-2/fairway-1/status
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /testcase-data-2/fairway-1/ride@100/track@30/incline-up
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /testcase-data-2/fairway-1/ride@100/track@40/incline-up
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /testcase-data-2/lights@40000/status
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /testcase-data-2/lights@40000/color
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /testcase-data-2/lights@40000/rate
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /__symbols__/hvac_2
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /__symbols__/ride_200
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /__symbols__/ride_200_left
+ok OF: overlay: WARNING: memory leak will occur if overlay removed, property: /__symbols__/ride_200_right
+   ### dt-test ### pass of_unittest_overlay_high_level():3968
+ok OF: overlay: ERROR: multiple fragments add and/or delete node /testcase-data-2/substation@100/motor-1/controller
+ok OF: overlay: ERROR: multiple fragments add, update, and/or delete property /testcase-data-2/substation@100/motor-1/controller/name
+ok OF: changeset: apply failed: REMOVE_PROPERTY /testcase-data-2/substation@100/motor-1/controller:name
+ok OF: Error reverting changeset (-19)
+   ### dt-test ### pass of_unittest_overlay_high_level():3981
+ok OF: overlay: ERROR: multiple fragments add and/or delete node /testcase-data-2/substation@100/motor-1/electric
+ok OF: overlay: ERROR: multiple fragments add, update, and/or delete property /testcase-data-2/substation@100/motor-1/electric/rpm_avail
+ok OF: overlay: ERROR: multiple fragments add, update, and/or delete property /testcase-data-2/substation@100/motor-1/electric/name
+ok OF: changeset: apply failed: REMOVE_PROPERTY /testcase-data-2/substation@100/motor-1/electric:name
+ok OF: Error reverting changeset (-19)
+   ### dt-test ### pass of_unittest_overlay_high_level():4006
+   ### dt-test ### pass of_unittest_overlay_high_level():4022
+ok OF: changeset: apply failed: REMOVE_PROPERTY /testcase-data-2/substation@100/hvac-medium-2:name
+ok OF: Error reverting changeset (-19)
+   ### dt-test ### pass of_unittest_overlay_high_level():4032
+ok OF: resolver: node label 'this_label_does_not_exist' not found in live devicetree symbols table
+   ### dt-test ### pass of_unittest_overlay_high_level():4047
+** of_unittest_expect WARNING - not found ---> OF: resolver: overlay phandle fixup failed: -22
+** of_unittest_expect WARNING - not found ---> OF: resolver: node label 'this_label_does_not_exist' not found in live devicetree symbols table
+-> ### dt-test ### end of unittest - 388 passed, 0 failed
+   clk: Disabling unused clocks
+   KTAP version 1
+   1..5
+       KTAP version 1
+       # Subtest: string
+       # module: string_kunit
+       1..20
+       ok 1 string_test_memset16
+       ok 2 string_test_memset32
+       ok 3 string_test_memset64
+       ok 4 string_test_strchr
+       ok 5 string_test_strnchr
+       ok 6 string_test_strspn
+       ok 7 string_test_strcmp
+       ok 8 string_test_strcmp_long_strings
+       ok 9 string_test_strncmp
+       ok 10 string_test_strncmp_long_strings
+       ok 11 string_test_strcasecmp
+       ok 12 string_test_strcasecmp_long_strings
+       ok 13 string_test_strncasecmp
+       ok 14 string_test_strncasecmp_long_strings
+       ok 15 string_test_strscpy
+       ok 16 string_test_strcat
+       ok 17 string_test_strncat
+       ok 18 string_test_strlcat
+       ok 19 string_test_strtomem
+       ok 20 string_test_memtostr
+   # string: pass:20 fail:0 skip:0 total:20
+   # Totals: pass:20 fail:0 skip:0 total:20
+   ok 1 string
+       KTAP version 1
+       # Subtest: rational
+       # module: rational_test
+       1..1
+           KTAP version 1
+           # Subtest: rational_test
+           ok 1 Exceeds bounds, semi-convergent term > 1/2 last term
+           ok 2 Exceeds bounds, semi-convergent term < 1/2 last term
+           ok 3 Closest to zero
+           ok 4 Closest to smallest non-zero
+           ok 5 Use convergent
+           ok 6 Exact answer
+           ok 7 Semiconvergent, numerator limit
+           ok 8 Semiconvergent, denominator limit
+       # rational_test: pass:8 fail:0 skip:0 total:8
+       ok 1 rational_test
+   # Totals: pass:8 fail:0 skip:0 total:8
+   ok 2 rational
+       KTAP version 1
+       # Subtest: list-kunit-test
+       # module: list_test
+       1..39
+       ok 1 list_test_list_init
+       ok 2 list_test_list_add
+       ok 3 list_test_list_add_tail
+       ok 4 list_test_list_del
+       ok 5 list_test_list_replace
+       ok 6 list_test_list_replace_init
+       ok 7 list_test_list_swap
+       ok 8 list_test_list_del_init
+       ok 9 list_test_list_del_init_careful
+       ok 10 list_test_list_move
+       ok 11 list_test_list_move_tail
+       ok 12 list_test_list_bulk_move_tail
+       ok 13 list_test_list_is_head
+       ok 14 list_test_list_is_first
+       ok 15 list_test_list_is_last
+       ok 16 list_test_list_empty
+       ok 17 list_test_list_empty_careful
+       ok 18 list_test_list_rotate_left
+       ok 19 list_test_list_rotate_to_front
+       ok 20 list_test_list_is_singular
+       ok 21 list_test_list_cut_position
+       ok 22 list_test_list_cut_before
+       ok 23 list_test_list_splice
+       ok 24 list_test_list_splice_tail
+       ok 25 list_test_list_splice_init
+       ok 26 list_test_list_splice_tail_init
+       ok 27 list_test_list_entry
+       ok 28 list_test_list_entry_is_head
+       ok 29 list_test_list_first_entry
+       ok 30 list_test_list_last_entry
+       ok 31 list_test_list_first_entry_or_null
+       ok 32 list_test_list_next_entry
+       ok 33 list_test_list_prev_entry
+       ok 34 list_test_list_for_each
+       ok 35 list_test_list_for_each_prev
+       ok 36 list_test_list_for_each_safe
+       ok 37 list_test_list_for_each_prev_safe
+       ok 38 list_test_list_for_each_entry
+       ok 39 list_test_list_for_each_entry_reverse
+   # list-kunit-test: pass:39 fail:0 skip:0 total:39
+   # Totals: pass:39 fail:0 skip:0 total:39
+   ok 3 list-kunit-test
+       KTAP version 1
+       # Subtest: hlist
+       # module: list_test
+       1..18
+       ok 1 hlist_test_init
+       ok 2 hlist_test_unhashed
+       ok 3 hlist_test_unhashed_lockless
+       ok 4 hlist_test_del
+       ok 5 hlist_test_del_init
+       ok 6 hlist_test_add
+       ok 7 hlist_test_fake
+       ok 8 hlist_test_is_singular_node
+       ok 9 hlist_test_empty
+       ok 10 hlist_test_move_list
+       ok 11 hlist_test_entry
+       ok 12 hlist_test_entry_safe
+       ok 13 hlist_test_for_each
+       ok 14 hlist_test_for_each_safe
+       ok 15 hlist_test_for_each_entry
+       ok 16 hlist_test_for_each_entry_continue
+       ok 17 hlist_test_for_each_entry_from
+       ok 18 hlist_test_for_each_entry_safe
+   # hlist: pass:18 fail:0 skip:0 total:18
+   # Totals: pass:18 fail:0 skip:0 total:18
+   ok 4 hlist
+       KTAP version 1
+       # Subtest: klist
+       # module: list_test
+       1..8
+       ok 1 klist_test_add_tail
+       ok 2 klist_test_add_head
+       ok 3 klist_test_add_behind
+       ok 4 klist_test_add_before
+       ok 5 klist_test_del_refcount_greater_than_zero
+       ok 6 klist_test_del_refcount_zero
+       ok 7 klist_test_remove
+       ok 8 klist_test_node_attached
+   # klist: pass:8 fail:0 skip:0 total:8
+   # Totals: pass:8 fail:0 skip:0 total:8
+   ok 5 klist
+   reboot: Restarting system
+
+** EXPECT statistics:
+**
+**   non-zero values expected:
+**
+**     EXPECT found              :   52
+**     EXPECT_NOT not found      :    4
+**
+**   zero values expected:
+**
+**     EXPECT not found          :    5
+**     missing EXPECT begin      :    4
+**     missing EXPECT end        :    0
+**
+**     EXPECT_NOT found          :    0
+**     missing EXPECT_NOT begin  :    0
+**     missing EXPECT_NOT end    :    0
+**
+**     unittest FAIL             :    0
+**     internal error            :    0
+** ERROR: EXPECT begin without matching EXPECT end:
+          This list may be misleading.
+       begin ---> OF: resolver: overlay phandle fixup failed: -22

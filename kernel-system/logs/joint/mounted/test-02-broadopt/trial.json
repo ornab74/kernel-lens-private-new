@@ -1,0 +1,208 @@
+{
+  "accounting": {
+    "noop": {
+      "compressed": 2075,
+      "delta_sectors": 0,
+      "errors": [
+        0,
+        0,
+        0
+      ],
+      "original": 100663296,
+      "read_sectors": 196896,
+      "uniform": 24532,
+      "written_sectors": 196616
+    },
+    "remount": {
+      "compressed": 10622027,
+      "errors": [
+        0,
+        0,
+        0
+      ],
+      "original": 100663296,
+      "read_sectors": 241376,
+      "uniform": 19916,
+      "written_sectors": 300016
+    },
+    "start": {
+      "compressed": 2075,
+      "errors": [
+        0,
+        0,
+        0
+      ],
+      "original": 100663296,
+      "read_sectors": 196896,
+      "uniform": 24532,
+      "written_sectors": 196616
+    },
+    "za_disk": {
+      "compressed": 708075,
+      "delta_sectors": 32888,
+      "errors": [
+        0,
+        0,
+        0
+      ],
+      "original": 100663296,
+      "read_sectors": 196920,
+      "uniform": 24149,
+      "written_sectors": 229504
+    },
+    "zb_sparse": {
+      "compressed": 1413938,
+      "delta_sectors": 3096,
+      "errors": [
+        0,
+        0,
+        0
+      ],
+      "original": 100663296,
+      "read_sectors": 196920,
+      "uniform": 23767,
+      "written_sectors": 232600
+    },
+    "zc_copy": {
+      "compressed": 9667446,
+      "delta_sectors": 21856,
+      "errors": [
+        0,
+        0,
+        0
+      ],
+      "original": 100663296,
+      "read_sectors": 196920,
+      "uniform": 21040,
+      "written_sectors": 254456
+    },
+    "zd_sql": {
+      "compressed": 9940860,
+      "delta_sectors": 33416,
+      "errors": [
+        0,
+        0,
+        0
+      ],
+      "original": 100663296,
+      "read_sectors": 196920,
+      "uniform": 20880,
+      "written_sectors": 287872
+    },
+    "ze_pack": {
+      "compressed": 10622014,
+      "delta_sectors": 12096,
+      "errors": [
+        0,
+        0,
+        0
+      ],
+      "original": 100663296,
+      "read_sectors": 196920,
+      "uniform": 19916,
+      "written_sectors": 299968
+    }
+  },
+  "artifacts": {
+    "counters.csv": "86d1deb7ce39194cb1d7d269d31f79945fcb0ffc8936f61aeac0b57bbe158ebe",
+    "inputs.json": "e8f842ab435cf4eddbce114a20311c23c89321e4df531e02845ee4b01cda0aa2",
+    "serial.txt": "821d2d3f2ce04c84fa8074f6c600fa3d404fd538751d82a9563e9efce7dbdea5"
+  },
+  "build": "broadopt",
+  "cases": {
+    "noop": {
+      "inblock": 0,
+      "kernel": 744842,
+      "major_faults": 0,
+      "maxrss_kb": 1272,
+      "minor_faults": 49,
+      "oublock": 0,
+      "status": 0,
+      "user": 263491,
+      "virtual_ns": 2029216
+    },
+    "za_disk": {
+      "inblock": 24,
+      "kernel": 103300985,
+      "major_faults": 0,
+      "maxrss_kb": 1516,
+      "minor_faults": 222,
+      "oublock": 32768,
+      "status": 0,
+      "user": 1797453,
+      "virtual_ns": 210209403
+    },
+    "zb_sparse": {
+      "inblock": 0,
+      "kernel": 52678779,
+      "major_faults": 0,
+      "maxrss_kb": 1572,
+      "minor_faults": 222,
+      "oublock": 3000,
+      "status": 0,
+      "user": 4259877,
+      "virtual_ns": 113889747
+    },
+    "zc_copy": {
+      "inblock": 0,
+      "kernel": 263693683,
+      "major_faults": 0,
+      "maxrss_kb": 1476,
+      "minor_faults": 220,
+      "oublock": 21760,
+      "status": 0,
+      "user": 1481887,
+      "virtual_ns": 530363974
+    },
+    "zd_sql": {
+      "inblock": 0,
+      "kernel": 386798172,
+      "major_faults": 0,
+      "maxrss_kb": 14504,
+      "minor_faults": 2274,
+      "oublock": 33088,
+      "status": 0,
+      "user": 460282454,
+      "virtual_ns": 1694171224
+    },
+    "ze_pack": {
+      "inblock": 0,
+      "kernel": 446572534,
+      "major_faults": 0,
+      "maxrss_kb": 5204,
+      "minor_faults": 18171,
+      "oublock": 11408,
+      "status": 0,
+      "user": 1153267338,
+      "virtual_ns": 3199659963
+    }
+  },
+  "checks": {
+    "invariants": "4096 16777216 11141120",
+    "prepare": "4bf17079b84808874de85d168256b142b41ee231d5e4a9a2724c5af55cceced5",
+    "za_disk": "16777216 32768",
+    "zb_sparse": "16777216 3000",
+    "zc_copy": "11141120 21760",
+    "zd_sql": "11141120 21760",
+    "ze_pack": "55fbecfc0dfab11b972dffd79450dd7e199a6edb"
+  },
+  "cpus": 1,
+  "extra": "b1164a78c60334bfc00e4b49134edf9163a827ab8b6b881c50b8d484bc134cc1",
+  "functions": null,
+  "image": "a8d1532ea0dd4a00b92d2f124abba8059704dbb7335ccf090a139ba4816152a1",
+  "mode": "measure",
+  "modules": {
+    "842_compress": "0c8428a1fe316ae6d35dd3ba29d0dc4cc550d7e60efd95d57f8d06e8d759e8a1",
+    "842_decompress": "222823e2d5ea02e5a8cb1a4592e7b99ab6e258a27884b0b81b756faf01185946",
+    "lz4_compress": "8dfde6fa387f1673903cdbc6b29ec0f4ae95ed1f924996a1bd90af52cd92ac6c",
+    "lz4hc_compress": "6db8b7619edc74093f6616c195504f94a23903e2358f1de97d732298cb0960f4",
+    "zram": "8d76c8021e7e716b51e92e24d29530fa345a84da750c5d67b103ecdd7c53f678",
+    "zsmalloc": "dc967ff70c96236d4bca3bbee4f8695cea6fa0e75e928aba75d3e7b3a70d9d27",
+    "zstd_compress": "2d3f90567fc4ac743767136af838eaa28a42bddb43caa112e152c32b4e379742"
+  },
+  "plan": "13a3d4c7182a75327c6a1f7b12618bb66b8411811c94a64b966f71fa346b8ad0",
+  "schema": 1,
+  "suite": "zram-joint",
+  "trace": {},
+  "trial": "test-02-broadopt"
+}

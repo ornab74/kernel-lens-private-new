@@ -1,0 +1,983 @@
+make: Entering directory '/workspace/scratch/kernel-system/linux-6.12.123'
+make[1]: Entering directory '/workspace/scratch/kernel-system/broad-objects'
+  SYNC    include/config/auto.conf
+  GEN     Makefile
+  GEN     Makefile
+  DESCEND objtool
+  INSTALL libsubcmd_headers
+  CALL    /workspace/scratch/kernel-system/linux-6.12.123/scripts/checksyscalls.sh
+  CC      kernel/fork.o
+  CC      mm/init-mm.o
+  CC      arch/x86/kernel/process_64.o
+  AR      mm/built-in.a
+  CC      arch/x86/kernel/traps.o
+  CC      arch/x86/kernel/pci-dma.o
+  AR      kernel/built-in.a
+  CC      arch/x86/kernel/apic/apic.o
+  CC      arch/x86/kernel/apic/msi.o
+  AR      arch/x86/kernel/apic/built-in.a
+  AR      arch/x86/kernel/built-in.a
+  AR      arch/x86/built-in.a
+  CC [M]  sound/pci/emu10k1/emu10k1_main.o
+  CC      drivers/pci/pci-driver.o
+  LD [M]  sound/pci/emu10k1/snd-emu10k1.o
+  AR      drivers/pci/built-in.a
+  CC      drivers/acpi/scan.o
+  CC      drivers/acpi/pci_root.o
+  CC      drivers/acpi/viot.o
+  AR      drivers/acpi/built-in.a
+  CC      drivers/dma/idxd/bus.o
+  CC      drivers/dma/idxd/compat.o
+  CC [M]  drivers/dma/idxd/init.o
+  CC [M]  drivers/dma/idxd/irq.o
+  CC [M]  drivers/dma/idxd/device.o
+  CC [M]  drivers/dma/idxd/sysfs.o
+  CC [M]  drivers/dma/idxd/submit.o
+  CC [M]  drivers/dma/idxd/dma.o
+  CC [M]  drivers/dma/idxd/cdev.o
+  CC [M]  drivers/dma/idxd/debugfs.o
+  CC [M]  drivers/dma/idxd/defaults.o
+  CC [M]  drivers/dma/idxd/perfmon.o
+  AR      drivers/dma/idxd/built-in.a
+  LD [M]  drivers/dma/idxd/idxd.o
+  CC      drivers/char/agp/intel-gtt.o
+  AR      drivers/dma/built-in.a
+  CC      drivers/iommu/amd/iommu.o
+  CC      drivers/iommu/intel/dmar.o
+  AR      drivers/char/agp/built-in.a
+  AR      drivers/char/built-in.a
+  CC      drivers/iommu/amd/init.o
+  CC [M]  drivers/gpu/drm/arm/display/komeda/komeda_dev.o
+  CC      drivers/iommu/intel/iommu.o
+  LD [M]  drivers/gpu/drm/arm/display/komeda/komeda.o
+  CC      drivers/iommu/intel/pasid.o
+  CC      drivers/iommu/amd/quirks.o
+  CC      drivers/iommu/amd/io_pgtable.o
+  CC      drivers/iommu/amd/io_pgtable_v2.o
+  CC      drivers/iommu/intel/nested.o
+  CC      drivers/base/platform.o
+  CC      drivers/iommu/intel/cache.o
+  CC      drivers/iommu/amd/ppr.o
+  CC      drivers/iommu/intel/prq.o
+  CC      drivers/iommu/amd/pasid.o
+  AR      drivers/iommu/amd/built-in.a
+  AR      drivers/base/built-in.a
+  CC [M]  drivers/iommu/iommufd/device.o
+  CC      drivers/iommu/intel/trace.o
+  CC      drivers/iommu/intel/cap_audit.o
+  CC      drivers/iommu/intel/svm.o
+  CC [M]  drivers/iommu/iommufd/fault.o
+  CC      drivers/iommu/intel/irq_remapping.o
+  CC [M]  drivers/iommu/iommufd/hw_pagetable.o
+  CC [M]  drivers/iommu/iommufd/io_pagetable.o
+  CC      drivers/iommu/intel/perfmon.o
+  CC [M]  drivers/misc/genwqe/card_base.o
+  CC [M]  drivers/iommu/iommufd/ioas.o
+  CC [M]  drivers/iommu/iommufd/main.o
+  AR      drivers/iommu/intel/built-in.a
+  CC [M]  drivers/misc/genwqe/card_dev.o
+  CC [M]  drivers/iommu/iommufd/pages.o
+  CC [M]  drivers/misc/genwqe/card_ddcb.o
+  CC [M]  drivers/iommu/iommufd/vfio_compat.o
+  LD [M]  drivers/iommu/iommufd/iommufd.o
+  CC      drivers/iommu/iommu.o
+  CC [M]  drivers/misc/genwqe/card_sysfs.o
+  CC [M]  drivers/gpu/drm/amd/amdgpu/amdgpu_device.o
+  CC [M]  drivers/misc/genwqe/card_debugfs.o
+  CC      drivers/iommu/iommu-sysfs.o
+  CC [M]  drivers/misc/genwqe/card_utils.o
+  CC      drivers/iommu/dma-iommu.o
+  CC [M]  drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.o
+  CC      drivers/iommu/io-pgtable.o
+  LD [M]  drivers/misc/genwqe/genwqe_card.o
+  CC [M]  drivers/misc/uacce/uacce.o
+  CC      drivers/iommu/of_iommu.o
+  CC      drivers/iommu/hyperv-iommu.o
+  CC      drivers/iommu/iommu-sva.o
+  CC      drivers/iommu/io-pgfault.o
+  CC [M]  drivers/iommu/virtio-iommu.o
+  LD [M]  drivers/gpu/drm/amd/amdgpu/amdgpu.o
+  AR      drivers/iommu/built-in.a
+  CC [M]  drivers/net/ethernet/cavium/thunder/nicvf_main.o
+  CC [M]  drivers/gpu/drm/nouveau/nvif/object.o
+  CC [M]  drivers/gpu/drm/nouveau/nvif/client.o
+  CC [M]  drivers/net/wireless/ath/ath11k/ahb.o
+  CC [M]  drivers/net/ethernet/cavium/thunder/nicvf_queues.o
+  CC [M]  drivers/gpu/drm/nouveau/nvif/conn.o
+  CC      drivers/usb/host/xhci.o
+  CC [M]  drivers/gpu/drm/nouveau/nvif/device.o
+  LD [M]  drivers/net/wireless/ath/ath11k/ath11k_ahb.o
+  CC [M]  drivers/net/ethernet/cavium/thunder/nicvf_ethtool.o
+  LD [M]  drivers/net/ethernet/cavium/thunder/nicvf.o
+  CC [M]  drivers/gpu/drm/nouveau/nvif/disp.o
+  CC [M]  drivers/gpu/drm/nouveau/nvif/driver.o
+  AR      drivers/usb/host/built-in.a
+  CC [M]  drivers/gpu/drm/nouveau/nvif/event.o
+  CC [M]  drivers/gpu/drm/nouveau/nvif/fifo.o
+  CC [M]  drivers/gpu/drm/nouveau/nvif/head.o
+  CC [M]  drivers/gpu/drm/nouveau/nvif/mem.o
+  CC [M]  drivers/gpu/drm/nouveau/nvif/mmu.o
+  AR      drivers/usb/built-in.a
+  CC [M]  drivers/gpu/drm/nouveau/nvif/outp.o
+  CC [M]  drivers/gpu/drm/nouveau/nvif/timer.o
+  CC [M]  drivers/gpu/drm/nouveau/nvif/vmm.o
+  CC [M]  drivers/gpu/drm/nouveau/nvif/user.o
+  CC [M]  drivers/gpu/drm/nouveau/nvif/userc361.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/core/client.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/core/engine.o
+  CC [M]  drivers/net/ethernet/sfc/rx.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/core/enum.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/core/event.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/core/firmware.o
+  CC [M]  drivers/net/ethernet/sfc/rx_common.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/core/gpuobj.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/core/intr.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/core/ioctl.o
+  CC [M]  drivers/net/ethernet/sfc/falcon/rx.o
+  LD [M]  drivers/net/ethernet/sfc/falcon/sfc-falcon.o
+  CC [M]  drivers/net/ethernet/sfc/siena/rx.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/core/memory.o
+  LD [M]  drivers/net/ethernet/sfc/sfc.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/core/mm.o
+  CC [M]  drivers/net/ethernet/sfc/siena/rx_common.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/core/object.o
+  LD [M]  drivers/net/ethernet/sfc/siena/sfc-siena.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/core/oproxy.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/core/option.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/core/ramht.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/core/subdev.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/core/uevent.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/nvfw/fw.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/nvfw/hs.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/nvfw/ls.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/nvfw/acr.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/nvfw/flcn.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/falcon/base.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/falcon/cmdq.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/falcon/fw.o
+  CC [M]  drivers/crypto/intel/iaa/iaa_crypto_main.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/falcon/msgq.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/falcon/qmgr.o
+  CC [M]  drivers/crypto/intel/iaa/iaa_crypto_comp_fixed.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/falcon/v1.o
+  CC [M]  drivers/crypto/intel/iaa/iaa_crypto_stats.o
+  CC      drivers/of/base.o
+  LD [M]  drivers/crypto/intel/iaa/iaa_crypto.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/falcon/gm200.o
+  CC      drivers/of/device.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/falcon/gp102.o
+  CC      drivers/of/platform.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/falcon/tu102.o
+  CC      drivers/of/property.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/falcon/ga100.o
+  CC      drivers/of/kobj.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/falcon/ga102.o
+  CC      drivers/of/dynamic.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/acr/base.o
+  CC      drivers/remoteproc/remoteproc_core.o
+  CC      drivers/of/fdt.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/acr/lsfw.o
+  AR      drivers/remoteproc/built-in.a
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/acr/gm200.o
+  CC      drivers/of/address.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/acr/gm20b.o
+  CC      drivers/of/irq.o
+  CC      drivers/of/of_reserved_mem.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/acr/gp102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/acr/gp108.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/acr/gv100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/acr/gp10b.o
+  CC      drivers/of/resolver.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/acr/tu102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/acr/ga100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/acr/ga102.o
+  CC      drivers/of/overlay.o
+  CC      drivers/of/of_kunit_helpers.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bar/base.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bar/nv50.o
+  CC [M]  drivers/accel/habanalabs/gaudi2/gaudi2.o
+  AR      drivers/of/built-in.a
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bar/g84.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bar/gf100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bar/gk20a.o
+  CC [M]  drivers/vdpa/octeon_ep/octep_vdpa_main.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bar/gm107.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bar/gm20b.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bar/tu102.o
+  LD [M]  drivers/vdpa/octeon_ep/octep_vdpa.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bar/r535.o
+  CC [M]  drivers/vfio/vfio_main.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bios/base.o
+  CC [M]  drivers/vfio/device_cdev.o
+  CC [M]  drivers/accel/habanalabs/gaudi/gaudi.o
+  CC [M]  drivers/vfio/group.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bios/bit.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bios/boost.o
+  CC [M]  drivers/vfio/container.o
+  CC [M]  drivers/vfio/virqfd.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bios/conn.o
+  CC [M]  drivers/vfio/debugfs.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bios/cstep.o
+  CC [M]  drivers/vfio/iommufd.o
+  CC [M]  drivers/vfio/vfio_iommu_type1.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bios/dcb.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bios/disp.o
+  CC [M]  drivers/accel/habanalabs/goya/goya.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bios/dp.o
+  CC [M]  drivers/vfio/pci/vfio_pci_core.o
+  LD [M]  drivers/vfio/vfio.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bios/extdev.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bios/fan.o
+  CC [M]  drivers/vfio/pci/vfio_pci_intrs.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bios/gpio.o
+  CC [M]  drivers/vfio/pci/vfio_pci_rdwr.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bios/i2c.o
+  CC [M]  drivers/accel/habanalabs/common/debugfs.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bios/iccsense.o
+  CC [M]  drivers/vfio/pci/vfio_pci_config.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bios/image.o
+  CC [M]  drivers/infiniband/hw/usnic/usnic_uiom.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bios/init.o
+  CC [M]  drivers/vfio/pci/vfio_pci.o
+  LD [M]  drivers/accel/habanalabs/habanalabs.o
+  CC [M]  drivers/infiniband/hw/usnic/usnic_vnic.o
+  CC [M]  drivers/infiniband/hw/usnic/usnic_ib_main.o
+  CC [M]  drivers/vfio/pci/vfio_pci_igd.o
+  CC [M]  drivers/infiniband/hw/usnic/usnic_ib_qp_grp.o
+  CC [M]  drivers/vfio/pci/mlx5/main.o
+  CC [M]  drivers/vfio/pci/pds/cmds.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bios/mxm.o
+  CC [M]  drivers/infiniband/hw/usnic/usnic_ib_sysfs.o
+  CC [M]  drivers/vfio/pci/pds/dirty.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bios/npde.o
+  CC [M]  drivers/infiniband/hw/usnic/usnic_ib_verbs.o
+  CC [M]  drivers/vfio/pci/mlx5/cmd.o
+  CC [M]  drivers/vfio/pci/pds/lm.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bios/pcir.o
+  CC [M]  drivers/infiniband/hw/usnic/usnic_debugfs.o
+  CC [M]  drivers/vfio/pci/pds/pci_drv.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bios/perf.o
+  CC [M]  drivers/vfio/pci/pds/vfio_dev.o
+  LD [M]  drivers/infiniband/hw/usnic/usnic_verbs.o
+  CC [M]  drivers/infiniband/hw/qedr/main.o
+  LD [M]  drivers/vfio/pci/mlx5/mlx5-vfio-pci.o
+  CC [M]  drivers/vfio/pci/virtio/main.o
+  LD [M]  drivers/vfio/pci/pds/pds-vfio-pci.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bios/pll.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bios/pmu.o
+  CC [M]  drivers/infiniband/hw/qedr/verbs.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bios/power_budget.o
+  CC [M]  drivers/vfio/pci/qat/main.o
+  LD [M]  drivers/vfio/pci/virtio/virtio-vfio-pci.o
+  CC [M]  drivers/infiniband/hw/qedr/qedr_roce_cm.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bios/ramcfg.o
+  LD [M]  drivers/vfio/pci/qat/qat_vfio_pci.o
+  LD [M]  drivers/vfio/pci/vfio-pci-core.o
+  LD [M]  drivers/vfio/pci/vfio-pci.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bios/rammap.o
+  CC [M]  drivers/vhost/vdpa.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bios/shadow.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bios/shadowacpi.o
+  LD [M]  drivers/infiniband/hw/qedr/qedr.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bios/shadowof.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bios/shadowpci.o
+  LD [M]  drivers/vhost/vhost_vdpa.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bios/shadowramin.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bios/shadowrom.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bios/timing.o
+  CC [M]  drivers/thunderbolt/nhi.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bios/therm.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bios/vmap.o
+  LD [M]  drivers/thunderbolt/thunderbolt.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bios/volt.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bios/vpstate.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bios/xpio.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bios/M0203.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bios/M0205.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bios/M0209.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bios/P0260.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bus/base.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bus/hwsq.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bus/nv04.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bus/nv31.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bus/nv50.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bus/g94.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/bus/gf100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/clk/base.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/clk/nv04.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/clk/nv40.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/clk/nv50.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/clk/g84.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/clk/gt215.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/clk/mcp77.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/clk/gf100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/clk/gk104.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/clk/gk20a.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/clk/gm20b.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/clk/pllnv04.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/clk/pllgt215.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/devinit/base.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/devinit/nv04.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/devinit/nv05.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/devinit/nv10.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/devinit/nv1a.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/devinit/nv20.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/devinit/nv50.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/devinit/g84.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/devinit/g98.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/devinit/gt215.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/devinit/mcp89.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/devinit/gf100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/devinit/gm107.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/devinit/gm200.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/devinit/gv100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/devinit/tu102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/devinit/ga100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/devinit/r535.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fault/base.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fault/user.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fault/gp100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fault/gp10b.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fault/gv100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fault/tu102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/base.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/nv04.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/nv10.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/nv1a.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/nv20.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/nv25.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/nv30.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/nv35.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/nv36.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/nv40.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/nv41.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/nv44.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/nv46.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/nv47.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/nv49.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/nv4e.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/nv50.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/g84.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/gt215.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/mcp77.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/mcp89.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/gf100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/gf108.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/gk104.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/gk110.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/gk20a.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/gm107.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/gm200.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/gm20b.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/gp100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/gp102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/gp10b.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/gv100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/tu102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/ga100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/ga102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/r535.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/ram.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/ramnv04.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/ramnv10.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/ramnv1a.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/ramnv20.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/ramnv40.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/ramnv41.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/ramnv44.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/ramnv49.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/ramnv4e.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/ramnv50.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/ramgt215.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/rammcp77.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/ramgf100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/ramgf108.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/ramgk104.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/ramgm107.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/ramgm200.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/ramgp100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/ramgp102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/sddr2.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/sddr3.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/gddr3.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fb/gddr5.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fuse/base.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fuse/nv50.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fuse/gf100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/fuse/gm107.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/gpio/base.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/gpio/nv10.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/gpio/nv50.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/gpio/g94.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/gpio/gf119.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/gpio/gk104.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/gpio/ga102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/gsp/base.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/gsp/fwsec.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/gsp/gv100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/gsp/tu102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/gsp/tu116.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/gsp/ga100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/gsp/ga102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/gsp/ad102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/gsp/r535.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/i2c/base.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/i2c/nv04.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/i2c/nv4e.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/i2c/nv50.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/i2c/g94.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/i2c/gf117.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/i2c/gf119.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/i2c/gk104.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/i2c/gk110.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/i2c/gm200.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/i2c/pad.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/i2c/padnv04.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/i2c/padnv4e.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/i2c/padnv50.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/i2c/padg94.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/i2c/padgf119.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/i2c/padgm200.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/i2c/bus.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/i2c/busnv04.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/i2c/busnv4e.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/i2c/busnv50.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/i2c/busgf119.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/i2c/bit.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/i2c/aux.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/i2c/auxg94.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/i2c/auxgf119.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/i2c/auxgm200.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/i2c/anx9805.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/iccsense/base.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/iccsense/gf100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/instmem/base.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/instmem/nv04.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/instmem/nv40.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/instmem/nv50.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/instmem/gk20a.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/instmem/r535.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/ltc/base.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/ltc/gf100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/ltc/gk104.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/ltc/gm107.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/ltc/gm200.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/ltc/gp100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/ltc/gp102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/ltc/gp10b.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/ltc/ga102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mc/base.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mc/nv04.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mc/nv11.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mc/nv17.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mc/nv44.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mc/nv50.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mc/g84.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mc/g98.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mc/gt215.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mc/gf100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mc/gk104.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mc/gk20a.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mc/gp100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mc/gp10b.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mc/ga100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mmu/nv04.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mmu/nv41.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mmu/nv44.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mmu/nv50.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mmu/g84.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mmu/mcp77.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gf100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk104.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gm200.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gm20b.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gp100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gp10b.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gv100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mmu/tu102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mmu/r535.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mmu/mem.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mmu/memnv04.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mmu/memnv50.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mmu/memgf100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmm.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmmnv04.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmmnv41.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmmnv44.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmmnv50.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmmmcp77.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmmgf100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmmgk104.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmmgk20a.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmmgm200.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmmgm20b.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmmgp100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmmgp10b.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmmgv100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmmtu102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mmu/umem.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mmu/ummu.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mmu/uvmm.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mxm/base.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mxm/mxms.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/mxm/nv50.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/pci/agp.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/pci/base.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/pci/pcie.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/pci/nv04.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/pci/nv40.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/pci/nv46.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/pci/nv4c.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/pci/g84.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/pci/g92.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/pci/g94.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/pci/mcp79.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/pci/gf100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/pci/gf106.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/pci/gk104.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/pci/gp100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/pmu/base.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/pmu/memx.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gt215.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gf100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gf119.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk104.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk110.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk208.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm107.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm200.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gp102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gp10b.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/privring/gf100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/privring/gf117.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/privring/gk104.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/privring/gk20a.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/privring/gm200.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/privring/gp10b.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/therm/base.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/therm/fan.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/therm/fannil.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/therm/fanpwm.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/therm/fantog.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/therm/ic.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/therm/temp.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/therm/nv40.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/therm/nv50.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/therm/g84.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/therm/gt215.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/therm/gf100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/therm/gf119.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/therm/gk104.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/therm/gm107.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/therm/gm200.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/therm/gp100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/timer/base.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/timer/nv04.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/timer/nv40.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/timer/nv41.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/timer/gk20a.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/top/base.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/top/gk104.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/top/ga100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/vfn/base.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/vfn/uvfn.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/vfn/gv100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/vfn/tu102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/vfn/ga100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/vfn/r535.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/volt/base.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/volt/gpio.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/volt/nv40.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/volt/gf100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/volt/gf117.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/volt/gk104.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/volt/gk20a.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/subdev/volt/gm20b.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/falcon.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/xtensa.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/bsp/g84.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/ce/gt215.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/ce/gf100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/ce/gk104.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/ce/gm107.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/ce/gm200.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/ce/gp100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/ce/gp102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/ce/gv100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/ce/tu102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/ce/ga100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/ce/ga102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/ce/r535.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/cipher/g84.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/device/acpi.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/device/base.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/device/ctrl.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/device/pci.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/device/tegra.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/device/user.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/disp/base.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/disp/chan.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/disp/conn.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/disp/dp.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/disp/hdmi.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/disp/head.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/disp/ior.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/disp/outp.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/disp/vga.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/disp/nv04.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/disp/nv50.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/disp/g84.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/disp/g94.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/disp/gt200.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/disp/mcp77.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/disp/gt215.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/disp/mcp89.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/disp/gf119.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/disp/gk104.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/disp/gk110.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/disp/gm107.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/disp/gm200.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/disp/gp100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/disp/gp102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/disp/gv100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/disp/tu102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/disp/ga102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/disp/ad102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/disp/r535.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/disp/udisp.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/disp/uconn.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/disp/uoutp.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/disp/uhead.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/dma/base.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/dma/nv04.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/dma/nv50.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/dma/gf100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/dma/gf119.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/dma/gv100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/dma/user.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/dma/usernv04.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/dma/usernv50.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/dma/usergf100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/dma/usergf119.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/dma/usergv100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/fifo/base.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/fifo/cgrp.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/fifo/chan.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/fifo/chid.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/fifo/runl.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/fifo/runq.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/fifo/nv04.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/fifo/nv10.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/fifo/nv17.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/fifo/nv40.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/fifo/nv50.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/fifo/g84.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/fifo/g98.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/fifo/gf100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk110.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk208.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk20a.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/fifo/gm107.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/fifo/gm200.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/fifo/gp100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/fifo/gv100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/fifo/tu102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/fifo/ga100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/fifo/ga102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/fifo/r535.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/fifo/ucgrp.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/fifo/uchan.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/base.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/nv04.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/nv10.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/nv15.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/nv17.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/nv20.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/nv25.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/nv2a.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/nv30.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/nv34.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/nv35.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/nv40.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/nv44.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/nv50.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/g84.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/gt200.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/mcp79.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/gt215.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/mcp89.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/gf104.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/gf108.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/gf110.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/gf117.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/gf119.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/gk104.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/gk110.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/gk110b.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/gk208.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/gk20a.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/gm107.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/gm200.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/gm20b.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/gp100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/gp102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/gp104.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/gp107.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/gp108.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/gp10b.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/gv100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/tu102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/ga102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/ad102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/r535.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/ctxnv40.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/ctxnv50.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/ctxgf100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/ctxgf104.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/ctxgf108.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/ctxgf110.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/ctxgf117.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/ctxgf119.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/ctxgk104.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/ctxgk110.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/ctxgk110b.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/ctxgk208.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/ctxgk20a.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/ctxgm107.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/ctxgm200.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/ctxgm20b.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/ctxgp100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/ctxgp102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/ctxgp104.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/ctxgp107.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/ctxgv100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/ctxtu102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/gr/ctxga102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/mpeg/nv31.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/mpeg/nv40.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/mpeg/nv44.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/mpeg/nv50.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/mpeg/g84.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/mspdec/base.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/mspdec/g98.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/mspdec/gt215.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/mspdec/gf100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/mspdec/gk104.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/msppp/base.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/msppp/g98.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/msppp/gt215.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/msppp/gf100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/msvld/base.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/msvld/g98.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/msvld/gt215.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/msvld/mcp89.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/msvld/gf100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/msvld/gk104.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/nvenc/base.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/nvenc/gm107.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/nvenc/tu102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/nvenc/ga102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/nvenc/ad102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/nvenc/r535.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/nvdec/base.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/nvdec/gm107.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/nvdec/tu102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/nvdec/ga100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/nvdec/ga102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/nvdec/ad102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/nvdec/r535.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/nvjpg/ga100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/nvjpg/ad102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/nvjpg/r535.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/ofa/ga100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/ofa/ga102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/ofa/ad102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/ofa/r535.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/sec/g98.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/sec2/base.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/sec2/gp102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/sec2/gp108.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/sec2/tu102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/sec2/ga102.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/sec2/r535.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/sw/base.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/sw/nv04.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/sw/nv10.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/sw/nv50.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/sw/gf100.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/sw/chan.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/sw/nvsw.o
+  CC [M]  drivers/gpu/drm/nouveau/nvkm/engine/vp/g84.o
+  CC [M]  drivers/gpu/drm/nouveau/nouveau_acpi.o
+  CC [M]  drivers/gpu/drm/nouveau/nouveau_debugfs.o
+  CC [M]  drivers/gpu/drm/nouveau/nouveau_drm.o
+  CC [M]  drivers/gpu/drm/nouveau/nouveau_hwmon.o
+  CC [M]  drivers/gpu/drm/nouveau/nouveau_led.o
+  CC [M]  drivers/gpu/drm/nouveau/nouveau_nvif.o
+  CC [M]  drivers/gpu/drm/nouveau/nouveau_vga.o
+  CC [M]  drivers/gpu/drm/nouveau/nouveau_bo.o
+  CC [M]  drivers/gpu/drm/nouveau/nouveau_bo0039.o
+  CC [M]  drivers/gpu/drm/nouveau/nouveau_bo5039.o
+  CC [M]  drivers/gpu/drm/nouveau/nouveau_bo74c1.o
+  CC [M]  drivers/gpu/drm/nouveau/nouveau_bo85b5.o
+  CC [M]  drivers/gpu/drm/nouveau/nouveau_bo9039.o
+  CC [M]  drivers/gpu/drm/nouveau/nouveau_bo90b5.o
+  CC [M]  drivers/gpu/drm/nouveau/nouveau_boa0b5.o
+  CC [M]  drivers/gpu/drm/nouveau/nouveau_gem.o
+  CC [M]  drivers/gpu/drm/nouveau/nouveau_mem.o
+  CC [M]  drivers/gpu/drm/nouveau/nouveau_prime.o
+  CC [M]  drivers/gpu/drm/nouveau/nouveau_sgdma.o
+  CC [M]  drivers/gpu/drm/nouveau/nouveau_ttm.o
+  CC [M]  drivers/gpu/drm/nouveau/nouveau_vmm.o
+  CC [M]  drivers/gpu/drm/nouveau/nouveau_exec.o
+  CC [M]  drivers/gpu/drm/nouveau/nouveau_sched.o
+  CC [M]  drivers/gpu/drm/nouveau/nouveau_uvmm.o
+  CC [M]  drivers/gpu/drm/nouveau/nouveau_backlight.o
+  CC [M]  drivers/gpu/drm/nouveau/nouveau_bios.o
+  CC [M]  drivers/gpu/drm/nouveau/nouveau_connector.o
+  CC [M]  drivers/gpu/drm/nouveau/nouveau_display.o
+  CC [M]  drivers/gpu/drm/nouveau/nouveau_dp.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv04/arb.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv04/crtc.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv04/cursor.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv04/dac.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv04/dfp.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv04/disp.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv04/hw.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv04/overlay.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv04/tvmodesnv17.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv04/tvnv04.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv04/tvnv17.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/disp.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/lut.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/core.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/core507d.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/core827d.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/core907d.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/core917d.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/corec37d.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/corec57d.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/crc.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/crc907d.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/crcc37d.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/crcc57d.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/dac507d.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/dac907d.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/pior507d.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/sor507d.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/sor907d.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/sorc37d.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/head.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/head507d.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/head827d.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/head907d.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/head917d.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/headc37d.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/headc57d.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/wimm.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/wimmc37b.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/wndw.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/wndwc37e.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/wndwc57e.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/wndwc67e.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/base.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/base507c.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/base827c.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/base907c.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/base917c.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/curs.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/curs507a.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/curs907a.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/cursc37a.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/oimm.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/oimm507b.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/ovly.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/ovly507e.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/ovly827e.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/ovly907e.o
+  CC [M]  drivers/gpu/drm/nouveau/dispnv50/ovly917e.o
+  CC [M]  drivers/gpu/drm/nouveau/nouveau_abi16.o
+  CC [M]  drivers/gpu/drm/nouveau/nouveau_chan.o
+  CC [M]  drivers/gpu/drm/nouveau/nouveau_dma.o
+  CC [M]  drivers/gpu/drm/nouveau/nouveau_fence.o
+  CC [M]  drivers/gpu/drm/nouveau/nv04_fence.o
+  CC [M]  drivers/gpu/drm/nouveau/nv10_fence.o
+  CC [M]  drivers/gpu/drm/nouveau/nv17_fence.o
+  CC [M]  drivers/gpu/drm/nouveau/nv50_fence.o
+  CC [M]  drivers/gpu/drm/nouveau/nv84_fence.o
+  CC [M]  drivers/gpu/drm/nouveau/nvc0_fence.o
+  LD [M]  drivers/gpu/drm/nouveau/nouveau.o
+  AR      drivers/built-in.a
+  AR      built-in.a
+  AR      vmlinux.a
+  LD      vmlinux.o
+  OBJCOPY modules.builtin.modinfo
+  GEN     modules.builtin
+  MODPOST Module.symvers
+  CC      .vmlinux.export.o
+  KSYMS   .tmp_vmlinux0.kallsyms.S
+  AS      .tmp_vmlinux0.kallsyms.o
+  LD      .tmp_vmlinux1
+  NM      .tmp_vmlinux1.syms
+  KSYMS   .tmp_vmlinux1.kallsyms.S
+  AS      .tmp_vmlinux1.kallsyms.o
+  LD      .tmp_vmlinux2
+  NM      .tmp_vmlinux2.syms
+  KSYMS   .tmp_vmlinux2.kallsyms.S
+  AS      .tmp_vmlinux2.kallsyms.o
+  LD      vmlinux
+  NM      System.map
+  SORTTAB vmlinux
+  RELOCS  arch/x86/boot/compressed/vmlinux.relocs
+  RSTRIP  vmlinux
+  VOFFSET arch/x86/boot/compressed/../voffset.h
+  OBJCOPY arch/x86/boot/compressed/vmlinux.bin
+  GZIP    arch/x86/boot/compressed/vmlinux.bin.gz
+  CC      arch/x86/boot/compressed/misc.o
+  LD [M]  drivers/dma/idxd/idxd.ko
+  LD [M]  drivers/iommu/iommufd/iommufd.ko
+  LD [M]  drivers/iommu/virtio-iommu.ko
+  LD [M]  drivers/gpu/drm/arm/display/komeda/komeda.ko
+  LD [M]  drivers/gpu/drm/amd/amdgpu/amdgpu.ko
+  LD [M]  drivers/gpu/drm/nouveau/nouveau.ko
+  LD [M]  drivers/misc/genwqe/genwqe_card.ko
+  LD [M]  drivers/misc/uacce/uacce.ko
+  LD [M]  drivers/net/ethernet/cavium/thunder/nicvf.ko
+  LD [M]  drivers/net/ethernet/sfc/sfc.ko
+  LD [M]  drivers/net/ethernet/sfc/falcon/sfc-falcon.ko
+  LD [M]  drivers/net/ethernet/sfc/siena/sfc-siena.ko
+  LD [M]  drivers/net/wireless/ath/ath11k/ath11k_ahb.ko
+  MKPIGGY arch/x86/boot/compressed/piggy.S
+  AS      arch/x86/boot/compressed/piggy.o
+  LD      arch/x86/boot/compressed/vmlinux
+  ZOFFSET arch/x86/boot/zoffset.h
+  OBJCOPY arch/x86/boot/vmlinux.bin
+  AS      arch/x86/boot/header.o
+  LD      arch/x86/boot/setup.elf
+  OBJCOPY arch/x86/boot/setup.bin
+  BUILD   arch/x86/boot/bzImage
+Kernel: arch/x86/boot/bzImage is ready  (#1)
+  LD [M]  drivers/crypto/intel/iaa/iaa_crypto.ko
+  LD [M]  drivers/accel/habanalabs/habanalabs.ko
+  LD [M]  drivers/vdpa/octeon_ep/octep_vdpa.ko
+  LD [M]  drivers/vfio/vfio.ko
+  LD [M]  drivers/vfio/vfio_iommu_type1.ko
+  LD [M]  drivers/vfio/pci/vfio-pci-core.ko
+  LD [M]  drivers/vfio/pci/vfio-pci.ko
+  LD [M]  drivers/vfio/pci/mlx5/mlx5-vfio-pci.ko
+  LD [M]  drivers/vfio/pci/pds/pds-vfio-pci.ko
+  LD [M]  drivers/vfio/pci/virtio/virtio-vfio-pci.ko
+  LD [M]  drivers/vfio/pci/qat/qat_vfio_pci.ko
+  LD [M]  drivers/infiniband/hw/usnic/usnic_verbs.ko
+  LD [M]  drivers/infiniband/hw/qedr/qedr.ko
+  LD [M]  drivers/vhost/vhost_vdpa.ko
+  LD [M]  drivers/thunderbolt/thunderbolt.ko
+  LD [M]  sound/pci/emu10k1/snd-emu10k1.ko
+make[1]: Leaving directory '/workspace/scratch/kernel-system/broad-objects'
+make: Leaving directory '/workspace/scratch/kernel-system/linux-6.12.123'

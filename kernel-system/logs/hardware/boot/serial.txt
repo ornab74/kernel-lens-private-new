@@ -1,0 +1,18 @@
+qemu-system-x86_64: warning: hub 0 is not connected to host network
+[    1.264785] acpi PNP0A03:00: fail to add MMCONFIG information, can't access extended configuration space under this bridge
+[    7.573731] sd 0:0:0:0: Power-on or device reset occurred
+[    7.883731] amd_pstate: the _CPC object is not present in SBIOS or ACPI disabled
+[    7.898977] ata1.00: Model 'QEMU HARDDISK', rev '2.5+', applying quirks: bridgeok
+[    7.899014] ata1.00: LPM support broken, forcing max_power
+[    7.899122] ata1.00: LPM support broken, forcing max_power
+[    7.955669] platform regulatory.0: Direct firmware load for regulatory.db failed with error -2
+LENS BOOT 6.12.123 0
+[    9.692647] sd 9:0:0:0: Power-on or device reset occurred
+CHECK prepare 5715811
+CHECK invariants ed1ccc64dbec0eef183111aea012950a8f3d987bb2db2fcd72a67673b64b0037
+LENS READY coverage noop
+BEGIN noop
+RESULT noop 0 2444746 51 0 0 0 1272
+GCOV FILES 2796
+LENS COMPLETE
+[   18.042236] reboot: Restarting system

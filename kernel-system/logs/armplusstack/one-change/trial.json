@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "mode": "measure",
+  "cpus": 1,
+  "image": "24b32e85be2836995be05b65cdcbe7afac1ed8a08ddc25d5cb638101375f653a",
+  "qemu": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+  "qemu_sha256": "2e7fe3008a900980493a85e606036793fd162153edac0228477579988c53e1f5",
+  "firmware": "virt-direct",
+  "arch": "arm64",
+  "cpu": "cortex-a72",
+  "runtime": {
+    "counter.so": "f1c601b34eeb8581eb2190ffaa970d7ed654463d3c2c13f18d89056d0aaf323e",
+    "ext4.raw": "ead2890b2d9fa327628c42b60f9e7c7a60c22dba315b6a90b480b3163cccdf1c",
+    "guest.cpio": "6e857ef061827f4109d25b89f5be0f25d9a838b8f373186e18a323631b58a46b",
+    "manifest.json": "59423b2dd3660c6cd3289bddb7ae0b5695f9ea73ea36042f56545e69fcc7e91e",
+    "run": "f78727a3a5c246ca180577bd59d3638c10546e7723c9f55657842fbb48337920"
+  },
+  "host_elapsed_s": 72.7,
+  "checks": {
+    "prepare": "5715811",
+    "invariants": "cea1c0e93fafecc294f5c572eaf3afae866b09da2cf0487d3cc1f6c47259289d",
+    "snmp": "96"
+  },
+  "cases": {
+    "noop": {
+      "status": 0,
+      "virtual_ns": 1966448,
+      "minor_faults": 50,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 1220,
+      "kernel": 788071,
+      "user": 191303
+    },
+    "snmp": {
+      "status": 0,
+      "virtual_ns": 162098144,
+      "minor_faults": 1275,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 8812,
+      "kernel": 15083707,
+      "user": 65963242
+    }
+  },
+  "artifacts": {
+    "counters.csv": "05a62d3b6cf8152f83c606c4913fed821e2cbde610d4f6486ff2044620ae9a47",
+    "serial.txt": "0afb5f67a675f6d911479f7ca909ac622b7667a807f8c26417b57d0a3eae22aa"
+  }
+}

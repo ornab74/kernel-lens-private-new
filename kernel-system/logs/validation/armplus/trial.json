@@ -1,0 +1,403 @@
+{
+  "schema": 1,
+  "mode": "audit",
+  "cpus": 2,
+  "image": "a7d6b4f6990fd0d9ffe94ab8af377fa41a3570e236b176002aec8d9f4a58d181",
+  "qemu": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+  "qemu_sha256": "2e7fe3008a900980493a85e606036793fd162153edac0228477579988c53e1f5",
+  "firmware": "virt-direct",
+  "arch": "arm64",
+  "cpu": "cortex-a72",
+  "runtime": {
+    "counter.so": "f1c601b34eeb8581eb2190ffaa970d7ed654463d3c2c13f18d89056d0aaf323e",
+    "ext4.raw": "ead2890b2d9fa327628c42b60f9e7c7a60c22dba315b6a90b480b3163cccdf1c",
+    "guest.cpio": "c09dc2771c64f7ab34547e1ce0424dc9b476ef74187ce8584ed1245d960ceca8",
+    "manifest.json": "8af3d0ce6a6767ebbc6c4eb47f705c7cdca6e2929108676963eae646bdd7b423",
+    "run": "f78727a3a5c246ca180577bd59d3638c10546e7723c9f55657842fbb48337920"
+  },
+  "host_elapsed_s": 418.59,
+  "checks": {
+    "prepare": "5715811",
+    "invariants": "cea1c0e93fafecc294f5c572eaf3afae866b09da2cf0487d3cc1f6c47259289d",
+    "copy": "346",
+    "archive": "346",
+    "metadata": "346",
+    "du": "2401387",
+    "grep": "4856",
+    "gitindex": "55fbecfc0dfab11b972dffd79450dd7e199a6edb",
+    "gitdiff": "one-addition",
+    "cc": "202d085cd7f6b993-5787f16048e6cb76-",
+    "pycompile": "6",
+    "sqlwal": "5715811",
+    "sqlread": "5715811",
+    "sqltemp": "5715811",
+    "disk": "8388608",
+    "mmap": "2097152",
+    "pipes": "6291456",
+    "fork": "40",
+    "unix": "1024",
+    "redis": "513+513",
+    "redissync": "513+513",
+    "http": "445608",
+    "udp": "1024",
+    "memstat": "192",
+    "procstat": "384",
+    "smaps": "72",
+    "netstat": "96",
+    "snmp": "96",
+    "interfaces": "320",
+    "sysstat": "480",
+    "free": "8",
+    "ps": "8",
+    "pidstat": "8",
+    "iostat": "8",
+    "nettools": "8",
+    "netdev": "8",
+    "collector": "340"
+  },
+  "cases": {
+    "noop": {
+      "status": 0,
+      "virtual_ns": 48737728,
+      "minor_faults": 52,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 1220
+    },
+    "copy": {
+      "status": 0,
+      "virtual_ns": 5630859568,
+      "minor_faults": 1752,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 6200,
+      "maxrss_kb": 2016
+    },
+    "archive": {
+      "status": 0,
+      "virtual_ns": 4400463008,
+      "minor_faults": 951,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 6200,
+      "maxrss_kb": 2412
+    },
+    "metadata": {
+      "status": 0,
+      "virtual_ns": 1231941136,
+      "minor_faults": 1307,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 2016
+    },
+    "du": {
+      "status": 0,
+      "virtual_ns": 1428193792,
+      "minor_faults": 1394,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 1420
+    },
+    "grep": {
+      "status": 0,
+      "virtual_ns": 2066058144,
+      "minor_faults": 886,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 1692
+    },
+    "gitindex": {
+      "status": 0,
+      "virtual_ns": 14465555728,
+      "minor_faults": 9925,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 9888,
+      "maxrss_kb": 4696
+    },
+    "gitdiff": {
+      "status": 0,
+      "virtual_ns": 2413073328,
+      "minor_faults": 1692,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 4696
+    },
+    "cc": {
+      "status": 0,
+      "virtual_ns": 39524622128,
+      "minor_faults": 13062,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 144,
+      "maxrss_kb": 34948
+    },
+    "pycompile": {
+      "status": 0,
+      "virtual_ns": 18083181120,
+      "minor_faults": 3993,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 18888
+    },
+    "sqlwal": {
+      "status": 0,
+      "virtual_ns": 5057087968,
+      "minor_faults": 2282,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 1840,
+      "maxrss_kb": 13832
+    },
+    "sqlread": {
+      "status": 0,
+      "virtual_ns": 8783974912,
+      "minor_faults": 2270,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 13836
+    },
+    "sqltemp": {
+      "status": 0,
+      "virtual_ns": 8593737280,
+      "minor_faults": 2270,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 14060
+    },
+    "disk": {
+      "status": 0,
+      "virtual_ns": 2902285600,
+      "minor_faults": 460,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 16384,
+      "maxrss_kb": 1780
+    },
+    "mmap": {
+      "status": 0,
+      "virtual_ns": 5130064096,
+      "minor_faults": 2817,
+      "major_faults": 1,
+      "inblock": 0,
+      "oublock": 4096,
+      "maxrss_kb": 12404
+    },
+    "pipes": {
+      "status": 0,
+      "virtual_ns": 7145764688,
+      "minor_faults": 878,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 1656
+    },
+    "fork": {
+      "status": 0,
+      "virtual_ns": 3993952896,
+      "minor_faults": 3455,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 1576
+    },
+    "unix": {
+      "status": 0,
+      "virtual_ns": 6896794768,
+      "minor_faults": 2829,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 14456
+    },
+    "redis": {
+      "status": 0,
+      "virtual_ns": 9293573296,
+      "minor_faults": 7737,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 13796
+    },
+    "redissync": {
+      "status": 0,
+      "virtual_ns": 10814474000,
+      "minor_faults": 6317,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 13740
+    },
+    "http": {
+      "status": 0,
+      "virtual_ns": 24391803712,
+      "minor_faults": 3296,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 19252
+    },
+    "udp": {
+      "status": 0,
+      "virtual_ns": 10495075760,
+      "minor_faults": 2829,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 14472
+    },
+    "memstat": {
+      "status": 0,
+      "virtual_ns": 1957847840,
+      "minor_faults": 1271,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 8756
+    },
+    "procstat": {
+      "status": 0,
+      "virtual_ns": 3378424144,
+      "minor_faults": 1273,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 8700
+    },
+    "smaps": {
+      "status": 0,
+      "virtual_ns": 2092631328,
+      "minor_faults": 1277,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 8604
+    },
+    "netstat": {
+      "status": 0,
+      "virtual_ns": 1962739968,
+      "minor_faults": 1275,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 8720
+    },
+    "snmp": {
+      "status": 0,
+      "virtual_ns": 1631193488,
+      "minor_faults": 1271,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 8800
+    },
+    "interfaces": {
+      "status": 0,
+      "virtual_ns": 3189849584,
+      "minor_faults": 1276,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 8756
+    },
+    "sysstat": {
+      "status": 0,
+      "virtual_ns": 5098079712,
+      "minor_faults": 1274,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 8600
+    },
+    "free": {
+      "status": 0,
+      "virtual_ns": 3934958064,
+      "minor_faults": 3996,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 2100
+    },
+    "ps": {
+      "status": 0,
+      "virtual_ns": 5613400672,
+      "minor_faults": 3803,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 2872
+    },
+    "pidstat": {
+      "status": 0,
+      "virtual_ns": 9159919488,
+      "minor_faults": 3069,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 1992
+    },
+    "iostat": {
+      "status": 0,
+      "virtual_ns": 1757873040,
+      "minor_faults": 1764,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 1692
+    },
+    "nettools": {
+      "status": 0,
+      "virtual_ns": 1327171616,
+      "minor_faults": 1893,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 1888
+    },
+    "netdev": {
+      "status": 0,
+      "virtual_ns": 954263232,
+      "minor_faults": 1889,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 1888
+    },
+    "collector": {
+      "status": 0,
+      "virtual_ns": 1769595792,
+      "minor_faults": 1278,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 8688
+    }
+  },
+  "audit": [
+    {
+      "chunk_reads": 12,
+      "mappings": 8,
+      "rollup_ok": true,
+      "schema": "cb1c69a3ffdba0ad4f81414eb75037a28534f747c866fcc2461c433de08aca43"
+    },
+    {
+      "available_kb": 300440,
+      "bytes": 100663296,
+      "swap_in": 23553,
+      "swap_out": 38305,
+      "verified_pages": 24576,
+      "working_set": 357564416
+    }
+  ],
+  "artifacts": {
+    "serial.txt": "809935218f43e93141864f8972f65344b186640e474316a0fea0ef79f7db3229"
+  }
+}

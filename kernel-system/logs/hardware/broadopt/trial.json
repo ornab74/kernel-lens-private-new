@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "mode": "verify",
+  "cpus": 1,
+  "image": "a8d1532ea0dd4a00b92d2f124abba8059704dbb7335ccf090a139ba4816152a1",
+  "qemu": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+  "qemu_sha256": "d3c1a558ad220e77a4412048c8d96b44f8c2b41c7ad2a4ecfe522a4b122fe067",
+  "firmware": "5c9c4b12c4438e3cf11d087263afe6519c8c05dd5896727b8b169b8f5dbf9877",
+  "suite": "hardware",
+  "runtime": {
+    "counter.so": "1f098b27e73a5f997487079442bf8e7f08b99c8d4292d01c5160401ab03a56a5",
+    "ext4.raw": "ead2890b2d9fa327628c42b60f9e7c7a60c22dba315b6a90b480b3163cccdf1c",
+    "guest.cpio": "993cf09b38f9ce8d636f4f667a1a845b1ba033619e514b273e643ae265335a3c",
+    "manifest.json": "4aad7ba6b101bf1ee89355a87db9f6f682d022bcd08a49f256d9f241b2e43af1",
+    "run": "9bd0216b723c480446e513aebd0b49717e7df538681413bfa4c329cc02fc9ade",
+    "usb.raw": "481fda70917dbaedf56421a20c596c8a78040ff7eb61ec384ef881ff4055601d"
+  },
+  "host_elapsed_s": 127.26,
+  "checks": {
+    "prepare": "5715811",
+    "invariants": "e49b7e3182ffd63412904216d4e1c3ec2dea5ed233e5e7bcc9f853b063f5b277",
+    "sata": "fs=ext4 roundtrip=346 payload=2097152",
+    "usb": "fs=vfat roundtrip=346 payload=2097152",
+    "scsi": "fs=ext4 roundtrip=346 payload=2097152",
+    "adapter": "http=2 payload=4194304"
+  },
+  "cases": {
+    "noop": {
+      "status": 0,
+      "virtual_ns": 2034052,
+      "minor_faults": 48,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 1272
+    },
+    "sata": {
+      "status": 0,
+      "virtual_ns": 1911798060,
+      "minor_faults": 1234,
+      "major_faults": 0,
+      "inblock": 9614,
+      "oublock": 9320,
+      "maxrss_kb": 1580
+    },
+    "usb": {
+      "status": 0,
+      "virtual_ns": 3969502468,
+      "minor_faults": 1281,
+      "major_faults": 0,
+      "inblock": 9471,
+      "oublock": 9504,
+      "maxrss_kb": 1580
+    },
+    "scsi": {
+      "status": 0,
+      "virtual_ns": 911164444,
+      "minor_faults": 1189,
+      "major_faults": 0,
+      "inblock": 9614,
+      "oublock": 9320,
+      "maxrss_kb": 1580
+    },
+    "adapter": {
+      "status": 0,
+      "virtual_ns": 1460640430,
+      "minor_faults": 2407,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 2992
+    }
+  },
+  "artifacts": {
+    "serial.txt": "fdb6cc69928f15e3792da69753a092eac46bf37be029f68b7bf35e38e8c07b73"
+  }
+}

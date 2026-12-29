@@ -1,0 +1,9 @@
+STORAGE_BEGIN erofs 6.12.123
+STORAGE_LOAD erofs
+STORAGE_FILES 346 0f39128df398472bd57cc1f7f13ed76ffbf88e19d18fb894fa59c7b67bc40a4d
+fatal: detected dubious ownership in repository at '/tmp/project'
+To add an exception for this directory, call:
+
+	git config --global --add safe.directory /tmp/project
+STORAGE_ERROR
+[   10.941074] reboot: Restarting system

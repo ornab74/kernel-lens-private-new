@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "mode": "measure",
+  "cpus": 1,
+  "image": "93d302e5e883d4c6e3ecc6eab097e5bad0925ea83610998bb89a9f049e6c4f00",
+  "qemu": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+  "qemu_sha256": "d3c1a558ad220e77a4412048c8d96b44f8c2b41c7ad2a4ecfe522a4b122fe067",
+  "firmware": "5c9c4b12c4438e3cf11d087263afe6519c8c05dd5896727b8b169b8f5dbf9877",
+  "suite": "applications",
+  "runtime": {
+    "counter.so": "1f098b27e73a5f997487079442bf8e7f08b99c8d4292d01c5160401ab03a56a5",
+    "ext4.raw": "ead2890b2d9fa327628c42b60f9e7c7a60c22dba315b6a90b480b3163cccdf1c",
+    "guest.cpio": "58e32e68cc5b0729a63b181b061f6a9c805007942f13f197e24c9ae5c3899d54",
+    "manifest.json": "9e0db008efad0120c230bd49573c6371af4a89a05aa12cadc1cdef5ac957e0aa",
+    "run": "9bd0216b723c480446e513aebd0b49717e7df538681413bfa4c329cc02fc9ade"
+  },
+  "host_elapsed_s": 1083.55,
+  "checks": {
+    "prepare": "5715811",
+    "invariants": "ed1ccc64dbec0eef183111aea012950a8f3d987bb2db2fcd72a67673b64b0037",
+    "kbuild": "kobject-example=cf150aa0b6bcd53500cf0bc17a07a033a23060e6589e8a543b574eabbd2b3aa9 kset-example=7cd8b39339465a91852fe3304d41c7a6c08c7df6062992ccfb5b54cd47afa911",
+    "repack": "tree=55fbecfc0dfab11b972dffd79450dd7e199a6edb packed=364",
+    "aio": "libaio direct=1 writes=512 reads=512 verified=8388608",
+    "ring": "io_uring direct=1 writes=512 reads=512 verified=8388608",
+    "keepalive": "nginx replies=96 bytes=6291456",
+    "connect": "nginx replies=64 bytes=4194304",
+    "threads": "hackbench threads=32 groups=2 loops=32 message_bytes=64"
+  },
+  "cases": {
+    "noop": {
+      "status": 0,
+      "virtual_ns": 2061108,
+      "minor_faults": 48,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 1272,
+      "kernel": 760200,
+      "user": 264097
+    },
+    "kbuild": {
+      "status": 0,
+      "virtual_ns": 20705329004,
+      "minor_faults": 129090,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 1440,
+      "maxrss_kb": 69816,
+      "kernel": 1247658521,
+      "user": 9105107723
+    },
+    "repack": {
+      "status": 0,
+      "virtual_ns": 4146160286,
+      "minor_faults": 14414,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 1520,
+      "maxrss_kb": 23852,
+      "kernel": 191511419,
+      "user": 1805843726
+    },
+    "aio": {
+      "status": 0,
+      "virtual_ns": 2974950403,
+      "minor_faults": 10883,
+      "major_faults": 0,
+      "inblock": 32768,
+      "oublock": 16384,
+      "maxrss_kb": 40248,
+      "kernel": 146125272,
+      "user": 1132725117
+    },
+    "ring": {
+      "status": 0,
+      "virtual_ns": 3715686887,
+      "minor_faults": 10875,
+      "major_faults": 0,
+      "inblock": 32768,
+      "oublock": 16384,
+      "maxrss_kb": 39924,
+      "kernel": 147220368,
+      "user": 1133104021
+    },
+    "keepalive": {
+      "status": 0,
+      "virtual_ns": 2310774712,
+      "minor_faults": 3834,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 24508,
+      "kernel": 52519369,
+      "user": 1102864303
+    },
+    "connect": {
+      "status": 0,
+      "virtual_ns": 2293341309,
+      "minor_faults": 3834,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 24580,
+      "kernel": 53403277,
+      "user": 1093263701
+    },
+    "threads": {
+      "status": 0,
+      "virtual_ns": 2184226437,
+      "minor_faults": 3950,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 23916,
+      "kernel": 58263535,
+      "user": 1033846163
+    }
+  },
+  "artifacts": {
+    "counters.csv": "bf3b2ddd105e6a40fe5d7594ce48f7e1598a26971b9b9e26c6981e92a38a4f54",
+    "serial.txt": "72ba61fb6d11f145805497679297281a8dfb48fc1caa0be0534d671ea5499020"
+  }
+}

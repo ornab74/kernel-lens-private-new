@@ -1,0 +1,40 @@
+{
+  "config": "73b7233912bb339939cd3b9f83beb7c58558495019bab58bdd66285ff8a8264a",
+  "files": [
+    "vmstat",
+    "stat",
+    "meminfo",
+    "net/snmp",
+    "net/netstat"
+  ],
+  "firmware": "5c9c4b12c4438e3cf11d087263afe6519c8c05dd5896727b8b169b8f5dbf9877",
+  "image": "d62656d4d1f239dbbc4e482d531147e61f7025f80e0b881c83e735274ea243d6",
+  "init": "9d5ae1b3e93578b73d1a754affe4d514e91543738ec878f8ee66a49f22ca8f43",
+  "jobs": "e997126e278188ca907477b9a25a79adbca20d332039c40e2d6a0209cc6eee26",
+  "kernel": "base",
+  "overlay": "390f28c3418d0f45a31fbba00819c0bc50d00944a6c5d0a1b5ef3208de0a2e57",
+  "qemu": "d3c1a558ad220e77a4412048c8d96b44f8c2b41c7ad2a4ecfe522a4b122fe067",
+  "runtime": {
+    "counter.so": "1f098b27e73a5f997487079442bf8e7f08b99c8d4292d01c5160401ab03a56a5",
+    "ext4.raw": "ead2890b2d9fa327628c42b60f9e7c7a60c22dba315b6a90b480b3163cccdf1c",
+    "guest.cpio": "4d2c000d9cc83565ffea6d88f7d5fa01e7ca484dd346ff4071d0de370793d188",
+    "manifest.json": "fb269c81e3ab702531631692b34bcfc0ba89d7f62241032ae772c8de4d6ddd2a",
+    "run": "9bd0216b723c480446e513aebd0b49717e7df538681413bfa4c329cc02fc9ade"
+  },
+  "stages": {
+    "files": [
+      "copy",
+      "disk",
+      "cc"
+    ],
+    "initial": [],
+    "network": [
+      "redis",
+      "http",
+      "udp"
+    ],
+    "sqlite": [
+      "sqlwal"
+    ]
+  }
+}

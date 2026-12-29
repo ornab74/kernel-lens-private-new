@@ -1,0 +1,123 @@
+[    0.010000] tsc: Unable to calibrate against PIT
+[    0.663961] APIC calibration not consistent with PM-Timer: 108ms instead of 100ms
+[    1.909990] acpi PNP0A03:00: fail to add MMCONFIG information, can't access extended configuration space under this bridge
+[    6.341076] amd_pstate: the _CPC object is not present in SBIOS or ACPI disabled
+[   13.328904] hrtimer: interrupt took 34741664 ns
+[   18.578883] platform regulatory.0: Direct firmware load for regulatory.db failed with error -2
+LENS BOOT 6.12.123 0-1
+CHECK prepare 5715811
+CHECK invariants ed1ccc64dbec0eef183111aea012950a8f3d987bb2db2fcd72a67673b64b0037
+LENS READY audit all
+BEGIN noop
+RESULT noop 0 30104055 48 0 0 0 1272
+BEGIN copy
+CHECK copy 346
+RESULT copy 0 5019430539 2033 0 0 6200 2428
+BEGIN archive
+CHECK archive 346
+RESULT archive 0 3727289747 995 0 0 6200 2608
+BEGIN metadata
+CHECK metadata 346
+RESULT metadata 0 1047130674 2695 0 0 0 2612
+BEGIN du
+CHECK du 2401387
+RESULT du 0 1062977469 2693 0 0 0 2212
+BEGIN grep
+CHECK grep 4856
+RESULT grep 0 1068840633 1368 0 0 0 2236
+BEGIN gitindex
+CHECK gitindex 55fbecfc0dfab11b972dffd79450dd7e199a6edb
+RESULT gitindex 0 10022183884 10273 0 0 9888 4708
+BEGIN gitdiff
+CHECK gitdiff one-addition
+RESULT gitdiff 0 669084662 1718 0 0 0 4720
+BEGIN cc
+CHECK cc b9c760c25f192d0a-6b48d8411a7c681b-
+RESULT cc 0 35388018979 11585 0 0 144 31368
+BEGIN pycompile
+CHECK pycompile 6
+RESULT pycompile 0 27870454721 4736 0 0 0 19744
+BEGIN sqlwal
+CHECK sqlwal 5715811
+RESULT sqlwal 0 14776955724 2354 0 0 1840 14196
+BEGIN sqlread
+CHECK sqlread 5715811
+RESULT sqlread 0 14746920288 2345 0 0 0 14392
+BEGIN sqltemp
+CHECK sqltemp 5715811
+RESULT sqltemp 0 11902367321 2340 0 0 0 14424
+BEGIN disk
+CHECK disk 8388608
+RESULT disk 0 2859321636 481 0 0 16384 2172
+BEGIN mmap
+CHECK mmap 2097152
+RESULT mmap 0 5543810320 2862 1 0 4096 13684
+BEGIN pipes
+CHECK pipes 6291456
+RESULT pipes 0 8095472398 1047 0 0 0 2036
+BEGIN fork
+CHECK fork 40
+RESULT fork 0 2368244832 3352 0 0 0 1888
+BEGIN unix
+CHECK unix 1024
+RESULT unix 0 12874301993 2859 0 0 0 15184
+BEGIN redis
+CHECK redis 513+513
+RESULT redis 0 9452449347 6626 0 0 0 14688
+BEGIN redissync
+CHECK redissync 513+513
+RESULT redissync 0 11837763000 6664 0 0 0 14388
+BEGIN http
+CHECK http 445608
+RESULT http 0 24907245392 4027 0 0 0 19716
+BEGIN udp
+CHECK udp 1024
+RESULT udp 0 8098377120 2858 0 0 0 15192
+BEGIN memstat
+CHECK memstat 192
+RESULT memstat 0 1760781242 1315 0 0 0 9476
+BEGIN procstat
+CHECK procstat 384
+RESULT procstat 0 2349181830 1320 0 0 0 9584
+BEGIN smaps
+CHECK smaps 72
+RESULT smaps 0 2424474555 1316 0 0 0 9500
+BEGIN netstat
+CHECK netstat 96
+RESULT netstat 0 2995126935 1318 0 0 0 9592
+BEGIN snmp
+CHECK snmp 96
+RESULT snmp 0 3113188435 1317 0 0 0 9480
+BEGIN interfaces
+CHECK interfaces 320
+RESULT interfaces 0 5485263901 1317 0 0 0 9380
+BEGIN sysstat
+CHECK sysstat 480
+RESULT sysstat 0 4039157898 1313 0 0 0 9552
+BEGIN free
+CHECK free 8
+RESULT free 0 4578182208 4573 0 0 0 2692
+BEGIN ps
+CHECK ps 8
+RESULT ps 0 5921736605 4045 0 0 0 3568
+BEGIN pidstat
+CHECK pidstat 8
+RESULT pidstat 0 6996837688 3324 0 0 0 2540
+BEGIN iostat
+CHECK iostat 8
+RESULT iostat 0 2263385785 1986 0 0 0 1936
+BEGIN nettools
+CHECK nettools 8
+RESULT nettools 0 1958180514 2094 0 0 0 2192
+BEGIN netdev
+CHECK netdev 8
+RESULT netdev 0 1862920504 2073 0 0 0 2216
+BEGIN collector
+CHECK collector 340
+RESULT collector 0 3343684936 1322 0 0 0 9692
+Setting up swapspace version 1, size = 335540224 bytes
+UUID=dd99204d-2c77-4848-8ca3-292d9d51ba01
+AUDIT {"chunk_reads":12,"mappings":11,"rollup_ok":true,"schema":"cb1c69a3ffdba0ad4f81414eb75037a28534f747c866fcc2461c433de08aca43"}
+AUDIT {"available_kb":299724,"bytes":100663296,"swap_in":23200,"swap_out":39789,"verified_pages":24576,"working_set":356515840}
+LENS COMPLETE
+[  402.074193] reboot: Restarting system

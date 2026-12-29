@@ -1,0 +1,281 @@
+{
+  "artifacts": {
+    "counters.csv": "ba5767eb032f5f087080273c00f2be9f1a841eb32521a1c2395f3eb80b0a35a9",
+    "inputs.json": "2add5454e826025461ea343ddb99aea2463803223e6fb46aa223e4c6fea15688",
+    "serial.txt": "d13edb0a5e4906c070161fb1b852894bc82eaede0e80f5b4e46ecfc7055110d6"
+  },
+  "build": "zpages",
+  "calls": {},
+  "cases": {
+    "catalog-read": {
+      "bytes": 11141120,
+      "job": "catalog",
+      "kernel": 33008453,
+      "step": "read",
+      "total": 33015596,
+      "user": 7143,
+      "virtual_ns": 66031352
+    },
+    "catalog-write": {
+      "bytes": 11141120,
+      "job": "catalog",
+      "kernel": 208377864,
+      "step": "write",
+      "total": 208385007,
+      "user": 7143,
+      "virtual_ns": 416782940
+    },
+    "erofs-read": {
+      "bytes": 1720320,
+      "job": "erofs",
+      "kernel": 38943205,
+      "step": "read",
+      "total": 38944342,
+      "user": 1137,
+      "virtual_ns": 77888844
+    },
+    "erofs-write": {
+      "bytes": 1720320,
+      "job": "erofs",
+      "kernel": 251886536,
+      "step": "write",
+      "total": 251887673,
+      "user": 1137,
+      "virtual_ns": 503788254
+    },
+    "nonzero-read": {
+      "bytes": 4194304,
+      "job": "nonzero",
+      "kernel": 1436376,
+      "step": "read",
+      "total": 1439067,
+      "user": 2691,
+      "virtual_ns": 2878294
+    },
+    "nonzero-write": {
+      "bytes": 4194304,
+      "job": "nonzero",
+      "kernel": 2474199,
+      "step": "write",
+      "total": 2476890,
+      "user": 2691,
+      "virtual_ns": 4966698
+    },
+    "offsets-read": {
+      "bytes": 2097152,
+      "job": "offsets",
+      "kernel": 15090342,
+      "step": "read",
+      "total": 15091689,
+      "user": 1347,
+      "virtual_ns": 30183538
+    },
+    "offsets-write": {
+      "bytes": 2097152,
+      "job": "offsets",
+      "kernel": 288715753,
+      "step": "write",
+      "total": 288717100,
+      "user": 1347,
+      "virtual_ns": 577447108
+    },
+    "packed-read": {
+      "bytes": 471040,
+      "job": "packed",
+      "kernel": 357752,
+      "step": "read",
+      "total": 358091,
+      "user": 339,
+      "virtual_ns": 716342
+    },
+    "packed-write": {
+      "bytes": 471040,
+      "job": "packed",
+      "kernel": 8571860,
+      "step": "write",
+      "total": 8572199,
+      "user": 339,
+      "virtual_ns": 17157306
+    },
+    "pruned-read": {
+      "bytes": 11141120,
+      "job": "pruned",
+      "kernel": 12397870,
+      "step": "read",
+      "total": 12405013,
+      "user": 7143,
+      "virtual_ns": 24810186
+    },
+    "pruned-write": {
+      "bytes": 11141120,
+      "job": "pruned",
+      "kernel": 61697869,
+      "step": "write",
+      "total": 61705012,
+      "user": 7143,
+      "virtual_ns": 123422942
+    },
+    "tree-read": {
+      "bytes": 1277952,
+      "job": "tree",
+      "kernel": 4587026,
+      "step": "read",
+      "total": 4587869,
+      "user": 843,
+      "virtual_ns": 9175898
+    },
+    "tree-write": {
+      "bytes": 1277952,
+      "job": "tree",
+      "kernel": 148393791,
+      "step": "write",
+      "total": 148394634,
+      "user": 843,
+      "virtual_ns": 296802176
+    },
+    "volume-read": {
+      "bytes": 16777216,
+      "job": "volume",
+      "kernel": 10656642,
+      "step": "read",
+      "total": 10667397,
+      "user": 10755,
+      "virtual_ns": 21334954
+    },
+    "volume-write": {
+      "bytes": 16777216,
+      "job": "volume",
+      "kernel": 31807132,
+      "step": "write",
+      "total": 31817887,
+      "user": 10755,
+      "virtual_ns": 63648682
+    }
+  },
+  "checks": {
+    "catalog": {
+      "bytes": 11141120,
+      "compressed": 8402395,
+      "huge": 78,
+      "io_errors": [
+        0,
+        0,
+        0
+      ],
+      "sha256": "21623eed7993f0f29749cd2fd85683cf4ffbb7f96d9b5cfae1b88a82791c0e5d",
+      "uniform": 0
+    },
+    "erofs": {
+      "bytes": 1720320,
+      "compressed": 1298280,
+      "huge": 176,
+      "io_errors": [
+        0,
+        0,
+        0
+      ],
+      "sha256": "d907cb11b7e41be9c7193ae24c3b5a3a411eb31cadd2c026c375c8d496caf957",
+      "uniform": 0
+    },
+    "nonzero": {
+      "bytes": 4194304,
+      "compressed": 0,
+      "huge": 0,
+      "io_errors": [
+        0,
+        0,
+        0
+      ],
+      "sha256": "55099b5fb1fabb270e500497d8924057c8c14dc34af304a449207500efe5b13b",
+      "uniform": 1024
+    },
+    "offsets": {
+      "bytes": 2097152,
+      "compressed": 13735,
+      "huge": 0,
+      "io_errors": [
+        0,
+        0,
+        0
+      ],
+      "sha256": "e4d687de3096d67b17275123695a03d23bbd378bdf6d2cad010b87aab92d70c8",
+      "uniform": 0
+    },
+    "packed": {
+      "bytes": 471040,
+      "compressed": 466151,
+      "huge": 113,
+      "io_errors": [
+        0,
+        0,
+        0
+      ],
+      "sha256": "1b6807597c33807aaad2a26c7c3142f10f54906556c51309eae892a3c02f5dd2",
+      "uniform": 0
+    },
+    "pruned": {
+      "bytes": 11141120,
+      "compressed": 2150523,
+      "huge": 2,
+      "io_errors": [
+        0,
+        0,
+        0
+      ],
+      "sha256": "67abd0b5c83af1a79cad9c4143bbd8dbb75a9caf17657878531da10526ad15fd",
+      "uniform": 1941
+    },
+    "tree": {
+      "bytes": 1277952,
+      "compressed": 642129,
+      "huge": 1,
+      "io_errors": [
+        0,
+        0,
+        0
+      ],
+      "sha256": "62e5f413ff98db4204a2729306a985e6d15f3a04523b547baab7687e6735a73f",
+      "uniform": 0
+    },
+    "volume": {
+      "bytes": 16777216,
+      "compressed": 704683,
+      "huge": 1,
+      "io_errors": [
+        0,
+        0,
+        0
+      ],
+      "sha256": "2fb3cf80dfdf7dcc5e4edcc4ed9824c46a4163590f08e552aa647b6c19bdafe7",
+      "uniform": 3721
+    }
+  },
+  "cpus": 1,
+  "environment": "6a39d5a4d3439ff5e9c0a1c144f306ed91bedcbbe8cdfe28c72a91fb642ee5e8",
+  "functions": null,
+  "image": "908c2e351c7313d495dc0f4b7c330b1611731ae258293f40222455aa98606453",
+  "jobs": [
+    "tree",
+    "catalog",
+    "pruned",
+    "volume",
+    "packed",
+    "erofs",
+    "offsets",
+    "nonzero"
+  ],
+  "mode": "zram",
+  "modules": {
+    "842_compress": "0c8428a1fe316ae6d35dd3ba29d0dc4cc550d7e60efd95d57f8d06e8d759e8a1",
+    "842_decompress": "222823e2d5ea02e5a8cb1a4592e7b99ab6e258a27884b0b81b756faf01185946",
+    "lz4_compress": "8dfde6fa387f1673903cdbc6b29ec0f4ae95ed1f924996a1bd90af52cd92ac6c",
+    "lz4hc_compress": "6db8b7619edc74093f6616c195504f94a23903e2358f1de97d732298cb0960f4",
+    "zram": "c6c0563782e301dc44816580f3e804aae57ac38a0b9afa9cf5909d306232baba",
+    "zsmalloc": "dc967ff70c96236d4bca3bbee4f8695cea6fa0e75e928aba75d3e7b3a70d9d27",
+    "zstd_compress": "2d3f90567fc4ac743767136af838eaa28a42bddb43caa112e152c32b4e379742"
+  },
+  "panel": "c25394b06a6afbf671ca777dcb240aca66294f1cf93264a22882ff7cbfd67669",
+  "schema": 1,
+  "suite": "zram",
+  "trial": "test-07-zpages"
+}

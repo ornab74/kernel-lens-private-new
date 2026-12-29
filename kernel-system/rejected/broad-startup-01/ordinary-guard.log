@@ -1,0 +1,10 @@
+linked broadbase
+Traceback (most recent call last):
+  File "/workspace/work/kernel-system/tools/build.py", line 96, in <module>
+    variant(**vars(ap.parse_args()))
+  File "/workspace/work/kernel-system/tools/build.py", line 78, in variant
+    meta = index(src, obj, out, files, config, release_file, arch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/kernel-system/tools/index.py", line 152, in index
+    raise ValueError("release or config changed")
+ValueError: release or config changed

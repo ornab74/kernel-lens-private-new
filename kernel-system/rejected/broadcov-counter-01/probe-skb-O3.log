@@ -1,0 +1,36 @@
+make: Entering directory '/workspace/scratch/kernel-system/linux-6.12.123'
+make[1]: Entering directory '/workspace/scratch/kernel-system/skbcheck'
+  GEN     Makefile
+  DESCEND objtool
+  CALL    /workspace/scratch/kernel-system/linux-6.12.123/scripts/checksyscalls.sh
+  INSTALL libsubcmd_headers
+  CC      net/core/skbuff.o
+In file included from <command-line>:
+In function ‘skb_extensions_init’,
+    inlined from ‘skb_init’ at /workspace/scratch/kernel-system/linux-6.12.123/net/core/skbuff.c:5210:2:
+/workspace/scratch/kernel-system/linux-6.12.123/include/linux/compiler_types.h:543:45: error: call to ‘__compiletime_assert_1570’ declared with attribute error: BUILD_BUG_ON failed: skb_ext_total_length() > 255
+  543 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+      |                                             ^
+/workspace/scratch/kernel-system/linux-6.12.123/include/linux/compiler_types.h:524:25: note: in definition of macro ‘__compiletime_assert’
+  524 |                         prefix ## suffix();                             \
+      |                         ^~~~~~
+/workspace/scratch/kernel-system/linux-6.12.123/include/linux/compiler_types.h:543:9: note: in expansion of macro ‘_compiletime_assert’
+  543 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+      |         ^~~~~~~~~~~~~~~~~~~
+/workspace/scratch/kernel-system/linux-6.12.123/include/linux/build_bug.h:39:37: note: in expansion of macro ‘compiletime_assert’
+   39 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), msg)
+      |                                     ^~~~~~~~~~~~~~~~~~
+/workspace/scratch/kernel-system/linux-6.12.123/include/linux/build_bug.h:50:9: note: in expansion of macro ‘BUILD_BUG_ON_MSG’
+   50 |         BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #condition)
+      |         ^~~~~~~~~~~~~~~~
+/workspace/scratch/kernel-system/linux-6.12.123/net/core/skbuff.c:5161:9: note: in expansion of macro ‘BUILD_BUG_ON’
+ 5161 |         BUILD_BUG_ON(skb_ext_total_length() > 255);
+      |         ^~~~~~~~~~~~
+make[5]: *** [/workspace/scratch/kernel-system/linux-6.12.123/scripts/Makefile.build:229: net/core/skbuff.o] Error 1
+make[4]: *** [/workspace/scratch/kernel-system/linux-6.12.123/scripts/Makefile.build:466: net/core] Error 2
+make[3]: *** [/workspace/scratch/kernel-system/linux-6.12.123/scripts/Makefile.build:466: net] Error 2
+make[2]: *** [/workspace/scratch/kernel-system/linux-6.12.123/Makefile:1983: .] Error 2
+make[1]: *** [/workspace/scratch/kernel-system/linux-6.12.123/Makefile:224: __sub-make] Error 2
+make[1]: Leaving directory '/workspace/scratch/kernel-system/skbcheck'
+make: *** [Makefile:224: __sub-make] Error 2
+make: Leaving directory '/workspace/scratch/kernel-system/linux-6.12.123'

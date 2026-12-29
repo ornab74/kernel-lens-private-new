@@ -1,0 +1,15 @@
+BEGIN modules Mon Dec 28 23:20:06 UTC 2026
+broadbase 65 unambiguous function hits {'brd': 14827, 'dummy': 960, 'minix': 10004, 'cramfs': 6843, 'bfs': 6131, 'mtd': 1}
+DONE modules Mon Dec 28 23:21:35 UTC 2026
+BEGIN storage Mon Dec 28 23:21:35 UTC 2026
+broadbase ext4 385 traced entries, 27 files, 797714 mapped calls, git tree 55fbecfc0dfa
+broadbase xfs 922 traced entries, 77 files, 1653442 mapped calls, git tree 55fbecfc0dfa
+Traceback (most recent call last):
+  File "/workspace/work/kernel-system/tools/storage.py", line 232, in <module>
+    record(a.key,a.runtime,a.only)
+  File "/workspace/work/kernel-system/tools/storage.py", line 190, in record
+    data=parse(logs.read_text(errors="replace"),kind,drivers,names,basic["checks"],sums,len(files))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/kernel-system/tools/storage.py", line 89, in parse
+    raise ValueError("guest diagnostic in storage check")
+ValueError: guest diagnostic in storage check

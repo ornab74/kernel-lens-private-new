@@ -1,0 +1,117 @@
+[    1.166412] acpi PNP0A03:00: fail to add MMCONFIG information, can't access extended configuration space under this bridge
+[    4.631941] amd_pstate: the _CPC object is not present in SBIOS or ACPI disabled
+[    4.694533] platform regulatory.0: Direct firmware load for regulatory.db failed with error -2
+[    4.694573] platform regulatory.0: Falling back to sysfs fallback for: regulatory.db
+LENS BOOT 6.12.123 0
+CHECK prepare 5715811
+CHECK invariants e49b7e3182ffd63412904216d4e1c3ec2dea5ed233e5e7bcc9f853b063f5b277
+LENS READY measure all
+BEGIN noop
+RESULT noop 0 2141006 49 0 0 0 1272
+BEGIN copy
+CHECK copy 346
+RESULT copy 0 166669483 2038 0 0 6200 2560
+BEGIN archive
+CHECK archive 346
+RESULT archive 0 667286702 995 0 0 6200 2468
+BEGIN metadata
+CHECK metadata 346
+RESULT metadata 0 90719683 2704 0 0 0 2640
+BEGIN du
+CHECK du 2401387
+RESULT du 0 87026557 2682 0 0 0 2220
+BEGIN grep
+CHECK grep 4856
+RESULT grep 0 114131707 1377 0 0 0 2220
+BEGIN gitindex
+CHECK gitindex 55fbecfc0dfab11b972dffd79450dd7e199a6edb
+RESULT gitindex 0 1089525803 10261 0 0 9888 4828
+BEGIN gitdiff
+CHECK gitdiff one-addition
+RESULT gitdiff 0 78360387 1709 0 0 0 4832
+BEGIN cc
+CHECK cc b9c760c25f192d0a-6b48d8411a7c681b-
+RESULT cc 0 2345475713 11596 0 0 144 31584
+BEGIN pycompile
+CHECK pycompile 6
+RESULT pycompile 0 1701291702 4737 0 0 0 19560
+BEGIN sqlwal
+CHECK sqlwal 5715811
+RESULT sqlwal 0 843610043 2350 0 0 1840 14344
+BEGIN sqlread
+CHECK sqlread 5715811
+RESULT sqlread 0 528236530 2342 0 0 0 14524
+BEGIN sqltemp
+CHECK sqltemp 5715811
+RESULT sqltemp 0 522035334 2340 0 0 0 14232
+BEGIN disk
+CHECK disk 8388608
+RESULT disk 0 384650534 478 0 0 16384 1832
+BEGIN mmap
+CHECK mmap 2097152
+RESULT mmap 0 273055558 2859 1 0 4096 13600
+BEGIN pipes
+CHECK pipes 6291456
+RESULT pipes 0 1326951765 1034 0 0 0 1892
+BEGIN fork
+CHECK fork 40
+RESULT fork 0 113590175 3361 0 0 0 2112
+BEGIN unix
+CHECK unix 1024
+RESULT unix 0 670627265 2858 0 0 0 15316
+BEGIN redis
+CHECK redis 513+513
+RESULT redis 0 347254898 5880 0 0 0 14468
+BEGIN redissync
+CHECK redissync 513+513
+RESULT redissync 0 396749241 5869 0 0 0 14216
+BEGIN http
+CHECK http 445608
+RESULT http 0 1717889598 4169 0 0 0 19824
+BEGIN udp
+CHECK udp 1024
+RESULT udp 0 688200795 2857 0 0 0 15320
+BEGIN memstat
+CHECK memstat 192
+RESULT memstat 0 181470405 1315 0 0 0 9560
+BEGIN procstat
+CHECK procstat 384
+RESULT procstat 0 188839011 1315 0 0 0 9560
+BEGIN smaps
+CHECK smaps 72
+RESULT smaps 0 220781502 1318 0 0 0 9528
+BEGIN netstat
+CHECK netstat 96
+RESULT netstat 0 205702543 1317 0 0 0 9592
+BEGIN snmp
+CHECK snmp 96
+RESULT snmp 0 177855691 1316 0 0 0 9596
+BEGIN interfaces
+CHECK interfaces 320
+RESULT interfaces 0 205889855 1317 0 0 0 9564
+BEGIN sysstat
+CHECK sysstat 480
+RESULT sysstat 0 205898519 1314 0 0 0 9560
+BEGIN free
+CHECK free 8
+RESULT free 0 177364081 4603 0 0 0 2692
+BEGIN ps
+CHECK ps 8
+RESULT ps 0 254718301 4039 0 0 0 3600
+BEGIN pidstat
+CHECK pidstat 8
+RESULT pidstat 0 340267551 3328 0 0 0 2540
+BEGIN iostat
+CHECK iostat 8
+RESULT iostat 0 77714552 2004 0 0 0 1920
+BEGIN nettools
+CHECK nettools 8
+RESULT nettools 0 82097728 2091 0 0 0 2172
+BEGIN netdev
+CHECK netdev 8
+RESULT netdev 0 78066298 2081 0 0 0 2216
+BEGIN collector
+CHECK collector 340
+RESULT collector 0 252502658 1321 0 0 0 9696
+LENS COMPLETE
+[   27.228219] reboot: Restarting system

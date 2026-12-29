@@ -1,0 +1,174 @@
+make: Entering directory '/workspace/scratch/kernel-system/linux-6.12.123'
+make[1]: Entering directory '/workspace/scratch/kernel-system/skbcheck'
+  SYNC    include/config/auto.conf
+  GEN     Makefile
+  HOSTCC  scripts/basic/fixdep
+  HOSTCC  scripts/kconfig/confdata.o
+  HOSTCC  scripts/kconfig/conf.o
+  HOSTCC  scripts/kconfig/expr.o
+  LEX     scripts/kconfig/lexer.lex.c
+  YACC    scripts/kconfig/parser.tab.[ch]
+  HOSTCC  scripts/kconfig/menu.o
+  HOSTCC  scripts/kconfig/parser.tab.o
+  HOSTCC  scripts/kconfig/preprocess.o
+  HOSTCC  scripts/kconfig/symbol.o
+  HOSTCC  scripts/kconfig/util.o
+  HOSTCC  scripts/kconfig/lexer.lex.o
+  HOSTLD  scripts/kconfig/conf
+  GEN     arch/x86/include/generated/asm/orc_hash.h
+  GEN     Makefile
+  SYSHDR  arch/x86/include/generated/uapi/asm/unistd_32.h
+  UPD     include/config/kernel.release
+  SYSHDR  arch/x86/include/generated/uapi/asm/unistd_64.h
+  WRAP    arch/x86/include/generated/uapi/asm/bpf_perf_event.h
+  WRAP    arch/x86/include/generated/uapi/asm/errno.h
+  WRAP    arch/x86/include/generated/uapi/asm/fcntl.h
+  WRAP    arch/x86/include/generated/uapi/asm/ioctl.h
+  WRAP    arch/x86/include/generated/uapi/asm/ioctls.h
+  SYSHDR  arch/x86/include/generated/uapi/asm/unistd_x32.h
+  WRAP    arch/x86/include/generated/uapi/asm/ipcbuf.h
+  WRAP    arch/x86/include/generated/uapi/asm/param.h
+  WRAP    arch/x86/include/generated/uapi/asm/poll.h
+  WRAP    arch/x86/include/generated/uapi/asm/resource.h
+  WRAP    arch/x86/include/generated/uapi/asm/socket.h
+  WRAP    arch/x86/include/generated/uapi/asm/sockios.h
+  WRAP    arch/x86/include/generated/uapi/asm/termbits.h
+  WRAP    arch/x86/include/generated/uapi/asm/termios.h
+  WRAP    arch/x86/include/generated/uapi/asm/types.h
+  SYSTBL  arch/x86/include/generated/asm/syscalls_32.h
+  UPD     include/generated/uapi/linux/version.h
+  SYSHDR  arch/x86/include/generated/asm/unistd_32_ia32.h
+  SYSHDR  arch/x86/include/generated/asm/unistd_64_x32.h
+  SYSTBL  arch/x86/include/generated/asm/syscalls_64.h
+  UPD     include/generated/utsrelease.h
+  UPD     include/generated/compile.h
+  HOSTCC  arch/x86/tools/relocs_32.o
+  DESCEND objtool
+  HOSTCC  arch/x86/tools/relocs_64.o
+  INSTALL /workspace/scratch/kernel-system/skbcheck/tools/objtool/libsubcmd/include/subcmd/exec-cmd.h
+  INSTALL /workspace/scratch/kernel-system/skbcheck/tools/objtool/libsubcmd/include/subcmd/help.h
+  INSTALL /workspace/scratch/kernel-system/skbcheck/tools/objtool/libsubcmd/include/subcmd/pager.h
+  INSTALL /workspace/scratch/kernel-system/skbcheck/tools/objtool/libsubcmd/include/subcmd/parse-options.h
+  INSTALL /workspace/scratch/kernel-system/skbcheck/tools/objtool/libsubcmd/include/subcmd/run-command.h
+  CC      /workspace/scratch/kernel-system/skbcheck/tools/objtool/libsubcmd/exec-cmd.o
+  HOSTCC  arch/x86/tools/relocs_common.o
+  HOSTLD  arch/x86/tools/relocs
+  CC      /workspace/scratch/kernel-system/skbcheck/tools/objtool/libsubcmd/help.o
+  HOSTCC  scripts/dtc/dtc.o
+  HOSTCC  scripts/dtc/flattree.o
+  CC      /workspace/scratch/kernel-system/skbcheck/tools/objtool/libsubcmd/pager.o
+  CC      /workspace/scratch/kernel-system/skbcheck/tools/objtool/libsubcmd/parse-options.o
+  HOSTCC  scripts/dtc/fstree.o
+  HOSTCC  scripts/dtc/data.o
+  CC      /workspace/scratch/kernel-system/skbcheck/tools/objtool/libsubcmd/run-command.o
+  HOSTCC  scripts/dtc/livetree.o
+  CC      /workspace/scratch/kernel-system/skbcheck/tools/objtool/libsubcmd/sigchain.o
+  HOSTCC  scripts/dtc/treesource.o
+  CC      /workspace/scratch/kernel-system/skbcheck/tools/objtool/libsubcmd/subcmd-config.o
+  LD      /workspace/scratch/kernel-system/skbcheck/tools/objtool/libsubcmd/libsubcmd-in.o
+  INSTALL libsubcmd_headers
+  AR      /workspace/scratch/kernel-system/skbcheck/tools/objtool/libsubcmd/libsubcmd.a
+  MKDIR   /workspace/scratch/kernel-system/skbcheck/tools/objtool/arch/x86/
+  CC      /workspace/scratch/kernel-system/skbcheck/tools/objtool/arch/x86/special.o
+  HOSTCC  scripts/dtc/srcpos.o
+  MKDIR   /workspace/scratch/kernel-system/skbcheck/tools/objtool/arch/x86/lib/
+  GEN     /workspace/scratch/kernel-system/skbcheck/tools/objtool/arch/x86/lib/inat-tables.c
+  CC      /workspace/scratch/kernel-system/skbcheck/tools/objtool/arch/x86/orc.o
+  HOSTCC  scripts/dtc/checks.o
+  CC      /workspace/scratch/kernel-system/skbcheck/tools/objtool/arch/x86/decode.o
+  HOSTCC  scripts/dtc/util.o
+  LD      /workspace/scratch/kernel-system/skbcheck/tools/objtool/arch/x86/objtool-in.o
+  CC      /workspace/scratch/kernel-system/skbcheck/tools/objtool/weak.o
+  CC      /workspace/scratch/kernel-system/skbcheck/tools/objtool/check.o
+  LEX     scripts/dtc/dtc-lexer.lex.c
+  YACC    scripts/dtc/dtc-parser.tab.[ch]
+  HOSTCC  scripts/dtc/libfdt/fdt.o
+  HOSTCC  scripts/dtc/libfdt/fdt_ro.o
+  HOSTCC  scripts/dtc/libfdt/fdt_wip.o
+  HOSTCC  scripts/dtc/libfdt/fdt_sw.o
+  HOSTCC  scripts/dtc/libfdt/fdt_rw.o
+  HOSTCC  scripts/dtc/libfdt/fdt_strerror.o
+  HOSTCC  scripts/dtc/libfdt/fdt_empty_tree.o
+  HOSTCC  scripts/dtc/libfdt/fdt_addresses.o
+  HOSTCC  scripts/dtc/libfdt/fdt_overlay.o
+  HOSTCC  scripts/dtc/fdtoverlay.o
+  HOSTCC  scripts/dtc/dtc-lexer.lex.o
+  HOSTCC  scripts/dtc/dtc-parser.tab.o
+  CC      /workspace/scratch/kernel-system/skbcheck/tools/objtool/special.o
+  CC      /workspace/scratch/kernel-system/skbcheck/tools/objtool/builtin-check.o
+  HOSTLD  scripts/dtc/fdtoverlay
+  HOSTLD  scripts/dtc/dtc
+  CC      /workspace/scratch/kernel-system/skbcheck/tools/objtool/elf.o
+  CC      /workspace/scratch/kernel-system/skbcheck/tools/objtool/objtool.o
+  CC      /workspace/scratch/kernel-system/skbcheck/tools/objtool/orc_gen.o
+  CC      /workspace/scratch/kernel-system/skbcheck/tools/objtool/orc_dump.o
+  CC      /workspace/scratch/kernel-system/skbcheck/tools/objtool/libstring.o
+  CC      /workspace/scratch/kernel-system/skbcheck/tools/objtool/libctype.o
+  WRAP    arch/x86/include/generated/asm/early_ioremap.h
+  WRAP    arch/x86/include/generated/asm/mcs_spinlock.h
+  WRAP    arch/x86/include/generated/asm/mmzone.h
+  WRAP    arch/x86/include/generated/asm/ring_buffer.h
+  WRAP    arch/x86/include/generated/asm/irq_regs.h
+  WRAP    arch/x86/include/generated/asm/kmap_size.h
+  WRAP    arch/x86/include/generated/asm/local64.h
+  WRAP    arch/x86/include/generated/asm/mmiowb.h
+  WRAP    arch/x86/include/generated/asm/module.lds.h
+  WRAP    arch/x86/include/generated/asm/rwonce.h
+  CC      /workspace/scratch/kernel-system/skbcheck/tools/objtool/str_error_r.o
+  HOSTCC  scripts/selinux/genheaders/genheaders
+  CC      /workspace/scratch/kernel-system/skbcheck/tools/objtool/librbtree.o
+  HOSTCC  scripts/selinux/mdp/mdp
+  HOSTCC  scripts/kallsyms
+  LD      /workspace/scratch/kernel-system/skbcheck/tools/objtool/objtool-in.o
+  LINK    /workspace/scratch/kernel-system/skbcheck/tools/objtool/objtool
+  HOSTCC  scripts/sorttable
+  HOSTCC  scripts/asn1_compiler
+  CC      scripts/mod/empty.o
+  HOSTCC  scripts/mod/mk_elfconfig
+  CC      scripts/mod/devicetable-offsets.s
+  UPD     scripts/mod/devicetable-offsets.h
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  UPD     include/generated/timeconst.h
+  CHKSHA1 /workspace/scratch/kernel-system/linux-6.12.123/include/linux/atomic/atomic-arch-fallback.h
+  CHKSHA1 /workspace/scratch/kernel-system/linux-6.12.123/include/linux/atomic/atomic-instrumented.h
+  CHKSHA1 /workspace/scratch/kernel-system/linux-6.12.123/include/linux/atomic/atomic-long.h
+  UPD     include/generated/bounds.h
+  CC      arch/x86/kernel/asm-offsets.s
+  UPD     include/generated/asm-offsets.h
+  CALL    /workspace/scratch/kernel-system/linux-6.12.123/scripts/checksyscalls.sh
+  CC      net/core/skbuff.o
+In file included from <command-line>:
+In function ‘skb_extensions_init’,
+    inlined from ‘skb_init’ at /workspace/scratch/kernel-system/linux-6.12.123/net/core/skbuff.c:5210:2:
+/workspace/scratch/kernel-system/linux-6.12.123/include/linux/compiler_types.h:543:45: error: call to ‘__compiletime_assert_1570’ declared with attribute error: BUILD_BUG_ON failed: skb_ext_total_length() > 255
+  543 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+      |                                             ^
+/workspace/scratch/kernel-system/linux-6.12.123/include/linux/compiler_types.h:524:25: note: in definition of macro ‘__compiletime_assert’
+  524 |                         prefix ## suffix();                             \
+      |                         ^~~~~~
+/workspace/scratch/kernel-system/linux-6.12.123/include/linux/compiler_types.h:543:9: note: in expansion of macro ‘_compiletime_assert’
+  543 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+      |         ^~~~~~~~~~~~~~~~~~~
+/workspace/scratch/kernel-system/linux-6.12.123/include/linux/build_bug.h:39:37: note: in expansion of macro ‘compiletime_assert’
+   39 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), msg)
+      |                                     ^~~~~~~~~~~~~~~~~~
+/workspace/scratch/kernel-system/linux-6.12.123/include/linux/build_bug.h:50:9: note: in expansion of macro ‘BUILD_BUG_ON_MSG’
+   50 |         BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #condition)
+      |         ^~~~~~~~~~~~~~~~
+/workspace/scratch/kernel-system/linux-6.12.123/net/core/skbuff.c:5161:9: note: in expansion of macro ‘BUILD_BUG_ON’
+ 5161 |         BUILD_BUG_ON(skb_ext_total_length() > 255);
+      |         ^~~~~~~~~~~~
+make[5]: *** [/workspace/scratch/kernel-system/linux-6.12.123/scripts/Makefile.build:229: net/core/skbuff.o] Error 1
+make[4]: *** [/workspace/scratch/kernel-system/linux-6.12.123/scripts/Makefile.build:466: net/core] Error 2
+make[3]: *** [/workspace/scratch/kernel-system/linux-6.12.123/scripts/Makefile.build:466: net] Error 2
+make[2]: *** [/workspace/scratch/kernel-system/linux-6.12.123/Makefile:1983: .] Error 2
+make[1]: *** [/workspace/scratch/kernel-system/linux-6.12.123/Makefile:224: __sub-make] Error 2
+make[1]: Leaving directory '/workspace/scratch/kernel-system/skbcheck'
+make: *** [Makefile:224: __sub-make] Error 2
+make: Leaving directory '/workspace/scratch/kernel-system/linux-6.12.123'

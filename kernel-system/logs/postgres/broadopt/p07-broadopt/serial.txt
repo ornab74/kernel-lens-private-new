@@ -1,0 +1,27 @@
+[    1.189315] acpi PNP0A03:00: fail to add MMCONFIG information, can't access extended configuration space under this bridge
+[    4.837800] amd_pstate: the _CPC object is not present in SBIOS or ACPI disabled
+[    4.899189] platform regulatory.0: Direct firmware load for regulatory.db failed with error -2
+[    4.899230] platform regulatory.0: Falling back to sysfs fallback for: regulatory.db
+LENS BOOT 6.12.123 0
+CHECK prepare 5715811
+CHECK invariants e49b7e3182ffd63412904216d4e1c3ec2dea5ed233e5e7bcc9f853b063f5b277
+PG_VERSION postgres (PostgreSQL) 17.12 (Debian 17.12-0+deb13u1)
+PG_READY local 16384 fsync-on synchronous-commit-on
+LENS READY measure all
+BEGIN noop
+RESULT noop 0 2040130 48 0 0 0 1272
+BEGIN pgread
+CHECK pgread 512-lookups
+RESULT pgread 0 1508479646 4139 0 0 0 16564
+BEGIN pgwrite
+CHECK pgwrite 64-commits
+RESULT pgwrite 0 1567787247 4536 0 0 0 16436
+BEGIN pggroup
+CHECK pggroup 606-aggregates
+RESULT pggroup 0 1664206745 3762 0 0 0 16332
+BEGIN pgbackup
+CHECK pgbackup 16384-restored
+RESULT pgbackup 0 4238151989 7279 0 0 416 18372
+PG_STOPPED
+LENS COMPLETE
+[   28.903996] reboot: Restarting system

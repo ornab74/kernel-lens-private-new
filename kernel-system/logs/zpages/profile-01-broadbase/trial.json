@@ -1,0 +1,438 @@
+{
+  "artifacts": {
+    "inputs.json": "57a6d36198dc25072f62cea74f3679376afaefabb5bf63304545a6479fef1674",
+    "serial.txt": "c243ab0271c56bcc486874178c6a604a3204f55f6f5bb9bce8381a23924589cc"
+  },
+  "build": "broadbase",
+  "calls": {
+    "catalog": {
+      "create_page_chain": 517,
+      "fix_fullness_group": 2203,
+      "obj_malloc": 2720,
+      "zcomp_compress": 2720,
+      "zcomp_decompress": 2642,
+      "zcomp_stream_get": 5362,
+      "zcomp_stream_put": 5362,
+      "zram_free_page": 2720,
+      "zram_open": 1,
+      "zram_read_from_zspool": 2720,
+      "zram_submit_bio": 340,
+      "zs_get_total_pages": 2720,
+      "zs_malloc": 2720,
+      "zs_map_object": 5440,
+      "zs_unmap_object": 5440
+    },
+    "erofs": {
+      "__do_index": 124901,
+      "__split_next_bits": 19155,
+      "add_bits": 706646,
+      "add_repeat_template": 814,
+      "compress_842": 420,
+      "create_page_chain": 254,
+      "decompress_842": 244,
+      "fix_fullness_group": 166,
+      "next_bits": 354898,
+      "obj_malloc": 420,
+      "sw842_compress": 420,
+      "sw842_decompress": 244,
+      "zcomp_compress": 420,
+      "zcomp_decompress": 244,
+      "zcomp_stream_get": 664,
+      "zcomp_stream_put": 664,
+      "zram_free_page": 420,
+      "zram_open": 1,
+      "zram_read_from_zspool": 420,
+      "zram_submit_bio": 54,
+      "zs_get_total_pages": 420,
+      "zs_malloc": 420,
+      "zs_map_object": 840,
+      "zs_unmap_object": 840
+    },
+    "nonzero": {
+      "zram_free_page": 1024,
+      "zram_open": 1,
+      "zram_read_from_zspool": 1024,
+      "zram_submit_bio": 128
+    },
+    "offsets": {
+      "create_page_chain": 3,
+      "deflate_compress": 512,
+      "deflate_decompress": 512,
+      "fix_fullness_group": 509,
+      "obj_malloc": 512,
+      "zcomp_compress": 512,
+      "zcomp_decompress": 512,
+      "zcomp_stream_get": 1024,
+      "zcomp_stream_put": 1024,
+      "zram_free_page": 512,
+      "zram_open": 1,
+      "zram_read_from_zspool": 512,
+      "zram_submit_bio": 64,
+      "zs_get_total_pages": 512,
+      "zs_malloc": 512,
+      "zs_map_object": 1024,
+      "zs_unmap_object": 1024
+    },
+    "packed": {
+      "FSE_buildCTable_wksp": 26,
+      "FSE_compress_usingCTable": 5,
+      "FSE_compress_usingCTable_gener": 5,
+      "FSE_normalizeCount": 8,
+      "FSE_optimalTableLog": 8,
+      "FSE_optimalTableLog_internal": 5,
+      "FSE_writeNCount": 8,
+      "FSE_writeNCount_generic": 8,
+      "HIST_countFast_wksp": 21,
+      "HIST_count_parallel_wksp": 114,
+      "HIST_count_simple": 27,
+      "HIST_count_wksp": 115,
+      "HUF_buildCTable_wksp": 5,
+      "HUF_compress1X_repeat": 1,
+      "HUF_compress4X_repeat": 114,
+      "HUF_compress4X_usingCTable_int": 5,
+      "HUF_compressCTable_internal": 5,
+      "HUF_compress_internal": 115,
+      "HUF_writeCTable_wksp": 5,
+      "ZSTD_CCtxParams_setParameter": 1150,
+      "ZSTD_CCtx_init_compressStream2": 115,
+      "ZSTD_CCtx_reset": 115,
+      "ZSTD_CCtx_setParameter": 1150,
+      "ZSTD_CCtx_setPledgedSrcSize": 115,
+      "ZSTD_adjustCParams_internal": 230,
+      "ZSTD_buildCTable": 21,
+      "ZSTD_buildSeqStore": 115,
+      "ZSTD_buildSequencesStatistics": 7,
+      "ZSTD_cParam_getBounds": 805,
+      "ZSTD_clearAllDicts": 115,
+      "ZSTD_compress2": 115,
+      "ZSTD_compressBegin_internal": 115,
+      "ZSTD_compressBlock_doubleFast": 115,
+      "ZSTD_compressBlock_internal": 115,
+      "ZSTD_compressContinue_internal": 115,
+      "ZSTD_compressEnd": 115,
+      "ZSTD_compressLiterals": 115,
+      "ZSTD_compressStream2": 115,
+      "ZSTD_compress_insertDictionary": 115,
+      "ZSTD_encodeSequences": 7,
+      "ZSTD_encodeSequences_bmi2": 7,
+      "ZSTD_freeCDict": 115,
+      "ZSTD_getCParamsFromCCtxParams": 115,
+      "ZSTD_getCParams_internal": 115,
+      "ZSTD_ldm_getMaxNbSeq": 230,
+      "ZSTD_ldm_getTableSize": 115,
+      "ZSTD_noCompressLiterals": 114,
+      "ZSTD_overflowCorrectIfNeeded": 115,
+      "ZSTD_resetCCtx_internal": 115,
+      "ZSTD_reset_matchState": 115,
+      "ZSTD_selectEncodingType": 21,
+      "ZSTD_seqToCodes": 7,
+      "ZSTD_sizeof_matchState": 115,
+      "ZSTD_writeFrameHeader": 115,
+      "create_page_chain": 115,
+      "obj_malloc": 115,
+      "zcomp_compress": 115,
+      "zcomp_decompress": 2,
+      "zcomp_stream_get": 117,
+      "zcomp_stream_put": 117,
+      "zram_free_page": 115,
+      "zram_open": 1,
+      "zram_read_from_zspool": 115,
+      "zram_submit_bio": 16,
+      "zs_get_total_pages": 115,
+      "zs_malloc": 115,
+      "zs_map_object": 230,
+      "zs_unmap_object": 230,
+      "zstd_cctx_init.part.0": 115,
+      "zstd_compress": 115,
+      "zstd_compress_cctx": 115,
+      "zstd_decompress": 2
+    },
+    "pruned": {
+      "__free_zspage": 389,
+      "create_page_chain": 39,
+      "fix_fullness_group": 3460,
+      "free_zspage": 389,
+      "obj_free": 2720,
+      "obj_malloc": 779,
+      "zcomp_compress": 779,
+      "zcomp_decompress": 777,
+      "zcomp_stream_get": 1556,
+      "zcomp_stream_put": 1556,
+      "zram_free_page": 2720,
+      "zram_open": 1,
+      "zram_read_from_zspool": 2720,
+      "zram_submit_bio": 340,
+      "zs_free": 2720,
+      "zs_get_total_pages": 779,
+      "zs_malloc": 779,
+      "zs_map_object": 1558,
+      "zs_unmap_object": 1558
+    },
+    "tree": {
+      "LZ4HC_compress_generic": 312,
+      "LZ4_compress_HC": 312,
+      "create_page_chain": 71,
+      "fix_fullness_group": 241,
+      "lz4hc_compress": 312,
+      "lz4hc_decompress": 311,
+      "obj_malloc": 312,
+      "zcomp_compress": 312,
+      "zcomp_decompress": 311,
+      "zcomp_stream_get": 623,
+      "zcomp_stream_put": 623,
+      "zram_free_page": 312,
+      "zram_open": 1,
+      "zram_read_from_zspool": 312,
+      "zram_submit_bio": 40,
+      "zs_get_total_pages": 312,
+      "zs_malloc": 312,
+      "zs_map_object": 624,
+      "zs_unmap_object": 624
+    },
+    "volume": {
+      "LZ4_compress_fast": 375,
+      "LZ4_compress_fast_extState": 375,
+      "create_page_chain": 114,
+      "fix_fullness_group": 261,
+      "lz4_compress": 375,
+      "lz4_decompress": 374,
+      "obj_malloc": 375,
+      "zcomp_compress": 375,
+      "zcomp_decompress": 374,
+      "zcomp_stream_get": 749,
+      "zcomp_stream_put": 749,
+      "zram_free_page": 4096,
+      "zram_open": 1,
+      "zram_read_from_zspool": 4096,
+      "zram_submit_bio": 512,
+      "zs_get_total_pages": 375,
+      "zs_malloc": 375,
+      "zs_map_object": 750,
+      "zs_unmap_object": 750
+    }
+  },
+  "cases": {
+    "catalog-read": {
+      "bytes": 11141120,
+      "job": "catalog",
+      "step": "read",
+      "virtual_ns": 81432054
+    },
+    "catalog-write": {
+      "bytes": 11141120,
+      "job": "catalog",
+      "step": "write",
+      "virtual_ns": 440733126
+    },
+    "erofs-read": {
+      "bytes": 1720320,
+      "job": "erofs",
+      "step": "read",
+      "virtual_ns": 152911223
+    },
+    "erofs-write": {
+      "bytes": 1720320,
+      "job": "erofs",
+      "step": "write",
+      "virtual_ns": 615318378
+    },
+    "nonzero-read": {
+      "bytes": 4194304,
+      "job": "nonzero",
+      "step": "read",
+      "virtual_ns": 6819549
+    },
+    "nonzero-write": {
+      "bytes": 4194304,
+      "job": "nonzero",
+      "step": "write",
+      "virtual_ns": 10307550
+    },
+    "offsets-read": {
+      "bytes": 2097152,
+      "job": "offsets",
+      "step": "read",
+      "virtual_ns": 34087327
+    },
+    "offsets-write": {
+      "bytes": 2097152,
+      "job": "offsets",
+      "step": "write",
+      "virtual_ns": 593952930
+    },
+    "packed-read": {
+      "bytes": 471040,
+      "job": "packed",
+      "step": "read",
+      "virtual_ns": 1301307
+    },
+    "packed-write": {
+      "bytes": 471040,
+      "job": "packed",
+      "step": "write",
+      "virtual_ns": 19435465
+    },
+    "pruned-read": {
+      "bytes": 11141120,
+      "job": "pruned",
+      "step": "read",
+      "virtual_ns": 36152745
+    },
+    "pruned-write": {
+      "bytes": 11141120,
+      "job": "pruned",
+      "step": "write",
+      "virtual_ns": 145575643
+    },
+    "tree-read": {
+      "bytes": 1277952,
+      "job": "tree",
+      "step": "read",
+      "virtual_ns": 10977642
+    },
+    "tree-write": {
+      "bytes": 1277952,
+      "job": "tree",
+      "step": "write",
+      "virtual_ns": 302545378
+    },
+    "volume-read": {
+      "bytes": 16777216,
+      "job": "volume",
+      "step": "read",
+      "virtual_ns": 37089762
+    },
+    "volume-write": {
+      "bytes": 16777216,
+      "job": "volume",
+      "step": "write",
+      "virtual_ns": 86693225
+    }
+  },
+  "checks": {
+    "catalog": {
+      "bytes": 11141120,
+      "compressed": 8402395,
+      "huge": 78,
+      "io_errors": [
+        0,
+        0,
+        0
+      ],
+      "sha256": "21623eed7993f0f29749cd2fd85683cf4ffbb7f96d9b5cfae1b88a82791c0e5d",
+      "uniform": 0
+    },
+    "erofs": {
+      "bytes": 1720320,
+      "compressed": 1298280,
+      "huge": 176,
+      "io_errors": [
+        0,
+        0,
+        0
+      ],
+      "sha256": "d907cb11b7e41be9c7193ae24c3b5a3a411eb31cadd2c026c375c8d496caf957",
+      "uniform": 0
+    },
+    "nonzero": {
+      "bytes": 4194304,
+      "compressed": 0,
+      "huge": 0,
+      "io_errors": [
+        0,
+        0,
+        0
+      ],
+      "sha256": "55099b5fb1fabb270e500497d8924057c8c14dc34af304a449207500efe5b13b",
+      "uniform": 1024
+    },
+    "offsets": {
+      "bytes": 2097152,
+      "compressed": 13735,
+      "huge": 0,
+      "io_errors": [
+        0,
+        0,
+        0
+      ],
+      "sha256": "e4d687de3096d67b17275123695a03d23bbd378bdf6d2cad010b87aab92d70c8",
+      "uniform": 0
+    },
+    "packed": {
+      "bytes": 471040,
+      "compressed": 466151,
+      "huge": 113,
+      "io_errors": [
+        0,
+        0,
+        0
+      ],
+      "sha256": "1b6807597c33807aaad2a26c7c3142f10f54906556c51309eae892a3c02f5dd2",
+      "uniform": 0
+    },
+    "pruned": {
+      "bytes": 11141120,
+      "compressed": 2150523,
+      "huge": 2,
+      "io_errors": [
+        0,
+        0,
+        0
+      ],
+      "sha256": "67abd0b5c83af1a79cad9c4143bbd8dbb75a9caf17657878531da10526ad15fd",
+      "uniform": 1941
+    },
+    "tree": {
+      "bytes": 1277952,
+      "compressed": 642129,
+      "huge": 1,
+      "io_errors": [
+        0,
+        0,
+        0
+      ],
+      "sha256": "62e5f413ff98db4204a2729306a985e6d15f3a04523b547baab7687e6735a73f",
+      "uniform": 0
+    },
+    "volume": {
+      "bytes": 16777216,
+      "compressed": 704683,
+      "huge": 1,
+      "io_errors": [
+        0,
+        0,
+        0
+      ],
+      "sha256": "2fb3cf80dfdf7dcc5e4edcc4ed9824c46a4163590f08e552aa647b6c19bdafe7",
+      "uniform": 3721
+    }
+  },
+  "cpus": 1,
+  "environment": "6a39d5a4d3439ff5e9c0a1c144f306ed91bedcbbe8cdfe28c72a91fb642ee5e8",
+  "functions": "a951640c4685f1a96e748befef796e40dc3c35b9892c88b294611a44b1f66c5b",
+  "image": "908c2e351c7313d495dc0f4b7c330b1611731ae258293f40222455aa98606453",
+  "jobs": [
+    "tree",
+    "catalog",
+    "pruned",
+    "volume",
+    "packed",
+    "erofs",
+    "offsets",
+    "nonzero"
+  ],
+  "mode": "zram-trace",
+  "modules": {
+    "842_compress": "0c8428a1fe316ae6d35dd3ba29d0dc4cc550d7e60efd95d57f8d06e8d759e8a1",
+    "842_decompress": "222823e2d5ea02e5a8cb1a4592e7b99ab6e258a27884b0b81b756faf01185946",
+    "lz4_compress": "8dfde6fa387f1673903cdbc6b29ec0f4ae95ed1f924996a1bd90af52cd92ac6c",
+    "lz4hc_compress": "6db8b7619edc74093f6616c195504f94a23903e2358f1de97d732298cb0960f4",
+    "zram": "8d76c8021e7e716b51e92e24d29530fa345a84da750c5d67b103ecdd7c53f678",
+    "zsmalloc": "dc967ff70c96236d4bca3bbee4f8695cea6fa0e75e928aba75d3e7b3a70d9d27",
+    "zstd_compress": "2d3f90567fc4ac743767136af838eaa28a42bddb43caa112e152c32b4e379742"
+  },
+  "panel": "c25394b06a6afbf671ca777dcb240aca66294f1cf93264a22882ff7cbfd67669",
+  "schema": 1,
+  "suite": "zram",
+  "trial": "profile-01-broadbase"
+}

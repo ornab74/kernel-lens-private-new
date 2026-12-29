@@ -1,0 +1,12 @@
+[    0.617259] pci-host-generic 4010000000.pcie: Memory resource size exceeds max for 32 bits
+LENS BOOT 6.12.123 0
+CHECK prepare 5715811
+CHECK invariants cea1c0e93fafecc294f5c572eaf3afae866b09da2cf0487d3cc1f6c47259289d
+LENS READY measure noop,snmp
+BEGIN noop
+RESULT noop 0 2015824 51 0 0 0 1220
+BEGIN snmp
+CHECK snmp 96
+RESULT snmp 0 169307136 1273 0 0 0 8832
+LENS COMPLETE
+[   31.244192] reboot: Restarting system

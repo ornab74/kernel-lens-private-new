@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "mode": "measure",
+  "cpus": 1,
+  "image": "71b55d678c96b5fe06a43e9cf7358cbe9698d4402a62a3501fb31fb1a63bc171",
+  "qemu": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+  "qemu_sha256": "d3c1a558ad220e77a4412048c8d96b44f8c2b41c7ad2a4ecfe522a4b122fe067",
+  "firmware": "5c9c4b12c4438e3cf11d087263afe6519c8c05dd5896727b8b169b8f5dbf9877",
+  "suite": "exporter",
+  "runtime": {
+    "counter.so": "1f098b27e73a5f997487079442bf8e7f08b99c8d4292d01c5160401ab03a56a5",
+    "ext4.raw": "ead2890b2d9fa327628c42b60f9e7c7a60c22dba315b6a90b480b3163cccdf1c",
+    "guest.cpio": "279ab4abe2dfcb27c58ca4f76037e0ab7bdafa619ab8e65582122655c226d316",
+    "manifest.json": "0fde40225b0bfbef1b4580e44c7c3b358972306c7e021666d07ad04fa0a6e81b",
+    "run": "9bd0216b723c480446e513aebd0b49717e7df538681413bfa4c329cc02fc9ade"
+  },
+  "host_elapsed_s": 86.11,
+  "checks": {
+    "prepare": "5715811",
+    "invariants": "ed1ccc64dbec0eef183111aea012950a8f3d987bb2db2fcd72a67673b64b0037",
+    "netprobe": "40",
+    "hostprobe": "20",
+    "fullprobe": "8"
+  },
+  "cases": {
+    "noop": {
+      "status": 0,
+      "virtual_ns": 2039704,
+      "minor_faults": 49,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 1272,
+      "kernel": 749222,
+      "user": 264414
+    },
+    "netprobe": {
+      "status": 0,
+      "virtual_ns": 2157864256,
+      "minor_faults": 3027,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 20124,
+      "kernel": 54195154,
+      "user": 1024734127
+    },
+    "hostprobe": {
+      "status": 0,
+      "virtual_ns": 2112717978,
+      "minor_faults": 3025,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 19848,
+      "kernel": 46044725,
+      "user": 1010310153
+    },
+    "fullprobe": {
+      "status": 0,
+      "virtual_ns": 2111588490,
+      "minor_faults": 3027,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 20020,
+      "kernel": 66731120,
+      "user": 989058861
+    }
+  },
+  "artifacts": {
+    "counters.csv": "e46b2f1ad041a97bb2ef713d8736e3d051d4b7e741094c67b743143b82402587",
+    "serial.txt": "1adaca7277e1ba478a7431b039a0442235776e00af5f6675073b25437beb5607"
+  }
+}

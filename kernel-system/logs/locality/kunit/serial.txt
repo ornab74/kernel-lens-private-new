@@ -1,0 +1,576 @@
+[    0.000000] Linux version 6.12.123 (lab@offline) (gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44) #1 SMP PREEMPT_DYNAMIC 2026-12-24 00:00:00 UTC
+[    0.000000] Command line: console=ttyS0,115200 panic=1 kunit.enable=1 kunit_shutdown=reboot loglevel=7
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff] usable
+[    0.000000] BIOS-e820: [mem 0x000000000009fc00-0x000000000009ffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000000d0000-0x00000000000effff] ACPI NVS
+[    0.000000] BIOS-e820: [mem 0x00000000000f0000-0x00000000000fffff] reserved
+[    0.000000] BIOS-e820: [mem 0x0000000000100000-0x000000005fffffff] usable
+[    0.000000] BIOS-e820: [mem 0x000000fd00000000-0x000000ffffffffff] reserved
+[    0.000000] NX (Execute Disable) protection: active
+[    0.000000] APIC: Static calls initialized
+[    0.000000] SMBIOS 2.8 present.
+[    0.000000] DMI: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 0.1 11/11/2019
+[    0.000000] DMI: Memory slots populated: 1/1
+[    0.000000] tsc: Fast TSC calibration failed
+[    0.000000] last_pfn = 0x60000 max_arch_pfn = 0x10000000000
+[    0.000000] MTRRs disabled by BIOS
+[    0.000000] x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+[    0.000000] found SMP MP-table at [mem 0x0009fc00-0x0009fc0f]
+[    0.000000] Using GB pages for direct mapping
+[    0.000000] ACPI: Early table checksum verification disabled
+[    0.000000] ACPI: RSDP 0x00000000000F5E00 000014 (v00 BOCHS )
+[    0.000000] ACPI: RSDT 0x00000000000D2306 000034 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: FACP 0x00000000000D21BA 000074 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: DSDT 0x00000000000D0040 00217A (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: FACS 0x00000000000D0000 000040
+[    0.000000] ACPI: APIC 0x00000000000D222E 000078 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: HPET 0x00000000000D22A6 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: WAET 0x00000000000D22DE 000028 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: Reserving FACP table memory at [mem 0xd21ba-0xd222d]
+[    0.000000] ACPI: Reserving DSDT table memory at [mem 0xd0040-0xd21b9]
+[    0.000000] ACPI: Reserving FACS table memory at [mem 0xd0000-0xd003f]
+[    0.000000] ACPI: Reserving APIC table memory at [mem 0xd222e-0xd22a5]
+[    0.000000] ACPI: Reserving HPET table memory at [mem 0xd22a6-0xd22dd]
+[    0.000000] ACPI: Reserving WAET table memory at [mem 0xd22de-0xd2305]
+[    0.000000] No NUMA configuration found
+[    0.000000] Faking a node at [mem 0x0000000000000000-0x000000005fffffff]
+[    0.000000] NODE_DATA(0) allocated [mem 0x5fffc940-0x5fffffff]
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+[    0.000000]   DMA32    [mem 0x0000000001000000-0x000000005fffffff]
+[    0.000000]   Normal   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000000001000-0x000000000009efff]
+[    0.000000]   node   0: [mem 0x0000000000100000-0x000000005fffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000000001000-0x000000005fffffff]
+[    0.000000] On node 0, zone DMA: 1 pages in unavailable ranges
+[    0.000000] On node 0, zone DMA: 97 pages in unavailable ranges
+[    0.000000] ACPI: PM-Timer IO Port: 0x608
+[    0.000000] ACPI: LAPIC_NMI (acpi_id[0xff] dfl dfl lint[0x1])
+[    0.000000] IOAPIC[0]: apic_id 0, version 32, address 0xfec00000, GSI 0-23
+[    0.000000] ACPI: INT_SRC_OVR (bus 0 bus_irq 0 global_irq 2 dfl dfl)
+[    0.000000] ACPI: INT_SRC_OVR (bus 0 bus_irq 5 global_irq 5 high level)
+[    0.000000] ACPI: INT_SRC_OVR (bus 0 bus_irq 9 global_irq 9 high level)
+[    0.000000] ACPI: INT_SRC_OVR (bus 0 bus_irq 10 global_irq 10 high level)
+[    0.000000] ACPI: INT_SRC_OVR (bus 0 bus_irq 11 global_irq 11 high level)
+[    0.000000] ACPI: Using ACPI (MADT) for SMP configuration information
+[    0.000000] ACPI: HPET id: 0x8086a201 base: 0xfed00000
+[    0.000000] CPU topo: Max. logical packages:   1
+[    0.000000] CPU topo: Max. logical dies:       1
+[    0.000000] CPU topo: Max. dies per package:   1
+[    0.000000] CPU topo: Max. threads per core:   1
+[    0.000000] CPU topo: Num. cores per package:     1
+[    0.000000] CPU topo: Num. threads per package:   1
+[    0.000000] CPU topo: Allowing 1 present CPUs plus 0 hotplug CPUs
+[    0.000000] PM: hibernation: Registered nosave memory: [mem 0x00000000-0x00000fff]
+[    0.000000] PM: hibernation: Registered nosave memory: [mem 0x0009f000-0x000fffff]
+[    0.000000] [mem 0x60000000-0xffffffff] available for PCI devices
+[    0.000000] Booting paravirtualized kernel on bare hardware
+[    0.000000] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1910969940391419 ns
+[    0.000000] setup_percpu: NR_CPUS:64 nr_cpumask_bits:1 nr_cpu_ids:1 nr_node_ids:1
+[    0.000000] percpu: Embedded 57 pages/cpu s192984 r8192 d32296 u2097152
+[    0.000000] Kernel command line: console=ttyS0,115200 panic=1 kunit.enable=1 kunit_shutdown=reboot loglevel=7
+[    0.000000] random: crng init done
+[    0.000000] Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.000000] Fallback order for Node 0: 0 
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 393118
+[    0.000000] Policy zone: DMA32
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.000000] ftrace: allocating 54782 entries in 216 pages
+[    0.000000] ftrace: allocated 216 pages with 4 groups
+[    0.000000] Dynamic Preempt: voluntary
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU event tracing is enabled.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=1.
+[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] 	Rude variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+[    0.000000] RCU Tasks: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.000000] RCU Tasks Rude: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.000000] RCU Tasks Trace: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.000000] NR_IRQS: 4352, nr_irqs: 256, preallocated irqs: 16
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+[    0.000000] Console: colour *CGA 80x25
+[    0.000000] printk: legacy console [ttyS0] enabled
+[    0.000000] ACPI: Core revision 20240827
+[    0.000000] clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns
+[    0.000000] APIC: Switch to symmetric I/O mode setup
+[    0.000000] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+[    0.008000] tsc: Unable to calibrate against PIT
+[    0.008000] tsc: using HPET reference calibration
+[    0.008000] tsc: Detected 2300.046 MHz processor
+[    0.000927] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2127609b296, max_idle_ns: 440795270637 ns
+[    0.002315] Calibrating delay loop (skipped), value calculated using timer frequency.. 4600.09 BogoMIPS (lpj=2300046)
+[    0.005849] x86/cpu: User Mode Instruction Prevention (UMIP) activated
+[    0.027016] Last level iTLB entries: 4KB 0, 2MB 0, 4MB 0
+[    0.027669] Last level dTLB entries: 4KB 0, 2MB 0, 4MB 0, 1GB 0
+[    0.032622] Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+[    0.033976] Spectre V2 : Mitigation: Retpolines
+[    0.034185] Spectre V2 : Spectre v2 / SpectreRSB: Filling RSB on context switch and VMEXIT
+[    0.034476] Speculative Store Bypass: Vulnerable
+[    0.046496] x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+[    0.052182] x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+[    0.052890] x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+[    0.053045] x86/fpu: Supporting XSAVE feature 0x008: 'MPX bounds registers'
+[    0.053170] x86/fpu: Supporting XSAVE feature 0x010: 'MPX CSR'
+[    0.053413] x86/fpu: Supporting XSAVE feature 0x200: 'Protection Keys User registers'
+[    0.053965] x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+[    0.054318] x86/fpu: xstate_offset[3]:  960, xstate_sizes[3]:   64
+[    0.054435] x86/fpu: xstate_offset[4]: 1024, xstate_sizes[4]:   64
+[    0.054875] x86/fpu: xstate_offset[9]: 2688, xstate_sizes[9]:    8
+[    0.055204] x86/fpu: Enabled xstate features 0x21f, context size is 2696 bytes, using 'standard' format.
+[    0.730385] Freeing SMP alternatives memory: 48K
+[    0.732284] pid_max: default: 32768 minimum: 301
+[    0.741174] LSM: initializing lsm=capability,selinux
+[    0.745108] SELinux:  Initializing.
+[    0.754211] VFS: Disk quotas dquot_6.6.0
+[    0.756024] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    0.757508] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.757997] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.885849] smpboot: CPU0: AMD QEMU TCG CPU version 2.5+ (family: 0x6, model: 0x6, stepping: 0x3)
+[    0.913539] Performance Events: PMU not available due to virtualization, using software events only.
+[    0.916167] signal: max sigframe size: 3632
+[    0.920095] rcu: Hierarchical SRCU implementation.
+[    0.920295] rcu: 	Max phase no-delay instances is 400.
+[    0.930281] smp: Bringing up secondary CPUs ...
+[    0.935849] smp: Brought up 1 node, 1 CPU
+[    0.936502] smpboot: Total of 1 processors activated (4600.09 BogoMIPS)
+[    0.943178] Memory: 1495176K/1572472K available (20480K kernel code, 3048K rwdata, 7412K rodata, 3444K init, 1968K bss, 72612K reserved, 0K cma-reserved)
+[    0.966795] devtmpfs: initialized
+[    0.983349] ACPI: PM: Registering ACPI NVS region [mem 0x000d0000-0x000effff] (131072 bytes)
+[    0.985980] futex hash table entries: 256 (order: 2, 16384 bytes, linear)
+[    0.994033] PM: RTC time: 00:00:07, date: 2026-12-24
+[    1.004391] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    1.014554] audit: initializing netlink subsys (disabled)
+[    1.019539] audit: type=2000 audit(1798070406.024:1): state=initialized audit_enabled=0 res=1
+[    1.032100] thermal_sys: Registered thermal governor 'step_wise'
+[    1.032235] thermal_sys: Registered thermal governor 'user_space'
+[    1.033583] cpuidle: using governor menu
+[    1.042059] PCI: Using configuration type 1 for base access
+[    1.044849] kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+[    1.181849] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    1.181849] HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page
+[    1.198952] ACPI: Added _OSI(Module Device)
+[    1.200340] ACPI: Added _OSI(Processor Device)
+[    1.200466] ACPI: Added _OSI(Processor Aggregator Device)
+[    1.259849] ACPI: 1 ACPI AML tables successfully acquired and loaded
+[    1.322941] ACPI: Interpreter enabled
+[    1.330160] ACPI: PM: (supports S0 S3 S4 S5)
+[    1.330420] ACPI: Using IOAPIC for interrupt routing
+[    1.332263] PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+[    1.332588] PCI: Using E820 reservations for host bridge windows
+[    1.347559] ACPI: Enabled 2 GPEs in block 00 to 0F
+[    1.462849] ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00-ff])
+[    1.466048] acpi PNP0A03:00: _OSC: OS supports [ASPM ClockPM Segments MSI HPX-Type3]
+[    1.466849] acpi PNP0A03:00: _OSC: not requesting OS control; OS requires [ExtendedConfig ASPM ClockPM MSI]
+[    1.478005] acpi PNP0A03:00: fail to add MMCONFIG information, can't access extended configuration space under this bridge
+[    1.505312] PCI host bridge to bus 0000:00
+[    1.505849] pci_bus 0000:00: root bus resource [io  0x0000-0x0cf7 window]
+[    1.505849] pci_bus 0000:00: root bus resource [io  0x0d00-0xffff window]
+[    1.505849] pci_bus 0000:00: root bus resource [mem 0x000a0000-0x000bffff window]
+[    1.505849] pci_bus 0000:00: root bus resource [mem 0x60000000-0xfebfffff window]
+[    1.505849] pci_bus 0000:00: root bus resource [mem 0x100000000-0x17fffffff window]
+[    1.505849] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    1.505849] pci 0000:00:00.0: [8086:1237] type 00 class 0x060000 conventional PCI endpoint
+[    1.514184] pci 0000:00:01.0: [8086:7000] type 00 class 0x060100 conventional PCI endpoint
+[    1.527314] pci 0000:00:01.1: [8086:7010] type 00 class 0x010180 conventional PCI endpoint
+[    1.528040] pci 0000:00:01.1: BAR 4 [io  0x0000-0x000f]
+[    1.528273] pci 0000:00:01.1: BAR 0 [io  0x01f0-0x01f7]: legacy IDE quirk
+[    1.528457] pci 0000:00:01.1: BAR 1 [io  0x03f6]: legacy IDE quirk
+[    1.528648] pci 0000:00:01.1: BAR 2 [io  0x0170-0x0177]: legacy IDE quirk
+[    1.528785] pci 0000:00:01.1: BAR 3 [io  0x0376]: legacy IDE quirk
+[    1.530118] pci 0000:00:01.3: [8086:7113] type 00 class 0x068000 conventional PCI endpoint
+[    1.531013] pci 0000:00:01.3: quirk: [io  0x0600-0x063f] claimed by PIIX4 ACPI
+[    1.531251] pci 0000:00:01.3: quirk: [io  0x0700-0x070f] claimed by PIIX4 SMB
+[    1.548849] ACPI: PCI: Interrupt link LNKA configured for IRQ 10
+[    1.550564] ACPI: PCI: Interrupt link LNKB configured for IRQ 10
+[    1.550849] ACPI: PCI: Interrupt link LNKC configured for IRQ 11
+[    1.550849] ACPI: PCI: Interrupt link LNKD configured for IRQ 11
+[    1.550849] ACPI: PCI: Interrupt link LNKS configured for IRQ 9
+[    1.554293] iommu: Default domain type: Translated
+[    1.554581] iommu: DMA domain TLB invalidation policy: lazy mode
+[    1.557114] SCSI subsystem initialized
+[    1.575403] ACPI: bus type USB registered
+[    1.577393] usbcore: registered new interface driver usbfs
+[    1.578264] usbcore: registered new interface driver hub
+[    1.578578] usbcore: registered new device driver usb
+[    1.579605] pps_core: LinuxPPS API ver. 1 registered
+[    1.579769] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    1.593215] PTP clock support registered
+[    1.607849] Advanced Linux Sound Architecture Driver Initialized.
+[    1.660751] NetLabel: Initializing
+[    1.662871] NetLabel:  domain hash size = 128
+[    1.663015] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+[    1.664923] NetLabel:  unlabeled traffic allowed by default
+[    1.679157] PCI: Using ACPI for IRQ routing
+[    1.697125] vgaarb: loaded
+[    1.699006] hpet0: at MMIO 0xfed00000, IRQs 2, 8, 0
+[    1.699912] hpet0: 3 comparators, 64-bit 100.000000 MHz counter
+[    1.714849] clocksource: Switched to clocksource tsc-early
+[    1.801937] pnp: PnP ACPI init
+[    1.873455] pnp: PnP ACPI: found 5 devices
+[    2.275384] clocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns
+[    2.362057] NET: Registered PF_INET protocol family
+[    2.365300] IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    2.387097] tcp_listen_portaddr_hash hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[    2.397790] TCP established hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    2.398904] TCP bind hash table entries: 16384 (order: 7, 524288 bytes, linear)
+[    2.401321] TCP: Hash tables configured (established 16384 bind 16384)
+[    2.403516] UDP hash table entries: 1024 (order: 3, 32768 bytes, linear)
+[    2.440691] UDP-Lite hash table entries: 1024 (order: 3, 32768 bytes, linear)
+[    2.448692] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    2.477929] RPC: Registered named UNIX socket transport module.
+[    2.477929] RPC: Registered udp transport module.
+[    2.477929] RPC: Registered tcp transport module.
+[    2.477929] RPC: Registered tcp-with-tls transport module.
+[    2.477929] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    2.507634] pci 0000:00:01.1: BAR 4 [io  0x1000-0x100f]: assigned
+[    2.513370] pci_bus 0000:00: resource 4 [io  0x0000-0x0cf7 window]
+[    2.513370] pci_bus 0000:00: resource 5 [io  0x0d00-0xffff window]
+[    2.513370] pci_bus 0000:00: resource 6 [mem 0x000a0000-0x000bffff window]
+[    2.513370] pci_bus 0000:00: resource 7 [mem 0x60000000-0xfebfffff window]
+[    2.513370] pci_bus 0000:00: resource 8 [mem 0x100000000-0x17fffffff window]
+[    2.547271] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[    2.547591] pci 0000:00:00.0: Limiting direct PCI/PCI transfers
+[    2.547809] PCI: CLS 0 bytes, default 64
+[    3.460032] Initialise system trusted keyrings
+[    3.478010] workingset: timestamp_bits=56 max_order=19 bucket_order=0
+[    3.498446] NFS: Registering the id_resolver key type
+[    3.499278] Key type id_resolver registered
+[    3.499486] Key type id_legacy registered
+[    3.501339] 9p: Installing v9fs 9p2000 file system support
+[    3.813196] tsc: Refined TSC clocksource calibration: 2300.037 MHz
+[    3.816236] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x21275849845, max_idle_ns: 440795280423 ns
+[    3.842771] clocksource: Switched to clocksource tsc
+[    3.843592] Key type asymmetric registered
+[    3.843818] Asymmetric key parser 'x509' registered
+[    3.849544] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 251)
+[    3.850614] io scheduler mq-deadline registered
+[    3.851011] io scheduler kyber registered
+[    3.858498] input: Power Button as /devices/LNXSYSTM:00/LNXPWRBN:00/input/input0
+[    3.883213] ACPI: button: Power Button [PWRF]
+[    3.896036] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    3.941899] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+[    3.969394] Non-volatile memory driver v1.3
+[    3.969639] Linux agpgart interface v0.103
+[    3.972933] ACPI: bus type drm_connector registered
+[    4.057568] loop: module loaded
+[    4.074124] ata_piix 0000:00:01.1: enabling device (0000 -> 0001)
+[    4.108625] scsi host0: ata_piix
+[    4.112360] scsi host1: ata_piix
+[    4.113235] ata1: PATA max MWDMA2 cmd 0x1f0 ctl 0x3f6 bmdma 0x1000 irq 14 lpm-pol 0
+[    4.113504] ata2: PATA max MWDMA2 cmd 0x170 ctl 0x376 bmdma 0x1008 irq 15 lpm-pol 0
+[    4.174640] e100: Intel(R) PRO/100 Network Driver
+[    4.174825] e100: Copyright(c) 1999-2006 Intel Corporation
+[    4.175281] e1000: Intel(R) PRO/1000 Network Driver
+[    4.175520] e1000: Copyright (c) 1999-2006 Intel Corporation.
+[    4.175801] e1000e: Intel(R) PRO/1000 Network Driver
+[    4.176010] e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
+[    4.176522] sky2: driver version 1.30
+[    4.185704] usbcore: registered new interface driver usblp
+[    4.186158] usbcore: registered new interface driver usb-storage
+[    4.188300] i8042: PNP: PS/2 Controller [PNP0303:KBD,PNP0f13:MOU] at 0x60,0x64 irq 1,12
+[    4.205740] serio: i8042 KBD port at 0x60,0x64 irq 1
+[    4.206349] serio: i8042 AUX port at 0x60,0x64 irq 12
+[    4.245788] rtc_cmos 00:04: RTC can wake from S4
+[    4.257174] input: AT Raw Set 2 keyboard as /devices/platform/i8042/serio0/input/input1
+[    4.285824] rtc_cmos 00:04: registered as rtc0
+[    4.354479] rtc_cmos 00:04: alarms up to one day, y3k, 242 bytes nvram, hpet irqs
+[    4.367254] device-mapper: ioctl: 4.48.0-ioctl (2023-03-01) initialised: dm-devel@lists.linux.dev
+[    4.368108] amd_pstate: the _CPC object is not present in SBIOS or ACPI disabled
+[    4.373840] hid: raw HID events driver (C) Jiri Kosina
+[    4.380970] usbcore: registered new interface driver usbhid
+[    4.381133] usbhid: USB HID core driver
+[    4.435760] Initializing XFRM netlink socket
+[    4.438873] NET: Registered PF_INET6 protocol family
+[    4.473940] Segment Routing with IPv6
+[    4.473940] In-situ OAM (IOAM) with IPv6
+[    4.473940] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    4.500898] NET: Registered PF_PACKET protocol family
+[    4.506440] 9pnet: Installing 9P2000 support
+[    4.507573] Key type dns_resolver registered
+[    4.535156] IPI shorthand broadcast: enabled
+[    4.636076] sched_clock: Marking stable (4642226943, -7150474)->(6092997162, -1457920693)
+[    4.653797] registered taskstats version 1
+[    4.654507] Loading compiled-in X.509 certificates
+[    4.690283] Demotion targets for Node 0: null
+[    4.708983] PM:   Magic number: 6:798:1
+[    4.710292] printk: legacy console [netcon0] enabled
+[    4.710601] netconsole: network logging started
+[    4.712671] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    4.751576] input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input3
+[    4.773301] kworker/u4:1 (53) used greatest stack depth: 14640 bytes left
+[    4.838577] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    4.840359] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[    4.843532] platform regulatory.0: Direct firmware load for regulatory.db failed with error -2
+[    4.849052] cfg80211: failed to load regulatory.db
+[    4.855219] ALSA device list:
+[    4.855461]   No soundcards found.
+[    4.855704] KTAP version 1
+[    4.860379] 1..13
+[    4.878555]     KTAP version 1
+[    4.880077]     # Subtest: resource
+[    4.880649]     # module: resource_kunit
+[    4.882283]     1..3
+[    4.894092]     ok 1 resource_test_union
+[    4.895561]     ok 2 resource_test_intersection
+[    4.896524]     ok 3 resource_test_region_intersects # SKIP CONFIG_GET_FREE_REGION is disabled
+[    4.896853] # resource: pass:2 fail:0 skip:1 total:3
+[    4.897057] # Totals: pass:2 fail:0 skip:1 total:3
+[    4.898994] ok 1 resource
+[    4.899267]     KTAP version 1
+[    4.899369]     # Subtest: sysctl_test
+[    4.899434]     # module: sysctl_test
+[    4.899451]     1..11
+[    4.909533]     ok 1 sysctl_test_api_dointvec_null_tbl_data
+[    4.910963]     ok 2 sysctl_test_api_dointvec_table_maxlen_unset
+[    4.911879]     ok 3 sysctl_test_api_dointvec_table_len_is_zero
+[    4.942857]     ok 4 sysctl_test_api_dointvec_table_read_but_position_set
+[    4.954839]     ok 5 sysctl_test_dointvec_read_happy_single_positive
+[    4.970077]     ok 6 sysctl_test_dointvec_read_happy_single_negative
+[    4.976119]     ok 7 sysctl_test_dointvec_write_happy_single_positive
+[    4.996105]     ok 8 sysctl_test_dointvec_write_happy_single_negative
+[    4.997278]     ok 9 sysctl_test_api_dointvec_write_single_less_int_min
+[    5.005171]     ok 10 sysctl_test_api_dointvec_write_single_greater_int_max
+[    5.005967] sysctl table check failed: foo/foo range value too large for proc_dou8vec_minmax
+[    5.006405] sysctl table check failed: foo/bar range value too large for proc_dou8vec_minmax
+[    5.006968]     ok 11 sysctl_test_register_sysctl_sz_invalid_extra_value
+[    5.007000] # sysctl_test: pass:11 fail:0 skip:0 total:11
+[    5.007122] # Totals: pass:11 fail:0 skip:0 total:11
+[    5.007206] ok 2 sysctl_test
+[    5.007454]     KTAP version 1
+[    5.007502]     # Subtest: string
+[    5.007556]     # module: string_kunit
+[    5.007569]     1..20
+[    6.203730] kunit_try_catch (82) used greatest stack depth: 14472 bytes left
+[    6.215967]     ok 1 string_test_memset16
+[    7.314400]     ok 2 string_test_memset32
+[    8.596104]     ok 3 string_test_memset64
+[    8.610216]     ok 4 string_test_strchr
+[    8.611289]     ok 5 string_test_strnchr
+[    8.635302]     ok 6 string_test_strspn
+[    8.636463]     ok 7 string_test_strcmp
+[    8.652457]     ok 8 string_test_strcmp_long_strings
+[    8.653525]     ok 9 string_test_strncmp
+[    8.654738]     ok 10 string_test_strncmp_long_strings
+[    8.656359]     ok 11 string_test_strcasecmp
+[    8.657483]     ok 12 string_test_strcasecmp_long_strings
+[    8.658784]     ok 13 string_test_strncasecmp
+[    8.665494]     ok 14 string_test_strncasecmp_long_strings
+[    8.672874]     ok 15 string_test_strscpy
+[    8.674137]     ok 16 string_test_strcat
+[    8.675655]     ok 17 string_test_strncat
+[    8.677050]     ok 18 string_test_strlcat
+[    8.678406]     ok 19 string_test_strtomem
+[    8.680023]     ok 20 string_test_memtostr
+[    8.680157] # string: pass:20 fail:0 skip:0 total:20
+[    8.680310] # Totals: pass:20 fail:0 skip:0 total:20
+[    8.680438] ok 3 string
+[    8.680798]     KTAP version 1
+[    8.684525]     # Subtest: string_helpers
+[    8.684600]     # module: string_helpers_kunit
+[    8.684661]     1..3
+[    8.688623]     ok 1 test_get_size
+[    8.690118]     ok 2 test_upper_lower
+[    8.765291]     ok 3 test_unescape
+[    8.765516] # string_helpers: pass:3 fail:0 skip:0 total:3
+[    8.765595] # Totals: pass:3 fail:0 skip:0 total:3
+[    8.765698] ok 4 string_helpers
+[    8.766209]     KTAP version 1
+[    8.766301]     # Subtest: cpumask
+[    8.766422]     # module: cpumask_kunit
+[    8.766443]     1..6
+[    8.767687]     ok 1 test_cpumask_weight
+[    8.768612]     ok 2 test_cpumask_first
+[    8.773151]     ok 3 test_cpumask_last
+[    8.777472]     ok 4 test_cpumask_next
+[    8.780876]     ok 5 test_cpumask_iterators
+[    8.787657]     ok 6 test_cpumask_iterators_builtin
+[    8.796720] # cpumask: pass:6 fail:0 skip:0 total:6
+[    8.796854] # Totals: pass:6 fail:0 skip:0 total:6
+[    8.802669] ok 5 cpumask
+[    8.805260]     KTAP version 1
+[    8.805407]     # Subtest: lib_sort
+[    8.805473]     # module: test_sort
+[    8.805493]     1..1
+[    8.846852]     ok 1 test_sort
+[    8.846956] ok 6 lib_sort
+[    8.868691]     KTAP version 1
+[    8.868794]     # Subtest: rational
+[    8.868860]     # module: rational_test
+[    8.868881]     1..1
+[    8.872733]         KTAP version 1
+[    8.873407]         # Subtest: rational_test
+[    8.874517]         ok 1 Exceeds bounds, semi-convergent term > 1/2 last term
+[    8.875576]         ok 2 Exceeds bounds, semi-convergent term < 1/2 last term
+[    8.876593]         ok 3 Closest to zero
+[    8.881191]         ok 4 Closest to smallest non-zero
+[    8.882118]         ok 5 Use convergent
+[    8.883062]         ok 6 Exact answer
+[    8.888797]         ok 7 Semiconvergent, numerator limit
+[    8.890284]         ok 8 Semiconvergent, denominator limit
+[    8.890538]     # rational_test: pass:8 fail:0 skip:0 total:8
+[    8.890682]     ok 1 rational_test
+[    8.890804] # Totals: pass:8 fail:0 skip:0 total:8
+[    8.890883] ok 7 rational
+[    8.900819]     KTAP version 1
+[    8.900888]     # Subtest: list-kunit-test
+[    8.901235]     # module: list_test
+[    8.901301]     1..39
+[    8.902570]     ok 1 list_test_list_init
+[    8.903764]     ok 2 list_test_list_add
+[    8.904849]     ok 3 list_test_list_add_tail
+[    8.906093]     ok 4 list_test_list_del
+[    8.907520]     ok 5 list_test_list_replace
+[    8.908669]     ok 6 list_test_list_replace_init
+[    8.910119]     ok 7 list_test_list_swap
+[    8.911568]     ok 8 list_test_list_del_init
+[    8.934966]     ok 9 list_test_list_del_init_careful
+[    8.937853]     ok 10 list_test_list_move
+[    8.939089]     ok 11 list_test_list_move_tail
+[    8.948835]     ok 12 list_test_list_bulk_move_tail
+[    8.951118]     ok 13 list_test_list_is_head
+[    8.952902]     ok 14 list_test_list_is_first
+[    8.954339]     ok 15 list_test_list_is_last
+[    8.964658]     ok 16 list_test_list_empty
+[    8.966081]     ok 17 list_test_list_empty_careful
+[    8.967083]     ok 18 list_test_list_rotate_left
+[    8.967880]     ok 19 list_test_list_rotate_to_front
+[    8.969294]     ok 20 list_test_list_is_singular
+[    8.971087]     ok 21 list_test_list_cut_position
+[    8.972223]     ok 22 list_test_list_cut_before
+[    8.973495]     ok 23 list_test_list_splice
+[    8.974656]     ok 24 list_test_list_splice_tail
+[    8.975823]     ok 25 list_test_list_splice_init
+[    8.977550]     ok 26 list_test_list_splice_tail_init
+[    8.978516]     ok 27 list_test_list_entry
+[    8.979601]     ok 28 list_test_list_entry_is_head
+[    9.036728]     ok 29 list_test_list_first_entry
+[    9.041737]     ok 30 list_test_list_last_entry
+[    9.043439]     ok 31 list_test_list_first_entry_or_null
+[    9.048543]     ok 32 list_test_list_next_entry
+[    9.051752]     ok 33 list_test_list_prev_entry
+[    9.053173]     ok 34 list_test_list_for_each
+[    9.054851]     ok 35 list_test_list_for_each_prev
+[    9.057798]     ok 36 list_test_list_for_each_safe
+[    9.061610]     ok 37 list_test_list_for_each_prev_safe
+[    9.062853]     ok 38 list_test_list_for_each_entry
+[    9.072678]     ok 39 list_test_list_for_each_entry_reverse
+[    9.072819] # list-kunit-test: pass:39 fail:0 skip:0 total:39
+[    9.073362] # Totals: pass:39 fail:0 skip:0 total:39
+[    9.073498] ok 8 list-kunit-test
+[    9.073959]     KTAP version 1
+[    9.074280]     # Subtest: hlist
+[    9.074386]     # module: list_test
+[    9.074449]     1..18
+[    9.075614]     ok 1 hlist_test_init
+[    9.076452]     ok 2 hlist_test_unhashed
+[    9.077371]     ok 3 hlist_test_unhashed_lockless
+[    9.078402]     ok 4 hlist_test_del
+[    9.079430]     ok 5 hlist_test_del_init
+[    9.080469]     ok 6 hlist_test_add
+[    9.081193]     ok 7 hlist_test_fake
+[    9.085031]     ok 8 hlist_test_is_singular_node
+[    9.089674]     ok 9 hlist_test_empty
+[    9.090724]     ok 10 hlist_test_move_list
+[    9.091706]     ok 11 hlist_test_entry
+[    9.098988]     ok 12 hlist_test_entry_safe
+[    9.100623]     ok 13 hlist_test_for_each
+[    9.105646]     ok 14 hlist_test_for_each_safe
+[    9.106762]     ok 15 hlist_test_for_each_entry
+[    9.107711]     ok 16 hlist_test_for_each_entry_continue
+[    9.108799]     ok 17 hlist_test_for_each_entry_from
+[    9.109756]     ok 18 hlist_test_for_each_entry_safe
+[    9.110034] # hlist: pass:18 fail:0 skip:0 total:18
+[    9.110145] # Totals: pass:18 fail:0 skip:0 total:18
+[    9.110353] ok 9 hlist
+[    9.110576]     KTAP version 1
+[    9.110638]     # Subtest: klist
+[    9.110827]     # module: list_test
+[    9.110848]     1..8
+[    9.112070]     ok 1 klist_test_add_tail
+[    9.141750]     ok 2 klist_test_add_head
+[    9.143246]     ok 3 klist_test_add_behind
+[    9.150445]     ok 4 klist_test_add_before
+[    9.152071]     ok 5 klist_test_del_refcount_greater_than_zero
+[    9.153582]     ok 6 klist_test_del_refcount_zero
+[    9.155153]     ok 7 klist_test_remove
+[    9.158865]     ok 8 klist_test_node_attached
+[    9.159119] # klist: pass:8 fail:0 skip:0 total:8
+[    9.159445] # Totals: pass:8 fail:0 skip:0 total:8
+[    9.159540] ok 10 klist
+[    9.159877]     KTAP version 1
+[    9.159956]     # Subtest: hashtable
+[    9.164424]     # module: hashtable_test
+[    9.164560]     1..9
+[    9.170792]     ok 1 hashtable_test_hash_init
+[    9.171772]     ok 2 hashtable_test_hash_empty
+[    9.173240]     ok 3 hashtable_test_hash_hashed
+[    9.174443]     ok 4 hashtable_test_hash_add
+[    9.176140]     ok 5 hashtable_test_hash_del
+[    9.177731]     ok 6 hashtable_test_hash_for_each
+[    9.178933]     ok 7 hashtable_test_hash_for_each_safe
+[    9.185701]     ok 8 hashtable_test_hash_for_each_possible
+[    9.190256]     ok 9 hashtable_test_hash_for_each_possible_safe
+[    9.190462] # hashtable: pass:9 fail:0 skip:0 total:9
+[    9.190578] # Totals: pass:9 fail:0 skip:0 total:9
+[    9.190675] ok 11 hashtable
+[    9.190877]     KTAP version 1
+[    9.196606]     # Subtest: cmdline
+[    9.196794]     # module: cmdline_kunit
+[    9.196987]     1..8
+[    9.199055]     ok 1 cmdline_test_noint
+[    9.204518]     ok 2 cmdline_test_lead_int
+[    9.209233]     ok 3 cmdline_test_tail_int
+[    9.235393]     ok 4 cmdline_test_range
+[    9.236873]     ok 5 cmdline_test_range_overflow
+[    9.240501]     ok 6 cmdline_test_next_arg_quoted_value
+[    9.242458]     ok 7 cmdline_test_next_arg_bare_quote_regression
+[    9.248454]     ok 8 cmdline_test_next_arg_mixed_tokens
+[    9.248611] # cmdline: pass:8 fail:0 skip:0 total:8
+[    9.248714] # Totals: pass:8 fail:0 skip:0 total:8
+[    9.248798] ok 12 cmdline
+[    9.249930]     KTAP version 1
+[    9.251084]     # Subtest: memcpy
+[    9.251333]     # module: memcpy_kunit
+[    9.251407]     1..6
+[    9.252798]     # memset_test: ok: memset() direct assignment
+[    9.256507]     # memset_test: ok: memset() complete overwrite
+[    9.257138]     # memset_test: ok: memset() middle overwrite
+[    9.260644]     # memset_test: ok: memset() argument side-effects
+[    9.261394]     # memset_test: ok: memset() memset_after()
+[    9.261601]     # memset_test: ok: memset() memset_startat()
+[    9.262662]     ok 1 memset_test
+[    9.263277]     # memcpy_test: ok: memcpy() static initializers
+[    9.263639]     # memcpy_test: ok: memcpy() direct assignment
+[    9.264131]     # memcpy_test: ok: memcpy() complete overwrite
+[    9.264439]     # memcpy_test: ok: memcpy() middle overwrite
+[    9.264603]     # memcpy_test: ok: memcpy() argument side-effects
+[    9.265436]     ok 2 memcpy_test
+[   17.869580]     # memcpy_large_test.speed: slow
+[   17.872486]     ok 3 memcpy_large_test
+[   17.876380]     # memmove_test: ok: memmove() static initializers
+[   17.876838]     # memmove_test: ok: memmove() direct assignment
+[   17.877200]     # memmove_test: ok: memmove() complete overwrite
+[   17.877445]     # memmove_test: ok: memmove() middle overwrite
+[   17.877647]     # memmove_test: ok: memmove() argument side-effects
+[   17.877834]     # memmove_test: ok: memmove() overlapping write
+[   17.881606]     # memmove_test.speed: slow
+[   17.881649]     ok 4 memmove_test
+[   26.681862]     # memmove_large_test.speed: slow
+[   26.682393]     ok 5 memmove_large_test
+[   85.095528]     # memmove_overlap_test.speed: slow
+[   85.098277]     ok 6 memmove_overlap_test
+[   85.098449] # memcpy: pass:6 fail:0 skip:0 total:6
+[   85.098564] # Totals: pass:6 fail:0 skip:0 total:6
+[   85.098669] ok 13 memcpy
+[   85.114271] ACPI: PM: Preparing to enter system sleep state S5
+[   85.115415] reboot: Restarting system
+[   85.115543] reboot: machine restart

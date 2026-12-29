@@ -1,0 +1,32 @@
+qemu-system-x86_64: warning: hub 0 is not connected to host network
+[    1.167647] acpi PNP0A03:00: fail to add MMCONFIG information, can't access extended configuration space under this bridge
+[    4.751380] sd 0:0:0:0: Power-on or device reset occurred
+[    5.019814] amd_pstate: the _CPC object is not present in SBIOS or ACPI disabled
+[    5.022399] ata1.00: Model 'QEMU HARDDISK', rev '2.5+', applying quirks: bridgeok
+[    5.022429] ata1.00: LPM support broken, forcing max_power
+[    5.022520] ata1.00: LPM support broken, forcing max_power
+[    5.089058] platform regulatory.0: Direct firmware load for regulatory.db failed with error -2
+[    5.089099] platform regulatory.0: Falling back to sysfs fallback for: regulatory.db
+LENS BOOT 6.12.123 0
+[    6.774343] sd 9:0:0:0: Power-on or device reset occurred
+CHECK prepare 5715811
+CHECK invariants e49b7e3182ffd63412904216d4e1c3ec2dea5ed233e5e7bcc9f853b063f5b277
+LENS READY verify all
+BEGIN noop
+RESULT noop 0 2159316 50 0 0 0 1272
+BEGIN sata
+CHECK sata fs=ext4 roundtrip=346 payload=2097152
+RESULT sata 0 627833186 1232 0 9614 9320 1580
+BEGIN usb
+CHECK usb fs=vfat roundtrip=346 payload=2097152
+RESULT usb 0 862189470 1281 0 9471 9504 1580
+BEGIN scsi
+CHECK scsi fs=ext4 roundtrip=346 payload=2097152
+RESULT scsi 0 1093288832 1186 0 9614 9320 1580
+BEGIN adapter
+Virtual link eth1 eth0
+Terminated
+CHECK adapter http=2 payload=4194304
+RESULT adapter 0 1466433410 2405 0 0 0 2960
+LENS COMPLETE
+[   12.968484] reboot: Restarting system
