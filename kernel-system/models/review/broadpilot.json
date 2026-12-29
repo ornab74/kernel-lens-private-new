@@ -1,0 +1,194 @@
+{
+  "after": [
+    122668,
+    -530605,
+    -893,
+    138595,
+    873502,
+    -757868,
+    -40286,
+    -490319,
+    -225510,
+    263922,
+    1743420,
+    -1341141,
+    -1052381,
+    -2000127,
+    -149589,
+    1401534,
+    877426,
+    -550760,
+    -771097,
+    -1274321,
+    -490319,
+    263922,
+    747169,
+    -896190,
+    2553245,
+    -108784,
+    0,
+    391236
+  ],
+  "errors": 0,
+  "excluded": 0,
+  "first_group": {
+    "path": "include/linux/netdevice.h",
+    "queued": 1,
+    "wrong": 0
+  },
+  "forecasts": "e0dd0d9a40909956b5bf2ccf6a2153a35f9dd3c5759bde516d6587f3f2b61dc8",
+  "inputs": "c7bfe82676bb03cdbc444cd171871e4b1f7a62b4085805258caa0466e1fda0a3",
+  "key": "broadpilot",
+  "ledger": "1abee6e02456cfef93c3afce2f1faccf736f525cf63a86715f826cd5d48e4284",
+  "offers": 1028,
+  "phase": "transfer",
+  "policy": "c1a68cd70afdf097ea2b744d03718f61d6ad30556af730ab6d5ba2f4157ed5ec",
+  "previous": "366650dc180badcd90a980b4c99d99f099a501d7b286344e57e2e29c654c708c",
+  "prior": 313644,
+  "prior_errors": 132,
+  "ranker": "e91ff81b5398dce0c630b675d3f6bb350cf4636bb9ff2721829a080a5a8c613c",
+  "results": {
+    "combined": {
+      "1": {
+        "caught": 0,
+        "checked": 10,
+        "correct_checked": 10,
+        "files": 10,
+        "missed": 0,
+        "uniform_mean": 0.0
+      },
+      "5": {
+        "caught": 0,
+        "checked": 51,
+        "correct_checked": 51,
+        "files": 46,
+        "missed": 0,
+        "uniform_mean": 0.0
+      }
+    },
+    "inputs": {
+      "1": {
+        "caught": 0,
+        "checked": 10,
+        "correct_checked": 10,
+        "files": 10,
+        "missed": 0,
+        "uniform_mean": 0.0
+      },
+      "5": {
+        "caught": 0,
+        "checked": 51,
+        "correct_checked": 51,
+        "files": 36,
+        "missed": 0,
+        "uniform_mean": 0.0
+      }
+    },
+    "learned": {
+      "1": {
+        "caught": 0,
+        "checked": 10,
+        "correct_checked": 10,
+        "files": 10,
+        "missed": 0,
+        "uniform_mean": 0.0
+      },
+      "5": {
+        "caught": 0,
+        "checked": 51,
+        "correct_checked": 51,
+        "files": 46,
+        "missed": 0,
+        "uniform_mean": 0.0
+      }
+    },
+    "score": {
+      "1": {
+        "caught": 0,
+        "checked": 10,
+        "correct_checked": 10,
+        "files": 10,
+        "missed": 0,
+        "uniform_mean": 0.0
+      },
+      "5": {
+        "caught": 0,
+        "checked": 51,
+        "correct_checked": 51,
+        "files": 36,
+        "missed": 0,
+        "uniform_mean": 0.0
+      }
+    }
+  },
+  "samples": {
+    "caught": [],
+    "first": [
+      {
+        "excluded": false,
+        "line": 4201,
+        "module": "",
+        "name": "netdev_put.constprop.0",
+        "proposed": "include/linux/netdevice.h",
+        "rank": 1,
+        "score": 3.615736,
+        "verified": "include/linux/netdevice.h",
+        "wrong": false
+      },
+      {
+        "excluded": false,
+        "line": 268,
+        "module": "",
+        "name": "tcf_exts_get_net",
+        "proposed": "include/net/pkt_cls.h",
+        "rank": 2,
+        "score": 3.269054,
+        "verified": "include/net/pkt_cls.h",
+        "wrong": false
+      },
+      {
+        "excluded": false,
+        "line": 1140,
+        "module": "",
+        "name": "trylock_page",
+        "proposed": "include/linux/pagemap.h",
+        "rank": 3,
+        "score": 3.269054,
+        "verified": "include/linux/pagemap.h",
+        "wrong": false
+      }
+    ],
+    "missed": []
+  },
+  "training": "581b4f9012364b61526e6b030baff76064db1ad73747a4b4b5ebe7c9f1865738",
+  "used": [
+    147830,
+    -522273,
+    -899,
+    162926,
+    874712,
+    -783439,
+    -37646,
+    -484627,
+    -257832,
+    367584,
+    1711753,
+    -1346976,
+    -1054323,
+    -2010445,
+    -154924,
+    1427653,
+    863695,
+    -570120,
+    -769606,
+    -1283958,
+    -484627,
+    367584,
+    756479,
+    -913998,
+    2574024,
+    -107419,
+    0,
+    405533
+  ]
+}

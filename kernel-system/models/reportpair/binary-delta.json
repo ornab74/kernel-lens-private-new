@@ -1,0 +1,90 @@
+{
+  "after": "d0690889d2108a5e6b6c81061f51a82737592971b2f6a6f38e3d7122e5f88dd7",
+  "ambiguous": 67,
+  "baseline": "base",
+  "before": "d62656d4d1f239dbbc4e482d531147e61f7025f80e0b881c83e735274ea243d6",
+  "build": "reportpair",
+  "entries": [
+    {
+      "after": 667,
+      "before": 681,
+      "changed_source": true,
+      "kind": "resized",
+      "name": "netstat_seq_show",
+      "new_line": 484,
+      "old_line": 478,
+      "path": "net/ipv4/proc.c"
+    },
+    {
+      "after": 296,
+      "before": 259,
+      "changed_source": true,
+      "kind": "resized",
+      "name": "seq_put_decimal_ull_width",
+      "new_line": 693,
+      "old_line": 693,
+      "path": "fs/seq_file.c"
+    },
+    {
+      "after": 303,
+      "before": 335,
+      "changed_source": true,
+      "kind": "resized",
+      "name": "seq_put_hex_ll",
+      "new_line": 754,
+      "old_line": 744,
+      "path": "fs/seq_file.c"
+    },
+    {
+      "after": null,
+      "before": 137,
+      "changed_source": true,
+      "kind": "absent",
+      "name": "smaps_page_accumulate",
+      "new_line": null,
+      "old_line": 689,
+      "path": "fs/proc/task_mmu.c"
+    },
+    {
+      "after": 1314,
+      "before": 1050,
+      "changed_source": true,
+      "kind": "resized",
+      "name": "smaps_pte_range",
+      "new_line": 898,
+      "old_line": 898,
+      "path": "fs/proc/task_mmu.c"
+    },
+    {
+      "after": 36,
+      "before": null,
+      "changed_source": true,
+      "kind": "added",
+      "name": "snmp_seq_put_name",
+      "new_line": 384,
+      "old_line": null,
+      "path": "net/ipv4/proc.c"
+    },
+    {
+      "after": 929,
+      "before": 952,
+      "changed_source": true,
+      "kind": "resized",
+      "name": "snmp_seq_show_tcp_udp.isra.0",
+      "new_line": 418,
+      "old_line": 412,
+      "path": "net/ipv4/proc.c"
+    }
+  ],
+  "files": [
+    "fs/proc/task_mmu.c",
+    "fs/seq_file.c",
+    "net/ipv4/proc.c"
+  ],
+  "size_diff": 0,
+  "summary": {
+    "absent": 1,
+    "added": 1,
+    "resized": 5
+  }
+}

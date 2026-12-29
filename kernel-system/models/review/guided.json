@@ -1,0 +1,194 @@
+{
+  "after": [
+    8000000,
+    7500000,
+    0,
+    8000000,
+    8000000,
+    5000000,
+    7500000,
+    0,
+    7500000,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2000000,
+    8000000,
+    8000000,
+    0,
+    500000,
+    2500000,
+    0,
+    0,
+    7500000,
+    0,
+    2555287,
+    0,
+    0,
+    500000
+  ],
+  "errors": 0,
+  "excluded": 0,
+  "first_group": {
+    "path": "fs/ext4/inode.c",
+    "queued": 2,
+    "wrong": 0
+  },
+  "forecasts": "c953a458108056f20eff07a24b6f2f66637b6a43e05f48644e24bae701094cae",
+  "inputs": "22d7a5ce98985f6ab8effda462d8185e6461b051b93bf450613016e2a2ac071d",
+  "key": "guided",
+  "ledger": "65dd46bfbb15a79c4f37f04e2b7c53e255d99476dfc83157abe199912dfcf3da",
+  "offers": 362,
+  "phase": "design",
+  "policy": "c1a68cd70afdf097ea2b744d03718f61d6ad30556af730ab6d5ba2f4157ed5ec",
+  "previous": "4779cdd547b95706b119fbcb0650b0029f041159590277f6c64b146a33730482",
+  "prior": 4084,
+  "prior_errors": 16,
+  "ranker": "f88d2272239d06ec1e4b099ec37c8c7da18970522ec5a4f4ce7881932f6298ca",
+  "results": {
+    "combined": {
+      "1": {
+        "caught": 0,
+        "checked": 3,
+        "correct_checked": 3,
+        "files": 2,
+        "missed": 0,
+        "uniform_mean": 0.0
+      },
+      "5": {
+        "caught": 0,
+        "checked": 18,
+        "correct_checked": 18,
+        "files": 12,
+        "missed": 0,
+        "uniform_mean": 0.0
+      }
+    },
+    "inputs": {
+      "1": {
+        "caught": 0,
+        "checked": 3,
+        "correct_checked": 3,
+        "files": 3,
+        "missed": 0,
+        "uniform_mean": 0.0
+      },
+      "5": {
+        "caught": 0,
+        "checked": 18,
+        "correct_checked": 18,
+        "files": 15,
+        "missed": 0,
+        "uniform_mean": 0.0
+      }
+    },
+    "learned": {
+      "1": {
+        "caught": 0,
+        "checked": 3,
+        "correct_checked": 3,
+        "files": 2,
+        "missed": 0,
+        "uniform_mean": 0.0
+      },
+      "5": {
+        "caught": 0,
+        "checked": 18,
+        "correct_checked": 18,
+        "files": 12,
+        "missed": 0,
+        "uniform_mean": 0.0
+      }
+    },
+    "score": {
+      "1": {
+        "caught": 0,
+        "checked": 3,
+        "correct_checked": 3,
+        "files": 3,
+        "missed": 0,
+        "uniform_mean": 0.0
+      },
+      "5": {
+        "caught": 0,
+        "checked": 18,
+        "correct_checked": 18,
+        "files": 15,
+        "missed": 0,
+        "uniform_mean": 0.0
+      }
+    }
+  },
+  "samples": {
+    "caught": [],
+    "first": [
+      {
+        "excluded": false,
+        "line": 5243,
+        "module": "",
+        "name": "ext4_do_update_inode.isra.0",
+        "proposed": "fs/ext4/inode.c",
+        "rank": 1,
+        "score": 7.969926,
+        "verified": "fs/ext4/inode.c",
+        "wrong": false
+      },
+      {
+        "excluded": false,
+        "line": 1012,
+        "module": "",
+        "name": "__forward_timer_base.part.0",
+        "proposed": "kernel/time/timer.c",
+        "rank": 2,
+        "score": 7.897285,
+        "verified": "kernel/time/timer.c",
+        "wrong": false
+      },
+      {
+        "excluded": false,
+        "line": 5302,
+        "module": "",
+        "name": "ext4_do_update_inode.isra.0.cold",
+        "proposed": "fs/ext4/inode.c",
+        "rank": 3,
+        "score": 7.897285,
+        "verified": "fs/ext4/inode.c",
+        "wrong": false
+      }
+    ],
+    "missed": []
+  },
+  "training": "b6981d0b649108dd9860f95047d13853e9585ba959a691a20a173a7ace41b777",
+  "used": [
+    8000000,
+    7500000,
+    0,
+    8000000,
+    8000000,
+    5000000,
+    7500000,
+    0,
+    7500000,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2000000,
+    8000000,
+    8000000,
+    0,
+    500000,
+    2500000,
+    0,
+    0,
+    7500000,
+    0,
+    2555287,
+    0,
+    0,
+    500000
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "boundaries": "556b94d3805eff81830f102885ee49ece4d3753c937a82560ce99a9b0840fd86",
+  "model": {
+    "labels": "25c41710a29ad02799a5a9bd01999ad0d478948b23323b12c4c3e5c6c13a82a6",
+    "mean": {
+      "digits": -25.068704275,
+      "pairwrite": -32.393639668
+    },
+    "penalty": 0.2,
+    "terms": [
+      "intercept",
+      "small_unpadded_one_byte",
+      "other_small",
+      "padded",
+      "extra_digits_over_six"
+    ],
+    "train": [
+      "base/files/memory",
+      "base/files/snmp",
+      "base/files/stat",
+      "base/files/vmstat",
+      "base/initial/memory",
+      "base/initial/snmp",
+      "base/initial/stat",
+      "base/initial/vmstat",
+      "base/sqlite/memory",
+      "base/sqlite/snmp",
+      "base/sqlite/stat",
+      "base/sqlite/vmstat"
+    ],
+    "weights": {
+      "digits": [
+        -14.48435146,
+        -20.469855848,
+        1.294453689,
+        3.070595832,
+        4.148119662
+      ],
+      "pairwrite": [
+        -16.098807524,
+        -32.963809723,
+        1.417228701,
+        6.400305476,
+        9.29650956
+      ]
+    }
+  },
+  "plan": "8f94618201e92007d0953b0b39d3fb9317131f8b08e2b0345de004c4abfcd76c",
+  "predictions": {
+    "base/files/netstat": {
+      "digits": -34.954207308,
+      "pairwrite": -49.062617247
+    },
+    "base/initial/netstat": {
+      "digits": -34.954207308,
+      "pairwrite": -49.062617247
+    },
+    "base/network/memory": {
+      "digits": -9.192177365,
+      "pairwrite": -5.228376682
+    },
+    "base/network/netstat": {
+      "digits": -33.455112698,
+      "pairwrite": -46.569513957
+    },
+    "base/network/snmp": {
+      "digits": -29.612802873,
+      "pairwrite": -40.190663592
+    },
+    "base/network/stat": {
+      "digits": -26.495150894,
+      "pairwrite": -35.102883217
+    },
+    "base/network/vmstat": {
+      "digits": -29.711749806,
+      "pairwrite": -40.299986617
+    },
+    "base/sqlite/netstat": {
+      "digits": -34.954207308,
+      "pairwrite": -49.062617247
+    },
+    "broadbase/files/memory": {
+      "digits": -9.242292207,
+      "pairwrite": -5.393398123
+    },
+    "broadbase/files/netstat": {
+      "digits": -34.954207308,
+      "pairwrite": -49.062617247
+    },
+    "broadbase/files/snmp": {
+      "digits": -34.038623615,
+      "pairwrite": -47.527146302
+    },
+    "broadbase/files/stat": {
+      "digits": -27.244675699,
+      "pairwrite": -36.366156855
+    },
+    "broadbase/files/vmstat": {
+      "digits": -29.921855024,
+      "pairwrite": -40.653746107
+    },
+    "broadbase/initial/memory": {
+      "digits": -9.279662654,
+      "pairwrite": -5.477150462
+    },
+    "broadbase/initial/netstat": {
+      "digits": -34.954207308,
+      "pairwrite": -49.062617247
+    },
+    "broadbase/initial/snmp": {
+      "digits": -34.038623615,
+      "pairwrite": -47.527146302
+    },
+    "broadbase/initial/stat": {
+      "digits": -27.244675699,
+      "pairwrite": -36.366156855
+    },
+    "broadbase/initial/vmstat": {
+      "digits": -29.939929619,
+      "pairwrite": -40.694253774
+    },
+    "broadbase/network/memory": {
+      "digits": -9.242292207,
+      "pairwrite": -5.393398123
+    },
+    "broadbase/network/netstat": {
+      "digits": -33.455112698,
+      "pairwrite": -46.569513957
+    },
+    "broadbase/network/snmp": {
+      "digits": -29.612802873,
+      "pairwrite": -40.190663592
+    },
+    "broadbase/network/stat": {
+      "digits": -26.450547457,
+      "pairwrite": -35.002920749
+    },
+    "broadbase/network/vmstat": {
+      "digits": -29.912817726,
+      "pairwrite": -40.633492274
+    },
+    "broadbase/sqlite/memory": {
+      "digits": -9.258592218,
+      "pairwrite": -5.389825433
+    },
+    "broadbase/sqlite/netstat": {
+      "digits": -34.954207308,
+      "pairwrite": -49.062617247
+    },
+    "broadbase/sqlite/snmp": {
+      "digits": -34.038623615,
+      "pairwrite": -47.527146302
+    },
+    "broadbase/sqlite/stat": {
+      "digits": -27.200072262,
+      "pairwrite": -36.266194387
+    },
+    "broadbase/sqlite/vmstat": {
+      "digits": -29.921855024,
+      "pairwrite": -40.653746107
+    },
+    "control/mixed": {
+      "digits": -23.33657283,
+      "pairwrite": -29.481875866
+    },
+    "control/one": {
+      "digits": -34.954207308,
+      "pairwrite": -49.062617247
+    },
+    "control/padded": {
+      "digits": -10.119301939,
+      "pairwrite": -8.281273347
+    },
+    "control/wide": {
+      "digits": -8.262171967,
+      "pairwrite": -2.154043184
+    }
+  },
+  "training": "af775ce15654989aad32d67b405374385e3543dbd995615d83df907928167d85"
+}

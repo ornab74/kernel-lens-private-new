@@ -1,0 +1,68 @@
+{
+  "action": "reportpair",
+  "budget": 4,
+  "image": "d0690889d2108a5e6b6c81061f51a82737592971b2f6a6f38e3d7122e5f88dd7",
+  "initial_proxy": 185.214966154,
+  "input_hash": "06acef924d238fc7133889079268aa5151c3988c3a60798f0b256f7b92ad9183",
+  "patch": "60941a9f9d9b96a2b802b02c3c732a465e15911020b957bf0f9553a4f5d342e6",
+  "selected": [
+    {
+      "case": "smaps",
+      "cost": 1.072819365,
+      "reduction": 147.275841438,
+      "remaining_proxy": 0.204838332
+    },
+    {
+      "case": "memstat",
+      "cost": 0.878260726,
+      "reduction": 33.526462374,
+      "remaining_proxy": 0.023824545
+    },
+    {
+      "case": "netdev",
+      "cost": 0.37172655,
+      "reduction": 2.731931896,
+      "remaining_proxy": 0.009074485
+    },
+    {
+      "case": "procstat",
+      "cost": 0.916896697,
+      "reduction": 0.399959322,
+      "remaining_proxy": 0.006915052
+    }
+  ],
+  "spec": {
+    "automatic": true,
+    "contract": "Preserve counter names and order, signed TCP MaxConn, fallback paths, spaces, overflow, mapping accounting and application outputs.",
+    "description": "Combine the tested IPv4 row helpers and unchanged inline mapping accumulator with the one-byte separator and digit edit.",
+    "features": [
+      [
+        "smaps_page_accumulate"
+      ],
+      [
+        "seq_put_decimal_ull_width"
+      ],
+      [
+        "seq_put_hex_ll"
+      ],
+      [
+        "smaps_pte_range"
+      ]
+    ],
+    "files": [
+      "fs/proc/task_mmu.c",
+      "fs/seq_file.c",
+      "net/ipv4/proc.c"
+    ],
+    "group": "Reporting",
+    "primary": [
+      "memstat",
+      "procstat",
+      "smaps",
+      "sysstat",
+      "netstat",
+      "snmp"
+    ],
+    "title": "Network reporting with paired stores"
+  }
+}

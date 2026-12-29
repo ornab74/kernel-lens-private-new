@@ -1,0 +1,55 @@
+{
+  "budget": 4,
+  "compilation": "0243bb1daaf61c2de8b6279940551de8d01cfb8d69341716698961427af3382e",
+  "eligible": 2,
+  "features": [
+    [
+      "seq_put_decimal_ull_width"
+    ],
+    [
+      "seq_put_hex_ll"
+    ]
+  ],
+  "original_inputs": "06acef924d238fc7133889079268aa5151c3988c3a60798f0b256f7b92ad9183",
+  "selected": [
+    {
+      "file": "fs/seq_file.c",
+      "kind": "resized",
+      "symbol": "seq_put_decimal_ull_width",
+      "training_calls": 90688
+    },
+    {
+      "file": "fs/seq_file.c",
+      "kind": "resized",
+      "symbol": "seq_put_hex_ll",
+      "training_calls": 18440
+    }
+  ],
+  "training": [
+    "copy",
+    "archive",
+    "metadata",
+    "grep",
+    "gitindex",
+    "cc",
+    "pycompile",
+    "sqlwal",
+    "sqltemp",
+    "disk",
+    "pipes",
+    "fork",
+    "unix",
+    "redis",
+    "http",
+    "udp",
+    "memstat",
+    "procstat",
+    "smaps",
+    "netstat",
+    "snmp",
+    "interfaces",
+    "sysstat",
+    "pidstat",
+    "netdev"
+  ]
+}

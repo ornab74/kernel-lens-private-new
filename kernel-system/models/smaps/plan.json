@@ -1,0 +1,33 @@
+{
+  "action": "smaps",
+  "budget": 4,
+  "image": "0d9b48d2d3321a7fe2b44684af2bc2cf8e12e7dd08fd857f65cd223b67244c79",
+  "initial_proxy": 149.163816219,
+  "input_hash": "06acef924d238fc7133889079268aa5151c3988c3a60798f0b256f7b92ad9183",
+  "patch": "cfbdb764705df91182e835a4bd84116a8d3151823783bb192bf2cedb8bd2554b",
+  "selected": [
+    {
+      "case": "smaps",
+      "cost": 1.072819365,
+      "reduction": 148.597405529,
+      "remaining_proxy": 0.003797239
+    }
+  ],
+  "spec": {
+    "contract": "The rollup of a stable mapping must agree with its constituent mappings. Process accounting tools must still parse the reports.",
+    "description": "Inline the unchanged per-page accounting helper into the memory-map walk. Do not change sharing, dirty-page, or locking rules.",
+    "features": [
+      [
+        "smaps_page_accumulate"
+      ]
+    ],
+    "files": [
+      "fs/proc/task_mmu.c"
+    ],
+    "group": "Process reports",
+    "primary": [
+      "smaps"
+    ],
+    "title": "Memory accounting"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "action": "pairwrite",
+  "budget": 4,
+  "image": "8bfc027e5a06cf89c9427295fec85acc931f2af75898669b891221781f29f0af",
+  "initial_proxy": 221.690860001,
+  "input_hash": "06acef924d238fc7133889079268aa5151c3988c3a60798f0b256f7b92ad9183",
+  "patch": "c939c966526a3fc023c25a7697d1e18538a1417a2cc6f48f96a78ebde0c7a4d8",
+  "selected": [
+    {
+      "case": "netdev",
+      "cost": 0.37172655,
+      "reduction": 83.925878784,
+      "remaining_proxy": 0.621428331
+    },
+    {
+      "case": "memstat",
+      "cost": 0.878260726,
+      "reduction": 125.129326173,
+      "remaining_proxy": 0.056996734
+    },
+    {
+      "case": "smaps",
+      "cost": 1.072819365,
+      "reduction": 10.761635215,
+      "remaining_proxy": 0.008453302
+    },
+    {
+      "case": "procstat",
+      "cost": 0.916896697,
+      "reduction": 0.548078051,
+      "remaining_proxy": 0.005981039
+    }
+  ],
+  "spec": {
+    "automatic": true,
+    "contract": "Preserve exact output, widths, overflow state and all buffer positions. Validate the complete audit and compare every original application check.",
+    "description": "Combine a one-byte separator and an unpadded single digit after the existing room check. Keep the original multi-digit and padded conversion.",
+    "features": [
+      [
+        "seq_put_decimal_ull_width"
+      ],
+      [
+        "seq_put_hex_ll"
+      ]
+    ],
+    "files": [
+      "fs/seq_file.c"
+    ],
+    "group": "Virtual filesystem",
+    "primary": [
+      "memstat",
+      "procstat",
+      "smaps",
+      "sysstat"
+    ],
+    "title": "One-byte separator and digit"
+  }
+}

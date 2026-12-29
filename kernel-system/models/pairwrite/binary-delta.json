@@ -1,0 +1,36 @@
+{
+  "after": "8bfc027e5a06cf89c9427295fec85acc931f2af75898669b891221781f29f0af",
+  "ambiguous": 67,
+  "baseline": "base",
+  "before": "d62656d4d1f239dbbc4e482d531147e61f7025f80e0b881c83e735274ea243d6",
+  "build": "pairwrite",
+  "entries": [
+    {
+      "after": 296,
+      "before": 259,
+      "changed_source": true,
+      "kind": "resized",
+      "name": "seq_put_decimal_ull_width",
+      "new_line": 693,
+      "old_line": 693,
+      "path": "fs/seq_file.c"
+    },
+    {
+      "after": 303,
+      "before": 335,
+      "changed_source": true,
+      "kind": "resized",
+      "name": "seq_put_hex_ll",
+      "new_line": 754,
+      "old_line": 744,
+      "path": "fs/seq_file.c"
+    }
+  ],
+  "files": [
+    "fs/seq_file.c"
+  ],
+  "size_diff": 0,
+  "summary": {
+    "resized": 2
+  }
+}

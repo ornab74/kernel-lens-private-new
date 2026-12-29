@@ -1,0 +1,80 @@
+{
+  "baseline": "d62656d4d1f239dbbc4e482d531147e61f7025f80e0b881c83e735274ea243d6",
+  "cost": "signed percentage of reference events, negative means lower",
+  "inputs": [
+    "seq_put_decimal_ull",
+    "seq_put_decimal_ull_width"
+  ],
+  "interaction": "Cost difference of reportpair minus stack and pairwrite minus digits, divided by base.",
+  "native": "c070832a4efcd75db60c3759fe38f7ac490c3b9829ef865030b3de36ec9d5e09",
+  "patches": {
+    "digits": "8abdb14f420c3d7917d3c6d04665e7ecf9125bef88280c79ed214df3d564db40",
+    "pairwrite": "c939c966526a3fc023c25a7697d1e18538a1417a2cc6f48f96a78ebde0c7a4d8",
+    "reportpair": "60941a9f9d9b96a2b802b02c3c732a465e15911020b957bf0f9553a4f5d342e6",
+    "stack": "fd11fb9ece77d521194808d1197b7913b26a6104216f989acd939d93b0e5e2c4"
+  },
+  "primary": "Report median matched changes on all 35 jobs, monitoring, utilities and the other jobs. Use all seven groups.",
+  "programs": {
+    "tools/format_build.py": "a3aae343a0934c7059599d9e99a5e29f88538a6bd833e67befa0f689c9c73cf5",
+    "tools/formatter_fit.py": "6f3b5f3d327c86c999e4866255ff8c8611f7c8f9ba2f5c2956288db06d6fae30",
+    "tools/formatter_transfer.py": "2359c20447d20d237c2e7968dbd035468965abaf4b02cff0b1ff8b8d23b5a496"
+  },
+  "score": "Mean absolute error in percentage points on the ten reserved jobs.",
+  "sequence": [
+    [
+      "base",
+      "digits",
+      "pairwrite",
+      "stack",
+      "reportpair"
+    ],
+    [
+      "digits",
+      "pairwrite",
+      "stack",
+      "reportpair",
+      "base"
+    ],
+    [
+      "pairwrite",
+      "stack",
+      "reportpair",
+      "base",
+      "digits"
+    ],
+    [
+      "stack",
+      "reportpair",
+      "base",
+      "digits",
+      "pairwrite"
+    ],
+    [
+      "reportpair",
+      "base",
+      "digits",
+      "pairwrite",
+      "stack"
+    ],
+    [
+      "reportpair",
+      "stack",
+      "pairwrite",
+      "digits",
+      "base"
+    ],
+    [
+      "reportpair",
+      "digits",
+      "base",
+      "stack",
+      "pairwrite"
+    ]
+  ],
+  "specs": {
+    "pairwrite": "06d678769bee4a412c98759c637c57493b3b06c38391abaa2b8c08e3eccbcb5d",
+    "reportpair": "d71bad32900d669be265b1cebe4701cbb0bc9dd3bf0f9fb82d617529a9873469"
+  },
+  "target": "Apply the substitution to stack. Compare reportpair with stack on all ten reserved jobs.",
+  "training": "Only the 25 earlier training jobs of pairwrite versus digits supply substitution labels."
+}

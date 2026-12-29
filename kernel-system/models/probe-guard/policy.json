@@ -1,0 +1,34 @@
+{
+  "comparisons": [
+    "before",
+    "one",
+    "guarded",
+    "standard"
+  ],
+  "limits": "The earlier builds share code. Sensitivity is not a confidence interval. These are familiar workloads on new builds. No additional execution enters the forecast.",
+  "primary": "Mean absolute error on the original ten reserved jobs, in percentage points.",
+  "rule": "Keep the selected probe fixed. Recompute its clipped update with each earlier build removed. For each other job choose the point nearest zero in the interval spanning all updates, including the full bank. Add it to the original full-bank estimate.",
+  "schema": 1,
+  "source": {
+    "tools/one_test.py": "4b7f9e5d9149c2c87ed36bc55157d5b85d42e07425d37735eeee5bf2d7e2b97e",
+    "tools/probe_guard.py": "68f370ceb077cfef13618f55eb2e9dcbc5040631425760cf43bd710280dd8804"
+  },
+  "targets": {
+    "armplusstack": [
+      "stack",
+      "armstack",
+      "broadstack"
+    ],
+    "rvstack": [
+      "stack",
+      "armstack",
+      "broadstack",
+      "armplusstack"
+    ]
+  },
+  "triggered_by": {
+    "build": "broadopt",
+    "registration": "55c3ce7c0f2ef1badece56d44dc642b60d5801e9c83792e0bf53fc03bd3757c0",
+    "study": "fbd3c6c6727743ad04f419d43a29d68798ba64d23bbdd8c9c6d89473e57963ca"
+  }
+}

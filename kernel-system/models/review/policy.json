@@ -1,0 +1,59 @@
+{
+  "code": {
+    "components_map.py": "8bdcc2070eabfbdacd2a39e8712925da5d85700709207601d8ce1e1727ae3ca6",
+    "localizer.py": "3a6e01031022a5156601ad71aa2ea0dbca55318e73094729e181d80b6e7e5313",
+    "review_order.py": "23594ccdd2f4d7e3cd7564787cd091480256961746555f8cc396a14ea53132de"
+  },
+  "settings": {
+    "budgets": [
+      1,
+      5
+    ],
+    "cohort": "first-seen accepted proposals",
+    "exclusion": "complete module component list without that input",
+    "features": [
+      "intercept",
+      "definition",
+      "define",
+      "top_level",
+      "typed_prefix",
+      "single_reference_file",
+      "only_definition",
+      "other_definition",
+      "direct_input",
+      "header",
+      "module",
+      "module_directory",
+      "module_stem",
+      "module_subdirectory",
+      "symbol_file_token",
+      "local_binding",
+      "compiler_clone",
+      "tiny",
+      "large",
+      "overlap",
+      "duplicate_definition",
+      "definition_in_header",
+      "local_definition",
+      "sole_body_in_module_dir",
+      "score_centered",
+      "close_runner",
+      "different_body",
+      "many_candidates"
+    ],
+    "iterations": 25,
+    "offset": "negative source score",
+    "order": [
+      "combined",
+      "learned",
+      "inputs",
+      "score"
+    ],
+    "primary": "combined",
+    "ridge": 2.0,
+    "scale": 1000000,
+    "split": "plainopt",
+    "tie": "SHA-256 of module and symbol",
+    "version": 1
+  }
+}

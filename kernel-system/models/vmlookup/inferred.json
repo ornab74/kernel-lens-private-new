@@ -1,0 +1,64 @@
+{
+  "budget": 4,
+  "compilation": "e9376cc0b19f5dbf76984a63fa3842bb5bb8cfdb19aee3e83618172bd31f5c00",
+  "eligible": 3,
+  "features": [
+    [
+      "unmap_page_range"
+    ],
+    [
+      "finish_fault"
+    ],
+    [
+      "copy_page_range"
+    ]
+  ],
+  "original_inputs": "06acef924d238fc7133889079268aa5151c3988c3a60798f0b256f7b92ad9183",
+  "selected": [
+    {
+      "file": "mm/memory.c",
+      "kind": "resized",
+      "symbol": "unmap_page_range",
+      "training_calls": 11737
+    },
+    {
+      "file": "mm/memory.c",
+      "kind": "resized",
+      "symbol": "finish_fault",
+      "training_calls": 3108
+    },
+    {
+      "file": "mm/memory.c",
+      "kind": "resized",
+      "symbol": "copy_page_range",
+      "training_calls": 2594
+    }
+  ],
+  "training": [
+    "copy",
+    "archive",
+    "metadata",
+    "grep",
+    "gitindex",
+    "cc",
+    "pycompile",
+    "sqlwal",
+    "sqltemp",
+    "disk",
+    "pipes",
+    "fork",
+    "unix",
+    "redis",
+    "http",
+    "udp",
+    "memstat",
+    "procstat",
+    "smaps",
+    "netstat",
+    "snmp",
+    "interfaces",
+    "sysstat",
+    "pidstat",
+    "netdev"
+  ]
+}

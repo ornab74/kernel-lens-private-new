@@ -1,0 +1,117 @@
+{
+  "baseline": "d62656d4d1f239dbbc4e482d531147e61f7025f80e0b881c83e735274ea243d6",
+  "controls": {
+    "decision": "e30059bb4712e403df79f7c71d26ac5d7efde7cc3111b8fc084ddd26b212d6d1",
+    "images": {
+      "base": "d62656d4d1f239dbbc4e482d531147e61f7025f80e0b881c83e735274ea243d6",
+      "locality": "93d302e5e883d4c6e3ecc6eab097e5bad0925ea83610998bb89a9f049e6c4f00",
+      "stack": "2dd2948a7a8675131fbe9e7421bb8b29759832fbb15ba39b05dcdf1e25023841",
+      "tuned": "530b388d2ca3bbf2ec4375d4d1ae74e0d115b1c064539ab95c194fb0b481af28"
+    },
+    "order": [
+      [
+        "base",
+        "change",
+        "compiler",
+        "source"
+      ],
+      [
+        "change",
+        "compiler",
+        "source",
+        "base"
+      ],
+      [
+        "compiler",
+        "source",
+        "base",
+        "change"
+      ],
+      [
+        "source",
+        "base",
+        "change",
+        "compiler"
+      ],
+      [
+        "base",
+        "source",
+        "compiler",
+        "change"
+      ],
+      [
+        "change",
+        "base",
+        "source",
+        "compiler"
+      ],
+      [
+        "compiler",
+        "change",
+        "base",
+        "source"
+      ]
+    ],
+    "roles": {
+      "base": "base",
+      "change": "tuned",
+      "compiler": "locality",
+      "source": "stack"
+    },
+    "tests": {
+      "base": "742a7d4c0451459cffa9fc4545463d99bf902e6ab8f5ca530d3687cf33e44b71",
+      "locality": "b7643d524d80e99158fd7ccc38da43c87a66637d90568aff21f2bd1736fee491",
+      "stack": "4d10eb19da0b9167357636970c7e7fc3d7ff64c522bf939bd36c6d423136dd0d",
+      "tuned": "a21bed9671ba5b29dc3bbc39f5950ac94fd6fd552db48246a0fb8a05a05218ad"
+    }
+  },
+  "forecast": "0117b6e5e4aeb9932f95dcf5424e9555e6bf0c5f44253d935f04434ef389d57d",
+  "image": "530b388d2ca3bbf2ec4375d4d1ae74e0d115b1c064539ab95c194fb0b481af28",
+  "key": "tuned",
+  "order": [
+    [
+      "base",
+      "change",
+      "compiler",
+      "source"
+    ],
+    [
+      "change",
+      "compiler",
+      "source",
+      "base"
+    ],
+    [
+      "compiler",
+      "source",
+      "base",
+      "change"
+    ],
+    [
+      "source",
+      "base",
+      "change",
+      "compiler"
+    ],
+    [
+      "base",
+      "source",
+      "compiler",
+      "change"
+    ],
+    [
+      "change",
+      "base",
+      "source",
+      "compiler"
+    ],
+    [
+      "compiler",
+      "change",
+      "base",
+      "source"
+    ]
+  ],
+  "parallel": 2,
+  "units": "a21bed9671ba5b29dc3bbc39f5950ac94fd6fd552db48246a0fb8a05a05218ad"
+}

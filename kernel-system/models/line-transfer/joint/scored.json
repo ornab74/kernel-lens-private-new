@@ -1,0 +1,245 @@
+{
+  "build": "joint",
+  "cohorts": {
+    "all": {
+      "abstained": 0,
+      "last": {
+        "exact": 386343,
+        "wrong_file": 1,
+        "wrong_line": 80
+      },
+      "learned": {
+        "exact": 386412,
+        "wrong_file": 0,
+        "wrong_line": 12
+      },
+      "nearest": {
+        "exact": 386412,
+        "wrong_file": 0,
+        "wrong_line": 12
+      },
+      "offered": 386424,
+      "tested": 386424
+    },
+    "architecture": {
+      "abstained": 0,
+      "last": {
+        "exact": 0,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "learned": {
+        "exact": 0,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "nearest": {
+        "exact": 0,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "offered": 0,
+      "tested": 0
+    },
+    "built_in": {
+      "abstained": 0,
+      "last": {
+        "exact": 80312,
+        "wrong_file": 1,
+        "wrong_line": 80
+      },
+      "learned": {
+        "exact": 80381,
+        "wrong_file": 0,
+        "wrong_line": 12
+      },
+      "nearest": {
+        "exact": 80381,
+        "wrong_file": 0,
+        "wrong_line": 12
+      },
+      "offered": 80393,
+      "tested": 80393
+    },
+    "choice": {
+      "abstained": 0,
+      "last": {
+        "exact": 0,
+        "wrong_file": 1,
+        "wrong_line": 68
+      },
+      "learned": {
+        "exact": 69,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "nearest": {
+        "exact": 69,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "offered": 69,
+      "tested": 69
+    },
+    "edited": {
+      "abstained": 0,
+      "last": {
+        "exact": 130,
+        "wrong_file": 0,
+        "wrong_line": 28
+      },
+      "learned": {
+        "exact": 158,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "nearest": {
+        "exact": 158,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "offered": 158,
+      "tested": 158
+    },
+    "missed_all": {
+      "abstained": 0,
+      "last": {
+        "exact": 0,
+        "wrong_file": 0,
+        "wrong_line": 12
+      },
+      "learned": {
+        "exact": 0,
+        "wrong_file": 0,
+        "wrong_line": 12
+      },
+      "nearest": {
+        "exact": 0,
+        "wrong_file": 0,
+        "wrong_line": 12
+      },
+      "offered": 12,
+      "tested": 12
+    },
+    "module": {
+      "abstained": 0,
+      "last": {
+        "exact": 306031,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "learned": {
+        "exact": 306031,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "nearest": {
+        "exact": 306031,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "offered": 306031,
+      "tested": 306031
+    },
+    "new": {
+      "abstained": 0,
+      "last": {
+        "exact": 0,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "learned": {
+        "exact": 0,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "nearest": {
+        "exact": 0,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "offered": 0,
+      "tested": 0
+    },
+    "returning": {
+      "abstained": 0,
+      "last": {
+        "exact": 386343,
+        "wrong_file": 1,
+        "wrong_line": 80
+      },
+      "learned": {
+        "exact": 386412,
+        "wrong_file": 0,
+        "wrong_line": 12
+      },
+      "nearest": {
+        "exact": 386412,
+        "wrong_file": 0,
+        "wrong_line": 12
+      },
+      "offered": 386424,
+      "tested": 386424
+    },
+    "transition": {
+      "abstained": 0,
+      "last": {
+        "exact": 74,
+        "wrong_file": 0,
+        "wrong_line": 28
+      },
+      "learned": {
+        "exact": 102,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "nearest": {
+        "exact": 102,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "offered": 102,
+      "tested": 102
+    }
+  },
+  "context": [
+    "joint",
+    "x86_64",
+    "6176dc2ca4747166d69e52f18a0485c9f52a1fb9aaadba4124462d5fc771b4ba",
+    {
+      "drivers/block/zram/zram_drv.c": "39f0ffb19361cde6e4b719355d5934845b50d67b3cbe4ea53f1b3960e057853a",
+      "fs/proc/task_mmu.c": "dd278d61ab8ab062b0c4716e7c838db3f55d3417e62f4821eb024e36702a023a",
+      "fs/seq_file.c": "893635ffe2ef7a0785e53d487864ba09c56a3a5f8d691fbe8770f22a7929150e",
+      "net/ipv4/proc.c": "e4a77215d7ebeb99dd4902a65cfa6619d5b8b3df23f47c4f58a38653fbdd61f7"
+    }
+  ],
+  "details": "b358ab81323792c1764f3d886eb257cdab0b9625aced692dd7ffb38ecb8bc2b7",
+  "forecast": "3f8f90c7dd93a907d6a655c5418666189dd3c7a088af40b62b90b13943ae61ad",
+  "generated": 143,
+  "image": "a8d1532ea0dd4a00b92d2f124abba8059704dbb7335ccf090a139ba4816152a1",
+  "ledger": "eee7a053d08f0b719f18df5b4be650476625cc9192a52d515431e81a938db61b",
+  "new_comparisons": 69,
+  "tested": 386424,
+  "total_comparisons": 21334,
+  "unresolved": 5996,
+  "weights": [
+    -0.27476731,
+    0.26423471,
+    -0.31096962,
+    0.59317399,
+    0.27238278,
+    0.27238278,
+    1.95913398,
+    0.09184567,
+    1.40736251,
+    0.62403308,
+    0.17063684,
+    2.4480716,
+    1.04238501,
+    0.44520262,
+    0.4520157,
+    -0.01139878,
+    -0.31335415,
+    1.12979149
+  ]
+}

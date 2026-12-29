@@ -1,0 +1,41 @@
+{
+  "action": "digits",
+  "gate": true,
+  "model_hash": "5ceaf37fa5e5852f3781cc187a691e51be8a93e0acf4103d55a813175a36b58a",
+  "primary": [
+    "memstat",
+    "procstat",
+    "smaps",
+    "sysstat"
+  ],
+  "primary_median_pp": 1.937926034,
+  "review": [],
+  "train": {
+    "archive": -0.010921454,
+    "cc": 0.070224305,
+    "copy": 0.054378535,
+    "disk": -0.125973139,
+    "fork": 0.119380244,
+    "gitindex": 0.019676707,
+    "grep": -0.059898105,
+    "http": -0.174684194,
+    "interfaces": -0.088922962,
+    "memstat": 2.954665856,
+    "metadata": -0.228640086,
+    "netdev": -0.125381045,
+    "netstat": -0.10077392,
+    "pidstat": 1.132112589,
+    "pipes": 0.096133907,
+    "procstat": 0.921186211,
+    "pycompile": 0.093905832,
+    "redis": -0.318500271,
+    "smaps": 3.469784137,
+    "snmp": 0.050612337,
+    "sqltemp": -0.034109164,
+    "sqlwal": 0.324874098,
+    "sysstat": 0.871899698,
+    "udp": -0.156933934,
+    "unix": -0.20208623
+  },
+  "train_total_pp": 0.243837975
+}

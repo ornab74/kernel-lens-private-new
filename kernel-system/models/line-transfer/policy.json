@@ -1,0 +1,63 @@
+{
+  "design": "Unique named function per module, positive size, defined and not a prefix label",
+  "exclusions": "Unknown and generated locations supply no labels. Duplicate identities are excluded.",
+  "fields": [
+    "module",
+    "name",
+    "prior",
+    "from",
+    "to",
+    "choice",
+    "last",
+    "nearest",
+    "learned",
+    "truth"
+  ],
+  "groups": [
+    "all",
+    "new",
+    "returning",
+    "built_in",
+    "module",
+    "architecture",
+    "edited",
+    "transition",
+    "choice",
+    "missed_all"
+  ],
+  "methods": [
+    "last",
+    "nearest",
+    "learned"
+  ],
+  "other_examples": 32,
+  "plan": "dd76b38a769266a3e6ac88af395dc4a2847f4f8864099b3859a57a6e75e472a3",
+  "regularization": 4.0,
+  "scripts": {
+    "tools/line_model.py": "c42ecef0d785f69a7f73f080daee18f514a238488082855c678544bd65c0505e",
+    "tools/line_transfer.py": "4621b74a936fbd6c4e8fc5ecef72c911f61d92b64c551897e5cd73608332ae86",
+    "tools/neighbors.py": "c205e4b5d4e4c86495f1ff4c5af62ae23b6aa83c1dd86a82f9c0f9e8de371563"
+  },
+  "target": "Exact file and entry line in the verified Linux release or a reviewed edit",
+  "terms": [
+    "last",
+    "last_mapped",
+    "nearest",
+    "nearest_mapped",
+    "version",
+    "version_mapped",
+    "same_arch",
+    "same_config",
+    "same_size",
+    "same_binding",
+    "same_source",
+    "arch_shape",
+    "exact_shape_source",
+    "moved_block",
+    "anchored",
+    "unaligned_literal",
+    "raw_votes",
+    "mapped_votes"
+  ],
+  "tie": "Architecture-first candidate after text alignment, then lexical file and line"
+}

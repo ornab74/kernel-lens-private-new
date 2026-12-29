@@ -1,0 +1,51 @@
+{
+  "candidates": "Use recent history, architecture and compiler shape, and identical source bytes. Unchanged text blocks can shift a line after an edit. Keep an unshifted option. Learn to choose between distinct earlier file and line proposals with regularized conditional logistic regression.",
+  "comparisons": [
+    "copy last seen location",
+    "choose a matching configuration and size, then map text",
+    "trained choice"
+  ],
+  "evaluation": [
+    "pairwrite",
+    "reportpair",
+    "armplus",
+    "armplusstack",
+    "rvbase",
+    "rvstack"
+  ],
+  "first": 24,
+  "groups": "Report all, edited source, version transition, disagreements, new identities, built-ins, modules and architecture transfers. Count wrong file separately from right file but wrong line.",
+  "head": "8640018ab3037802db5f5993d5da266442efdb567a26bbb1c0f75402d14f2fa3",
+  "history": [
+    "base",
+    "mib",
+    "digits",
+    "smaps",
+    "filemap",
+    "batch",
+    "stack",
+    "coverage",
+    "guided",
+    "locality",
+    "armbase",
+    "plainbase",
+    "vmlookup",
+    "armstack",
+    "tuned",
+    "refreshcov",
+    "adapted",
+    "plainopt",
+    "broadbase",
+    "broadstack",
+    "broadpilot",
+    "broadcov",
+    "broadopt",
+    "zpages"
+  ],
+  "history_rule": "Use only earlier verified mappings for the same identity. No inferred mapping is a training label. Hold predictions fixed for the whole revision. Refit after the revision is scored.",
+  "interpretation": "Targets are compiler entry labels for these builds. A proposal must never authorize source extraction. A score among alternatives is not a confidence estimate for the true file or line.",
+  "preparation": "Replay the existing records through joint in ledger order. Predict the six later builds from the actual symbol tables, kernel architecture, configuration and edited source files before accepting their labels into model history. The compiler supplies the labels.",
+  "primary": "Count exact file and line matches among returning functions from earlier records with a resolved release source, separately on each of the six future builds. Also pool the functions, giving each identity in each build one vote.",
+  "question": "Can earlier compiler labels and measured binary features recover changed file and line mappings?",
+  "unit": "One function name occurring once in one module or the built-in kernel. No current file, line or address as a predictor. Omit compiler-generated paths as training labels. Keep counts of exclusions."
+}

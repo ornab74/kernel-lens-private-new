@@ -1,0 +1,1379 @@
+{
+  "assumption": "Calls through the wrapper proxy for short, unpadded fields. Other calls proxy for padding. The guards are selected by the actual values. Both proxies can be wrong.",
+  "caution": "The four reporting jobs were used in development. The ten reserved jobs test transfer to the new source program. The same job names recur in earlier experiments.",
+  "decision": "Test the combined edit only if the first coefficient favors pairwrite and the second favors digits over the release and one another. Flag any reversal on removing one job.",
+  "exposures": [
+    [
+      3.1936e-05,
+      0.0
+    ],
+    [
+      2.7524e-05,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.000276985,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      4.2271e-05,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      3.5476e-05,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      3.6133e-05,
+      0.0
+    ],
+    [
+      7.0674e-05,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.000455922,
+      0.0
+    ],
+    [
+      0.000428546,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.066545498,
+      0.015844166
+    ],
+    [
+      0.031725889,
+      0.006798405
+    ],
+    [
+      0.004840346,
+      0.058084148
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.01803837,
+      0.0
+    ],
+    [
+      0.005758229,
+      0.001760157
+    ],
+    [
+      0.038730036,
+      0.001987462
+    ],
+    [
+      0.031720961,
+      0.001817215
+    ],
+    [
+      0.002154337,
+      0.0
+    ],
+    [
+      0.000780542,
+      0.0
+    ],
+    [
+      0.000803006,
+      0.0
+    ],
+    [
+      0.013786839,
+      0.042712167
+    ]
+  ],
+  "inputs": {
+    "digits": {
+      "observations": [
+        "afb7106bafc6d05c5b21452a7c28aec90e42d15bc78eb21a7b26ecfa23eb300f",
+        "b1ff0ffb1c5a0cc7c89df25fa502bdc5e10f9599a07c5e233f0ce3da3aebc4c3",
+        "b53fc17166dd1251805a46da675cc2689ffb825631d4dd06ce571e2c053b7762"
+      ],
+      "screen": "16cf241bbd4f5fa435efe3d58be61967cc63ba603b020ead085013952f808e61",
+      "source": "893635ffe2ef7a0785e53d487864ba09c56a3a5f8d691fbe8770f22a7929150e"
+    },
+    "pairwrite": {
+      "observations": [
+        "58842aba557da2ca58bc9a86df9a391c3e51133ca246e85c78ae233eb84ea278",
+        "6d7527ad136a96529c1bceff8dce8732cc78d6caffb604bf2960450d4491451c",
+        "2a50ca236b5b65008be6fa46e8a02500ef68ab7b8b2ce5bc9078bb62e50773b7"
+      ],
+      "screen": "f2029079a3e67205ef3e93158c3f35e6f0d37ac08e28e7c453e0c0986e945a1e",
+      "source": "83959041119cbe826631f6d18d3ee5909752009fe70e5a7d1e9e368c137a6f4f"
+    }
+  },
+  "labels": {
+    "digits": {
+      "archive": 0.010921454,
+      "cc": -0.070224305,
+      "copy": -0.054378535,
+      "disk": 0.125973139,
+      "fork": -0.119380244,
+      "gitindex": -0.019676707,
+      "grep": 0.059898105,
+      "http": 0.174684194,
+      "interfaces": 0.088922962,
+      "memstat": -2.954665856,
+      "metadata": 0.228640086,
+      "netdev": 0.125381045,
+      "netstat": 0.10077392,
+      "pidstat": -1.132112589,
+      "pipes": -0.096133907,
+      "procstat": -0.921186211,
+      "pycompile": -0.093905832,
+      "redis": 0.318500271,
+      "smaps": -3.469784137,
+      "snmp": -0.050612337,
+      "sqltemp": 0.034109164,
+      "sqlwal": -0.324874098,
+      "sysstat": -0.871899698,
+      "udp": 0.156933934,
+      "unix": 0.20208623
+    },
+    "pairwrite": {
+      "archive": -0.038717661,
+      "cc": 0.097891782,
+      "copy": -0.009391761,
+      "disk": 0.021649116,
+      "fork": 0.340062311,
+      "gitindex": 0.930264292,
+      "grep": 0.20965491,
+      "http": 0.287889413,
+      "interfaces": 0.128917516,
+      "memstat": -3.416980707,
+      "metadata": 0.010465288,
+      "netdev": 0.159338168,
+      "netstat": -0.10356144,
+      "pidstat": -1.121213528,
+      "pipes": -0.071214427,
+      "procstat": -0.6534046,
+      "pycompile": 0.030445923,
+      "redis": 0.071306742,
+      "smaps": -0.086662126,
+      "snmp": -0.019597525,
+      "sqltemp": 0.038332097,
+      "sqlwal": 2.608133079,
+      "sysstat": -0.979931176,
+      "udp": 0.030537615,
+      "unix": -0.038618422
+    }
+  },
+  "model": {
+    "agreement": false,
+    "coef": {
+      "base": [
+        0.0,
+        0.0
+      ],
+      "digits": [
+        -28.862448148,
+        -56.264887348
+      ],
+      "pairwrite": [
+        -43.302438893,
+        0.779577746
+      ]
+    },
+    "covariance": [
+      [
+        301.828523705,
+        240.065795243
+      ],
+      [
+        240.065795243,
+        1012.415111023
+      ]
+    ],
+    "effective": [
+      -43.302438893,
+      -56.264887348
+    ],
+    "exceptions": [
+      [
+        "smaps"
+      ],
+      [
+        "smaps"
+      ]
+    ],
+    "folds": {
+      "archive": {
+        "coef": {
+          "base": [
+            0.0,
+            0.0
+          ],
+          "digits": [
+            -28.862512024,
+            -56.264844352
+          ],
+          "pairwrite": [
+            -43.302234299,
+            0.779440029
+          ]
+        },
+        "effective": [
+          -43.302234299,
+          -56.264844352
+        ],
+        "selected": [
+          "pairwrite",
+          "digits"
+        ],
+        "variance": [
+          7.923282477,
+          23.820051244
+        ]
+      },
+      "cc": {
+        "coef": {
+          "base": [
+            0.0,
+            0.0
+          ],
+          "digits": [
+            -28.86187036,
+            -56.26527627
+          ],
+          "pairwrite": [
+            -43.30327389,
+            0.7801398
+          ]
+        },
+        "effective": [
+          -43.30327389,
+          -56.26527627
+        ],
+        "selected": [
+          "pairwrite",
+          "digits"
+        ],
+        "variance": [
+          7.923284093,
+          23.820051976
+        ]
+      },
+      "copy": {
+        "coef": {
+          "base": [
+            0.0,
+            0.0
+          ],
+          "digits": [
+            -28.862109986,
+            -56.265114972
+          ],
+          "pairwrite": [
+            -43.302388229,
+            0.779543643
+          ]
+        },
+        "effective": [
+          -43.302388229,
+          -56.265114972
+        ],
+        "selected": [
+          "pairwrite",
+          "digits"
+        ],
+        "variance": [
+          7.923282889,
+          23.82005143
+        ]
+      },
+      "disk": {
+        "coef": {
+          "base": [
+            0.0,
+            0.0
+          ],
+          "digits": [
+            -28.863340572,
+            -56.264286638
+          ],
+          "pairwrite": [
+            -43.302601819,
+            0.779687415
+          ]
+        },
+        "effective": [
+          -43.302601819,
+          -56.264286638
+        ],
+        "selected": [
+          "pairwrite",
+          "digits"
+        ],
+        "variance": [
+          7.923283263,
+          23.8200516
+        ]
+      },
+      "fork": {
+        "coef": {
+          "base": [
+            0.0,
+            0.0
+          ],
+          "digits": [
+            -28.860805468,
+            -56.265993072
+          ],
+          "pairwrite": [
+            -43.30724236,
+            0.782811064
+          ]
+        },
+        "effective": [
+          -43.30724236,
+          -56.265993072
+        ],
+        "selected": [
+          "pairwrite",
+          "digits"
+        ],
+        "variance": [
+          7.923289127,
+          23.820054257
+        ]
+      },
+      "gitindex": {
+        "coef": {
+          "base": [
+            0.0,
+            0.0
+          ],
+          "digits": [
+            -28.862448148,
+            -56.264887348
+          ],
+          "pairwrite": [
+            -43.302438893,
+            0.779577746
+          ]
+        },
+        "effective": [
+          -43.302438893,
+          -56.264887348
+        ],
+        "selected": [
+          "pairwrite",
+          "digits"
+        ],
+        "variance": [
+          7.923281288,
+          23.820050705
+        ]
+      },
+      "grep": {
+        "coef": {
+          "base": [
+            0.0,
+            0.0
+          ],
+          "digits": [
+            -28.866173189,
+            -56.262379942
+          ],
+          "pairwrite": [
+            -43.31460004,
+            0.787763678
+          ]
+        },
+        "effective": [
+          -43.31460004,
+          -56.262379942
+        ],
+        "selected": [
+          "pairwrite",
+          "digits"
+        ],
+        "variance": [
+          7.9234017,
+          23.820105263
+        ]
+      },
+      "http": {
+        "coef": {
+          "base": [
+            0.0,
+            0.0
+          ],
+          "digits": [
+            -28.862448148,
+            -56.264887348
+          ],
+          "pairwrite": [
+            -43.302438893,
+            0.779577746
+          ]
+        },
+        "effective": [
+          -43.302438893,
+          -56.264887348
+        ],
+        "selected": [
+          "pairwrite",
+          "digits"
+        ],
+        "variance": [
+          7.923281288,
+          23.820050705
+        ]
+      },
+      "interfaces": {
+        "coef": {
+          "base": [
+            0.0,
+            0.0
+          ],
+          "digits": [
+            -28.862448148,
+            -56.264887348
+          ],
+          "pairwrite": [
+            -43.302438893,
+            0.779577746
+          ]
+        },
+        "effective": [
+          -43.302438893,
+          -56.264887348
+        ],
+        "selected": [
+          "pairwrite",
+          "digits"
+        ],
+        "variance": [
+          7.923281288,
+          23.820050705
+        ]
+      },
+      "memstat": {
+        "coef": {
+          "base": [
+            0.0,
+            0.0
+          ],
+          "digits": [
+            -24.957269035,
+            -56.06643803
+          ],
+          "pairwrite": [
+            -28.294597403,
+            1.542230576
+          ]
+        },
+        "effective": [
+          -28.294597403,
+          -56.06643803
+        ],
+        "selected": [
+          "pairwrite",
+          "digits"
+        ],
+        "variance": [
+          20.054395666,
+          23.851377647
+        ]
+      },
+      "metadata": {
+        "coef": {
+          "base": [
+            0.0,
+            0.0
+          ],
+          "digits": [
+            -28.862448148,
+            -56.264887348
+          ],
+          "pairwrite": [
+            -43.302438893,
+            0.779577746
+          ]
+        },
+        "effective": [
+          -43.302438893,
+          -56.264887348
+        ],
+        "selected": [
+          "pairwrite",
+          "digits"
+        ],
+        "variance": [
+          7.923281288,
+          23.820050705
+        ]
+      },
+      "netdev": {
+        "coef": {
+          "base": [
+            0.0,
+            0.0
+          ],
+          "digits": [
+            -28.886080927,
+            -56.24897961
+          ],
+          "pairwrite": [
+            -43.333318231,
+            0.8003633
+          ]
+        },
+        "effective": [
+          -43.333318231,
+          -56.24897961
+        ],
+        "selected": [
+          "pairwrite",
+          "digits"
+        ],
+        "variance": [
+          7.924293435,
+          23.820509301
+        ]
+      },
+      "netstat": {
+        "coef": {
+          "base": [
+            0.0,
+            0.0
+          ],
+          "digits": [
+            -28.862448148,
+            -56.264887348
+          ],
+          "pairwrite": [
+            -43.302438893,
+            0.779577746
+          ]
+        },
+        "effective": [
+          -43.302438893,
+          -56.264887348
+        ],
+        "selected": [
+          "pairwrite",
+          "digits"
+        ],
+        "variance": [
+          7.923281288,
+          23.820050705
+        ]
+      },
+      "pidstat": {
+        "coef": {
+          "base": [
+            0.0,
+            0.0
+          ],
+          "digits": [
+            -28.014104074,
+            -56.706862934
+          ],
+          "pairwrite": [
+            -45.164751976,
+            1.749817229
+          ]
+        },
+        "effective": [
+          -45.164751976,
+          -56.706862934
+        ],
+        "selected": [
+          "pairwrite",
+          "digits"
+        ],
+        "variance": [
+          9.716415627,
+          24.306755166
+        ]
+      },
+      "pipes": {
+        "coef": {
+          "base": [
+            0.0,
+            0.0
+          ],
+          "digits": [
+            -28.86176756,
+            -56.265345467
+          ],
+          "pairwrite": [
+            -43.301940393,
+            0.779242195
+          ]
+        },
+        "effective": [
+          -43.301940393,
+          -56.265345467
+        ],
+        "selected": [
+          "pairwrite",
+          "digits"
+        ],
+        "variance": [
+          7.923283337,
+          23.820051633
+        ]
+      },
+      "procstat": {
+        "coef": {
+          "base": [
+            0.0,
+            0.0
+          ],
+          "digits": [
+            -31.303432933,
+            -56.182433129
+          ],
+          "pairwrite": [
+            -47.932416871,
+            0.93597414
+          ]
+        },
+        "effective": [
+          -47.932416871,
+          -56.182433129
+        ],
+        "selected": [
+          "pairwrite",
+          "digits"
+        ],
+        "variance": [
+          9.316054654,
+          23.821639896
+        ]
+      },
+      "pycompile": {
+        "coef": {
+          "base": [
+            0.0,
+            0.0
+          ],
+          "digits": [
+            -28.862448148,
+            -56.264887348
+          ],
+          "pairwrite": [
+            -43.302438893,
+            0.779577746
+          ]
+        },
+        "effective": [
+          -43.302438893,
+          -56.264887348
+        ],
+        "selected": [
+          "pairwrite",
+          "digits"
+        ],
+        "variance": [
+          7.923281288,
+          23.820050705
+        ]
+      },
+      "redis": {
+        "coef": {
+          "base": [
+            0.0,
+            0.0
+          ],
+          "digits": [
+            -28.868281615,
+            -56.260960715
+          ],
+          "pairwrite": [
+            -43.304040334,
+            0.780655711
+          ]
+        },
+        "effective": [
+          -43.304040334,
+          -56.260960715
+        ],
+        "selected": [
+          "pairwrite",
+          "digits"
+        ],
+        "variance": [
+          7.923344826,
+          23.820079493
+        ]
+      },
+      "smaps": {
+        "coef": {
+          "base": [
+            0.0,
+            0.0
+          ],
+          "digits": [
+            -35.40708687,
+            -23.527257141
+          ],
+          "pairwrite": [
+            -35.102825105,
+            -40.236578448
+          ]
+        },
+        "effective": [
+          -35.40708687,
+          -40.236578448
+        ],
+        "selected": [
+          "digits",
+          "pairwrite"
+        ],
+        "variance": [
+          36.583527372,
+          740.958549126
+        ]
+      },
+      "snmp": {
+        "coef": {
+          "base": [
+            0.0,
+            0.0
+          ],
+          "digits": [
+            -28.862448148,
+            -56.264887348
+          ],
+          "pairwrite": [
+            -43.302438893,
+            0.779577746
+          ]
+        },
+        "effective": [
+          -43.302438893,
+          -56.264887348
+        ],
+        "selected": [
+          "pairwrite",
+          "digits"
+        ],
+        "variance": [
+          7.923281288,
+          23.820050705
+        ]
+      },
+      "sqltemp": {
+        "coef": {
+          "base": [
+            0.0,
+            0.0
+          ],
+          "digits": [
+            -28.862448148,
+            -56.264887348
+          ],
+          "pairwrite": [
+            -43.302438893,
+            0.779577746
+          ]
+        },
+        "effective": [
+          -43.302438893,
+          -56.264887348
+        ],
+        "selected": [
+          "pairwrite",
+          "digits"
+        ],
+        "variance": [
+          7.923281288,
+          23.820050705
+        ]
+      },
+      "sqlwal": {
+        "coef": {
+          "base": [
+            0.0,
+            0.0
+          ],
+          "digits": [
+            -28.862448148,
+            -56.264887348
+          ],
+          "pairwrite": [
+            -43.302438893,
+            0.779577746
+          ]
+        },
+        "effective": [
+          -43.302438893,
+          -56.264887348
+        ],
+        "selected": [
+          "pairwrite",
+          "digits"
+        ],
+        "variance": [
+          7.923281288,
+          23.820050705
+        ]
+      },
+      "sysstat": {
+        "coef": {
+          "base": [
+            0.0,
+            0.0
+          ],
+          "digits": [
+            -28.700432517,
+            -56.373943596
+          ],
+          "pairwrite": [
+            -43.210734363,
+            0.717849431
+          ]
+        },
+        "effective": [
+          -43.210734363,
+          -56.373943596
+        ],
+        "selected": [
+          "pairwrite",
+          "digits"
+        ],
+        "variance": [
+          7.989201781,
+          23.849918813
+        ]
+      },
+      "udp": {
+        "coef": {
+          "base": [
+            0.0,
+            0.0
+          ],
+          "digits": [
+            -28.862448148,
+            -56.264887348
+          ],
+          "pairwrite": [
+            -43.302438893,
+            0.779577746
+          ]
+        },
+        "effective": [
+          -43.302438893,
+          -56.264887348
+        ],
+        "selected": [
+          "pairwrite",
+          "digits"
+        ],
+        "variance": [
+          7.923281288,
+          23.820050705
+        ]
+      },
+      "unix": {
+        "coef": {
+          "base": [
+            0.0,
+            0.0
+          ],
+          "digits": [
+            -28.862448148,
+            -56.264887348
+          ],
+          "pairwrite": [
+            -43.302438893,
+            0.779577746
+          ]
+        },
+        "effective": [
+          -43.302438893,
+          -56.264887348
+        ],
+        "selected": [
+          "pairwrite",
+          "digits"
+        ],
+        "variance": [
+          7.923281288,
+          23.820050705
+        ]
+      }
+    },
+    "gain": [
+      0.000670094,
+      0.000577533,
+      0.0,
+      0.0,
+      0.005811873,
+      0.0,
+      0.0,
+      0.000886966,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.000744375,
+      0.0,
+      0.000758156,
+      0.001482925,
+      0.0,
+      0.009566429,
+      0.008992001,
+      0.0,
+      0.0,
+      1.826375591,
+      0.85022922,
+      1.678215662,
+      0.0,
+      0.0,
+      0.0,
+      0.378491747,
+      0.168600772,
+      0.866604795,
+      0.714914975,
+      0.04520357,
+      0.016377793,
+      0.01684915,
+      1.448674858
+    ],
+    "job": "procstat",
+    "predicted": {
+      "base": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "digits": [
+        -0.000921743,
+        -0.000794422,
+        0.0,
+        0.0,
+        -0.007994478,
+        0.0,
+        0.0,
+        -0.001220059,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.001023919,
+        0.0,
+        -0.001042877,
+        -0.002039826,
+        0.0,
+        -0.01315903,
+        -0.012368881,
+        0.0,
+        0.0,
+        -2.812136215,
+        -1.298198309,
+        -3.407802262,
+        0.0,
+        0.0,
+        0.0,
+        -0.520631507,
+        -0.265231625,
+        -1.229668018,
+        -1.017789976,
+        -0.062179435,
+        -0.022528352,
+        -0.023176723,
+        -2.801117209
+      ],
+      "fieldmix": [
+        -0.001382894,
+        -0.001191874,
+        0.0,
+        0.0,
+        -0.011994146,
+        0.0,
+        0.0,
+        -0.001830459,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.001536189,
+        0.0,
+        -0.001564632,
+        -0.003060359,
+        0.0,
+        -0.019742542,
+        -0.018557078,
+        0.0,
+        0.0,
+        -3.773052592,
+        -1.756319853,
+        -3.477696809,
+        0.0,
+        0.0,
+        0.0,
+        -0.781105397,
+        -0.348380394,
+        -1.788929387,
+        -1.475840362,
+        -0.093288039,
+        -0.033799371,
+        -0.034772125,
+        -3.000199034
+      ],
+      "pairwrite": [
+        -0.001382894,
+        -0.001191874,
+        0.0,
+        0.0,
+        -0.011994146,
+        0.0,
+        0.0,
+        -0.001830459,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.001536189,
+        0.0,
+        -0.001564632,
+        -0.003060359,
+        0.0,
+        -0.019742542,
+        -0.018557078,
+        0.0,
+        0.0,
+        -2.869230605,
+        -1.368508488,
+        -0.164317663,
+        0.0,
+        0.0,
+        0.0,
+        -0.781105397,
+        -0.247973166,
+        -1.675555657,
+        -1.372178324,
+        -0.093288039,
+        -0.033799371,
+        -0.034772125,
+        -0.563706291
+      ]
+    },
+    "scores": [
+      2.2809e-05,
+      4.186e-06,
+      0.0,
+      0.0,
+      0.002473343,
+      0.0,
+      0.0,
+      2.804e-06,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      3.187e-05,
+      0.0,
+      3.608e-06,
+      0.000161864,
+      0.0,
+      0.000432435,
+      0.000487191,
+      0.0,
+      0.0,
+      4.995269486,
+      5.643463313,
+      3.355677138,
+      0.0,
+      0.0,
+      0.0,
+      0.627669549,
+      1.491812822,
+      3.541352351,
+      2.723669439,
+      0.216182997,
+      0.00844274,
+      0.030812424,
+      4.38308741
+    ],
+    "selected": [
+      "pairwrite",
+      "digits"
+    ],
+    "support": [
+      24,
+      24
+    ],
+    "variance": [
+      7.923281288,
+      23.820050705
+    ]
+  },
+  "noise": [
+    0.2,
+    0.2,
+    0.276977777,
+    0.2,
+    0.2,
+    0.2,
+    0.214954618,
+    0.2,
+    0.2,
+    0.688806992,
+    0.258710818,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.453192151,
+    0.374313973,
+    0.2,
+    0.2,
+    0.214428271,
+    0.2,
+    0.283055966,
+    0.244344616,
+    0.2,
+    0.2,
+    0.55897359,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.363201931,
+    0.2,
+    0.2
+  ],
+  "order": [
+    "copy",
+    "archive",
+    "metadata",
+    "du",
+    "grep",
+    "gitindex",
+    "gitdiff",
+    "cc",
+    "pycompile",
+    "sqlwal",
+    "sqlread",
+    "sqltemp",
+    "disk",
+    "mmap",
+    "pipes",
+    "fork",
+    "unix",
+    "redis",
+    "redissync",
+    "http",
+    "udp",
+    "memstat",
+    "procstat",
+    "smaps",
+    "netstat",
+    "snmp",
+    "interfaces",
+    "sysstat",
+    "free",
+    "ps",
+    "pidstat",
+    "iostat",
+    "nettools",
+    "netdev",
+    "collector"
+  ],
+  "patch": "2a8d33f26bd90d4a1cfd264a5f3ed358a52280a2f91861cb17bf845e1d88fb7e",
+  "primary": "Compare median kernel cost on the four specified reporting jobs with each constituent separately. Sum counts per group first and retain all seven groups.",
+  "probe": "Choose one training job by expected variance reduction on the other workloads divided by its reference event budget. Update all forecasts with its measured residual.",
+  "promotion": "For further review only. Require lower reporting costs than both parent edits in at least six groups each, no median increase on all jobs versus either, and no job exceeding the release by 2 percent in at least six groups.",
+  "reference": "06acef924d238fc7133889079268aa5151c3988c3a60798f0b256f7b92ad9183",
+  "request": "0354386f9c6776cb961c1a4d33eb4ccc1e1b062411b68ff4e4f4a866a06a4ea4",
+  "reserved": [
+    "du",
+    "gitdiff",
+    "sqlread",
+    "mmap",
+    "redissync",
+    "free",
+    "ps",
+    "iostat",
+    "nettools",
+    "collector"
+  ],
+  "scope": "An exploratory choice informed by the first two screens. Both expose training results. No cost observations of the combined source enter the design.",
+  "scripts": {
+    "tests/decimal_cases.py": "3dd239abded05a3d8a49d8b88cecfc9617eddd968c4e16c0cfe167856214a45f",
+    "tools/formatter_fit.py": "6f3b5f3d327c86c999e4866255ff8c8611f7c8f9ba2f5c2956288db06d6fae30",
+    "tools/mix_fit.py": "9883c98275192ecb33bdbef04e9ff4f473c21a0f0e7db2aecc59124d1ea8fa75",
+    "tools/mix_study.py": "fd03f88e3c36e501af7c1f521962a766613f6da4badee393b5382baef81a1595",
+    "tools/run.py": "78fd4b26ec00f2ff7b7b382c3f6cc80c218d6313a92f3efd11cb506544b1bb02"
+  },
+  "secondary": "Report every workload, all 35 together and the 31 other jobs, including userspace cost. Score mean absolute error on ten reserved jobs in percentage points.",
+  "selected": true,
+  "sequence": [
+    [
+      "base",
+      "digits",
+      "fieldmix",
+      "pairwrite"
+    ],
+    [
+      "digits",
+      "pairwrite",
+      "base",
+      "fieldmix"
+    ],
+    [
+      "pairwrite",
+      "fieldmix",
+      "digits",
+      "base"
+    ],
+    [
+      "fieldmix",
+      "base",
+      "pairwrite",
+      "digits"
+    ],
+    [
+      "pairwrite",
+      "fieldmix",
+      "digits",
+      "base"
+    ],
+    [
+      "fieldmix",
+      "base",
+      "pairwrite",
+      "digits"
+    ],
+    [
+      "base",
+      "digits",
+      "fieldmix",
+      "pairwrite"
+    ]
+  ],
+  "source": "d079e1a01b4785f7d5b5adf7c01dda0518d70af65fd0d880d4b359372e0e76f3",
+  "terms": [
+    "wrapper",
+    "other"
+  ],
+  "train": [
+    "copy",
+    "archive",
+    "metadata",
+    "grep",
+    "gitindex",
+    "cc",
+    "pycompile",
+    "sqlwal",
+    "sqltemp",
+    "disk",
+    "pipes",
+    "fork",
+    "unix",
+    "redis",
+    "http",
+    "udp",
+    "memstat",
+    "procstat",
+    "smaps",
+    "netstat",
+    "snmp",
+    "interfaces",
+    "sysstat",
+    "pidstat",
+    "netdev"
+  ]
+}

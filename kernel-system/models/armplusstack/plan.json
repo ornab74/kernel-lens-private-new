@@ -1,0 +1,71 @@
+{
+  "action": "armplusstack",
+  "budget": 4,
+  "image": "24b32e85be2836995be05b65cdcbe7afac1ed8a08ddc25d5cb638101375f653a",
+  "initial_proxy": 140.152065389,
+  "input_hash": "cf813d549bca7ae267b1041dd0f5184617ab3ac3d83fbeb4f162006a75e5d24e",
+  "patch": "fd11fb9ece77d521194808d1197b7913b26a6104216f989acd939d93b0e5e2c4",
+  "selected": [
+    {
+      "case": "memstat",
+      "cost": 0.862100427,
+      "reduction": 66.129468688,
+      "remaining_proxy": 0.528159157
+    },
+    {
+      "case": "smaps",
+      "cost": 1.062600671,
+      "reduction": 32.463963415,
+      "remaining_proxy": 0.2965253
+    },
+    {
+      "case": "snmp",
+      "cost": 0.844446641,
+      "reduction": 20.09778475,
+      "remaining_proxy": 0.153125453
+    },
+    {
+      "case": "netstat",
+      "cost": 0.91226467,
+      "reduction": 20.247010162,
+      "remaining_proxy": 0.008660867
+    }
+  ],
+  "spec": {
+    "contract": "Use matched Arm64 guests with identical inputs and the wider Arm64 configuration.",
+    "description": "The same three reporting edits on the wider Arm64 build. The initial forecast comes from the original x86-64 model.",
+    "features": [
+      [
+        "netstat_seq_show"
+      ],
+      [
+        "snmp_seq_show"
+      ],
+      [
+        "seq_put_decimal_ull_width"
+      ],
+      [
+        "seq_put_decimal_ull"
+      ],
+      [
+        "smaps_page_accumulate"
+      ]
+    ],
+    "files": [
+      "fs/proc/task_mmu.c",
+      "fs/seq_file.c",
+      "net/ipv4/proc.c"
+    ],
+    "group": "Device configuration",
+    "pairs": 7,
+    "primary": [
+      "netstat",
+      "snmp",
+      "memstat",
+      "procstat",
+      "smaps",
+      "sysstat"
+    ],
+    "title": "Wider Arm64 with source changes"
+  }
+}

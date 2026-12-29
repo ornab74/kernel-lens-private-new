@@ -1,0 +1,396 @@
+{
+  "action": "broadopt",
+  "cases": {
+    "archive": {
+      "donors": [
+        [
+          "x86-64 / archive",
+          1.0
+        ]
+      ],
+      "predicted_pp": 5.979975917,
+      "status": "cross-configuration"
+    },
+    "cc": {
+      "donors": [
+        [
+          "x86-64 / cc",
+          1.0
+        ]
+      ],
+      "predicted_pp": 6.836424505,
+      "status": "cross-configuration"
+    },
+    "collector": {
+      "donors": [
+        [
+          "x86-64 / collector",
+          1.0
+        ]
+      ],
+      "predicted_pp": 13.609270502,
+      "status": "cross-configuration"
+    },
+    "copy": {
+      "donors": [
+        [
+          "x86-64 / copy",
+          1.0
+        ]
+      ],
+      "predicted_pp": 6.995014174,
+      "status": "cross-configuration"
+    },
+    "disk": {
+      "donors": [
+        [
+          "x86-64 / disk",
+          1.0
+        ]
+      ],
+      "predicted_pp": 3.964892857,
+      "status": "cross-configuration"
+    },
+    "du": {
+      "donors": [
+        [
+          "x86-64 / du",
+          1.0
+        ]
+      ],
+      "predicted_pp": 6.24741548,
+      "status": "cross-configuration"
+    },
+    "fork": {
+      "donors": [
+        [
+          "x86-64 / fork",
+          1.0
+        ]
+      ],
+      "predicted_pp": 5.988755109,
+      "status": "cross-configuration"
+    },
+    "free": {
+      "donors": [
+        [
+          "x86-64 / free",
+          1.0
+        ]
+      ],
+      "predicted_pp": 6.034974349,
+      "status": "cross-configuration"
+    },
+    "gitdiff": {
+      "donors": [
+        [
+          "x86-64 / gitdiff",
+          1.0
+        ]
+      ],
+      "predicted_pp": 7.477165597,
+      "status": "cross-configuration"
+    },
+    "gitindex": {
+      "donors": [
+        [
+          "x86-64 / gitindex",
+          1.0
+        ]
+      ],
+      "predicted_pp": 6.614279042,
+      "status": "cross-configuration"
+    },
+    "grep": {
+      "donors": [
+        [
+          "x86-64 / grep",
+          1.0
+        ]
+      ],
+      "predicted_pp": 5.118868248,
+      "status": "cross-configuration"
+    },
+    "http": {
+      "donors": [
+        [
+          "x86-64 / http",
+          1.0
+        ]
+      ],
+      "predicted_pp": 5.848365171,
+      "status": "cross-configuration"
+    },
+    "interfaces": {
+      "donors": [
+        [
+          "x86-64 / interfaces",
+          1.0
+        ]
+      ],
+      "predicted_pp": 7.7540684,
+      "status": "cross-configuration"
+    },
+    "iostat": {
+      "donors": [
+        [
+          "x86-64 / iostat",
+          1.0
+        ]
+      ],
+      "predicted_pp": 6.27302693,
+      "status": "cross-configuration"
+    },
+    "memstat": {
+      "donors": [
+        [
+          "x86-64 / memstat",
+          1.0
+        ]
+      ],
+      "predicted_pp": 6.956503027,
+      "status": "cross-configuration"
+    },
+    "metadata": {
+      "donors": [
+        [
+          "x86-64 / metadata",
+          1.0
+        ]
+      ],
+      "predicted_pp": 6.350282571,
+      "status": "cross-configuration"
+    },
+    "mmap": {
+      "donors": [
+        [
+          "x86-64 / mmap",
+          1.0
+        ]
+      ],
+      "predicted_pp": 4.803131764,
+      "status": "cross-configuration"
+    },
+    "netdev": {
+      "donors": [
+        [
+          "x86-64 / netdev",
+          1.0
+        ]
+      ],
+      "predicted_pp": 6.394349653,
+      "status": "cross-configuration"
+    },
+    "netstat": {
+      "donors": [
+        [
+          "x86-64 / netstat",
+          1.0
+        ]
+      ],
+      "predicted_pp": 40.75840055,
+      "status": "cross-configuration"
+    },
+    "nettools": {
+      "donors": [
+        [
+          "x86-64 / nettools",
+          1.0
+        ]
+      ],
+      "predicted_pp": 9.724043948,
+      "status": "cross-configuration"
+    },
+    "pidstat": {
+      "donors": [
+        [
+          "x86-64 / pidstat",
+          1.0
+        ]
+      ],
+      "predicted_pp": 7.900958118,
+      "status": "cross-configuration"
+    },
+    "pipes": {
+      "donors": [
+        [
+          "x86-64 / pipes",
+          1.0
+        ]
+      ],
+      "predicted_pp": 5.336589198,
+      "status": "cross-configuration"
+    },
+    "procstat": {
+      "donors": [
+        [
+          "x86-64 / procstat",
+          1.0
+        ]
+      ],
+      "predicted_pp": 7.027261831,
+      "status": "cross-configuration"
+    },
+    "ps": {
+      "donors": [
+        [
+          "x86-64 / ps",
+          1.0
+        ]
+      ],
+      "predicted_pp": 8.018717311,
+      "status": "cross-configuration"
+    },
+    "pycompile": {
+      "donors": [
+        [
+          "x86-64 / pycompile",
+          1.0
+        ]
+      ],
+      "predicted_pp": 5.615204985,
+      "status": "cross-configuration"
+    },
+    "redis": {
+      "donors": [
+        [
+          "x86-64 / redis",
+          1.0
+        ]
+      ],
+      "predicted_pp": 5.058997934,
+      "status": "cross-configuration"
+    },
+    "redissync": {
+      "donors": [
+        [
+          "x86-64 / redissync",
+          1.0
+        ]
+      ],
+      "predicted_pp": 5.769480223,
+      "status": "cross-configuration"
+    },
+    "smaps": {
+      "donors": [
+        [
+          "x86-64 / smaps",
+          1.0
+        ]
+      ],
+      "predicted_pp": 8.622793004,
+      "status": "cross-configuration"
+    },
+    "snmp": {
+      "donors": [
+        [
+          "x86-64 / snmp",
+          1.0
+        ]
+      ],
+      "predicted_pp": 20.82803828,
+      "status": "cross-configuration"
+    },
+    "sqlread": {
+      "donors": [
+        [
+          "x86-64 / sqlread",
+          1.0
+        ]
+      ],
+      "predicted_pp": 6.025075935,
+      "status": "cross-configuration"
+    },
+    "sqltemp": {
+      "donors": [
+        [
+          "x86-64 / sqltemp",
+          1.0
+        ]
+      ],
+      "predicted_pp": 5.722864658,
+      "status": "cross-configuration"
+    },
+    "sqlwal": {
+      "donors": [
+        [
+          "x86-64 / sqlwal",
+          1.0
+        ]
+      ],
+      "predicted_pp": 6.130186446,
+      "status": "cross-configuration"
+    },
+    "sysstat": {
+      "donors": [
+        [
+          "x86-64 / sysstat",
+          1.0
+        ]
+      ],
+      "predicted_pp": 7.308914953,
+      "status": "cross-configuration"
+    },
+    "udp": {
+      "donors": [
+        [
+          "x86-64 / udp",
+          1.0
+        ]
+      ],
+      "predicted_pp": 5.216718435,
+      "status": "cross-configuration"
+    },
+    "unix": {
+      "donors": [
+        [
+          "x86-64 / unix",
+          1.0
+        ]
+      ],
+      "predicted_pp": 4.992132641,
+      "status": "cross-configuration"
+    }
+  },
+  "input_hash": "e431b99522a68a5ce7cb5beb1f436bffbd3de43bd0bb61d4a29dc18356270456",
+  "ledger": "d7c8308c615da58efac2463181ada1d11f62c63109f051c0fd7883e5a2f283b1",
+  "order": [
+    "copy",
+    "archive",
+    "metadata",
+    "du",
+    "grep",
+    "gitindex",
+    "gitdiff",
+    "cc",
+    "pycompile",
+    "sqlwal",
+    "sqlread",
+    "sqltemp",
+    "disk",
+    "mmap",
+    "pipes",
+    "fork",
+    "unix",
+    "redis",
+    "redissync",
+    "http",
+    "udp",
+    "memstat",
+    "procstat",
+    "smaps",
+    "netstat",
+    "snmp",
+    "interfaces",
+    "sysstat",
+    "free",
+    "ps",
+    "pidstat",
+    "iostat",
+    "nettools",
+    "netdev",
+    "collector"
+  ],
+  "targets": [],
+  "teacher": "176045646861aefbeedec9692681d9978fb4ce8c11e4bf0fa881573424e8650c"
+}

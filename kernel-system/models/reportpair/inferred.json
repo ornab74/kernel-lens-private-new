@@ -1,0 +1,73 @@
+{
+  "budget": 4,
+  "compilation": "33ef9e3cf778690b14fc65f22088c970a145915dd2e34db340a8e89d141fb888",
+  "eligible": 6,
+  "features": [
+    [
+      "smaps_page_accumulate"
+    ],
+    [
+      "seq_put_decimal_ull_width"
+    ],
+    [
+      "seq_put_hex_ll"
+    ],
+    [
+      "smaps_pte_range"
+    ]
+  ],
+  "original_inputs": "06acef924d238fc7133889079268aa5151c3988c3a60798f0b256f7b92ad9183",
+  "selected": [
+    {
+      "file": "fs/proc/task_mmu.c",
+      "kind": "absent",
+      "symbol": "smaps_page_accumulate",
+      "training_calls": 115992
+    },
+    {
+      "file": "fs/seq_file.c",
+      "kind": "resized",
+      "symbol": "seq_put_decimal_ull_width",
+      "training_calls": 90688
+    },
+    {
+      "file": "fs/seq_file.c",
+      "kind": "resized",
+      "symbol": "seq_put_hex_ll",
+      "training_calls": 18440
+    },
+    {
+      "file": "fs/proc/task_mmu.c",
+      "kind": "resized",
+      "symbol": "smaps_pte_range",
+      "training_calls": 2400
+    }
+  ],
+  "training": [
+    "copy",
+    "archive",
+    "metadata",
+    "grep",
+    "gitindex",
+    "cc",
+    "pycompile",
+    "sqlwal",
+    "sqltemp",
+    "disk",
+    "pipes",
+    "fork",
+    "unix",
+    "redis",
+    "http",
+    "udp",
+    "memstat",
+    "procstat",
+    "smaps",
+    "netstat",
+    "snmp",
+    "interfaces",
+    "sysstat",
+    "pidstat",
+    "netdev"
+  ]
+}

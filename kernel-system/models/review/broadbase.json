@@ -1,0 +1,262 @@
+{
+  "after": [
+    147830,
+    -522273,
+    -899,
+    162926,
+    874712,
+    -783439,
+    -37646,
+    -484627,
+    -257832,
+    367584,
+    1711753,
+    -1346976,
+    -1054323,
+    -2010445,
+    -154924,
+    1427653,
+    863695,
+    -570120,
+    -769606,
+    -1283958,
+    -484627,
+    367584,
+    756479,
+    -913998,
+    2574024,
+    -107419,
+    0,
+    405533
+  ],
+  "errors": 101,
+  "excluded": 66,
+  "first_group": {
+    "path": "drivers/gpu/drm/amd/pm/powerplay/amd_powerplay.c",
+    "queued": 74,
+    "wrong": 0
+  },
+  "forecasts": "700157f77857702028256476da413b121c10f4cdb9e5c281ee5ec3f7913b0f67",
+  "inputs": "e2f8de113d7d0bfe28e120e383022f9853a44573b4c80866f0fb0c50b42466ff",
+  "key": "broadbase",
+  "ledger": "deb8fca37d6dd11e529a208f7820c85e3aae8dd8d7874cbb761ff80a796df0ac",
+  "offers": 225620,
+  "phase": "transfer",
+  "policy": "c1a68cd70afdf097ea2b744d03718f61d6ad30556af730ab6d5ba2f4157ed5ec",
+  "previous": "05f0689579991afd03f2618449746b393cae96383d8bda52c7c6ab2b724bea86",
+  "prior": 88024,
+  "prior_errors": 31,
+  "ranker": "e7db1e5323e177b2bd7f6c83f1ab2748d4bc9ad2bdc5d1c4ec0f024d2c859e8c",
+  "results": {
+    "combined": {
+      "1": {
+        "caught": 66,
+        "checked": 2256,
+        "correct_checked": 2190,
+        "files": 610,
+        "missed": 35,
+        "uniform_mean": 1.00991
+      },
+      "5": {
+        "caught": 69,
+        "checked": 11281,
+        "correct_checked": 11212,
+        "files": 1894,
+        "missed": 32,
+        "uniform_mean": 5.05
+      }
+    },
+    "inputs": {
+      "1": {
+        "caught": 67,
+        "checked": 2256,
+        "correct_checked": 2189,
+        "files": 782,
+        "missed": 34,
+        "uniform_mean": 1.00991
+      },
+      "5": {
+        "caught": 69,
+        "checked": 11281,
+        "correct_checked": 11212,
+        "files": 1546,
+        "missed": 32,
+        "uniform_mean": 5.05
+      }
+    },
+    "learned": {
+      "1": {
+        "caught": 31,
+        "checked": 2256,
+        "correct_checked": 2225,
+        "files": 594,
+        "missed": 70,
+        "uniform_mean": 1.00991
+      },
+      "5": {
+        "caught": 54,
+        "checked": 11281,
+        "correct_checked": 11227,
+        "files": 1892,
+        "missed": 47,
+        "uniform_mean": 5.05
+      }
+    },
+    "score": {
+      "1": {
+        "caught": 12,
+        "checked": 2256,
+        "correct_checked": 2244,
+        "files": 763,
+        "missed": 89,
+        "uniform_mean": 1.00991
+      },
+      "5": {
+        "caught": 55,
+        "checked": 11281,
+        "correct_checked": 11226,
+        "files": 1540,
+        "missed": 46,
+        "uniform_mean": 5.05
+      }
+    }
+  },
+  "samples": {
+    "caught": [
+      {
+        "excluded": true,
+        "line": 97,
+        "module": "drivers/md/persistent-data/dm-persistent-data.ko",
+        "name": "insert_at.cold",
+        "proposed": "block/badblocks.c",
+        "rank": 1,
+        "score": 7.077335,
+        "verified": "drivers/md/persistent-data/dm-btree.c",
+        "wrong": true
+      },
+      {
+        "excluded": true,
+        "line": 69,
+        "module": "drivers/platform/x86/hp/hp-bioscfg/hp-bioscfg.ko",
+        "name": "current_value_store.cold",
+        "proposed": "drivers/platform/x86/think-lmi.c",
+        "rank": 2,
+        "score": 7.475002,
+        "verified": "drivers/platform/x86/hp/hp-bioscfg/int-attributes.c",
+        "wrong": true
+      },
+      {
+        "excluded": true,
+        "line": 297,
+        "module": "drivers/usb/host/isp116x-hcd.ko",
+        "name": "finish_request",
+        "proposed": "net/ceph/osd_client.c",
+        "rank": 3,
+        "score": 6.773036,
+        "verified": "drivers/usb/host/isp116x-hcd.c",
+        "wrong": true
+      }
+    ],
+    "first": [
+      {
+        "excluded": true,
+        "line": 97,
+        "module": "drivers/md/persistent-data/dm-persistent-data.ko",
+        "name": "insert_at.cold",
+        "proposed": "block/badblocks.c",
+        "rank": 1,
+        "score": 7.077335,
+        "verified": "drivers/md/persistent-data/dm-btree.c",
+        "wrong": true
+      },
+      {
+        "excluded": true,
+        "line": 69,
+        "module": "drivers/platform/x86/hp/hp-bioscfg/hp-bioscfg.ko",
+        "name": "current_value_store.cold",
+        "proposed": "drivers/platform/x86/think-lmi.c",
+        "rank": 2,
+        "score": 7.475002,
+        "verified": "drivers/platform/x86/hp/hp-bioscfg/int-attributes.c",
+        "wrong": true
+      },
+      {
+        "excluded": true,
+        "line": 297,
+        "module": "drivers/usb/host/isp116x-hcd.ko",
+        "name": "finish_request",
+        "proposed": "net/ceph/osd_client.c",
+        "rank": 3,
+        "score": 6.773036,
+        "verified": "drivers/usb/host/isp116x-hcd.c",
+        "wrong": true
+      }
+    ],
+    "missed": [
+      {
+        "excluded": false,
+        "line": 46,
+        "module": "drivers/gpu/drm/nouveau/nouveau.ko",
+        "name": "nvkm_device_ctor.cold",
+        "proposed": "drivers/gpu/drm/nouveau/nvkm/engine/device/base.c",
+        "rank": 4081,
+        "score": 8.561451,
+        "verified": "drivers/gpu/drm/nouveau/include/nvkm/core/layout.h",
+        "wrong": true
+      },
+      {
+        "excluded": false,
+        "line": 2034,
+        "module": "drivers/usb/musb/musb_hdrc.ko",
+        "name": "musb_g_reset",
+        "proposed": "drivers/usb/musb/musb_gadget.h",
+        "rank": 7968,
+        "score": 5.366021,
+        "verified": "drivers/usb/musb/musb_gadget.c",
+        "wrong": true
+      },
+      {
+        "excluded": false,
+        "line": 189,
+        "module": "sound/pci/au88x0/snd-au8810.ko",
+        "name": "vortex_adb_allocroute.cold",
+        "proposed": "sound/pci/au88x0/au88x0_core.c",
+        "rank": 9306,
+        "score": 8.75324,
+        "verified": "sound/pci/au88x0/au88x0.c",
+        "wrong": true
+      }
+    ]
+  },
+  "training": "fe3d11d7946db92ccf61e7796824302c86ee16a4a55082dd55f6921181d46e99",
+  "used": [
+    261034,
+    -292121,
+    -1765,
+    264595,
+    1135233,
+    -464395,
+    252745,
+    -544865,
+    -601337,
+    716551,
+    901232,
+    -1535547,
+    -249200,
+    -1052337,
+    240487,
+    701780,
+    1875358,
+    -650460,
+    -611301,
+    -1308243,
+    -544865,
+    716551,
+    144900,
+    -1522426,
+    1674922,
+    0,
+    0,
+    195699
+  ]
+}

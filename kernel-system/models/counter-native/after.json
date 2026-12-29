@@ -1,0 +1,76 @@
+{
+  "after": "c070832a4efcd75db60c3759fe38f7ac490c3b9829ef865030b3de36ec9d5e09",
+  "model": {
+    "labels": "0a1177718afd36485f13f672e81cee5883598ed3d10e966e5ba2f3e8cdbefb16",
+    "mean": {
+      "digits": -28.318534858,
+      "pairwrite": -36.350917817
+    },
+    "penalty": 0.2,
+    "terms": [
+      "intercept",
+      "small_unpadded_one_byte",
+      "other_small",
+      "padded",
+      "extra_digits_over_six"
+    ],
+    "train": [
+      "base/files/memory",
+      "base/files/netstat",
+      "base/files/snmp",
+      "base/files/stat",
+      "base/files/vmstat",
+      "base/initial/memory",
+      "base/initial/netstat",
+      "base/initial/snmp",
+      "base/initial/stat",
+      "base/initial/vmstat",
+      "base/network/memory",
+      "base/network/netstat",
+      "base/network/snmp",
+      "base/network/stat",
+      "base/network/vmstat",
+      "base/sqlite/memory",
+      "base/sqlite/netstat",
+      "base/sqlite/snmp",
+      "base/sqlite/stat",
+      "base/sqlite/vmstat",
+      "broadbase/files/memory",
+      "broadbase/files/netstat",
+      "broadbase/files/snmp",
+      "broadbase/files/stat",
+      "broadbase/files/vmstat",
+      "broadbase/initial/memory",
+      "broadbase/initial/netstat",
+      "broadbase/initial/snmp",
+      "broadbase/initial/stat",
+      "broadbase/initial/vmstat",
+      "broadbase/network/memory",
+      "broadbase/network/netstat",
+      "broadbase/network/snmp",
+      "broadbase/network/stat",
+      "broadbase/network/vmstat",
+      "broadbase/sqlite/memory",
+      "broadbase/sqlite/netstat",
+      "broadbase/sqlite/snmp",
+      "broadbase/sqlite/stat",
+      "broadbase/sqlite/vmstat"
+    ],
+    "weights": {
+      "digits": [
+        -7.292009811,
+        -33.032795875,
+        -0.115077519,
+        -2.762606614,
+        9.756097768
+      ],
+      "pairwrite": [
+        -3.440006604,
+        -50.310727858,
+        -3.833811095,
+        -7.417323232,
+        14.96160377
+      ]
+    }
+  }
+}

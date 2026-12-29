@@ -1,0 +1,190 @@
+{
+  "after": [
+    261034,
+    -292121,
+    -1765,
+    264595,
+    1135233,
+    -464395,
+    252745,
+    -544865,
+    -601337,
+    716551,
+    901232,
+    -1535547,
+    -249200,
+    -1052337,
+    240487,
+    701780,
+    1875358,
+    -650460,
+    -611301,
+    -1308243,
+    -544865,
+    716551,
+    144900,
+    -1522426,
+    1674922,
+    0,
+    0,
+    195699
+  ],
+  "errors": 0,
+  "excluded": 0,
+  "first_group": null,
+  "forecasts": "592eab2eb7afb52154c25fc60022ba9a1f1565220b901977f65678a216db5e5f",
+  "inputs": "7a1c31c0dc881694e95df14cb198ece0ede4d8640a30f7380be8ae745736230f",
+  "key": "plainbase",
+  "ledger": "ca65be92bd3ec9ebe31e26e5076a0891fd6e8e8d04b01a7dc50e90d633112e1d",
+  "offers": 3,
+  "phase": "design",
+  "policy": "c1a68cd70afdf097ea2b744d03718f61d6ad30556af730ab6d5ba2f4157ed5ec",
+  "previous": "7c86b449d0c9c879e3ded0ca2fd72e144be926b9cff8f91bfa9c354df90ed72d",
+  "prior": 88021,
+  "prior_errors": 31,
+  "ranker": "8f0c4cdf15b411174af9e9376413703c84b2cf391e32fcb39304cafef3371fdd",
+  "results": {
+    "combined": {
+      "1": {
+        "caught": 0,
+        "checked": 0,
+        "correct_checked": 0,
+        "files": 0,
+        "missed": 0,
+        "uniform_mean": 0.0
+      },
+      "5": {
+        "caught": 0,
+        "checked": 0,
+        "correct_checked": 0,
+        "files": 0,
+        "missed": 0,
+        "uniform_mean": 0.0
+      }
+    },
+    "inputs": {
+      "1": {
+        "caught": 0,
+        "checked": 0,
+        "correct_checked": 0,
+        "files": 0,
+        "missed": 0,
+        "uniform_mean": 0.0
+      },
+      "5": {
+        "caught": 0,
+        "checked": 0,
+        "correct_checked": 0,
+        "files": 0,
+        "missed": 0,
+        "uniform_mean": 0.0
+      }
+    },
+    "learned": {
+      "1": {
+        "caught": 0,
+        "checked": 0,
+        "correct_checked": 0,
+        "files": 0,
+        "missed": 0,
+        "uniform_mean": 0.0
+      },
+      "5": {
+        "caught": 0,
+        "checked": 0,
+        "correct_checked": 0,
+        "files": 0,
+        "missed": 0,
+        "uniform_mean": 0.0
+      }
+    },
+    "score": {
+      "1": {
+        "caught": 0,
+        "checked": 0,
+        "correct_checked": 0,
+        "files": 0,
+        "missed": 0,
+        "uniform_mean": 0.0
+      },
+      "5": {
+        "caught": 0,
+        "checked": 0,
+        "correct_checked": 0,
+        "files": 0,
+        "missed": 0,
+        "uniform_mean": 0.0
+      }
+    }
+  },
+  "samples": {
+    "caught": [],
+    "first": [
+      {
+        "excluded": false,
+        "line": 986,
+        "module": "",
+        "name": "__disarm_kprobe",
+        "proposed": "kernel/kprobes.c",
+        "rank": 1,
+        "score": 9.674806,
+        "verified": "kernel/kprobes.c",
+        "wrong": false
+      },
+      {
+        "excluded": false,
+        "line": 2108,
+        "module": "",
+        "name": "ignore_task_cpu",
+        "proposed": "kernel/trace/trace_events.c",
+        "rank": 2,
+        "score": 9.674806,
+        "verified": "kernel/trace/trace_events.c",
+        "wrong": false
+      },
+      {
+        "excluded": false,
+        "line": 2918,
+        "module": "",
+        "name": "__ftrace_trace_stack.isra.0",
+        "proposed": "kernel/trace/trace.c",
+        "rank": 3,
+        "score": 10.679422,
+        "verified": "kernel/trace/trace.c",
+        "wrong": false
+      }
+    ],
+    "missed": []
+  },
+  "training": "c4479bee773115d8575f9f4b0337ac52fc9d13ae649c2d0b50372adbcb699e32",
+  "used": [
+    261049,
+    -292127,
+    -1765,
+    264610,
+    1135251,
+    -464364,
+    252713,
+    -544840,
+    -601336,
+    716575,
+    901207,
+    -1535561,
+    -249203,
+    -1052347,
+    240528,
+    701803,
+    1875349,
+    -650471,
+    -611240,
+    -1308268,
+    -544840,
+    716575,
+    144901,
+    -1522440,
+    1675046,
+    0,
+    0,
+    195699
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "action": "batch",
+  "budget": 4,
+  "image": "2cd5eb386c12af2919ca05cf6e5af0f70a009c859e3569d0bb40e38bbd0cce48",
+  "initial_proxy": 494.758122269,
+  "input_hash": "06acef924d238fc7133889079268aa5151c3988c3a60798f0b256f7b92ad9183",
+  "patch": "c987a3a7b64b548e438f3bb18cf671f307dc17888b2bb8f424820432fd4efb90",
+  "selected": [
+    {
+      "case": "netdev",
+      "cost": 0.37172655,
+      "reduction": 447.11397269,
+      "remaining_proxy": 0.096297862
+    },
+    {
+      "case": "copy",
+      "cost": 0.796206245,
+      "reduction": 40.283155499,
+      "remaining_proxy": 0.014877965
+    },
+    {
+      "case": "metadata",
+      "cost": 0.435725871,
+      "reduction": 1.103603631,
+      "remaining_proxy": 0.012647373
+    },
+    {
+      "case": "fork",
+      "cost": 0.549471722,
+      "reduction": 0.854041936,
+      "remaining_proxy": 0.010921192
+    }
+  ],
+  "spec": {
+    "contract": "File contents, process exits, mappings and application outputs must agree. A swap-free guest provides no evidence about release under swap pressure.",
+    "description": "Inline the existing cache membership check and release routine in the batch loop. Retain the ordinary public entry point and every locking and reference operation.",
+    "features": [
+      [
+        "free_swap_cache"
+      ],
+      [
+        "free_pages_and_swap_cache"
+      ]
+    ],
+    "files": [
+      "mm/swap_state.c"
+    ],
+    "group": "Memory management",
+    "primary": [
+      "fork",
+      "cc",
+      "http",
+      "pidstat",
+      "gitindex"
+    ],
+    "title": "Page release batches"
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "build": "coverage",
+  "cohorts": {
+    "all": {
+      "abstained": 4581,
+      "last": {
+        "exact": 59888,
+        "wrong_file": 95,
+        "wrong_line": 2415
+      },
+      "learned": {
+        "exact": 59915,
+        "wrong_file": 95,
+        "wrong_line": 2388
+      },
+      "nearest": {
+        "exact": 59915,
+        "wrong_file": 95,
+        "wrong_line": 2388
+      },
+      "offered": 62398,
+      "tested": 66979
+    },
+    "architecture": {
+      "abstained": 0,
+      "last": {
+        "exact": 0,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "learned": {
+        "exact": 0,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "nearest": {
+        "exact": 0,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "offered": 0,
+      "tested": 0
+    },
+    "built_in": {
+      "abstained": 4560,
+      "last": {
+        "exact": 59767,
+        "wrong_file": 95,
+        "wrong_line": 2414
+      },
+      "learned": {
+        "exact": 59794,
+        "wrong_file": 95,
+        "wrong_line": 2387
+      },
+      "nearest": {
+        "exact": 59794,
+        "wrong_file": 95,
+        "wrong_line": 2387
+      },
+      "offered": 62276,
+      "tested": 66836
+    },
+    "choice": {
+      "abstained": 0,
+      "last": {
+        "exact": 0,
+        "wrong_file": 0,
+        "wrong_line": 28
+      },
+      "learned": {
+        "exact": 27,
+        "wrong_file": 0,
+        "wrong_line": 1
+      },
+      "nearest": {
+        "exact": 27,
+        "wrong_file": 0,
+        "wrong_line": 1
+      },
+      "offered": 28,
+      "tested": 28
+    },
+    "edited": {
+      "abstained": 0,
+      "last": {
+        "exact": 0,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "learned": {
+        "exact": 0,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "nearest": {
+        "exact": 0,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "offered": 0,
+      "tested": 0
+    },
+    "missed_all": {
+      "abstained": 0,
+      "last": {
+        "exact": 0,
+        "wrong_file": 95,
+        "wrong_line": 2388
+      },
+      "learned": {
+        "exact": 0,
+        "wrong_file": 95,
+        "wrong_line": 2388
+      },
+      "nearest": {
+        "exact": 0,
+        "wrong_file": 95,
+        "wrong_line": 2388
+      },
+      "offered": 2483,
+      "tested": 2483
+    },
+    "module": {
+      "abstained": 21,
+      "last": {
+        "exact": 121,
+        "wrong_file": 0,
+        "wrong_line": 1
+      },
+      "learned": {
+        "exact": 121,
+        "wrong_file": 0,
+        "wrong_line": 1
+      },
+      "nearest": {
+        "exact": 121,
+        "wrong_file": 0,
+        "wrong_line": 1
+      },
+      "offered": 122,
+      "tested": 143
+    },
+    "new": {
+      "abstained": 4581,
+      "last": {
+        "exact": 0,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "learned": {
+        "exact": 0,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "nearest": {
+        "exact": 0,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "offered": 0,
+      "tested": 4581
+    },
+    "returning": {
+      "abstained": 0,
+      "last": {
+        "exact": 59888,
+        "wrong_file": 95,
+        "wrong_line": 2415
+      },
+      "learned": {
+        "exact": 59915,
+        "wrong_file": 95,
+        "wrong_line": 2388
+      },
+      "nearest": {
+        "exact": 59915,
+        "wrong_file": 95,
+        "wrong_line": 2388
+      },
+      "offered": 62398,
+      "tested": 62398
+    },
+    "transition": {
+      "abstained": 0,
+      "last": {
+        "exact": 70,
+        "wrong_file": 0,
+        "wrong_line": 28
+      },
+      "learned": {
+        "exact": 97,
+        "wrong_file": 0,
+        "wrong_line": 1
+      },
+      "nearest": {
+        "exact": 97,
+        "wrong_file": 0,
+        "wrong_line": 1
+      },
+      "offered": 98,
+      "tested": 98
+    }
+  },
+  "context": [
+    "coverage",
+    "x86_64",
+    "fd732cbfa9d294160e2edd4128ef1788c0311561d8b1ac611ba3c7920864ebbc",
+    {}
+  ],
+  "details": "b52d12aea0a8b69f209d13149d1ddc1cbedabff858e7b3b4e0c7602a995e716c",
+  "forecast": "9f98c2b0504b1655cdcbdce3dda996d40b6a151ce70e0bed4b16ac06f81bb452",
+  "generated": 2,
+  "image": "dee47195831a7f9a54e609bbd11dcf0cc705607ed366b2809d038b546c659101",
+  "ledger": "fee8eb183c11cabc211cdc76807573d7100f71325f389bb454ee828d756bec03",
+  "new_comparisons": 27,
+  "tested": 66979,
+  "total_comparisons": 138,
+  "unresolved": 2916,
+  "weights": [
+    -0.319097,
+    0.30412005,
+    -0.2686175,
+    0.30412005,
+    0.16930753,
+    0.16930753,
+    -0.0,
+    -0.0,
+    0.02523975,
+    -0.0,
+    0.16930753,
+    0.02523975,
+    0.12750564,
+    0.30412005,
+    0.319097,
+    -0.01497695,
+    -0.41840696,
+    0.77754762
+  ]
+}

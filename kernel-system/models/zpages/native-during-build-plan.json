@@ -1,0 +1,73 @@
+{
+  "binaries": [
+    {
+      "executable": "ae2bbb2280a865ecf7d080329aec88e642c1f914e8831d8ef5acc21069736dc6",
+      "header": "129120a8b28e2039547e228361a12112c850bc1d2cb45f981eab1bb0de661abf",
+      "order": [
+        "original",
+        "revised"
+      ]
+    },
+    {
+      "executable": "3699e983e1db055d079cbb16ca2ca22d010c221cf363d24f7eb754d411b86338",
+      "header": "fb6900f122162a54c9e6717333a1cdaad0f22eff05c387cbeef30af7659c14d0",
+      "order": [
+        "revised",
+        "original"
+      ]
+    }
+  ],
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "machine": "x86_64",
+  "settings": {
+    "checks": "b2088051e4a5dd592e288831673f7bfe7b8521f99b70cd2f9e16ab959ccea073",
+    "clock": "CLOCK_THREAD_CPUTIME_ID",
+    "code": "afc4145adfe69783c0c3434490c29361d7b9e987fa470fb927530883c2df2b45",
+    "condition": "during kernel builds",
+    "controls": [
+      "offsets",
+      "nonzero"
+    ],
+    "count_per_layout": 8,
+    "flags": [
+      "-std=gnu11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fno-tree-vectorize",
+      "-fno-strict-aliasing",
+      "-fno-toplevel-reorder"
+    ],
+    "forecast": "Median thread nanoseconds saved per page for each of the six held-out inputs.",
+    "harness": "7f822887149d83027e7b68fec7395fdbc1d1240a61a314f07a8a3273f9736f79",
+    "layout": [
+      [
+        "original",
+        "revised"
+      ],
+      [
+        "revised",
+        "original"
+      ]
+    ],
+    "manifest": "eaec3dfb196f7701a47d1fa16a3ea841bb7d65c10ecbbd3f250b8af11dcc5d1c",
+    "metric": "Median percent change in paired time for one scan of all six inputs. Negative is lower.",
+    "real": [
+      "tree",
+      "catalog",
+      "pruned",
+      "volume",
+      "packed",
+      "erofs"
+    ],
+    "schema": 1,
+    "scope": "Userspace classifier only, excluding compression, block I/O, kernel and VM overhead.",
+    "training": [
+      "edges",
+      "early",
+      "middle",
+      "empty"
+    ]
+  }
+}

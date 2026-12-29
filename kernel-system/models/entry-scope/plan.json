@@ -1,0 +1,12 @@
+{
+  "binary": "0243bb1daaf61c2de8b6279940551de8d01cfb8d69341716698961427af3382e",
+  "comparison": "Cross both feature sets with both choices of four probes. Reuse the original probes for a fixed-data comparison. If the selected jobs differ, collect another matched pair without changing the original screen.",
+  "control": "6461bc419f6b4771d004dadd0ca028b8400de8fe8f0c51ba204762c8f86c1494",
+  "inference": "2b4a56fd59cb1b2548e38ccb2caca419668d17c7835656bd9bfd6fe7be213d5a",
+  "interpretation": "A source-identical helper can still have different compiled behavior. Removing it is a controlled alternative to test. It is not a conclusion about causality.",
+  "intervention": "Retain only candidates whose complete C function definition changed. Keep the same reference traces and the budget of four standard workload intervals.",
+  "observed": "Both seq_put_decimal_ull_width and seq_put_hex_ll changed size in fs/seq_file.c. The second appears textually unchanged.",
+  "primary": "Mean absolute cost error in percentage points on the same ten reserved jobs. Compare all four combinations with zero change.",
+  "test": "Evaluate locked fits against the later seven groups of pairwrite vs base. Exclude the union of the selected jobs from the secondary score.",
+  "version": "pairwrite"
+}

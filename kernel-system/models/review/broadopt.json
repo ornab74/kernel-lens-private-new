@@ -1,0 +1,190 @@
+{
+  "after": [
+    121193,
+    -531726,
+    -890,
+    137145,
+    873061,
+    -756417,
+    -42006,
+    -489720,
+    -221083,
+    252530,
+    1747095,
+    -1340632,
+    -1052013,
+    -1999144,
+    -153629,
+    1400178,
+    877674,
+    -549243,
+    -770970,
+    -1275569,
+    -489720,
+    252530,
+    746177,
+    -895280,
+    2553233,
+    -108959,
+    0,
+    384559
+  ],
+  "errors": 0,
+  "excluded": 0,
+  "first_group": null,
+  "forecasts": "2330e8a2857949b15802eeb1072b3c823d5f3e234e0727724daa6d61afe61a58",
+  "inputs": "e0fa51b140dae36ab44aa9a54f00266884b00b1857c34b52c005d81fc74976d2",
+  "key": "broadopt",
+  "ledger": "55c3ce7c0f2ef1badece56d44dc642b60d5801e9c83792e0bf53fc03bd3757c0",
+  "offers": 23,
+  "phase": "transfer",
+  "policy": "c1a68cd70afdf097ea2b744d03718f61d6ad30556af730ab6d5ba2f4157ed5ec",
+  "previous": "99c1c89b985cec3939b2dfc73b05e111c5e2c120cb230d987154a745b41b1185",
+  "prior": 314672,
+  "prior_errors": 132,
+  "ranker": "e88790a55a0c061a406c65906e1d4aa3e5522c194bb92b2bf1380e3e754c6317",
+  "results": {
+    "combined": {
+      "1": {
+        "caught": 0,
+        "checked": 0,
+        "correct_checked": 0,
+        "files": 0,
+        "missed": 0,
+        "uniform_mean": 0.0
+      },
+      "5": {
+        "caught": 0,
+        "checked": 1,
+        "correct_checked": 1,
+        "files": 1,
+        "missed": 0,
+        "uniform_mean": 0.0
+      }
+    },
+    "inputs": {
+      "1": {
+        "caught": 0,
+        "checked": 0,
+        "correct_checked": 0,
+        "files": 0,
+        "missed": 0,
+        "uniform_mean": 0.0
+      },
+      "5": {
+        "caught": 0,
+        "checked": 1,
+        "correct_checked": 1,
+        "files": 1,
+        "missed": 0,
+        "uniform_mean": 0.0
+      }
+    },
+    "learned": {
+      "1": {
+        "caught": 0,
+        "checked": 0,
+        "correct_checked": 0,
+        "files": 0,
+        "missed": 0,
+        "uniform_mean": 0.0
+      },
+      "5": {
+        "caught": 0,
+        "checked": 1,
+        "correct_checked": 1,
+        "files": 1,
+        "missed": 0,
+        "uniform_mean": 0.0
+      }
+    },
+    "score": {
+      "1": {
+        "caught": 0,
+        "checked": 0,
+        "correct_checked": 0,
+        "files": 0,
+        "missed": 0,
+        "uniform_mean": 0.0
+      },
+      "5": {
+        "caught": 0,
+        "checked": 1,
+        "correct_checked": 1,
+        "files": 1,
+        "missed": 0,
+        "uniform_mean": 0.0
+      }
+    }
+  },
+  "samples": {
+    "caught": [],
+    "first": [
+      {
+        "excluded": false,
+        "line": 1182,
+        "module": "",
+        "name": "xfrm_offload.part.0.isra.0",
+        "proposed": "include/net/xfrm.h",
+        "rank": 1,
+        "score": 4.237709,
+        "verified": "include/net/xfrm.h",
+        "wrong": false
+      },
+      {
+        "excluded": false,
+        "line": 1182,
+        "module": "",
+        "name": "xfrm_offload",
+        "proposed": "include/net/xfrm.h",
+        "rank": 2,
+        "score": 3.93293,
+        "verified": "include/net/xfrm.h",
+        "wrong": false
+      },
+      {
+        "excluded": false,
+        "line": 63,
+        "module": "",
+        "name": "blkg_rwstat_add",
+        "proposed": "block/blk-cgroup-rwstat.h",
+        "rank": 3,
+        "score": 3.625283,
+        "verified": "block/blk-cgroup-rwstat.h",
+        "wrong": false
+      }
+    ],
+    "missed": []
+  },
+  "training": "b55d65703654064bfbe835e132e53804d1b9dff3add92cc7548246826206bfa7",
+  "used": [
+    122668,
+    -530605,
+    -893,
+    138595,
+    873502,
+    -757868,
+    -40286,
+    -490319,
+    -225510,
+    263922,
+    1743420,
+    -1341141,
+    -1052381,
+    -2000127,
+    -149589,
+    1401534,
+    877426,
+    -550760,
+    -771097,
+    -1274321,
+    -490319,
+    263922,
+    747169,
+    -896190,
+    2553245,
+    -108784,
+    0,
+    391236
+  ]
+}

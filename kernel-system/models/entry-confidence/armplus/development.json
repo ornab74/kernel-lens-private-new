@@ -1,0 +1,363 @@
+{
+  "arch": "arm64",
+  "build": "armplus",
+  "estimated": 10534,
+  "image": "a7d6b4f6990fd0d9ffe94ab8af377fa41a3570e236b176002aec8d9f4a58d181",
+  "inputs": [
+    [
+      "base",
+      "4dd1fb0df383d3dda1019149035836cf8bb86c2c74985beec0f4bd19ae8ae62f",
+      "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    ],
+    [
+      "mib",
+      "02cc4f8443058d77bb1886309d66b62f56ac1c6dcd7757c5eddb0435d7d7bfca",
+      "f59d5114bb8d7a7df18644b100d38fca7cb38b639929667a587d51e243bde1f0"
+    ],
+    [
+      "digits",
+      "6383b98c29f55c00fb3edf98bf5628756055a5bb8c11c46d01ea7acfb051d97f",
+      "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    ],
+    [
+      "smaps",
+      "bdcd7d92100e4d388d70f384e86eae9d3d8008db39c4baa10d2fa0a2fd14ba84",
+      "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    ],
+    [
+      "filemap",
+      "6db64b60652f0506a4ed62e9f3a37127619615a5ac7bb3974ff91601ce0ec0c7",
+      "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    ],
+    [
+      "batch",
+      "32f66b3265f557871b0a8e9d4b24510d126be73e6782aa147643e5d0a13e7c51",
+      "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    ],
+    [
+      "stack",
+      "4329e79bf7b754c218d0aa2dcc1cecd57f8a852eb23d5ba4056ff164c25d7179",
+      "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    ],
+    [
+      "coverage",
+      "232164ceb11830930ccc19e9dbf398e12c3e6c95712d00f6523bda9fdd9a82bb",
+      "8d0d7565b100bcef55635fa4992181001b59d00ce25094404509b9e08e8b6df5"
+    ],
+    [
+      "guided",
+      "24833afa759aea54cf5d9775fba7afca0b2e669fc5a8b1db33570a3e1daa89ed",
+      "3f1069dbfe64b26ead3052df2f6420eabac2590a2eb8d8a4df6635017f3a2058"
+    ],
+    [
+      "locality",
+      "2272021796a14a8673728981ce0172756e18b8e0b0ab1ec0a37d23e8478a9238",
+      "6d3d7dd6574a3ae51a99155bcae1447be59a564090aa5ac9b5281b33686b7718"
+    ],
+    [
+      "armbase",
+      "01c8344eceda4b4b5bc629067b507d179d429b2f50c532b1238d5f34cbac1403",
+      "8c545294ef6bc3adf9fb3eaad3df7d503b10b3129b30375f3f66196a48f8c5a9"
+    ],
+    [
+      "plainbase",
+      "6670be5153e8b99cd9c7eb51710bc481f081ed62d8de8dbe6f2b967eec94b24d",
+      "bb4ef63d53e7ff9d607037950a48bfaef90b71bbbf2eb3339bcd9d3aec9bacde"
+    ],
+    [
+      "vmlookup",
+      "e48a13810d7724b51b3ec26bcecb46bf971017652d10bb7fae4834b1fd8fbc7a",
+      "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    ],
+    [
+      "armstack",
+      "623f5fcc526c18f9852ae3711d0ba043a57f6e07c12423abd586cc308d56518e",
+      "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    ],
+    [
+      "tuned",
+      "b3a0d5a14ff3c1196225ab39eef473bf1b1659a959fcc5f8e90f0e9422d973dd",
+      "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    ],
+    [
+      "refreshcov",
+      "3e15ddb25ff3ba00a5648bdfefe8600b3b99098525b214e9b7f2934b754fe4e4",
+      "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    ],
+    [
+      "adapted",
+      "78ea1d9a73c8ae6dddc231a99c170da8c3c659002a5f60c60d1b180095106866",
+      "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    ],
+    [
+      "plainopt",
+      "236fba6529b9161fd534766ed686b0d38b5bd57bcae9029566c56a04ce8b1e40",
+      "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    ],
+    [
+      "broadbase",
+      "98788325f7daf5c35fff8e9e2440154da7dc9c645323d99019e5305b395ac0b6",
+      "176016027874d048558f660ece131a534203c4384ab9cc4bba248018a9936455"
+    ],
+    [
+      "broadstack",
+      "010377dca0dff061c3fd24b47691b4a51888e7b31fbe6bf7d6f1335b992ea188",
+      "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    ],
+    [
+      "broadpilot",
+      "7a80360a036c7ddcd378782ce4b2f40ec3a86df56c97d3e710ed7b2b210bfc4b",
+      "88245445511884f4b121b8e62f00294d79ba2de091bb86db9835e9de47279db2"
+    ],
+    [
+      "broadcov",
+      "f630212a869216fa87a8c9359e6afa99b363f8f84d50ca086ac5169f090ce1d3",
+      "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    ],
+    [
+      "broadopt",
+      "aad4b81a7b28b5be8ea0149bad558c50f6fb3df8804ab4582db6c670077670a6",
+      "b8fa34206137269364858976f69e613dffb3df2fbfb0c1b357cfbec740db18a2"
+    ],
+    [
+      "zpages",
+      "74625d98286f159559921dda6108ec0b28e4322a9bb9ef694e334c6782ef9ca2",
+      "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    ],
+    [
+      "joint",
+      "22f48cb10be09652d87f92e7644e2b1dc3abd8ff7dbbe7aa5344e7318ad82dd5",
+      "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    ],
+    [
+      "pairwrite",
+      "a4c381ee81d3511f063474f2bca36341b441350d2fb82082502f50eb55d93fbe",
+      "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    ],
+    [
+      "reportpair",
+      "614b7823a171bcda126f717c2d082b5aa9256dbe650ec4b71e27527e885f5f95",
+      "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    ]
+  ],
+  "plan": "c87673650822aca41180e31b0951f8fb030b610f5d340153dcd8e54be0060649",
+  "predictions": "be02e8a19b7dca02533cc0a309dc1df83f184b741c6e4006c55de90f303f825c",
+  "prior": "5b7ddeda6f034dd46af6c19776a4c72f865372770404216c0108cca38901148e",
+  "rates": [
+    [
+      0,
+      42607,
+      3680
+    ],
+    [
+      500000,
+      190,
+      182
+    ],
+    [
+      750000,
+      5731,
+      5287
+    ],
+    [
+      900000,
+      5339,
+      5230
+    ],
+    [
+      950000,
+      110541,
+      109386
+    ],
+    [
+      990000,
+      37227,
+      36979
+    ],
+    [
+      999000,
+      75339,
+      75240
+    ],
+    [
+      999600,
+      5209,
+      5206
+    ],
+    [
+      999900,
+      32314,
+      32300
+    ],
+    [
+      1000000,
+      0,
+      0
+    ]
+  ],
+  "review": {
+    "budget": 40,
+    "methods": {
+      "disjoint": {
+        "first": {
+          "file": "drivers/crypto/sahara.c",
+          "index": 1562,
+          "line": 733,
+          "module": "drivers/crypto/sahara.ko",
+          "score": 999467,
+          "symbol": "sahara_sha_init_hdr.isra.0"
+        },
+        "indices": [
+          1562,
+          4400,
+          4682,
+          7346,
+          8603,
+          10916,
+          30,
+          692,
+          1743,
+          1837,
+          2250,
+          2251,
+          3527,
+          3682,
+          5168,
+          5419,
+          6580,
+          6619,
+          7149,
+          7213,
+          9329,
+          9766,
+          10752,
+          11293,
+          11973,
+          12186,
+          12952,
+          13128,
+          13264,
+          1939,
+          2085,
+          8094,
+          5585,
+          7485,
+          8000,
+          13152,
+          8232,
+          9120,
+          5032,
+          6691
+        ]
+      },
+      "empirical": {
+        "first": {
+          "file": "sound/soc/soc-ac97.c",
+          "index": 30,
+          "line": 69,
+          "module": "",
+          "score": 999328,
+          "symbol": "snd_soc_ac97_gpio_direction_in"
+        },
+        "indices": [
+          30,
+          1939,
+          2085,
+          8094,
+          5585,
+          7485,
+          8000,
+          13152,
+          8232,
+          9120,
+          1562,
+          4400,
+          4682,
+          7346,
+          8603,
+          10916,
+          3399,
+          5032,
+          6691,
+          6692,
+          5543,
+          7827,
+          8310,
+          8734,
+          8796,
+          64,
+          1234,
+          1240,
+          1244,
+          1913,
+          2644,
+          2660,
+          2690,
+          2923,
+          3051,
+          3055,
+          3073,
+          3077,
+          3079,
+          3153
+        ]
+      },
+      "original": {
+        "first": {
+          "file": "sound/soc/soc-ac97.c",
+          "index": 30,
+          "line": 69,
+          "module": "",
+          "score": 999603,
+          "symbol": "snd_soc_ac97_gpio_direction_in"
+        },
+        "indices": [
+          30,
+          1939,
+          2085,
+          8094,
+          5585,
+          7485,
+          8000,
+          13152,
+          8232,
+          9120,
+          1562,
+          4400,
+          4682,
+          7346,
+          8603,
+          10916,
+          3399,
+          5032,
+          6691,
+          6692,
+          5543,
+          7827,
+          8310,
+          8734,
+          8796,
+          64,
+          1234,
+          1240,
+          1244,
+          1913,
+          2644,
+          2660,
+          2690,
+          2923,
+          3051,
+          3055,
+          3073,
+          3077,
+          3079,
+          3153
+        ]
+      }
+    },
+    "population": 3916
+  },
+  "samples": 314497,
+  "source": "2619ffda46bf7d8a5f97239714b81e1e0696d3f3d0a7797089c8d08aede97036",
+  "stage": "historical development"
+}

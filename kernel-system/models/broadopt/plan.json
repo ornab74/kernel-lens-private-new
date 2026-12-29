@@ -1,0 +1,97 @@
+{
+  "action": "broadopt",
+  "budget": 4,
+  "image": "a8d1532ea0dd4a00b92d2f124abba8059704dbb7335ccf090a139ba4816152a1",
+  "initial_proxy": 782.180809484,
+  "input_hash": "e431b99522a68a5ce7cb5beb1f436bffbd3de43bd0bb61d4a29dc18356270456",
+  "patch": "fd11fb9ece77d521194808d1197b7913b26a6104216f989acd939d93b0e5e2c4",
+  "selected": [
+    {
+      "case": "netdev",
+      "cost": 0.378588666,
+      "reduction": 581.420005833,
+      "remaining_proxy": 0.256668025
+    },
+    {
+      "case": "metadata",
+      "cost": 0.43776152,
+      "reduction": 49.431487595,
+      "remaining_proxy": 0.193471016
+    },
+    {
+      "case": "memstat",
+      "cost": 0.879731239,
+      "reduction": 42.655123661,
+      "remaining_proxy": 0.138937431
+    },
+    {
+      "case": "disk",
+      "cost": 0.710564506,
+      "reduction": 16.575562983,
+      "remaining_proxy": 0.117745959
+    }
+  ],
+  "spec": {
+    "contract": "Use the 25 training jobs only. Compare three matched guests per group and check that loadable modules stay byte-identical.",
+    "description": "Apply fresh counters from the wider configuration to unchanged built-in C code. Carry over the earlier inlining policy where eligible.",
+    "features": [
+      [
+        "netstat_seq_show"
+      ],
+      [
+        "snmp_seq_show"
+      ],
+      [
+        "seq_put_decimal_ull_width"
+      ],
+      [
+        "seq_put_decimal_ull"
+      ],
+      [
+        "smaps_page_accumulate"
+      ],
+      [
+        "@all"
+      ],
+      [
+        "@path:mm/"
+      ],
+      [
+        "@path:fs/"
+      ],
+      [
+        "@path:net/"
+      ],
+      [
+        "@path:kernel/"
+      ],
+      [
+        "@path:drivers/"
+      ]
+    ],
+    "files": [
+      "fs/proc/task_mmu.c",
+      "fs/seq_file.c",
+      "net/ipv4/proc.c"
+    ],
+    "group": "Device configuration",
+    "pairs": 7,
+    "primary": [
+      "netstat",
+      "snmp",
+      "memstat",
+      "procstat",
+      "smaps",
+      "sysstat",
+      "cc",
+      "gitindex",
+      "redis",
+      "fork",
+      "sqlwal",
+      "copy",
+      "http"
+    ],
+    "teacher": "tuned",
+    "title": "Wider x86-64 with source and compiler changes"
+  }
+}

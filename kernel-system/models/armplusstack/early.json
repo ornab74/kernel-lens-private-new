@@ -1,0 +1,699 @@
+{
+  "A": [
+    [
+      0.000291684022,
+      -8.624822e-06,
+      0.0,
+      0.0
+    ],
+    [
+      0.000252476852,
+      -7.41074e-06,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.002688020932,
+      -8.0279608e-05,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.000392967958,
+      -1.1662833e-05,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.000304454443,
+      -8.452598e-06,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.000400143983,
+      -1.1319081e-05,
+      0.0,
+      0.0
+    ],
+    [
+      0.00052960499,
+      -1.4752208e-05,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.009456900139,
+      0.012032678595,
+      0.0,
+      0.0
+    ],
+    [
+      0.006870473738,
+      0.008347979933,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.998344751496,
+      0.000656307853,
+      0.0,
+      0.0
+    ],
+    [
+      0.401371833532,
+      0.001277658196,
+      0.0,
+      0.0
+    ],
+    [
+      0.000656307853,
+      0.997265058377,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.997008973081
+    ],
+    [
+      0.0,
+      0.0,
+      0.997008973081,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.201554876613,
+      -0.006442258119,
+      0.0,
+      0.0
+    ],
+    [
+      0.076802160599,
+      0.001717861151,
+      0.0,
+      0.0
+    ],
+    [
+      0.436645159105,
+      -0.009739423887,
+      0.0,
+      0.0
+    ],
+    [
+      0.335435325754,
+      -0.006890341771,
+      0.0,
+      0.0
+    ],
+    [
+      0.021571651337,
+      -0.000628231009,
+      0.0,
+      0.0
+    ],
+    [
+      0.005925923525,
+      -0.000168617446,
+      0.053427734201,
+      0.072449015252
+    ],
+    [
+      0.00616214503,
+      -0.000176534839,
+      0.0,
+      0.0
+    ],
+    [
+      0.130815899659,
+      0.697191876699,
+      0.077466498962,
+      0.105133685796
+    ]
+  ],
+  "actions": [
+    "armplusstack"
+  ],
+  "calibration_hashes": [
+    "1d470c4741cd7aaf01bd7481514ea755a04344664e8637c5f588a813b84d4253",
+    "c42b18fa4ae204eb82e56d795a36f6844f4ea73d051fb681a2ce2ca85565db27"
+  ],
+  "cases": {
+    "archive": {
+      "donors": [
+        [
+          "memstat",
+          0.000252477
+        ]
+      ],
+      "predicted_pp": 0.001130802,
+      "spread_proxy_pp": 0.200000552,
+      "status": "transfer"
+    },
+    "cc": {
+      "donors": [
+        [
+          "memstat",
+          0.000392968
+        ]
+      ],
+      "predicted_pp": 0.001810773,
+      "spread_proxy_pp": 0.584783369,
+      "status": "transfer"
+    },
+    "collector": {
+      "donors": [
+        [
+          "smaps",
+          0.697191877
+        ],
+        [
+          "memstat",
+          0.1308159
+        ],
+        [
+          "netstat",
+          0.105133686
+        ],
+        [
+          "snmp",
+          0.077466499
+        ]
+      ],
+      "predicted_pp": 14.387176998,
+      "spread_proxy_pp": 0.43377429,
+      "status": "transfer"
+    },
+    "copy": {
+      "donors": [
+        [
+          "memstat",
+          0.000291684
+        ]
+      ],
+      "predicted_pp": 0.0013319,
+      "spread_proxy_pp": 0.200000708,
+      "status": "transfer"
+    },
+    "disk": {
+      "donors": [
+        [
+          "memstat",
+          0.000304454
+        ]
+      ],
+      "predicted_pp": 0.001593208,
+      "spread_proxy_pp": 1.253471022,
+      "status": "transfer"
+    },
+    "du": {
+      "donors": [],
+      "predicted_pp": 0.0,
+      "spread_proxy_pp": 0.2,
+      "status": "no exposure"
+    },
+    "fork": {
+      "donors": [
+        [
+          "memstat",
+          0.000529605
+        ]
+      ],
+      "predicted_pp": 0.003633197,
+      "spread_proxy_pp": 0.200001823,
+      "status": "transfer"
+    },
+    "free": {
+      "donors": [
+        [
+          "memstat",
+          0.076802161
+        ],
+        [
+          "smaps",
+          0.001717861
+        ]
+      ],
+      "predicted_pp": 0.417508921,
+      "spread_proxy_pp": 0.218750924,
+      "status": "transfer"
+    },
+    "gitdiff": {
+      "donors": [],
+      "predicted_pp": 0.0,
+      "spread_proxy_pp": 0.2,
+      "status": "no exposure"
+    },
+    "gitindex": {
+      "donors": [],
+      "predicted_pp": 0.0,
+      "spread_proxy_pp": 0.2,
+      "status": "no exposure"
+    },
+    "grep": {
+      "donors": [
+        [
+          "memstat",
+          0.002688021
+        ]
+      ],
+      "predicted_pp": 0.011778298,
+      "spread_proxy_pp": 0.20004372,
+      "status": "transfer"
+    },
+    "http": {
+      "donors": [],
+      "predicted_pp": 0.0,
+      "spread_proxy_pp": 0.919776427,
+      "status": "no exposure"
+    },
+    "interfaces": {
+      "donors": [],
+      "predicted_pp": 0.0,
+      "spread_proxy_pp": 0.2,
+      "status": "no exposure"
+    },
+    "iostat": {
+      "donors": [
+        [
+          "memstat",
+          0.021571651
+        ],
+        [
+          "smaps",
+          -0.000628231
+        ]
+      ],
+      "predicted_pp": 0.109381293,
+      "spread_proxy_pp": 0.202443455,
+      "status": "transfer"
+    },
+    "memstat": {
+      "donors": [
+        [
+          "memstat",
+          0.998344751
+        ],
+        [
+          "smaps",
+          0.000656308
+        ]
+      ],
+      "predicted_pp": 3.815049433,
+      "spread_proxy_pp": 0.316070696,
+      "status": "observed"
+    },
+    "metadata": {
+      "donors": [],
+      "predicted_pp": 0.0,
+      "spread_proxy_pp": 0.2,
+      "status": "no exposure"
+    },
+    "mmap": {
+      "donors": [],
+      "predicted_pp": 0.0,
+      "spread_proxy_pp": 2.5834859,
+      "status": "no exposure"
+    },
+    "netdev": {
+      "donors": [
+        [
+          "memstat",
+          0.006162145
+        ],
+        [
+          "smaps",
+          -0.000176535
+        ]
+      ],
+      "predicted_pp": 0.039944237,
+      "spread_proxy_pp": 0.200205526,
+      "status": "transfer"
+    },
+    "netstat": {
+      "donors": [
+        [
+          "netstat",
+          0.997008973
+        ]
+      ],
+      "predicted_pp": 43.850237991,
+      "spread_proxy_pp": 0.315943885,
+      "status": "observed"
+    },
+    "nettools": {
+      "donors": [
+        [
+          "netstat",
+          0.072449015
+        ],
+        [
+          "snmp",
+          0.053427734
+        ],
+        [
+          "memstat",
+          0.005925924
+        ],
+        [
+          "smaps",
+          -0.000168617
+        ]
+      ],
+      "predicted_pp": 4.55022686,
+      "spread_proxy_pp": 0.207796688,
+      "status": "transfer"
+    },
+    "pidstat": {
+      "donors": [
+        [
+          "memstat",
+          0.335435326
+        ],
+        [
+          "smaps",
+          -0.006890342
+        ]
+      ],
+      "predicted_pp": 1.404434846,
+      "spread_proxy_pp": 0.52170631,
+      "status": "transfer"
+    },
+    "pipes": {
+      "donors": [
+        [
+          "memstat",
+          0.000400144
+        ]
+      ],
+      "predicted_pp": 0.001568448,
+      "spread_proxy_pp": 0.200001389,
+      "status": "transfer"
+    },
+    "procstat": {
+      "donors": [
+        [
+          "memstat",
+          0.401371834
+        ],
+        [
+          "smaps",
+          0.001277658
+        ]
+      ],
+      "predicted_pp": 1.297356424,
+      "spread_proxy_pp": 0.438768736,
+      "status": "transfer"
+    },
+    "ps": {
+      "donors": [
+        [
+          "memstat",
+          0.436645159
+        ],
+        [
+          "smaps",
+          -0.009739424
+        ]
+      ],
+      "predicted_pp": 1.731487983,
+      "spread_proxy_pp": 0.545201629,
+      "status": "transfer"
+    },
+    "pycompile": {
+      "donors": [],
+      "predicted_pp": 0.0,
+      "spread_proxy_pp": 2.74418305,
+      "status": "no exposure"
+    },
+    "redis": {
+      "donors": [
+        [
+          "smaps",
+          0.012032679
+        ],
+        [
+          "memstat",
+          0.0094569
+        ]
+      ],
+      "predicted_pp": 0.088141956,
+      "spread_proxy_pp": 0.939185252,
+      "status": "transfer"
+    },
+    "redissync": {
+      "donors": [
+        [
+          "smaps",
+          0.00834798
+        ],
+        [
+          "memstat",
+          0.006870474
+        ]
+      ],
+      "predicted_pp": 0.065253443,
+      "spread_proxy_pp": 0.202136708,
+      "status": "transfer"
+    },
+    "smaps": {
+      "donors": [
+        [
+          "smaps",
+          0.997265058
+        ],
+        [
+          "memstat",
+          0.000656308
+        ]
+      ],
+      "predicted_pp": 10.288650634,
+      "spread_proxy_pp": 0.3159682,
+      "status": "observed"
+    },
+    "snmp": {
+      "donors": [
+        [
+          "snmp",
+          0.997008973
+        ]
+      ],
+      "predicted_pp": 19.592267919,
+      "spread_proxy_pp": 0.315943885,
+      "status": "observed"
+    },
+    "sqlread": {
+      "donors": [],
+      "predicted_pp": 0.0,
+      "spread_proxy_pp": 0.2,
+      "status": "no exposure"
+    },
+    "sqltemp": {
+      "donors": [],
+      "predicted_pp": 0.0,
+      "spread_proxy_pp": 0.2,
+      "status": "no exposure"
+    },
+    "sqlwal": {
+      "donors": [],
+      "predicted_pp": 0.0,
+      "spread_proxy_pp": 8.152271675,
+      "status": "no exposure"
+    },
+    "sysstat": {
+      "donors": [
+        [
+          "memstat",
+          0.201554877
+        ],
+        [
+          "smaps",
+          -0.006442258
+        ]
+      ],
+      "predicted_pp": 0.718679587,
+      "spread_proxy_pp": 0.330903215,
+      "status": "transfer"
+    },
+    "udp": {
+      "donors": [],
+      "predicted_pp": 0.0,
+      "spread_proxy_pp": 0.240229655,
+      "status": "no exposure"
+    },
+    "unix": {
+      "donors": [],
+      "predicted_pp": 0.0,
+      "spread_proxy_pp": 0.2,
+      "status": "no exposure"
+    }
+  },
+  "input_hash": "cf813d549bca7ae267b1041dd0f5184617ab3ac3d83fbeb4f162006a75e5d24e",
+  "labels": [
+    3.812873261,
+    10.302132698,
+    19.602739692,
+    43.868401961
+  ],
+  "order": [
+    "copy",
+    "archive",
+    "metadata",
+    "du",
+    "grep",
+    "gitindex",
+    "gitdiff",
+    "cc",
+    "pycompile",
+    "sqlwal",
+    "sqlread",
+    "sqltemp",
+    "disk",
+    "mmap",
+    "pipes",
+    "fork",
+    "unix",
+    "redis",
+    "redissync",
+    "http",
+    "udp",
+    "memstat",
+    "procstat",
+    "smaps",
+    "netstat",
+    "snmp",
+    "interfaces",
+    "sysstat",
+    "free",
+    "ps",
+    "pidstat",
+    "iostat",
+    "nettools",
+    "netdev",
+    "collector"
+  ],
+  "plan_hash": "2db7c99025383f822fa24a7072798684100fd2a58c1c304ac54dce7d122a8b32",
+  "prior": [
+    0.001169615,
+    0.000990052,
+    0.0,
+    0.0,
+    0.010286827,
+    0.0,
+    0.0,
+    0.001592357,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.001421015,
+    0.0,
+    0.001343205,
+    0.003333911,
+    0.0,
+    0.020096766,
+    0.017826476,
+    0.0,
+    0.0,
+    3.10572188,
+    1.007010669,
+    5.202874912,
+    37.79558115,
+    16.101677185,
+    0.0,
+    0.609000512,
+    0.35443835,
+    1.472377589,
+    1.202366921,
+    0.097330382,
+    3.919872434,
+    0.036486864,
+    9.829836158
+  ],
+  "targets": [
+    "memstat",
+    "smaps",
+    "snmp",
+    "netstat"
+  ]
+}

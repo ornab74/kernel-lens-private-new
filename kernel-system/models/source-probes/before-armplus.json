@@ -1,0 +1,107 @@
+{
+  "evidence": "831fdd769216e0c51a0bbb4a4dc8f4d53bb0bdc7f615ff083c76ad2ffbd96d39",
+  "model": {
+    "coefficients": [
+      1.298441647,
+      -0.203005693,
+      2.519790073,
+      -1.4434356,
+      6.023561224,
+      2.778644034,
+      4.003876941,
+      -2.780868519,
+      -0.862361888,
+      -1.024014373,
+      2.327729728,
+      -3.74031028,
+      1.459070937,
+      -0.16062929,
+      -2.827300165,
+      2.010832795,
+      0.501084456,
+      -1.465452003
+    ],
+    "examples": 192,
+    "features": [
+      "constant",
+      "unresolved_count",
+      "unresolved_fraction",
+      "module_functions",
+      "c_includes",
+      "trace_file",
+      "trace_names",
+      "aliases",
+      "generated_pairs",
+      "local",
+      "clones",
+      "short_functions",
+      "references_only",
+      "no_token",
+      "long_names",
+      "shared_prefix",
+      "lowercase_driver_macro",
+      "source_size"
+    ],
+    "positives": 2487,
+    "symbols": 4207
+  },
+  "policy": {
+    "budgets": [
+      1,
+      4,
+      8,
+      16,
+      32
+    ],
+    "codes": {
+      "arm_extend.py": "3a37644229b993eb5988d4d2ce9ae2b4c58602ec2a1676e55408c8a8225e6edb",
+      "components_map.py": "8bdcc2070eabfbdacd2a39e8712925da5d85700709207601d8ce1e1727ae3ca6",
+      "localizer.py": "3a6e01031022a5156601ad71aa2ea0dbca55318e73094729e181d80b6e7e5313",
+      "neighbors.py": "c205e4b5d4e4c86495f1ff4c5af62ae23b6aa83c1dd86a82f9c0f9e8de371563",
+      "probe_fit.py": "92b4eced442c444b8f2c07d33acbb5f926a58e05e7b71b6387c2f78fc519b797",
+      "source_probe.py": "c959c922c4feef830e0e13c6f408da3d16a8035b63a6b0e6fa75ad422edc8b81"
+    },
+    "cohort": "Previously unseen module paths with exactly one matching release C object. Stay within the same Linux release.",
+    "configurations": {
+      "armplus": "09a9d17e1d347b64ecb74cb96fbe45d35bbc8919dfbd8e1b0e9fcb58378c5156",
+      "broadbase": "6176dc2ca4747166d69e52f18a0485c9f52a1fb9aaadba4124462d5fc771b4ba"
+    },
+    "evidence": "Unique file containing an expanded definition or alias and recorded by Kbuild for that object. Keep all ordinary primary bodies unchanged.",
+    "features": [
+      "constant",
+      "unresolved_count",
+      "unresolved_fraction",
+      "module_functions",
+      "c_includes",
+      "trace_file",
+      "trace_names",
+      "aliases",
+      "generated_pairs",
+      "local",
+      "clones",
+      "short_functions",
+      "references_only",
+      "no_token",
+      "long_names",
+      "shared_prefix",
+      "lowercase_driver_macro",
+      "source_size"
+    ],
+    "limit": "Model scores prioritize work. They are not calibrated probabilities. The training set is a mixture of high-count, include-heavy and hash-sampled modules.",
+    "methods": [
+      "learned",
+      "most_unresolved",
+      "uniform"
+    ],
+    "objective": "Maximize correct recovered files outside the primary C file. One preprocessing request costs one unit.",
+    "regularization": 2.0,
+    "rounds": 35,
+    "schema": 1,
+    "target": "armplus",
+    "training": "broadbase",
+    "training_probes": 192
+  },
+  "schema": 1,
+  "source": "bfa9f408634046d146638c6271ee20f446c45fe0f7e5cc4b94cdcf71eb51c0de",
+  "training": "c9654e6056ac7b1c6b84f8a24497603cfb2b13f76fe4f6d9fcf5157f25867288"
+}

@@ -1,0 +1,62 @@
+{
+  "action": "vmlookup",
+  "budget": 4,
+  "image": "3a8a7222471961936408bba4dce156178aa482d7b38e261b86e2baf80fca9a1c",
+  "initial_proxy": 462.692674567,
+  "input_hash": "06acef924d238fc7133889079268aa5151c3988c3a60798f0b256f7b92ad9183",
+  "patch": "cb07e10dd84fcef48f91f846a331d5dd32343b5eca40ccbf6c2e69b9f6f97134",
+  "selected": [
+    {
+      "case": "netdev",
+      "cost": 0.37172655,
+      "reduction": 377.80398237,
+      "remaining_proxy": 0.183466687
+    },
+    {
+      "case": "snmp",
+      "cost": 0.863122713,
+      "reduction": 36.474827199,
+      "remaining_proxy": 0.104635037
+    },
+    {
+      "case": "fork",
+      "cost": 0.549471722,
+      "reduction": 17.208570457,
+      "remaining_proxy": 0.067442811
+    },
+    {
+      "case": "redis",
+      "cost": 1.666741008,
+      "reduction": 24.650607437,
+      "remaining_proxy": 0.014166395
+    }
+  ],
+  "spec": {
+    "automatic": true,
+    "contract": "Keep the lookup logic and all reference operations intact. Verify process output, mapped bytes, rollup accounting and swap readback.",
+    "description": "Inline the existing page lookup in the copy and unmap loops. Keep its public entry point for other callers.",
+    "features": [
+      [
+        "unmap_page_range"
+      ],
+      [
+        "finish_fault"
+      ],
+      [
+        "copy_page_range"
+      ]
+    ],
+    "files": [
+      "mm/memory.c"
+    ],
+    "group": "Memory management",
+    "primary": [
+      "fork",
+      "redis",
+      "metadata",
+      "http",
+      "cc"
+    ],
+    "title": "Page lookup in map operations"
+  }
+}

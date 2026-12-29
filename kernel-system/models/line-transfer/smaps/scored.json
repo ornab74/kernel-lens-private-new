@@ -1,0 +1,242 @@
+{
+  "build": "smaps",
+  "cohorts": {
+    "all": {
+      "abstained": 0,
+      "last": {
+        "exact": 64311,
+        "wrong_file": 0,
+        "wrong_line": 21
+      },
+      "learned": {
+        "exact": 64332,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "nearest": {
+        "exact": 64332,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "offered": 64332,
+      "tested": 64332
+    },
+    "architecture": {
+      "abstained": 0,
+      "last": {
+        "exact": 0,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "learned": {
+        "exact": 0,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "nearest": {
+        "exact": 0,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "offered": 0,
+      "tested": 0
+    },
+    "built_in": {
+      "abstained": 0,
+      "last": {
+        "exact": 64181,
+        "wrong_file": 0,
+        "wrong_line": 21
+      },
+      "learned": {
+        "exact": 64202,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "nearest": {
+        "exact": 64202,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "offered": 64202,
+      "tested": 64202
+    },
+    "choice": {
+      "abstained": 0,
+      "last": {
+        "exact": 0,
+        "wrong_file": 0,
+        "wrong_line": 21
+      },
+      "learned": {
+        "exact": 21,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "nearest": {
+        "exact": 21,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "offered": 21,
+      "tested": 21
+    },
+    "edited": {
+      "abstained": 0,
+      "last": {
+        "exact": 44,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "learned": {
+        "exact": 44,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "nearest": {
+        "exact": 44,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "offered": 44,
+      "tested": 44
+    },
+    "missed_all": {
+      "abstained": 0,
+      "last": {
+        "exact": 0,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "learned": {
+        "exact": 0,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "nearest": {
+        "exact": 0,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "offered": 0,
+      "tested": 0
+    },
+    "module": {
+      "abstained": 0,
+      "last": {
+        "exact": 130,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "learned": {
+        "exact": 130,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "nearest": {
+        "exact": 130,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "offered": 130,
+      "tested": 130
+    },
+    "new": {
+      "abstained": 0,
+      "last": {
+        "exact": 0,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "learned": {
+        "exact": 0,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "nearest": {
+        "exact": 0,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "offered": 0,
+      "tested": 0
+    },
+    "returning": {
+      "abstained": 0,
+      "last": {
+        "exact": 64311,
+        "wrong_file": 0,
+        "wrong_line": 21
+      },
+      "learned": {
+        "exact": 64332,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "nearest": {
+        "exact": 64332,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "offered": 64332,
+      "tested": 64332
+    },
+    "transition": {
+      "abstained": 0,
+      "last": {
+        "exact": 72,
+        "wrong_file": 0,
+        "wrong_line": 21
+      },
+      "learned": {
+        "exact": 93,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "nearest": {
+        "exact": 93,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "offered": 93,
+      "tested": 93
+    }
+  },
+  "context": [
+    "smaps",
+    "x86_64",
+    "73b7233912bb339939cd3b9f83beb7c58558495019bab58bdd66285ff8a8264a",
+    {
+      "fs/proc/task_mmu.c": "dd278d61ab8ab062b0c4716e7c838db3f55d3417e62f4821eb024e36702a023a"
+    }
+  ],
+  "details": "1d9baebbd66a6e57c9a7ac223f596eb8488fbb94cc57c2ebce4167f71d9c4000",
+  "forecast": "647f7226bfdbf3fc9f0d1b15301d183b791e1f18e40c5924dad51f7189bf19f7",
+  "generated": 2,
+  "image": "0d9b48d2d3321a7fe2b44684af2bc2cf8e12e7dd08fd857f65cd223b67244c79",
+  "ledger": "7a2bde7ae5b1159d02a0a308c7db7b5a9e77ebeb94a4f1dde905dd07fa81e9c7",
+  "new_comparisons": 21,
+  "tested": 64332,
+  "total_comparisons": 56,
+  "unresolved": 2131,
+  "weights": [
+    -0.2728834,
+    0.2728834,
+    -0.23115045,
+    0.2728834,
+    0.10319616,
+    0.10319616,
+    0.0,
+    0.0,
+    0.02086648,
+    0.0,
+    0.10319616,
+    0.02086648,
+    0.10319616,
+    0.2728834,
+    0.2728834,
+    0.0,
+    -0.40083769,
+    0.64896297
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "action": "locality",
+  "budget": 4,
+  "image": "93d302e5e883d4c6e3ecc6eab097e5bad0925ea83610998bb89a9f049e6c4f00",
+  "initial_proxy": 1453.669562725,
+  "input_hash": "06acef924d238fc7133889079268aa5151c3988c3a60798f0b256f7b92ad9183",
+  "patch": "37cf2dc055a80abe760902e3c615ae8b29c17737c1379a88d52d25b2bd7ccd34",
+  "selected": [
+    {
+      "case": "netdev",
+      "cost": 0.37172655,
+      "reduction": 1221.017712503,
+      "remaining_proxy": 0.160044522
+    },
+    {
+      "case": "metadata",
+      "cost": 0.435725871,
+      "reduction": 91.777841257,
+      "remaining_proxy": 0.096909238
+    },
+    {
+      "case": "disk",
+      "cost": 0.703181427,
+      "reduction": 30.761802784,
+      "remaining_proxy": 0.075747755
+    },
+    {
+      "case": "copy",
+      "cost": 0.796206245,
+      "reduction": 16.563709155,
+      "remaining_proxy": 0.064353344
+    }
+  ],
+  "spec": {
+    "contract": "Preserve all application checks. Require the same KUnit results, two-CPU audit, no extra compiler diagnostics and bounded text growth.",
+    "description": "Keep the compiler feedback and vary the inlining budget in 48 C units ranked by measured training calls. All architecture code and other units retain the prior settings.",
+    "features": [
+      [
+        "@all"
+      ],
+      [
+        "@path:mm/"
+      ],
+      [
+        "@path:fs/"
+      ],
+      [
+        "@path:net/"
+      ],
+      [
+        "@path:kernel/"
+      ],
+      [
+        "@path:drivers/"
+      ]
+    ],
+    "files": [],
+    "group": "Compiler",
+    "primary": [
+      "cc",
+      "gitindex",
+      "redis",
+      "fork",
+      "sqlwal",
+      "copy",
+      "http"
+    ],
+    "recipe": "models/locality/plan-compiler.json",
+    "title": "Profile-guided inlining"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "action": "mib",
+  "budget": 4,
+  "image": "951bca72d6bbe7df48139272206adca3fdad9fe30c5b9cbffdff45e31a6368a5",
+  "initial_proxy": 101.514949391,
+  "input_hash": "06acef924d238fc7133889079268aa5151c3988c3a60798f0b256f7b92ad9183",
+  "patch": "032cf849e88d12d17f6f351b26bf8717ffd4d0de0c2c278e9efb8e9b83f02ca1",
+  "selected": [
+    {
+      "case": "snmp",
+      "cost": 0.863122713,
+      "reduction": 50.452530907,
+      "remaining_proxy": 0.50300393
+    },
+    {
+      "case": "netstat",
+      "cost": 0.930597235,
+      "reduction": 50.803668682,
+      "remaining_proxy": 0.002548884
+    }
+  ],
+  "spec": {
+    "contract": "The header order, whitespace, signed sentinel and field counts must match. Net-tools must parse the result.",
+    "description": "Use sequence-file helpers for repeated IPv4 counter names and unsigned values. Keep the signed TCP MaxConn field and exceptional paths unchanged.",
+    "features": [
+      [
+        "netstat_seq_show"
+      ],
+      [
+        "snmp_seq_show"
+      ]
+    ],
+    "files": [
+      "net/ipv4/proc.c"
+    ],
+    "group": "Networking",
+    "primary": [
+      "netstat",
+      "snmp"
+    ],
+    "title": "Network counter rows"
+  }
+}

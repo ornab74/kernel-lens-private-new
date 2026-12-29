@@ -1,0 +1,228 @@
+{
+  "after": [
+    261049,
+    -292127,
+    -1765,
+    264610,
+    1135251,
+    -464364,
+    252713,
+    -544840,
+    -601336,
+    716575,
+    901207,
+    -1535561,
+    -249203,
+    -1052347,
+    240528,
+    701803,
+    1875349,
+    -650471,
+    -611240,
+    -1308268,
+    -544840,
+    716575,
+    144901,
+    -1522440,
+    1675046,
+    0,
+    0,
+    195699
+  ],
+  "errors": 15,
+  "excluded": 0,
+  "first_group": {
+    "path": "drivers/net/ethernet/broadcom/bnx2x/bnx2x_link.c",
+    "queued": 22,
+    "wrong": 0
+  },
+  "forecasts": "90dc62ce74eb86fa8edcb70f1c052844d4d4647161258cf358f57afb47107587",
+  "inputs": "1b66b4a7abc69063a7fce9689673315861514a0b28cc63c33d0199bda8aa3025",
+  "key": "armbase",
+  "ledger": "efeeacca66f24d8d26fe20ba4e2c61d08fdc68a89c39f26c93a153e1c0e57122",
+  "offers": 83511,
+  "phase": "design",
+  "policy": "c1a68cd70afdf097ea2b744d03718f61d6ad30556af730ab6d5ba2f4157ed5ec",
+  "previous": "203a1e86b9700a5630ec4e8ed29191493e664c3dfb70fc66bef8e217fe3b85af",
+  "prior": 4510,
+  "prior_errors": 16,
+  "ranker": "02203677432dca9a47e9838d0ef4be89942eac98684133e609069e184fe5de1b",
+  "results": {
+    "combined": {
+      "1": {
+        "caught": 0,
+        "checked": 835,
+        "correct_checked": 835,
+        "files": 523,
+        "missed": 15,
+        "uniform_mean": 0.14998
+      },
+      "5": {
+        "caught": 0,
+        "checked": 4175,
+        "correct_checked": 4175,
+        "files": 1698,
+        "missed": 15,
+        "uniform_mean": 0.749901
+      }
+    },
+    "inputs": {
+      "1": {
+        "caught": 4,
+        "checked": 835,
+        "correct_checked": 831,
+        "files": 226,
+        "missed": 11,
+        "uniform_mean": 0.14998
+      },
+      "5": {
+        "caught": 4,
+        "checked": 4175,
+        "correct_checked": 4171,
+        "files": 1190,
+        "missed": 11,
+        "uniform_mean": 0.749901
+      }
+    },
+    "learned": {
+      "1": {
+        "caught": 0,
+        "checked": 835,
+        "correct_checked": 835,
+        "files": 523,
+        "missed": 15,
+        "uniform_mean": 0.14998
+      },
+      "5": {
+        "caught": 0,
+        "checked": 4175,
+        "correct_checked": 4175,
+        "files": 1698,
+        "missed": 15,
+        "uniform_mean": 0.749901
+      }
+    },
+    "score": {
+      "1": {
+        "caught": 4,
+        "checked": 835,
+        "correct_checked": 831,
+        "files": 226,
+        "missed": 11,
+        "uniform_mean": 0.14998
+      },
+      "5": {
+        "caught": 4,
+        "checked": 4175,
+        "correct_checked": 4171,
+        "files": 1190,
+        "missed": 11,
+        "uniform_mean": 0.749901
+      }
+    }
+  },
+  "samples": {
+    "caught": [],
+    "first": [
+      {
+        "excluded": false,
+        "line": 738,
+        "module": "drivers/gpu/drm/msm/msm.ko",
+        "name": "dpu_plane_atomic_check_pipe.isra.0",
+        "proposed": "drivers/gpu/drm/msm/disp/dpu1/dpu_plane.c",
+        "rank": 1,
+        "score": 7.877847,
+        "verified": "drivers/gpu/drm/msm/disp/dpu1/dpu_plane.c",
+        "wrong": false
+      },
+      {
+        "excluded": false,
+        "line": 529,
+        "module": "drivers/gpu/drm/msm/msm.ko",
+        "name": "_dpu_plane_setup_scaler.isra.0",
+        "proposed": "drivers/gpu/drm/msm/disp/dpu1/dpu_plane.c",
+        "rank": 2,
+        "score": 7.877847,
+        "verified": "drivers/gpu/drm/msm/disp/dpu1/dpu_plane.c",
+        "wrong": false
+      },
+      {
+        "excluded": false,
+        "line": 1329,
+        "module": "drivers/gpu/drm/msm/msm.ko",
+        "name": "a6xx_gmu_rpmh_arc_votes_init.isra.0",
+        "proposed": "drivers/gpu/drm/msm/adreno/a6xx_gmu.c",
+        "rank": 3,
+        "score": 7.877847,
+        "verified": "drivers/gpu/drm/msm/adreno/a6xx_gmu.c",
+        "wrong": false
+      }
+    ],
+    "missed": [
+      {
+        "excluded": false,
+        "line": 50,
+        "module": "drivers/perf/amlogic/meson_ddr_pmu_g12.ko",
+        "name": "device_show",
+        "proposed": "drivers/virtio/virtio.c",
+        "rank": 38974,
+        "score": 8.126873,
+        "verified": "drivers/perf/amlogic/meson_g12_ddr_pmu.c",
+        "wrong": true
+      },
+      {
+        "excluded": false,
+        "line": 165,
+        "module": "drivers/soundwire/soundwire-bus.ko",
+        "name": "channels_show",
+        "proposed": "drivers/hwtracing/stm/core.c",
+        "rank": 38980,
+        "score": 8.126873,
+        "verified": "drivers/soundwire/sysfs_slave_dpn.c",
+        "wrong": true
+      },
+      {
+        "excluded": false,
+        "line": 75,
+        "module": "sound/pci/hda/snd-hda-codec.ko",
+        "name": "chip_name_show",
+        "proposed": "kernel/irq/irqdesc.c",
+        "rank": 38985,
+        "score": 8.126873,
+        "verified": "sound/pci/hda/hda_sysfs.c",
+        "wrong": true
+      }
+    ]
+  },
+  "training": "d3e288a12ad4a29c76420e3fab817ea67a6a565fc62be905e233fe605b9a3758",
+  "used": [
+    8000000,
+    7500000,
+    0,
+    8000000,
+    8000000,
+    5000000,
+    7500000,
+    0,
+    7500000,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2000000,
+    8000000,
+    8000000,
+    0,
+    500000,
+    2500000,
+    0,
+    0,
+    7500000,
+    0,
+    2555287,
+    0,
+    0,
+    500000
+  ]
+}

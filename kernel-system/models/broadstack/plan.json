@@ -1,0 +1,71 @@
+{
+  "action": "broadstack",
+  "budget": 4,
+  "image": "47ea66ecb35d11b242feb7e1f8ae67d4c478c9f659ded0ec9ccc37acccdc38c3",
+  "initial_proxy": 161.747464324,
+  "input_hash": "e431b99522a68a5ce7cb5beb1f436bffbd3de43bd0bb61d4a29dc18356270456",
+  "patch": "fd11fb9ece77d521194808d1197b7913b26a6104216f989acd939d93b0e5e2c4",
+  "selected": [
+    {
+      "case": "memstat",
+      "cost": 0.879731239,
+      "reduction": 83.289435201,
+      "remaining_proxy": 0.485064971
+    },
+    {
+      "case": "smaps",
+      "cost": 1.071351893,
+      "reduction": 36.111967457,
+      "remaining_proxy": 0.261803558
+    },
+    {
+      "case": "snmp",
+      "cost": 0.862325225,
+      "reduction": 20.120442366,
+      "remaining_proxy": 0.137409383
+    },
+    {
+      "case": "netstat",
+      "cost": 0.997337097,
+      "reduction": 20.456841902,
+      "remaining_proxy": 0.010935426
+    }
+  ],
+  "spec": {
+    "contract": "Only compare counts within this configuration. Verify hardware outputs and load selected modules separately.",
+    "description": "The same three reporting changes with a larger driver configuration. The earlier x86-64 model supplies a frozen prediction.",
+    "features": [
+      [
+        "netstat_seq_show"
+      ],
+      [
+        "snmp_seq_show"
+      ],
+      [
+        "seq_put_decimal_ull_width"
+      ],
+      [
+        "seq_put_decimal_ull"
+      ],
+      [
+        "smaps_page_accumulate"
+      ]
+    ],
+    "files": [
+      "fs/proc/task_mmu.c",
+      "fs/seq_file.c",
+      "net/ipv4/proc.c"
+    ],
+    "group": "Device configuration",
+    "pairs": 7,
+    "primary": [
+      "netstat",
+      "snmp",
+      "memstat",
+      "procstat",
+      "smaps",
+      "sysstat"
+    ],
+    "title": "Wider x86-64 with source changes"
+  }
+}

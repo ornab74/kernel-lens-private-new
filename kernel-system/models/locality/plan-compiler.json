@@ -1,0 +1,301 @@
+{
+  "eligible": 106,
+  "eligible_hits": 15296048,
+  "hints": "5b9c867dfde01d7642f06146fb1ffb44c66ff5e5f4d0b547ed49fa05b9117aa0",
+  "policy": {
+    "allowed_prefixes": [
+      "block/",
+      "drivers/",
+      "fs/",
+      "kernel/",
+      "lib/",
+      "mm/",
+      "net/"
+    ],
+    "flags": [
+      "--param=max-inline-insns-auto=72",
+      "--param=max-inline-insns-single=156",
+      "--param=inline-min-speedup=15",
+      "--param=inline-unit-growth=35"
+    ],
+    "limit": 48,
+    "minimum_calls": 10000,
+    "minimum_training_jobs": 3,
+    "pairs": 7,
+    "selection": "Select the eligible compiler variant with the largest aggregate training reduction. Require a passing screen, no training regression flags, confirmed profile use, clean builds and no more than one percent text growth. Consider a separate page lookup change only if it independently qualifies.",
+    "text_increase_limit_percent": 1.0,
+    "version": 1
+  },
+  "profile": "67fc777b64167563641479e1a38f78f7786ce79381fb6d194442c2ce2e48cfba",
+  "profiles": "e7dbf958f5ff88a2c3c950be5a9f59e3875e428abe81be9d069e989109624a53",
+  "selected_hits": 14015603,
+  "training": [
+    "copy",
+    "archive",
+    "metadata",
+    "grep",
+    "gitindex",
+    "cc",
+    "pycompile",
+    "sqlwal",
+    "sqltemp",
+    "disk",
+    "pipes",
+    "fork",
+    "unix",
+    "redis",
+    "http",
+    "udp",
+    "memstat",
+    "procstat",
+    "smaps",
+    "netstat",
+    "snmp",
+    "interfaces",
+    "sysstat",
+    "pidstat",
+    "netdev"
+  ],
+  "units": {
+    "fs/buffer.o": {
+      "jobs": 25,
+      "source": "fs/buffer.c",
+      "training_calls": 154460
+    },
+    "fs/dcache.o": {
+      "jobs": 25,
+      "source": "fs/dcache.c",
+      "training_calls": 236210
+    },
+    "fs/ext4/balloc.o": {
+      "jobs": 6,
+      "source": "fs/ext4/balloc.c",
+      "training_calls": 78823
+    },
+    "fs/ext4/dir.o": {
+      "jobs": 8,
+      "source": "fs/ext4/dir.c",
+      "training_calls": 54225
+    },
+    "fs/ext4/ext4_jbd2.o": {
+      "jobs": 6,
+      "source": "fs/ext4/ext4_jbd2.c",
+      "training_calls": 67843
+    },
+    "fs/ext4/extents_status.o": {
+      "jobs": 9,
+      "source": "fs/ext4/extents_status.c",
+      "training_calls": 180851
+    },
+    "fs/ext4/inode.o": {
+      "jobs": 10,
+      "source": "fs/ext4/inode.c",
+      "training_calls": 235186
+    },
+    "fs/file.o": {
+      "jobs": 25,
+      "source": "fs/file.c",
+      "training_calls": 192204
+    },
+    "fs/file_table.o": {
+      "jobs": 25,
+      "source": "fs/file_table.c",
+      "training_calls": 65502
+    },
+    "fs/inode.o": {
+      "jobs": 25,
+      "source": "fs/inode.c",
+      "training_calls": 234278
+    },
+    "fs/jbd2/transaction.o": {
+      "jobs": 6,
+      "source": "fs/jbd2/transaction.c",
+      "training_calls": 93993
+    },
+    "fs/mnt_idmapping.o": {
+      "jobs": 25,
+      "source": "fs/mnt_idmapping.c",
+      "training_calls": 243939
+    },
+    "fs/namei.o": {
+      "jobs": 25,
+      "source": "fs/namei.c",
+      "training_calls": 799767
+    },
+    "fs/namespace.o": {
+      "jobs": 25,
+      "source": "fs/namespace.c",
+      "training_calls": 179664
+    },
+    "fs/open.o": {
+      "jobs": 25,
+      "source": "fs/open.c",
+      "training_calls": 86922
+    },
+    "fs/proc/task_mmu.o": {
+      "jobs": 12,
+      "source": "fs/proc/task_mmu.c",
+      "training_calls": 132371
+    },
+    "fs/read_write.o": {
+      "jobs": 25,
+      "source": "fs/read_write.c",
+      "training_calls": 250040
+    },
+    "fs/seq_file.o": {
+      "jobs": 19,
+      "source": "fs/seq_file.c",
+      "training_calls": 424335
+    },
+    "fs/stat.o": {
+      "jobs": 25,
+      "source": "fs/stat.c",
+      "training_calls": 118084
+    },
+    "kernel/locking/mutex.o": {
+      "jobs": 25,
+      "source": "kernel/locking/mutex.c",
+      "training_calls": 96450
+    },
+    "kernel/locking/rwsem.o": {
+      "jobs": 25,
+      "source": "kernel/locking/rwsem.c",
+      "training_calls": 446500
+    },
+    "kernel/locking/spinlock.o": {
+      "jobs": 25,
+      "source": "kernel/locking/spinlock.c",
+      "training_calls": 1574832
+    },
+    "kernel/rcu/rcu_segcblist.o": {
+      "jobs": 25,
+      "source": "kernel/rcu/rcu_segcblist.c",
+      "training_calls": 87824
+    },
+    "kernel/rcu/tree.o": {
+      "jobs": 25,
+      "source": "kernel/rcu/tree.c",
+      "training_calls": 158422
+    },
+    "kernel/sched/core.o": {
+      "jobs": 25,
+      "source": "kernel/sched/core.c",
+      "training_calls": 1057659
+    },
+    "kernel/sched/fair.o": {
+      "jobs": 25,
+      "source": "kernel/sched/fair.c",
+      "training_calls": 441018
+    },
+    "kernel/softirq.o": {
+      "jobs": 25,
+      "source": "kernel/softirq.c",
+      "training_calls": 64187
+    },
+    "kernel/time/hrtimer.o": {
+      "jobs": 25,
+      "source": "kernel/time/hrtimer.c",
+      "training_calls": 162629
+    },
+    "kernel/time/ntp.o": {
+      "jobs": 25,
+      "source": "kernel/time/ntp.c",
+      "training_calls": 51799
+    },
+    "kernel/time/timekeeping.o": {
+      "jobs": 25,
+      "source": "kernel/time/timekeeping.c",
+      "training_calls": 157941
+    },
+    "mm/backing-dev.o": {
+      "jobs": 25,
+      "source": "mm/backing-dev.c",
+      "training_calls": 67834
+    },
+    "mm/filemap.o": {
+      "jobs": 25,
+      "source": "mm/filemap.c",
+      "training_calls": 414311
+    },
+    "mm/interval_tree.o": {
+      "jobs": 25,
+      "source": "mm/interval_tree.c",
+      "training_calls": 52835
+    },
+    "mm/memory.o": {
+      "jobs": 25,
+      "source": "mm/memory.c",
+      "training_calls": 955657
+    },
+    "mm/mempolicy.o": {
+      "jobs": 25,
+      "source": "mm/mempolicy.c",
+      "training_calls": 306785
+    },
+    "mm/mmap.o": {
+      "jobs": 25,
+      "source": "mm/mmap.c",
+      "training_calls": 67170
+    },
+    "mm/mmu_gather.o": {
+      "jobs": 25,
+      "source": "mm/mmu_gather.c",
+      "training_calls": 532837
+    },
+    "mm/page-writeback.o": {
+      "jobs": 19,
+      "source": "mm/page-writeback.c",
+      "training_calls": 57293
+    },
+    "mm/page_alloc.o": {
+      "jobs": 25,
+      "source": "mm/page_alloc.c",
+      "training_calls": 239123
+    },
+    "mm/pgtable-generic.o": {
+      "jobs": 25,
+      "source": "mm/pgtable-generic.c",
+      "training_calls": 345831
+    },
+    "mm/rmap.o": {
+      "jobs": 25,
+      "source": "mm/rmap.c",
+      "training_calls": 553752
+    },
+    "mm/shmem.o": {
+      "jobs": 25,
+      "source": "mm/shmem.c",
+      "training_calls": 163342
+    },
+    "mm/slub.o": {
+      "jobs": 25,
+      "source": "mm/slub.c",
+      "training_calls": 363351
+    },
+    "mm/swap.o": {
+      "jobs": 25,
+      "source": "mm/swap.c",
+      "training_calls": 564252
+    },
+    "mm/swap_state.o": {
+      "jobs": 25,
+      "source": "mm/swap_state.c",
+      "training_calls": 268354
+    },
+    "mm/util.o": {
+      "jobs": 25,
+      "source": "mm/util.c",
+      "training_calls": 119462
+    },
+    "mm/vma.o": {
+      "jobs": 25,
+      "source": "mm/vma.c",
+      "training_calls": 109611
+    },
+    "mm/vmstat.o": {
+      "jobs": 25,
+      "source": "mm/vmstat.c",
+      "training_calls": 705845
+    }
+  }
+}

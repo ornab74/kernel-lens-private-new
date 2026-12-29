@@ -1,0 +1,97 @@
+{
+  "action": "Replace only the single-digit edit with the paired store. Keep the same kernel configuration.",
+  "comparisons": [
+    "zero change",
+    "25 original observations",
+    "60 observations",
+    "one paired job",
+    "one job with sign guard"
+  ],
+  "effect": "Seven matched groups for all four builds. Negative percentages mean fewer instructions.",
+  "guard": "Omit each standard workload in both contexts. Apply the smallest supported correction and skip direction conflicts.",
+  "input": "One trace and three cost samples for each reference. No earlier scrape outcomes for the new edits.",
+  "jobs": {
+    "fullprobe": "All enabled collectors",
+    "hostprobe": "Five system collectors",
+    "netprobe": "Network counters"
+  },
+  "order": [
+    "isolated/netprobe",
+    "isolated/hostprobe",
+    "isolated/fullprobe",
+    "combined/netprobe",
+    "combined/hostprobe",
+    "combined/fullprobe"
+  ],
+  "pairs": {
+    "combined": [
+      "stack",
+      "reportpair"
+    ],
+    "isolated": [
+      "digits",
+      "pairwrite"
+    ]
+  },
+  "primary": "Mean absolute error in percentage points over the five other scrape and context combinations.",
+  "programs": {
+    "guest/export.py": "97f7291c9951546d713adeac1eb705861e992d5be8226e0ebaebca0e0f4d2eba",
+    "tools/collector_model.py": "20d50fdb3e1cae4333d23cdcd3f09df2a8a964aedef6f8f1a2cba6e50f23ccaf",
+    "tools/collector_transfer.py": "c86b536fa0752cd254a03ed0ad5dd53153e11142f0acbaed0f5ca488695737f6",
+    "tools/fields.py": "43a3ff91cbc6573fdb69377c6324d2c006234612de9cd5297506c51f2b32ba99",
+    "tools/formatter_fit.py": "6f3b5f3d327c86c999e4866255ff8c8611f7c8f9ba2f5c2956288db06d6fae30",
+    "tools/run.py": "78fd4b26ec00f2ff7b7b382c3f6cc80c218d6313a92f3efd11cb506544b1bb02"
+  },
+  "references": {
+    "digits": "febdb9016addd884b6736137f66ce25b9ac84e5d5fd31ec1df8d011a91dcaef9",
+    "stack": "2dd2948a7a8675131fbe9e7421bb8b29759832fbb15ba39b05dcdf1e25023841"
+  },
+  "runtime": "77ec8a67541a0317eb6af9f46aa78b2e68ad3154cfe0ee9abde253c004ea38d3",
+  "secondary": "Mean absolute error on the four combinations for different collection modes from the selected one.",
+  "selection": "Use the refit on 60 standard observations. Maximize predicted reduction in other cells per measured instruction.",
+  "sequence": [
+    [
+      "digits",
+      "pairwrite",
+      "reportpair",
+      "stack"
+    ],
+    [
+      "pairwrite",
+      "stack",
+      "digits",
+      "reportpair"
+    ],
+    [
+      "stack",
+      "reportpair",
+      "pairwrite",
+      "digits"
+    ],
+    [
+      "reportpair",
+      "digits",
+      "stack",
+      "pairwrite"
+    ],
+    [
+      "stack",
+      "reportpair",
+      "pairwrite",
+      "digits"
+    ],
+    [
+      "reportpair",
+      "digits",
+      "stack",
+      "pairwrite"
+    ],
+    [
+      "digits",
+      "pairwrite",
+      "reportpair",
+      "stack"
+    ]
+  ],
+  "study": "b991239a7856dc66e2646f2fb0c5e35f29bbc670f4882276f862136049c5e1a3"
+}

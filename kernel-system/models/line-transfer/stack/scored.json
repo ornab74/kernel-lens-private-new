@@ -1,0 +1,244 @@
+{
+  "build": "stack",
+  "cohorts": {
+    "all": {
+      "abstained": 0,
+      "last": {
+        "exact": 64291,
+        "wrong_file": 0,
+        "wrong_line": 42
+      },
+      "learned": {
+        "exact": 64333,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "nearest": {
+        "exact": 64332,
+        "wrong_file": 0,
+        "wrong_line": 1
+      },
+      "offered": 64333,
+      "tested": 64333
+    },
+    "architecture": {
+      "abstained": 0,
+      "last": {
+        "exact": 0,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "learned": {
+        "exact": 0,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "nearest": {
+        "exact": 0,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "offered": 0,
+      "tested": 0
+    },
+    "built_in": {
+      "abstained": 0,
+      "last": {
+        "exact": 64161,
+        "wrong_file": 0,
+        "wrong_line": 42
+      },
+      "learned": {
+        "exact": 64203,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "nearest": {
+        "exact": 64202,
+        "wrong_file": 0,
+        "wrong_line": 1
+      },
+      "offered": 64203,
+      "tested": 64203
+    },
+    "choice": {
+      "abstained": 0,
+      "last": {
+        "exact": 0,
+        "wrong_file": 0,
+        "wrong_line": 42
+      },
+      "learned": {
+        "exact": 42,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "nearest": {
+        "exact": 41,
+        "wrong_file": 0,
+        "wrong_line": 1
+      },
+      "offered": 42,
+      "tested": 42
+    },
+    "edited": {
+      "abstained": 0,
+      "last": {
+        "exact": 75,
+        "wrong_file": 0,
+        "wrong_line": 28
+      },
+      "learned": {
+        "exact": 103,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "nearest": {
+        "exact": 103,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "offered": 103,
+      "tested": 103
+    },
+    "missed_all": {
+      "abstained": 0,
+      "last": {
+        "exact": 0,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "learned": {
+        "exact": 0,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "nearest": {
+        "exact": 0,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "offered": 0,
+      "tested": 0
+    },
+    "module": {
+      "abstained": 0,
+      "last": {
+        "exact": 130,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "learned": {
+        "exact": 130,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "nearest": {
+        "exact": 130,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "offered": 130,
+      "tested": 130
+    },
+    "new": {
+      "abstained": 0,
+      "last": {
+        "exact": 0,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "learned": {
+        "exact": 0,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "nearest": {
+        "exact": 0,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "offered": 0,
+      "tested": 0
+    },
+    "returning": {
+      "abstained": 0,
+      "last": {
+        "exact": 64291,
+        "wrong_file": 0,
+        "wrong_line": 42
+      },
+      "learned": {
+        "exact": 64333,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "nearest": {
+        "exact": 64332,
+        "wrong_file": 0,
+        "wrong_line": 1
+      },
+      "offered": 64333,
+      "tested": 64333
+    },
+    "transition": {
+      "abstained": 0,
+      "last": {
+        "exact": 81,
+        "wrong_file": 0,
+        "wrong_line": 42
+      },
+      "learned": {
+        "exact": 123,
+        "wrong_file": 0,
+        "wrong_line": 0
+      },
+      "nearest": {
+        "exact": 122,
+        "wrong_file": 0,
+        "wrong_line": 1
+      },
+      "offered": 123,
+      "tested": 123
+    }
+  },
+  "context": [
+    "stack",
+    "x86_64",
+    "73b7233912bb339939cd3b9f83beb7c58558495019bab58bdd66285ff8a8264a",
+    {
+      "fs/proc/task_mmu.c": "dd278d61ab8ab062b0c4716e7c838db3f55d3417e62f4821eb024e36702a023a",
+      "fs/seq_file.c": "893635ffe2ef7a0785e53d487864ba09c56a3a5f8d691fbe8770f22a7929150e",
+      "net/ipv4/proc.c": "e4a77215d7ebeb99dd4902a65cfa6619d5b8b3df23f47c4f58a38653fbdd61f7"
+    }
+  ],
+  "details": "483d3514a4d786e7621269c86879f9cc1944f55753828a44c5064582402aaebe",
+  "forecast": "75c10848c379cb63be4453c613c5a1a42b3b6e47eb5036e254acf4b65c926b4a",
+  "generated": 2,
+  "image": "2dd2948a7a8675131fbe9e7421bb8b29759832fbb15ba39b05dcdf1e25023841",
+  "ledger": "9bb4a03f22351d8061b5e1a8cee25f0e04b430f7e5d507b862fe8391f05302b7",
+  "new_comparisons": 42,
+  "tested": 64333,
+  "total_comparisons": 111,
+  "unresolved": 2131,
+  "weights": [
+    -0.31431644,
+    0.29803277,
+    -0.25606768,
+    0.29803277,
+    0.14912789,
+    0.14912789,
+    0.0,
+    0.0,
+    0.02912438,
+    0.0,
+    0.14912789,
+    0.02912438,
+    0.14912789,
+    0.29803277,
+    0.31431644,
+    -0.01628367,
+    -0.42125623,
+    0.74519344
+  ]
+}

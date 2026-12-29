@@ -1,0 +1,58 @@
+{
+  "action": "filemap",
+  "budget": 4,
+  "image": "12cae9397b0f69e661f4e302e21a0a61d420d32962a396b71972e976dac729ed",
+  "initial_proxy": 565.311245625,
+  "input_hash": "06acef924d238fc7133889079268aa5151c3988c3a60798f0b256f7b92ad9183",
+  "patch": "fd0c7daa5dec0b2b7aab878fb13703fc7e95729bbca23c7760a73fa74e283050",
+  "selected": [
+    {
+      "case": "netdev",
+      "cost": 0.37172655,
+      "reduction": 557.377068938,
+      "remaining_proxy": 0.014035059
+    },
+    {
+      "case": "metadata",
+      "cost": 0.435725871,
+      "reduction": 1.317212227,
+      "remaining_proxy": 0.011704994
+    },
+    {
+      "case": "fork",
+      "cost": 0.549471722,
+      "reduction": 1.348020009,
+      "remaining_proxy": 0.009320431
+    },
+    {
+      "case": "grep",
+      "cost": 0.552187593,
+      "reduction": 0.381394649,
+      "remaining_proxy": 0.008645768
+    }
+  ],
+  "spec": {
+    "contract": "Builds, database sums, archive comparisons, memory-mapped byte checks and process exits must agree. This change trades code size for fewer calls.",
+    "description": "Inline the helper that advances a page-cache walk into its two call sites. The original lookups, reference and locking operations stay in place.",
+    "features": [
+      [
+        "next_uptodate_folio"
+      ],
+      [
+        "filemap_map_pages"
+      ]
+    ],
+    "files": [
+      "mm/filemap.c"
+    ],
+    "group": "Page cache",
+    "primary": [
+      "fork",
+      "redis",
+      "metadata",
+      "cc",
+      "http"
+    ],
+    "title": "File mapping walk"
+  }
+}

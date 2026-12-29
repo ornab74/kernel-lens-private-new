@@ -1,0 +1,46 @@
+{
+  "build": "reportpair",
+  "comparisons": 21609,
+  "context": [
+    "reportpair",
+    "x86_64",
+    "73b7233912bb339939cd3b9f83beb7c58558495019bab58bdd66285ff8a8264a",
+    {
+      "fs/proc/task_mmu.c": "dd278d61ab8ab062b0c4716e7c838db3f55d3417e62f4821eb024e36702a023a",
+      "fs/seq_file.c": "83959041119cbe826631f6d18d3ee5909752009fe70e5a7d1e9e368c137a6f4f",
+      "net/ipv4/proc.c": "e4a77215d7ebeb99dd4902a65cfa6619d5b8b3df23f47c4f58a38653fbdd61f7"
+    }
+  ],
+  "elf": "54af9e33bed96e5951df26bee7f4992f661c317803a6a20ee573b0f0bec05766",
+  "eligible": 66466,
+  "excluded_duplicate": 921,
+  "image": "d0690889d2108a5e6b6c81061f51a82737592971b2f6a6f38e3d7122e5f88dd7",
+  "mode": "before registration",
+  "modules": "60cfb267ec5c42d8b1cabebdc2d5c64781397835edfc7dafb30c34434817d04a",
+  "offered": 64335,
+  "policy": "8458c20363c3fea4634c1fe9953ad0a1ab5e4803319f05fbd89b29bf2a0167e5",
+  "predictions": "ad17c06891f3509b5ef1534ef50d52b108ef2e92b3c64c4c2207a9dbf6d2f986",
+  "previous": "bbabb950c27d08b6d6ef5944b027b23d6f12323c19f9f74d063cec4f788a4844",
+  "prior": "d4f2bd5eec24d134391bec4a7736ce897358b462659e0843c8a4676542458c05",
+  "seen": 449752,
+  "weights": [
+    -0.27076288,
+    0.27685218,
+    -0.32173511,
+    0.59693696,
+    0.27202099,
+    0.27202099,
+    1.96846031,
+    0.10381089,
+    1.41780937,
+    0.62915462,
+    0.17248432,
+    2.46015825,
+    1.01950218,
+    0.45135902,
+    0.46048467,
+    -0.01358173,
+    -0.320477,
+    1.14581013
+  ]
+}

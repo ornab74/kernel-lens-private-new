@@ -1,0 +1,42 @@
+{
+  "action": "filemap",
+  "gate": false,
+  "model_hash": "e92c4dd9c001e65d41cc7c1be0c42701d588530a709a4c8746ea444a9df81c0a",
+  "primary": [
+    "fork",
+    "redis",
+    "metadata",
+    "cc",
+    "http"
+  ],
+  "primary_median_pp": 0.396994718,
+  "review": [],
+  "train": {
+    "archive": 0.093144875,
+    "cc": 0.380746015,
+    "copy": 0.17168506,
+    "disk": 0.019430399,
+    "fork": 0.983151378,
+    "gitindex": 0.212183552,
+    "grep": 0.351400679,
+    "http": -0.238627747,
+    "interfaces": -0.106436735,
+    "memstat": 0.255253762,
+    "metadata": 0.396994718,
+    "netdev": 0.788751115,
+    "netstat": 0.243038868,
+    "pidstat": 0.214843902,
+    "pipes": 0.170564139,
+    "procstat": 0.122826874,
+    "pycompile": 0.213241732,
+    "redis": 0.448429073,
+    "smaps": 0.220768578,
+    "snmp": 0.349850404,
+    "sqltemp": 0.090917058,
+    "sqlwal": -0.623446584,
+    "sysstat": 0.527689159,
+    "udp": -0.174269582,
+    "unix": 0.076241197
+  },
+  "train_total_pp": 0.212156028
+}

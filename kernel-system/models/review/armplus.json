@@ -1,0 +1,228 @@
+{
+  "after": [
+    56606,
+    -528654,
+    -887,
+    78910,
+    901415,
+    -726166,
+    23853,
+    -552507,
+    -147814,
+    173910,
+    1846739,
+    -1408744,
+    -1047714,
+    -2051617,
+    -124448,
+    1373568,
+    818887,
+    -598166,
+    -853774,
+    -1353334,
+    -552507,
+    173910,
+    787046,
+    -887493,
+    2355996,
+    -112382,
+    0,
+    378970
+  ],
+  "errors": 8,
+  "excluded": 8,
+  "first_group": {
+    "path": "drivers/staging/vc04_services/bcm2835-camera/bcm2835-camera.c",
+    "queued": 10,
+    "wrong": 0
+  },
+  "forecasts": "96a52ffc6478b7669fd670d3b89d9f59e5dc8fa508da00038aef8bf7c2c1dadc",
+  "inputs": "a3dd6f69191ccfbbe4ab414021c3d94a446835aaab6ccfcd954c34b90493170e",
+  "key": "armplus",
+  "ledger": "c63005e0cc764978c4cb0f076011e54ccc87233eeee3e878d45938b711d90551",
+  "offers": 10534,
+  "phase": "transfer",
+  "policy": "c1a68cd70afdf097ea2b744d03718f61d6ad30556af730ab6d5ba2f4157ed5ec",
+  "previous": "37085a01c7225dc09a003dc7ba5f52bc372c0939f6ec1320d42554cb59028c1c",
+  "prior": 314695,
+  "prior_errors": 132,
+  "ranker": "91201631fd0c039ef096c5a517bbee2e181e56549ecd2626abf87b5d45fa5e10",
+  "results": {
+    "combined": {
+      "1": {
+        "caught": 8,
+        "checked": 105,
+        "correct_checked": 97,
+        "files": 46,
+        "missed": 0,
+        "uniform_mean": 0.079742
+      },
+      "5": {
+        "caught": 8,
+        "checked": 526,
+        "correct_checked": 518,
+        "files": 116,
+        "missed": 0,
+        "uniform_mean": 0.399468
+      }
+    },
+    "inputs": {
+      "1": {
+        "caught": 8,
+        "checked": 105,
+        "correct_checked": 97,
+        "files": 34,
+        "missed": 0,
+        "uniform_mean": 0.079742
+      },
+      "5": {
+        "caught": 8,
+        "checked": 526,
+        "correct_checked": 518,
+        "files": 122,
+        "missed": 0,
+        "uniform_mean": 0.399468
+      }
+    },
+    "learned": {
+      "1": {
+        "caught": 8,
+        "checked": 105,
+        "correct_checked": 97,
+        "files": 46,
+        "missed": 0,
+        "uniform_mean": 0.079742
+      },
+      "5": {
+        "caught": 8,
+        "checked": 526,
+        "correct_checked": 518,
+        "files": 116,
+        "missed": 0,
+        "uniform_mean": 0.399468
+      }
+    },
+    "score": {
+      "1": {
+        "caught": 0,
+        "checked": 105,
+        "correct_checked": 105,
+        "files": 31,
+        "missed": 8,
+        "uniform_mean": 0.079742
+      },
+      "5": {
+        "caught": 8,
+        "checked": 526,
+        "correct_checked": 518,
+        "files": 122,
+        "missed": 0,
+        "uniform_mean": 0.399468
+      }
+    }
+  },
+  "samples": {
+    "caught": [
+      {
+        "excluded": true,
+        "line": 317,
+        "module": "drivers/perf/fsl_imx9_ddr_perf.ko",
+        "name": "event_show",
+        "proposed": "drivers/hwtracing/coresight/coresight-etm4x-sysfs.c",
+        "rank": 1,
+        "score": 6.045317,
+        "verified": "drivers/perf/fsl_imx9_ddr_perf.c",
+        "wrong": true
+      },
+      {
+        "excluded": true,
+        "line": 813,
+        "module": "drivers/hwtracing/ptt/hisi_ptt.ko",
+        "name": "format_show",
+        "proposed": "block/blk-integrity.c",
+        "rank": 2,
+        "score": 6.045317,
+        "verified": "drivers/hwtracing/ptt/hisi_ptt.c",
+        "wrong": true
+      },
+      {
+        "excluded": true,
+        "line": 318,
+        "module": "drivers/perf/fsl_imx9_ddr_perf.ko",
+        "name": "counter_show",
+        "proposed": "drivers/acpi/sysfs.c",
+        "rank": 3,
+        "score": 6.045317,
+        "verified": "drivers/perf/fsl_imx9_ddr_perf.c",
+        "wrong": true
+      }
+    ],
+    "first": [
+      {
+        "excluded": true,
+        "line": 317,
+        "module": "drivers/perf/fsl_imx9_ddr_perf.ko",
+        "name": "event_show",
+        "proposed": "drivers/hwtracing/coresight/coresight-etm4x-sysfs.c",
+        "rank": 1,
+        "score": 6.045317,
+        "verified": "drivers/perf/fsl_imx9_ddr_perf.c",
+        "wrong": true
+      },
+      {
+        "excluded": true,
+        "line": 813,
+        "module": "drivers/hwtracing/ptt/hisi_ptt.ko",
+        "name": "format_show",
+        "proposed": "block/blk-integrity.c",
+        "rank": 2,
+        "score": 6.045317,
+        "verified": "drivers/hwtracing/ptt/hisi_ptt.c",
+        "wrong": true
+      },
+      {
+        "excluded": true,
+        "line": 318,
+        "module": "drivers/perf/fsl_imx9_ddr_perf.ko",
+        "name": "counter_show",
+        "proposed": "drivers/acpi/sysfs.c",
+        "rank": 3,
+        "score": 6.045317,
+        "verified": "drivers/perf/fsl_imx9_ddr_perf.c",
+        "wrong": true
+      }
+    ],
+    "missed": []
+  },
+  "training": "b4b92a3746614b0d8a0692c9ccc3f8b62696ce6c6be1947c3a63d803cb913194",
+  "used": [
+    121193,
+    -531726,
+    -890,
+    137145,
+    873061,
+    -756417,
+    -42006,
+    -489720,
+    -221083,
+    252530,
+    1747095,
+    -1340632,
+    -1052013,
+    -1999144,
+    -153629,
+    1400178,
+    877674,
+    -549243,
+    -770970,
+    -1275569,
+    -489720,
+    252530,
+    746177,
+    -895280,
+    2553233,
+    -108959,
+    0,
+    384559
+  ]
+}

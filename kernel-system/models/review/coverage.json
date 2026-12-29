@@ -1,0 +1,251 @@
+{
+  "after": [
+    8000000,
+    7500000,
+    0,
+    8000000,
+    8000000,
+    5000000,
+    7500000,
+    0,
+    7500000,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2000000,
+    8000000,
+    8000000,
+    0,
+    500000,
+    2500000,
+    0,
+    0,
+    7500000,
+    0,
+    2555287,
+    0,
+    0,
+    500000
+  ],
+  "errors": 16,
+  "excluded": 0,
+  "first_group": {
+    "path": "drivers/usb/host/ehci-sched.c",
+    "queued": 3,
+    "wrong": 0
+  },
+  "forecasts": "162b5f1c947b20ae6774af5e521d95fc1dee5396eadcd3943297b7b996d72325",
+  "inputs": "ee4c6f7d1186473863f1619f9a5b1ca98ff95875604ac5362f862ffbdece8d5d",
+  "key": "coverage",
+  "ledger": "fee8eb183c11cabc211cdc76807573d7100f71325f389bb454ee828d756bec03",
+  "offers": 4083,
+  "phase": "design",
+  "policy": "c1a68cd70afdf097ea2b744d03718f61d6ad30556af730ab6d5ba2f4157ed5ec",
+  "previous": "cbd90e709815cd46b29cf6d75d4bf1b822a32e203022a49812b86ee32aad4f41",
+  "prior": 1,
+  "prior_errors": 0,
+  "ranker": "38f64fb68362cdc23332f2afa0c5a0232c29fcf5eebf94df0e5307efbafcb1f4",
+  "results": {
+    "combined": {
+      "1": {
+        "caught": 2,
+        "checked": 40,
+        "correct_checked": 38,
+        "files": 29,
+        "missed": 14,
+        "uniform_mean": 0.156747
+      },
+      "5": {
+        "caught": 2,
+        "checked": 204,
+        "correct_checked": 202,
+        "files": 132,
+        "missed": 14,
+        "uniform_mean": 0.799412
+      }
+    },
+    "inputs": {
+      "1": {
+        "caught": 2,
+        "checked": 40,
+        "correct_checked": 38,
+        "files": 29,
+        "missed": 14,
+        "uniform_mean": 0.156747
+      },
+      "5": {
+        "caught": 2,
+        "checked": 204,
+        "correct_checked": 202,
+        "files": 132,
+        "missed": 14,
+        "uniform_mean": 0.799412
+      }
+    },
+    "learned": {
+      "1": {
+        "caught": 2,
+        "checked": 40,
+        "correct_checked": 38,
+        "files": 29,
+        "missed": 14,
+        "uniform_mean": 0.156747
+      },
+      "5": {
+        "caught": 2,
+        "checked": 204,
+        "correct_checked": 202,
+        "files": 132,
+        "missed": 14,
+        "uniform_mean": 0.799412
+      }
+    },
+    "score": {
+      "1": {
+        "caught": 2,
+        "checked": 40,
+        "correct_checked": 38,
+        "files": 29,
+        "missed": 14,
+        "uniform_mean": 0.156747
+      },
+      "5": {
+        "caught": 2,
+        "checked": 204,
+        "correct_checked": 202,
+        "files": 132,
+        "missed": 14,
+        "uniform_mean": 0.799412
+      }
+    }
+  },
+  "samples": {
+    "caught": [
+      {
+        "excluded": false,
+        "line": 3430,
+        "module": "",
+        "name": "tg3_restart_hw.cold",
+        "proposed": "drivers/net/ethernet/broadcom/tg3.c",
+        "rank": 18,
+        "score": 4.201208,
+        "verified": "include/linux/netdevice.h",
+        "wrong": true
+      },
+      {
+        "excluded": false,
+        "line": 2504,
+        "module": "",
+        "name": "pcpu_populate_chunk.cold",
+        "proposed": "mm/percpu-vm.c",
+        "rank": 38,
+        "score": 7.700839,
+        "verified": "mm/percpu.c",
+        "wrong": true
+      }
+    ],
+    "first": [
+      {
+        "excluded": false,
+        "line": 1703,
+        "module": "",
+        "name": "mas_find_child",
+        "proposed": "lib/maple_tree.c",
+        "rank": 1,
+        "score": 2.953235,
+        "verified": "lib/maple_tree.c",
+        "wrong": false
+      },
+      {
+        "excluded": false,
+        "line": 1496,
+        "module": "",
+        "name": "i8042_pnp_id_to_string.constprop.0",
+        "proposed": "drivers/input/serio/i8042-acpipnpio.h",
+        "rank": 2,
+        "score": 3.152329,
+        "verified": "drivers/input/serio/i8042-acpipnpio.h",
+        "wrong": false
+      },
+      {
+        "excluded": false,
+        "line": 109,
+        "module": "",
+        "name": "codel_should_drop.constprop.0",
+        "proposed": "include/net/codel_impl.h",
+        "rank": 3,
+        "score": 3.152329,
+        "verified": "include/net/codel_impl.h",
+        "wrong": false
+      }
+    ],
+    "missed": [
+      {
+        "excluded": false,
+        "line": 260,
+        "module": "",
+        "name": "rb_alloc_aux.cold",
+        "proposed": "kernel/events/ring_buffer.c",
+        "rank": 302,
+        "score": 8.905153,
+        "verified": "include/linux/gfp.h",
+        "wrong": true
+      },
+      {
+        "excluded": false,
+        "line": 360,
+        "module": "",
+        "name": "napi_alloc_skb.cold",
+        "proposed": "net/core/skbuff.c",
+        "rank": 304,
+        "score": 8.905153,
+        "verified": "include/linux/slab.h",
+        "wrong": true
+      },
+      {
+        "excluded": false,
+        "line": 260,
+        "module": "",
+        "name": "xdpf_clone.cold",
+        "proposed": "net/core/xdp.c",
+        "rank": 306,
+        "score": 8.905153,
+        "verified": "include/linux/gfp.h",
+        "wrong": true
+      }
+    ]
+  },
+  "training": "5bca8dfe152abfc5ee1daee557651b06b3387975e49a0b50c5067ec8a97da56f",
+  "used": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ]
+}

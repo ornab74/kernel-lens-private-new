@@ -1,0 +1,57 @@
+{
+  "action": "digits",
+  "budget": 4,
+  "image": "febdb9016addd884b6736137f66ce25b9ac84e5d5fd31ec1df8d011a91dcaef9",
+  "initial_proxy": 233.160768385,
+  "input_hash": "06acef924d238fc7133889079268aa5151c3988c3a60798f0b256f7b92ad9183",
+  "patch": "8abdb14f420c3d7917d3c6d04665e7ecf9125bef88280c79ed214df3d564db40",
+  "selected": [
+    {
+      "case": "memstat",
+      "cost": 0.878260726,
+      "reduction": 210.744066432,
+      "remaining_proxy": 0.096142683
+    },
+    {
+      "case": "smaps",
+      "cost": 1.072819365,
+      "reduction": 19.434973658,
+      "remaining_proxy": 0.012788293
+    },
+    {
+      "case": "procstat",
+      "cost": 0.916896697,
+      "reduction": 1.452336201,
+      "remaining_proxy": 0.006559389
+    },
+    {
+      "case": "pidstat",
+      "cost": 1.475240788,
+      "reduction": 0.5624625,
+      "remaining_proxy": 0.004147051
+    }
+  ],
+  "spec": {
+    "contract": "All field widths, delimiters, overflow states, and bytes written must match the original implementation.",
+    "description": "Write a single digit and its leading spaces after the existing delimiter and capacity checks. Keep the general decimal conversion for larger values.",
+    "features": [
+      [
+        "seq_put_decimal_ull_width"
+      ],
+      [
+        "seq_put_decimal_ull"
+      ]
+    ],
+    "files": [
+      "fs/seq_file.c"
+    ],
+    "group": "Virtual filesystem",
+    "primary": [
+      "memstat",
+      "procstat",
+      "smaps",
+      "sysstat"
+    ],
+    "title": "Single-digit reports"
+  }
+}

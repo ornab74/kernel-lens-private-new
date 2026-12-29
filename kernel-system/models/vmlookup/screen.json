@@ -1,0 +1,42 @@
+{
+  "action": "vmlookup",
+  "gate": false,
+  "model_hash": "3def619cd483df0dac1bfe271b7a8d4ee93b5b34b7afdf69dcaeb0ffc2ac30e9",
+  "primary": [
+    "fork",
+    "redis",
+    "metadata",
+    "http",
+    "cc"
+  ],
+  "primary_median_pp": 0.20166522,
+  "review": [],
+  "train": {
+    "archive": -0.036571904,
+    "cc": 0.222304621,
+    "copy": 0.124232583,
+    "disk": 0.054959427,
+    "fork": 1.127590283,
+    "gitindex": 0.231719071,
+    "grep": 0.118594402,
+    "http": 0.20166522,
+    "interfaces": 0.016907313,
+    "memstat": 0.243455516,
+    "metadata": 0.148934342,
+    "netdev": 0.779068199,
+    "netstat": 0.217510501,
+    "pidstat": 0.168734193,
+    "pipes": 0.12848316,
+    "procstat": 0.110783311,
+    "pycompile": 0.190244977,
+    "redis": -0.123739079,
+    "smaps": -0.047194516,
+    "snmp": 0.186291766,
+    "sqltemp": 0.066330776,
+    "sqlwal": 0.171878632,
+    "sysstat": 0.388372385,
+    "udp": -0.16042953,
+    "unix": 0.250824549
+  },
+  "train_total_pp": 0.173268112
+}

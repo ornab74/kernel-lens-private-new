@@ -1,0 +1,46 @@
+{
+  "build": "armstack",
+  "comparisons": 5427,
+  "context": [
+    "armstack",
+    "arm64",
+    "28075eb47ee1aa7ada9bdf8493773b55829db31675d57684f14c1f7c6d0f2395",
+    {
+      "fs/proc/task_mmu.c": "dd278d61ab8ab062b0c4716e7c838db3f55d3417e62f4821eb024e36702a023a",
+      "fs/seq_file.c": "893635ffe2ef7a0785e53d487864ba09c56a3a5f8d691fbe8770f22a7929150e",
+      "net/ipv4/proc.c": "e4a77215d7ebeb99dd4902a65cfa6619d5b8b3df23f47c4f58a38653fbdd61f7"
+    }
+  ],
+  "elf": "8296182dd442aa588bbcef64e49024001f68106da061978a4082784c29185877",
+  "eligible": 139642,
+  "excluded_duplicate": 2463,
+  "image": "e0e8b6f8c866e3ed287d29612120d62c9c07736c9d2aa8c0ede2e48c612d3cbc",
+  "mode": "history",
+  "modules": "37c719ba8af06ff3fd890b67eb8a120f8a3fe7684a9d27d5b3377a3a9e9a9ae6",
+  "offered": 139599,
+  "policy": "8458c20363c3fea4634c1fe9953ad0a1ab5e4803319f05fbd89b29bf2a0167e5",
+  "predictions": "79eaa59a67bf0a9b5dfa63c7083c2ec6e7c7a5a7072f5da347dae9786f95023f",
+  "previous": "f9124d877068f8767263b47817e03793283e27c5e0dde10d62a38854f127dc72",
+  "prior": "b25e6744cff9d8488adb8ba9f7ab8034c3d790b9ca80e3b661b4346827823646",
+  "seen": 171984,
+  "weights": [
+    -0.53527687,
+    0.02174807,
+    -0.07134694,
+    0.68255446,
+    0.39237477,
+    0.39237477,
+    1.26333343,
+    -0.22893852,
+    1.14481938,
+    0.33254655,
+    0.09084722,
+    1.93047203,
+    0.45080027,
+    0.3675994,
+    0.37380082,
+    -0.00649413,
+    -0.21424903,
+    1.0966773
+  ]
+}

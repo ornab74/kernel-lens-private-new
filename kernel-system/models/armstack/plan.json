@@ -1,0 +1,71 @@
+{
+  "action": "armstack",
+  "budget": 4,
+  "image": "e0e8b6f8c866e3ed287d29612120d62c9c07736c9d2aa8c0ede2e48c612d3cbc",
+  "initial_proxy": 140.139151974,
+  "input_hash": "0a4f02a553e3cc30fb2a84207eec8994878cbef25d9f9db7fdc0c4c9f73c85cc",
+  "patch": "fd11fb9ece77d521194808d1197b7913b26a6104216f989acd939d93b0e5e2c4",
+  "selected": [
+    {
+      "case": "memstat",
+      "cost": 0.862280007,
+      "reduction": 66.116175094,
+      "remaining_proxy": 0.528210538
+    },
+    {
+      "case": "smaps",
+      "cost": 1.063022248,
+      "reduction": 32.455180777,
+      "remaining_proxy": 0.296618008
+    },
+    {
+      "case": "snmp",
+      "cost": 0.844836091,
+      "reduction": 20.098336983,
+      "remaining_proxy": 0.153201006
+    },
+    {
+      "case": "netstat",
+      "cost": 0.912442132,
+      "reduction": 20.247144664,
+      "remaining_proxy": 0.008722148
+    }
+  ],
+  "spec": {
+    "contract": "Use matched Arm64 boots and independent checks. Never compare raw instruction counts between different architectures.",
+    "description": "The same selected Linux source patch, rebuilt for Arm64. The x86-64 model supplies the starting prediction for each job.",
+    "features": [
+      [
+        "netstat_seq_show"
+      ],
+      [
+        "snmp_seq_show"
+      ],
+      [
+        "seq_put_decimal_ull_width"
+      ],
+      [
+        "seq_put_decimal_ull"
+      ],
+      [
+        "smaps_page_accumulate"
+      ]
+    ],
+    "files": [
+      "fs/proc/task_mmu.c",
+      "fs/seq_file.c",
+      "net/ipv4/proc.c"
+    ],
+    "group": "Architecture transfer",
+    "pairs": 7,
+    "primary": [
+      "netstat",
+      "snmp",
+      "memstat",
+      "procstat",
+      "smaps",
+      "sysstat"
+    ],
+    "title": "Arm64 selected changes"
+  }
+}

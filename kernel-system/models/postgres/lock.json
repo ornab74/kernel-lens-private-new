@@ -1,0 +1,68 @@
+{
+  "forecasts": {
+    "adapted": "20469fc5964c3c2193d0378eaea0fdb518380a99f0c1a936d8f3348aa1efb8b0",
+    "locality": "4787e0ce7256fbca87112b346cf407d62facec030f7a6e247e781fc795175041",
+    "stack": "6fe5fbf919bc2d06bebe8cfc3ace7b3af532d4909526e1aa2683b585abfb3508",
+    "tuned": "a0e3023fcdb52a5c62977b73a7ece07ec9fdc3f09e3e81280df0eb7ffd5f2f2a"
+  },
+  "inputs": {
+    "config/debian-postgres.json": "d4b6f3de70472a83a6ad8cab3cdcf6dda896c5f13b7a8afd6c5b94e53bd8c175",
+    "config/postgres-manifest.json": "789059ce6a096023745ee21e48be4a6c219b67cbac0e8e002e50d7b0ea619025",
+    "config/postgres-runtime.json": "eb6a752b95cdcc9f2012467205f63a11e4457d6fae28eecbfe2abf6a9346deb7",
+    "guest/pg.py": "e1e9026afea484a3b77ff4750806d8eeaf0e6596fbf657ecba6140ecf736229c",
+    "tools/pguser.py": "ac6fe5a5a2db33479615b2448ed294f8414ea6a74d51b8040f589cb73c2412fc",
+    "tools/postgres.py": "b8e58ef80c739c9fa31976ecf141e3939a031fe743a4f3e6b1d992d05de4c5f9"
+  },
+  "orders": [
+    [
+      "base",
+      "stack",
+      "locality",
+      "tuned",
+      "adapted"
+    ],
+    [
+      "stack",
+      "locality",
+      "tuned",
+      "adapted",
+      "base"
+    ],
+    [
+      "locality",
+      "tuned",
+      "adapted",
+      "base",
+      "stack"
+    ],
+    [
+      "tuned",
+      "adapted",
+      "base",
+      "stack",
+      "locality"
+    ],
+    [
+      "adapted",
+      "base",
+      "stack",
+      "locality",
+      "tuned"
+    ],
+    [
+      "base",
+      "stack",
+      "locality",
+      "tuned",
+      "adapted"
+    ],
+    [
+      "stack",
+      "locality",
+      "tuned",
+      "adapted",
+      "base"
+    ]
+  ],
+  "protocol": "7c1718e7070542b3aff903ef8479f3a39a976eb3fe15bd95327f93eb189e7c28"
+}

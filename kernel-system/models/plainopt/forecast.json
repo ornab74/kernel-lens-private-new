@@ -1,0 +1,394 @@
+{
+  "candidate": "71b55d678c96b5fe06a43e9cf7358cbe9698d4402a62a3501fb31fb1a63bc171",
+  "cases": {
+    "archive": {
+      "donors": [
+        [
+          "tuned / archive",
+          1.0
+        ]
+      ],
+      "predicted_pp": 5.979975917,
+      "status": "configuration transfer"
+    },
+    "cc": {
+      "donors": [
+        [
+          "tuned / cc",
+          1.0
+        ]
+      ],
+      "predicted_pp": 6.836424505,
+      "status": "configuration transfer"
+    },
+    "collector": {
+      "donors": [
+        [
+          "tuned / collector",
+          1.0
+        ]
+      ],
+      "predicted_pp": 13.609270502,
+      "status": "configuration transfer"
+    },
+    "copy": {
+      "donors": [
+        [
+          "tuned / copy",
+          1.0
+        ]
+      ],
+      "predicted_pp": 6.995014174,
+      "status": "configuration transfer"
+    },
+    "disk": {
+      "donors": [
+        [
+          "tuned / disk",
+          1.0
+        ]
+      ],
+      "predicted_pp": 3.964892857,
+      "status": "configuration transfer"
+    },
+    "du": {
+      "donors": [
+        [
+          "tuned / du",
+          1.0
+        ]
+      ],
+      "predicted_pp": 6.24741548,
+      "status": "configuration transfer"
+    },
+    "fork": {
+      "donors": [
+        [
+          "tuned / fork",
+          1.0
+        ]
+      ],
+      "predicted_pp": 5.988755109,
+      "status": "configuration transfer"
+    },
+    "free": {
+      "donors": [
+        [
+          "tuned / free",
+          1.0
+        ]
+      ],
+      "predicted_pp": 6.034974349,
+      "status": "configuration transfer"
+    },
+    "gitdiff": {
+      "donors": [
+        [
+          "tuned / gitdiff",
+          1.0
+        ]
+      ],
+      "predicted_pp": 7.477165597,
+      "status": "configuration transfer"
+    },
+    "gitindex": {
+      "donors": [
+        [
+          "tuned / gitindex",
+          1.0
+        ]
+      ],
+      "predicted_pp": 6.614279042,
+      "status": "configuration transfer"
+    },
+    "grep": {
+      "donors": [
+        [
+          "tuned / grep",
+          1.0
+        ]
+      ],
+      "predicted_pp": 5.118868248,
+      "status": "configuration transfer"
+    },
+    "http": {
+      "donors": [
+        [
+          "tuned / http",
+          1.0
+        ]
+      ],
+      "predicted_pp": 5.848365171,
+      "status": "configuration transfer"
+    },
+    "interfaces": {
+      "donors": [
+        [
+          "tuned / interfaces",
+          1.0
+        ]
+      ],
+      "predicted_pp": 7.7540684,
+      "status": "configuration transfer"
+    },
+    "iostat": {
+      "donors": [
+        [
+          "tuned / iostat",
+          1.0
+        ]
+      ],
+      "predicted_pp": 6.27302693,
+      "status": "configuration transfer"
+    },
+    "memstat": {
+      "donors": [
+        [
+          "tuned / memstat",
+          1.0
+        ]
+      ],
+      "predicted_pp": 6.956503027,
+      "status": "configuration transfer"
+    },
+    "metadata": {
+      "donors": [
+        [
+          "tuned / metadata",
+          1.0
+        ]
+      ],
+      "predicted_pp": 6.350282571,
+      "status": "configuration transfer"
+    },
+    "mmap": {
+      "donors": [
+        [
+          "tuned / mmap",
+          1.0
+        ]
+      ],
+      "predicted_pp": 4.803131764,
+      "status": "configuration transfer"
+    },
+    "netdev": {
+      "donors": [
+        [
+          "tuned / netdev",
+          1.0
+        ]
+      ],
+      "predicted_pp": 6.394349653,
+      "status": "configuration transfer"
+    },
+    "netstat": {
+      "donors": [
+        [
+          "tuned / netstat",
+          1.0
+        ]
+      ],
+      "predicted_pp": 40.75840055,
+      "status": "configuration transfer"
+    },
+    "nettools": {
+      "donors": [
+        [
+          "tuned / nettools",
+          1.0
+        ]
+      ],
+      "predicted_pp": 9.724043948,
+      "status": "configuration transfer"
+    },
+    "pidstat": {
+      "donors": [
+        [
+          "tuned / pidstat",
+          1.0
+        ]
+      ],
+      "predicted_pp": 7.900958118,
+      "status": "configuration transfer"
+    },
+    "pipes": {
+      "donors": [
+        [
+          "tuned / pipes",
+          1.0
+        ]
+      ],
+      "predicted_pp": 5.336589198,
+      "status": "configuration transfer"
+    },
+    "procstat": {
+      "donors": [
+        [
+          "tuned / procstat",
+          1.0
+        ]
+      ],
+      "predicted_pp": 7.027261831,
+      "status": "configuration transfer"
+    },
+    "ps": {
+      "donors": [
+        [
+          "tuned / ps",
+          1.0
+        ]
+      ],
+      "predicted_pp": 8.018717311,
+      "status": "configuration transfer"
+    },
+    "pycompile": {
+      "donors": [
+        [
+          "tuned / pycompile",
+          1.0
+        ]
+      ],
+      "predicted_pp": 5.615204985,
+      "status": "configuration transfer"
+    },
+    "redis": {
+      "donors": [
+        [
+          "tuned / redis",
+          1.0
+        ]
+      ],
+      "predicted_pp": 5.058997934,
+      "status": "configuration transfer"
+    },
+    "redissync": {
+      "donors": [
+        [
+          "tuned / redissync",
+          1.0
+        ]
+      ],
+      "predicted_pp": 5.769480223,
+      "status": "configuration transfer"
+    },
+    "smaps": {
+      "donors": [
+        [
+          "tuned / smaps",
+          1.0
+        ]
+      ],
+      "predicted_pp": 8.622793004,
+      "status": "configuration transfer"
+    },
+    "snmp": {
+      "donors": [
+        [
+          "tuned / snmp",
+          1.0
+        ]
+      ],
+      "predicted_pp": 20.82803828,
+      "status": "configuration transfer"
+    },
+    "sqlread": {
+      "donors": [
+        [
+          "tuned / sqlread",
+          1.0
+        ]
+      ],
+      "predicted_pp": 6.025075935,
+      "status": "configuration transfer"
+    },
+    "sqltemp": {
+      "donors": [
+        [
+          "tuned / sqltemp",
+          1.0
+        ]
+      ],
+      "predicted_pp": 5.722864658,
+      "status": "configuration transfer"
+    },
+    "sqlwal": {
+      "donors": [
+        [
+          "tuned / sqlwal",
+          1.0
+        ]
+      ],
+      "predicted_pp": 6.130186446,
+      "status": "configuration transfer"
+    },
+    "sysstat": {
+      "donors": [
+        [
+          "tuned / sysstat",
+          1.0
+        ]
+      ],
+      "predicted_pp": 7.308914953,
+      "status": "configuration transfer"
+    },
+    "udp": {
+      "donors": [
+        [
+          "tuned / udp",
+          1.0
+        ]
+      ],
+      "predicted_pp": 5.216718435,
+      "status": "configuration transfer"
+    },
+    "unix": {
+      "donors": [
+        [
+          "tuned / unix",
+          1.0
+        ]
+      ],
+      "predicted_pp": 4.992132641,
+      "status": "configuration transfer"
+    }
+  },
+  "control": "ca65be92bd3ec9ebe31e26e5076a0891fd6e8e8d04b01a7dc50e90d633112e1d",
+  "derived_inputs": {
+    "@build/arch/x86/entry/vdso/vdso-image-32.c": {
+      "control": "a89594a3ae086762a09b4c41828839d3932bf7477918ce08eadd6315a39d87cd",
+      "reference": "24124ee6363e96d7cb04196a3a490a093418e6cfabd9e6863d2f209feface42c",
+      "teacher": "88dfb79aac97f5287bdfa5fc8d74f77732ec271f410dfb2b72a2f24dbd2544e9"
+    },
+    "@build/arch/x86/entry/vdso/vdso-image-64.c": {
+      "control": "f921b7b35d6e035e367435f2e7152b53dd7571caba743d8eddc765aa00c13e24",
+      "reference": "1ae2cd43c09abda769562729193a4d2737738be080641d9e5f4cc2b8b169bff9",
+      "teacher": "c168bbc7e28f3042ec6f36051103f1f1ce8812fd4cae046f398a344cdcc3d7fc"
+    },
+    "@build/security/selinux/flask.h": {
+      "control": "e586888a0a5153bcd0c42ffa129118c0a29abd7bdfbd6df237c5e58753578eb8",
+      "teacher": "e586888a0a5153bcd0c42ffa129118c0a29abd7bdfbd6df237c5e58753578eb8"
+    }
+  },
+  "input_hash": "245be144d48b59feeaae7f7e7be5a480c178ade92636b65affb85cdc1b208591",
+  "proxy": "base",
+  "spec": {
+    "contract": "Use identical application inputs, kernel configuration within pairs and a full two-CPU audit.",
+    "description": "Repeat the follow-up combination on the kernel without function-entry tracing. Compare it only to the matching original. The prediction uses earlier call data.",
+    "files": [
+      "fs/proc/task_mmu.c",
+      "fs/seq_file.c",
+      "net/ipv4/proc.c"
+    ],
+    "group": "Configuration control",
+    "members": [
+      "mib",
+      "digits",
+      "smaps",
+      "locality"
+    ],
+    "pairs": 7,
+    "teacher": "tuned",
+    "title": "No entry hooks \u00b7 optimized"
+  },
+  "teacher": "176045646861aefbeedec9692681d9978fb4ce8c11e4bf0fa881573424e8650c"
+}

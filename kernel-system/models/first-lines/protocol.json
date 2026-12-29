@@ -1,0 +1,86 @@
+{
+  "allowed": "Symbol name, module, size and binding, architecture and recorded Kbuild sources. No target labels.",
+  "code": {
+    "tools/first_lines.py": "687857425416f5147eead2084a3a2e785a914d78078b46a498264992d60c6053",
+    "tools/first_model.py": "f020c1ece292dbcae19e1cb483c2bdac86ddfd87fbdceb7c11eced75ad5d6e9f",
+    "tools/line_transfer.py": "4621b74a936fbd6c4e8fc5ecef72c911f61d92b64c551897e5cd73608332ae86",
+    "tools/localizer.py": "3a6e01031022a5156601ad71aa2ea0dbca55318e73094729e181d80b6e7e5313",
+    "tools/neighbors.py": "c205e4b5d4e4c86495f1ff4c5af62ae23b6aa83c1dd86a82f9c0f9e8de371563",
+    "tools/rank_state.py": "261aa1d3d482b0d60b993ba80e2f8ad1f52d8cca6a69f47313bd48ecb88feed4"
+  },
+  "columns": [
+    "module",
+    "name",
+    "bytes",
+    "binding",
+    "accepted_file",
+    "token",
+    "brace",
+    "first",
+    "chosen",
+    "confidence",
+    "support",
+    "offer"
+  ],
+  "comparison": "Compare the selected line with the name, opening brace and first token after it on identical eligible rows.",
+  "exclusions": "Abstain if the file ranker withholds its choice or no matching function body is present.",
+  "forecasts": {
+    "armplus": "reportpair",
+    "rvbase": "armplusstack"
+  },
+  "limit": "An offset chosen in another architecture is an estimate. Only compiler locations may become navigation links.",
+  "rule": {
+    "classes": [
+      "brace",
+      "statement",
+      "token",
+      "other"
+    ],
+    "confidence": [
+      0,
+      500000,
+      750000,
+      900000,
+      950000,
+      990000,
+      999000
+    ],
+    "confidence_limit": "Empirical estimates. Related functions and compiler changes can shift the error rate.",
+    "cuts": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      48,
+      64,
+      96,
+      128,
+      192,
+      256,
+      512,
+      1024
+    ],
+    "equivalent_position_priority": [
+      "brace",
+      "statement",
+      "token"
+    ],
+    "hierarchy": [
+      "global",
+      "same lines and suffix",
+      "plus header and built-in",
+      "plus binding and size bin",
+      "plus architecture",
+      "plus spacing and short size"
+    ],
+    "minimum_support": 40,
+    "offer": 900000,
+    "scale": 1000000,
+    "smoothing": 24
+  },
+  "target": "First uniquely resolved module and function identity, positive debug line in a non-generated file",
+  "through": "d4f2bd5eec24d134391bec4a7736ce897358b462659e0843c8a4676542458c05",
+  "version": 1
+}
