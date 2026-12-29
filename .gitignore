@@ -1,0 +1,15 @@
+# Only generated local caches and temporary compiler/guest scratch
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.raw
+*.partial
+*.tmp
+.DS_Store
+/node_modules/
+/rebuild*/
+/scratch/
+/debug/
+/kernel-system/linux-6.12.123/
+/kernel-system/linux-6.12.123.tar.gz
+/kernel-lab/linux-6.12.123.tar.xz

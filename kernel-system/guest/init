@@ -1,0 +1,74 @@
+#!/bin/busybox sh
+# SPDX-License-Identifier: GPL-2.0-only
+set -eu
+export PATH=/usr/bin:/bin:/usr/sbin LC_ALL=C TZ=UTC HOME=/tmp/home
+export GIT_CONFIG_NOSYSTEM=1 GIT_TERMINAL_PROMPT=0 GIT_PAGER=cat
+export PYTHONHASHSEED=17 PYTHONDONTWRITEBYTECODE=1
+export GIT_AUTHOR_NAME=Lab GIT_AUTHOR_EMAIL=lab@localhost
+export GIT_COMMITTER_NAME=Lab GIT_COMMITTER_EMAIL=lab@localhost
+export GIT_AUTHOR_DATE=2026-12-24T00:00:00Z GIT_COMMITTER_DATE=2026-12-24T00:00:00Z
+/bin/busybox --install -s /bin
+trap 'echo "LENS ERROR"; /bin/busybox sync; /bin/busybox reboot -f' EXIT
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev
+mount -t tmpfs tmpfs /tmp
+mkdir -p /dev/shm /dev/pts /tmp/home /tmp/db /tmp/profiles
+mount -t tmpfs tmpfs /dev/shm
+mount -t tracefs tracefs /sys/kernel/tracing
+ip link set lo up
+mount -t ext4 -o noatime /dev/vda /data
+echo "LENS BOOT $(uname -r) $(cat /sys/devices/system/cpu/online)"
+mode=measure
+names=all
+for arg in $(cat /proc/cmdline); do
+    case $arg in
+        lens_mode=*) mode=${arg#*=} ;;
+        lens_cases=*) names=${arg#*=} ;;
+    esac
+done
+trace=/sys/kernel/tracing
+# Unmeasured setup. Every case can be requested on a fresh boot.
+mkdir -p /data/cc /data/home
+cp -a /fixture/project /data/tree
+cp -a /fixture/project /data/git
+(cd /data/git && git init --template=/empty -q -b main && git add . && git commit -qm seed)
+echo '/* local edit */' >> /data/git/lib/string.c
+python3.13 /bench/work.py prepare
+cp /fixture/project/lib/string.c /data/http.c
+for n in $(seq 1 8); do sleep 86400 & done
+sync
+# Check output compatibility even when measuring a single selected workload.
+python3.13 /bench/work.py invariants
+echo "LENS READY $mode $names"
+if test "$mode" = profile; then
+    cat "$trace/available_filter_functions" > /tmp/profiles/functions
+fi
+for name in $(cat /bench/ids); do
+    case ",$names," in
+        *,all,*|*,"$name",*) ;;
+        *) continue ;;
+    esac
+    echo "BEGIN $name"
+    if test "$mode" = profile; then
+        echo 1 > "$trace/function_profile_enabled"
+    fi
+    if test "$name" = noop; then
+        /bench/run "$name" /bin/busybox true
+    else
+        /bench/run "$name" /bin/sh /bench/job.sh "$name"
+    fi
+    if test "$mode" = profile; then
+        echo 0 > "$trace/function_profile_enabled"
+        cat "$trace/trace_stat/function0" > "/tmp/profiles/$name.trace"
+    fi
+    sync
+done
+if test "$mode" = profile; then
+    /bin/busybox tar -C /tmp/profiles -cf /dev/vdb .
+    sync
+fi
+umount /data
+echo 'LENS COMPLETE'
+trap - EXIT
+/bin/busybox reboot -f

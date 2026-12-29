@@ -1,0 +1,199 @@
+<div id="invoice-oracle-decisions">
+  <style>
+    #invoice-oracle-decisions {display:grid;gap:13px;min-width:0}
+    #invoice-oracle-decisions .io-top {padding-inline-end:92px;min-height:50px;display:grid;align-content:start;gap:3px}
+    #invoice-oracle-decisions .io-question {display:grid;gap:5px}
+    #invoice-oracle-decisions .io-table-wrap {display:grid;gap:6px;min-width:0}
+    #invoice-oracle-decisions .io-money {display:block;max-width:100%;width:142px;height:auto}
+    #invoice-oracle-decisions .io-verdict {font-weight:500}
+    #invoice-oracle-decisions [data-verdict="Pass"] {color:color-mix(in srgb,var(--green) 57%,var(--foreground))}
+    #invoice-oracle-decisions [data-verdict="Fail"] {color:color-mix(in srgb,var(--red) 60%,var(--foreground))}
+    #invoice-oracle-decisions .io-stat {font-weight:500}
+    #invoice-oracle-decisions .io-note {font-weight:400}
+    @media(max-width:420px) {
+      #invoice-oracle-decisions .io-money {width:107px}
+    }
+  </style>
+  <div class="io-top">
+    <h2>Teach the invoice oracle</h2>
+    <div class="text-small text-muted">Known failure · clipped final digit</div>
+  </div>
+  <div class="io-question" aria-live="polite" aria-atomic="true">
+    <div class="viz-row">
+      <span class="io-stat tabular-nums" id="io-count"></span>
+      <span class="text-small text-muted tabular-nums" id="io-split"></span>
+    </div>
+    <div id="io-prompt"></div>
+  </div>
+  <div class="viz-row" role="group" aria-labelledby="io-prompt">
+    <button type="button" class="btn" id="io-reject">Reject</button>
+    <button type="button" class="btn" id="io-accept">Accept</button>
+    <button type="button" class="btn btn-ghost" id="io-undo" disabled>Undo</button>
+  </div>
+  <hr>
+  <div class="io-table-wrap">
+    <h3>Test invoice · $3,260.55</h3>
+    <div class="text-small text-muted">DejaVu Serif · 24 px</div>
+    <table class="table table-sm" aria-label="Measured results for a different invoice under the remaining rules">
+      <thead>
+        <tr><th scope="col">Output</th><th scope="col">Change</th><th class="text-end" scope="col">Verdict</th></tr>
+      </thead>
+      <tbody id="io-results" aria-live="polite"></tbody>
+    </table>
+  </div>
+</div>
+<script>
+(() => {
+  const root = document.getElementById("invoice-oracle-decisions")
+  const get = id => root.querySelector("#io-" + id)
+  const opacity = {"full":"AAAAAAAAFP8YAAAAAAAAAAAISZXQ8vvswGoGAAAAAAAAAAAAAAAAAAperuL589GJGgAAAAAAAAAAADWe3vfu1KBWAAAAAAAAFI7d+OenMAAAAAAAAAAAAAAAAAAAMP///////////xQAAAAAMP///////////xQAAAAAAAAAAAAAABT/GQAAAAAAAAAAqv/pdj84Zdv/ygwAAAAAAAAAAAAAACfq/81cNkOc/+9CAAAAAAAAAIT9qU0zTbr/2AAAAAAAJ+f2czZa3vlUAAAAAAAAAAAAAAAAADD/9PT09PT09PQTAAAAADD/9PT09PT09PQTAAAAAAAAAAAOhtf4//bNlz8BAAAAAKz5KwAAAAAZ7v+DAAAAAAAAAAAAAAA8/8sEAAAAAIz/8BYAAAAAAHn/cgAAAAAEzdgAAAAABtn/VQAAAB/z9ycAAAAAAAAAAAAAAAAw/xAAAAAAAAAAAAAAAAAw/xAAAAAAAAAAAAAAAAAAAAAS1/6QUP9QkP3/ewAAAACLnQAAAAAAALH/vQAAAAAAAAAAAAAAPP9SAAAAAAAO/P9zAAAAACP4zQAAAAAAADZUAAAAAGv/0QAAAAAAjv+qAAAAAAAAAAAAAAAAMP8QAAAAAAAAAAAAAAAAMP8QAAAAAAAAAAAAAAAAAAAAj/+jABT/GABx/4AAAAAAAAAAAAAAAACr/6YAAAAAAAAAAAAAACCMEwAAAAAAAN7/oAAAAACP/3AAAAAAAAAAAAAAAADL/4EAAAAAAD//+Q8AAAAAAAAAAAAAADD/EAAAAAAAAAAAAAAAADD/EAAAAAAAAAAAAAAAAAAAANz/agAU/xgABPOAAAAAAAAAAAAAAAAU7v9IAAAAAAAAAAAAAAAAAAAAAAAAAADc/5UAAAAA5f85AAAAAAAAAAAAAAAS//9OAAAAAAAM//9QAAAAAAAAAAAAAAAw/xAAAAAAAAAAAAAAAAAw/xAAAAAAAAAAAAAAAAAAAADu/5UAFP8YAABDKgAAAAAAAAAAAhdV1/RnAAAAAAAAAAAAAAAAAAAAAAAAAAAH+P9aAAAAG///GlnB8ffYixYAAAAAPf//LwAAAAAAAO3/fAAAAAAAAAAAAAAAMP9iuuL14alCAAAAAAAAMP9iuuL14alCAAAAAAAAAAAAy//6YxX/GAAAAAAAAAAAAAAATP///7UiAAAAAAAAAAAAAAAAAAAAAAAAAAAAVP/jBQAAAET//67yeDlEpP/mKwAAAFr//xsAAAAAAADY/5gAAAAAAAAAAAAAADD/73s7NWvk/5UBAAAAADD/73s7NWvk/5UBAAAAAAAAAFj////k/zoAAAAAAAAAAAAAAA4wPnTk9ngAAAAAAAAAAAAAAAAAAAAAAAAAAcf/TAAAAABW////QwAAAACb/9kFAABm//8TAAAAAAAA0P+lAAAAAAAAAAAAAAAkuyYAAAAAHOv/dQAAAAAkuyYAAAAAHOv/dQAAAAAAAAAAZPD/////02gFAAAAAAAAAAAAAAAAFN3/gQAAAAAAAAAAAAAAAAAAAAAAAHP/kQAAAAAAYP//wwAAAAAAGv3/WQAAZv//EwAAAAAAANH/pQAAAAAAAAAAAAAAAAAAAAAAAAB2//AJAAAAAAAAAAAAAAB2//AJAAAAAAAAAAARc83/////0h4AAAAAAAAAAAAAAABb//kZAAAAAAAAAAAAAAAAAAAAAEj8rAIAAAAAAFj//4cAAAAAAADZ/50AAFr//xsAAAAAAADY/5gAAAAAAAAAAAAAAAAAAAAAAAAAL///QgAAAAAAAAAAAAAAL///QgAAAAAAAAAAAAAU/5Lq///JAAAAAAAAAAAAAAAAF///XQAAAAAAAAAAAAAAAAAAAD/1uAcAAAAAAABG//9wAAAAAAAAv/+6AAA9//8vAAAAAAAA7f98AAAAAAAAAAAAAAAAAAAAAAAAABP//2EAAAAAAAAAAAAAABP//2EAAAAAAAAAAAAAFP8YGNj//ygAAAAAAAAAAAAAAAH//3YAAAAAAAAAAAAAAAAAAD30uQgAAAAAAAAAHP//cwAAAAAAAL//uQAAEv//TgAAAAAAC///UAAAAAAAAAAAAAAAAAAAAAAAAAAU//9hAAAAAAAAAAAAAAAU//9hAAAAAAAAfzIAABT/GABX//9CAAAl2DIAAAAAAAAP//9oAAAAAAAAAAAAAAAAAD3zvAkAAAAOHQAAAADe/5AAAAAAAADY/5gAAADL/4EAAAAAAD7/+g8AAAAAAAAAAAAAAKdLAAAAAAAAMP//QwAAAKdLAAAAAAAAMP//QwAAAAAAAPCBAAAU/xgAPf//KAAALP9yAAAAAAAAT///MgAAAAAAAAAAAAAAADvzvgkAAAAAdOwAAAAAg//QAAAAAAAa/f9NAAAAa//QAAAAAACN/6oAAAAAABkKAAAAAAD0ngAAAAAAAHf/8gkAAAD0ngAAAAAAAHf/8gkAAAAAAADw4QsAFP8YAIL/0wAAACz/6hcAAAAADtT/wAAAAAAD//88AAAAADvzvwoAAAAAAHTsAAAAAA/o/1EAAAAAmP/HAQAAAAbZ/1MAAAAd8vcoAAAAAGP+6BsAAAAA9PgrAAAAABzr/3oAAAAA9PgrAAAAABzr/3oAAAAAAAAA6f/RVjz/Q4L68DMAAAAk+v/pdUMzYtj/0hgAAAAAGP//FQAAAC7y//f09PT09PT57AAAAAAANu/1ejVAoP/RGgAAAAAAJ+f1cjVZ3flVAAAAAACw//9TAAAAAOf/8HpCNWvl/5wCAAAAAOf/8HpCNWvl/5wCAAAAAAAAABBlr+H5//ndlyAAAAAAABhvtOH4+ue5ZQYAAAAAAFH/xgAAAABg/////////////+wAAAAAAAAZktz48sdxCQAAAAAAAAAVj93456gwAAAAAAAASezJDwAAAAAKXqnb9/niqkUAAAAAAAAKXqnb9/niqkUAAAAAAAAAAAAAAAAAFP8YAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC+/1AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABT/GAAAAAAAAAAAAAAAAAAAAAAAAAAAAACF/5MAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAU/xgAAAAAAAAAAAAAAAAAAAAAAAAAAAADrn4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACoAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==","other":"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"}
+  const full = atob(opacity.full), other = atob(opacity.other)
+  const outcomes = [
+    ["intact", "Restored", "Complete $3,260.55 in the original position", 0],
+    ["cut_total", "Clipped", "$3,260.55 with the last digit cut off", 0],
+    ["digits_swapped", "Swapped", "$3,620.55 with two digits out of order", 0],
+    ["right_2", "2 px right", "$3,260.55 shifted two pixels to the right", 2],
+    ["right_3", "3 px right", "$3,260.55 shifted three pixels to the right", 3]
+  ]
+  const questions = [
+    ["digits_swapped", "The input is $8,362.01. Is $8,632.01 acceptable if all 17 layout measurements match?"],
+    ["right_1", "May the complete $8,362.01 move one pixel to the right?"],
+    ["right_2", "May the complete $8,362.01 move two pixels to the right?"],
+    ["right_3", "May the complete $8,362.01 move three pixels to the right?"],
+    ["right_4", "May the complete $8,362.01 move four pixels to the right?"]
+  ]
+  const rules = []
+  for (const compare of ["image","summaries"]) {
+    for (const preview of [false,true]) {
+      for (let shift=0; shift<=4; ++shift) rules.push({compare,preview,shift})
+    }
+  }
+  const accepts = (rule,key) => {
+    if (key === "intact") return true
+    if (key === "cut_total") return rule.preview
+    if (key === "digits_swapped") return rule.compare === "summaries"
+    return rule.shift >= Number(key.slice(-1))
+  }
+  const starting = rules.filter(rule => !accepts(rule,"cut_total"))
+  function next(alive) {
+    let best = null
+    let smallest = alive.length
+    for (const [key,question] of questions) {
+      const yes = alive.filter(rule => accepts(rule,key)).length
+      const diff = Math.abs(2 * yes - alive.length)
+      if (diff < smallest) {
+        best = {key,question,yes,no:alive.length-yes}
+        smallest = diff
+      }
+    }
+    return best
+  }
+  const views = outcomes.map(([key,caption,desc,offset]) => {
+    const row = get("results").insertRow()
+    const canvas = document.createElement("canvas")
+    canvas.width = 124
+    canvas.height = 22
+    canvas.className = "io-money"
+    canvas.setAttribute("role","img")
+    canvas.setAttribute("aria-label",desc)
+    row.insertCell().append(canvas)
+    row.insertCell().textContent = caption
+    const cell = row.insertCell()
+    cell.className = "text-end"
+    const label = document.createElement("span")
+    label.className = "io-verdict"
+    cell.append(label)
+    return {key,canvas,offset,label}
+  })
+  function paint() {
+    const ink = getComputedStyle(root).color
+    for (const {key,canvas,offset} of views) {
+      const ctx = canvas.getContext("2d")
+      const source = key === "digits_swapped" ? other : full
+      const limit = key === "cut_total" ? 112 : 124
+      ctx.clearRect(0,0,124,22)
+      ctx.fillStyle = ink
+      for (let y=0; y<22; y++) {
+        for (let x=offset; x<limit; x++) {
+          const alpha = source.charCodeAt(y*124+x-offset)
+          if (!alpha) continue
+          ctx.globalAlpha = alpha/255
+          ctx.fillRect(x,y,1,1)
+        }
+      }
+      ctx.globalAlpha = 1
+    }
+  }
+  let decisions = []
+  let prompt = null
+  const keep = (alive,answer) => alive.filter(rule => accepts(rule,answer.example) === answer.acceptable)
+  function update() {
+    const alive = decisions.reduce(keep,starting)
+    prompt = next(alive)
+    get("count").textContent = alive.length === 1 ? "1 of 20 rules fits" : alive.length + " of 20 rules fit"
+    get("split").textContent = prompt ? prompt.yes + " accept · " + prompt.no + " reject" : "All judgments resolved"
+    if (prompt) {
+      get("prompt").textContent = prompt.question
+    } else {
+      const rule = alive[0]
+      const placement = rule.shift ? "up to " + rule.shift + " px right" : "fixed position"
+      const comparison = rule.compare === "image" ? "Exact image" : "17 layout measurements only"
+      get("prompt").textContent = comparison + " · complete label · " + placement
+    }
+    get("accept").disabled = get("reject").disabled = !prompt
+    get("undo").disabled = decisions.length === 0
+    for (const {key,label} of views) {
+      const n = alive.filter(rule => accepts(rule,key)).length
+      const verdict = !n ? "Fail" : n === alive.length ? "Pass" : "Review"
+      if (label.textContent !== verdict) {
+        label.textContent = verdict
+        label.dataset.verdict = verdict
+      }
+    }
+  }
+  function restore(data) {
+    const saved = data?.modelContent?.invoiceJudgments
+    let live = starting
+    const valid = []
+    if (Array.isArray(saved) && saved.length <= 4) {
+      for (const entry of saved) {
+        if (!entry || typeof entry.acceptable !== "boolean" || next(live)?.key !== entry.example || typeof entry.example !== "string") {
+          valid.length = 0
+          break
+        }
+        live = keep(live,entry)
+        valid.push({example:entry.example,acceptable:entry.acceptable})
+      }
+    }
+    decisions = valid
+    update()
+  }
+  function persist() {
+    update()
+    const modelContent = {invoiceJudgments:decisions.slice()}
+    window.openai?.setWidgetState?.({modelContent,privateContent:null}).catch(() => {})
+  }
+  function answer(acceptable) {
+    if (!prompt) return
+    decisions.push({example:prompt.key,acceptable})
+    persist()
+    if (!prompt) get("undo").focus()
+  }
+  get("accept").addEventListener("click",() => answer(true))
+  get("reject").addEventListener("click",() => answer(false))
+  get("undo").addEventListener("click",() => {
+    if (decisions.length) decisions.pop()
+    persist()
+    if (!decisions.length) get("reject").focus()
+  })
+  window.addEventListener("openai:set_globals",event => {
+    const globals = event.detail?.globals
+    if (globals && "widgetState" in globals) restore(globals.widgetState)
+    requestAnimationFrame(paint)
+  })
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change",paint)
+  new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:["class","style","data-theme"]})
+  restore(window.openai?.widgetState)
+  paint()
+})()
+</script>

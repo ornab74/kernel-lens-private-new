@@ -1,0 +1,72 @@
+{
+  "synthetic": true,
+  "illustration": 22645,
+  "pending": 8285,
+  "no_share": 500,
+  "name": "C8-limit",
+  "wording": "For v1 on-screen billing cards, what is the largest rightward shift in pixels allowed for a complete, correct total across the supported fonts and sizes?",
+  "applicable": 940,
+  "branches": 112,
+  "known": 330,
+  "possibilities_before": 20,
+  "possibilities_after": 4,
+  "first_choice": 2182.6124091941206,
+  "second_choice": "C4-limit",
+  "second_score": 1282.2346630834152,
+  "minimum_relative_answer_rate": 0.587477033339534,
+  "maximum_relative_cost": 1.702194202070274,
+  "policy_worlds": 120,
+  "informative_questions": 12,
+  "no_history_contexts": [
+    "C8"
+  ],
+  "evidence_families": 64,
+  "high_score_warnings": [
+    "C4",
+    "C8"
+  ],
+  "max_holdout": 0.9976309226932668,
+  "n_at_9996": 0,
+  "zero_error_iid_example": 7488,
+  "original_model_question": "C9-at_least_2",
+  "original_model_score": 864.0000000000009,
+  "original_model_score_on_chosen": 6.121580984800637,
+  "counting_disputed_facts": "C8-limit",
+  "facts_resolved": 4,
+  "movement_binary_only": "C9-at_least_2",
+  "old_question": "C9-at_least_2",
+  "old_unique_known": 269,
+  "known_only": "C8-limit",
+  "branches_only": "C8-limit",
+  "switches": [
+    {
+      "before": "C9-at_least_2",
+      "after": "C8-limit",
+      "mix": 0.1407735742571441
+    }
+  ],
+  "benchmark": {
+    "robust": {
+      "C8-limit": 63,
+      "C4-limit": 1
+    },
+    "nominal": {
+      "C9-at_least_2": 64
+    },
+    "branches": {
+      "C8-limit": 63,
+      "C4-limit": 1
+    },
+    "profile_only": {
+      "C8-limit": 58,
+      "C4-limit": 6
+    },
+    "movement_only": {
+      "C9-at_least_2": 62,
+      "C8-at_least_2": 2
+    },
+    "previous_objective": {
+      "C9-at_least_2": 64
+    }
+  }
+}

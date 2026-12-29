@@ -1,0 +1,110 @@
+--- a/lib/sort.c
++++ b/lib/sort.c
+@@ -300,3 +300,93 @@
+ 	return sort_r(base, num, size, _CMP_WRAPPER, SWAP_WRAPPER, &w);
+ }
+ EXPORT_SYMBOL(sort);
++
++/* Is the adjacent order wrong in the proposed direction? */
++static bool out_of_order(void *a, void *b, bool reverse,
++			 cmp_r_func_t cmp, const void *priv)
++{
++	return reverse ? do_cmp(b, a, cmp, priv) > 0 :
++			 do_cmp(a, b, cmp, priv) > 0;
++}
++
++/*
++ * For a linear check to succeed, either the entire array is monotone
++ * or removing one element leaves it monotone. Choose a direction using
++ * two interior keys. A poor guess can only cause a fallback to heapsort.
++ *
++ * At the first inversion choose one of its two keys. If skipping the
++ * left key breaks the prefix, skip the right key instead. Check the
++ * remaining sequence before doing any writes. A single insertion then
++ * suffices. A reverse run is flipped at the end. This takes constant
++ * extra storage and O(num) comparisons, including on failure.
++ */
++static bool sort_one_run(void *base, size_t n, size_t size, cmp_r_func_t cmp,
++			 swap_r_func_t swap_fn, const void *priv)
++{
++	size_t i, j, prev, last = n - size;
++	bool reverse, low;
++
++	reverse = do_cmp(base + size, base + last - size, cmp, priv) > 0;
++	for (i = size; i < n; i += size)
++		if (out_of_order(base + i - size, base + i, reverse, cmp, priv))
++			break;
++
++	if (i < n) {
++		low = i > size && out_of_order(base + i - 2 * size, base + i,
++					       reverse, cmp, priv);
++		prev = low ? i - size : i;
++		for (j = i + size; j < n; j += size) {
++			if (out_of_order(base + prev, base + j, reverse, cmp, priv))
++				return false;
++			prev = j;
++		}
++
++		/* The other keys are in order. Move just the selected key. */
++		for (j = i; j && j < n; j = low ? j - size : j + size) {
++			if (!out_of_order(base + j - size, base + j, reverse,
++					  cmp, priv))
++				break;
++			do_swap(base + j - size, base + j, size, swap_fn, priv);
++		}
++	}
++
++	if (reverse)
++		for (i = 0; i < last; i += size, last -= size)
++			do_swap(base + i, base + last, size, swap_fn, priv);
++	return true;
++}
++
++/*
++ * Lab revision, 2026-12-24. Built-in callers can opt in for workloads
++ * known to be nearly ordered. Ordinary sort() and sort_r() are unchanged.
++ * A false hint affects cost only. Never depend on the order of tied keys.
++ */
++void sort_r_nearly_sorted(void *base, size_t num, size_t size,
++			  cmp_r_func_t cmp_func, swap_r_func_t swap_func,
++			  const void *priv)
++{
++	if (num >= 32 && size && !swap_func) {
++		swap_r_func_t fn;
++
++		if (is_aligned(base, size, 8))
++			fn = SWAP_WORDS_64;
++		else if (is_aligned(base, size, 4))
++			fn = SWAP_WORDS_32;
++		else
++			fn = SWAP_BYTES;
++
++		if (sort_one_run(base, num * size, size, cmp_func, fn, priv))
++			return;
++	}
++
++	sort_r(base, num, size, cmp_func, swap_func, priv);
++}
++
++void sort_nearly_sorted(void *base, size_t num, size_t size,
++			cmp_func_t cmp_func, swap_func_t swap_func)
++{
++	struct wrapper w = { .cmp = cmp_func, .swap = swap_func };
++
++	sort_r_nearly_sorted(base, num, size, _CMP_WRAPPER,
++			     swap_func ? SWAP_WRAPPER : NULL, &w);
++}
+--- a/include/linux/sort.h
++++ b/include/linux/sort.h
+@@ -13,4 +13,11 @@
+ 	  cmp_func_t cmp_func,
+ 	  swap_func_t swap_func);
+ 
++/* Lab revision, 2026-12-24. Optional when nearly ordered input is common. */
++void sort_r_nearly_sorted(void *base, size_t num, size_t size,
++			  cmp_r_func_t cmp_func, swap_r_func_t swap_func,
++			  const void *priv);
++void sort_nearly_sorted(void *base, size_t num, size_t size,
++			cmp_func_t cmp_func, swap_func_t swap_func);
++
+ #endif

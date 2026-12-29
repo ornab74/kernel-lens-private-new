@@ -1,0 +1,17 @@
+# Research notes
+
+These documents follow the project from its first queue model to the decision to verify answers individually. Open the HTML files locally to try the interactive examples.
+
+| Topic | Paper | Interactive example |
+|---|---|---|
+| Keeping up with a queue | [Continuous triage](pdf/continuous-triage.pdf) | [Text version](continuous-triage.txt) |
+| Choosing the observation with the highest value | [Reverse inference](pdf/reverse-inference.pdf) | [Try the model](reverse-inference.html) |
+| Sharing evidence | [Learning the evidence map](pdf/learning-the-evidence-map.pdf) | [Compare cases](which-cases-share-evidence.html) |
+| Choosing what to run | [Choosing the next test](pdf/choosing-the-next-test.pdf) | [Test budget](invoice-test-budget.html) and [branches](one-test-many-branches.html) |
+| Constructing an input | [Generating a regression test](pdf/generating-a-regression-test.pdf) | [Generate a total](generate-invoice-total.html) |
+| Defining the expected result | [Learning an oracle](pdf/learning-a-regression-oracle.pdf) | [Teach the oracle](teach-invoice-oracle.html) |
+| Inferring intent | [Learning from repairs](pdf/learning-intent-from-repairs.pdf) | [Repair history](learning-from-repairs.html) |
+| Checking confidence | [When confidence is wrong](pdf/when-confidence-is-wrong.pdf) | [Challenge an estimate](challenging-confidence.html) |
+| Limiting an answer's scope | [How far can one answer travel?](pdf/how-far-can-one-answer-travel.pdf) | [Compare answer scope](when-answers-transfer.html) |
+
+[Project map and runnable labs](../README.md) · [Kernel experiment](../kernel-system/README.md)

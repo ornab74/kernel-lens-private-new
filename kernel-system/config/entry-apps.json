@@ -1,0 +1,11 @@
+{
+  "reference": "plainbase",
+  "candidate": "plainopt",
+  "teacher": "tuned",
+  "pairs": 7,
+  "panels": ["applications", "exporter", "postgres"],
+  "decision": "First record 35 workloads on the alternate configuration. Lock forecasts before the seven application comparisons. Only after scoring those jobs, lock forecasts for the three service comparisons. After evaluating the service comparisons, use those 45 observations to predict four PostgreSQL jobs. Retain every valid result.",
+  "estimate": "Start with the measured effect of the same change in the instrumented configuration. Use that teacher's frozen response matrix to transfer residuals from previously observed alternate-configuration jobs. Compare with using the teacher effect alone and predicting zero.",
+  "cost": "Median over seven fresh paired boots per panel. Use kernel events as primary, then kernel plus userspace. Compare each job only within the alternate configuration.",
+  "limits": "Familiar applications, new configuration. Known previous results in the traced configuration. No observed function calls for either control image. No additional tuning of the compiler or source."
+}

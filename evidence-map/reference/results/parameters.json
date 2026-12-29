@@ -1,0 +1,30 @@
+{
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "sklearn": "1.8.0"
+  },
+  "first_seed": 22500,
+  "runs": 64,
+  "branches": 1000,
+  "known": 300,
+  "cases": 10000,
+  "receipt_count": 8,
+  "checks_per_receipt": 16,
+  "temperatures": {
+    "1": {
+      "distance": 0.12021529529543348,
+      "metric": 0.04212218069066918,
+      "trees": 1.761407509672005
+    },
+    "4": {
+      "distance": 0.04223841874454881,
+      "metric": 0.042122248611540875,
+      "trees": 1.0897094641748466
+    }
+  },
+  "fit_families": 12,
+  "calibration_families": 6,
+  "test_families": 6
+}

@@ -1,0 +1,54 @@
+{
+  "audit_minimum": 999600,
+  "code": "44beccc0d285ceee5634ace613d71534854b47a5d22ccb1d08765629a8ce997a",
+  "columns": [
+    "projection_index",
+    "original",
+    "disjoint",
+    "empirical"
+  ],
+  "development": "armplus",
+  "disjoint": {
+    "prior": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "rule": "Subtract the next more specific group before updating the estimate at each level.",
+    "smoothing": 24
+  },
+  "empirical": {
+    "empty": "original",
+    "minimum": [
+      0,
+      500000,
+      750000,
+      900000,
+      950000,
+      990000,
+      999000,
+      999600,
+      999900,
+      1000000
+    ],
+    "prior": [
+      0.5,
+      0.5
+    ],
+    "rule": "Count prior out-of-build prediction outcomes per original score bin."
+  },
+  "limit": "Development includes a seen platform. One prospective build, correlated names and rare misses do not establish portability.",
+  "original": "Hierarchical estimate from the first-appearance model",
+  "primary": "Mean squared probability error (Brier score) on every eligible compiler-labelled proposal. Smaller is better.",
+  "question": "Does this exact source path and line match the compiler entry?",
+  "review": "Original score at least 0.9996, sorted by new score ascending, original score ascending, module and symbol. Lock first and first 1% rounded up. No substitutions.",
+  "scale": 1000000,
+  "secondary": "Expected and observed misses on fixed original-score cohorts and along the review order",
+  "through": "c63005e0cc764978c4cb0f076011e54ccc87233eeee3e878d45938b711d90551",
+  "transfer": "rvbase",
+  "unchanged": "Preserve every path, line, abstention and offer. Rescore correctness only.",
+  "unit": "One proposed line for a new, uniquely identified function and module",
+  "upstream": "881c688e003af438aa707be38b5a2bd85797d5769b6e799c42db69e6645b9d79",
+  "version": 1
+}

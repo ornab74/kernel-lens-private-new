@@ -1,0 +1,96 @@
+{
+  "impact": {
+    "unchanged": 6036,
+    "direct clause": 940,
+    "local only": 500,
+    "belief only": 809
+  },
+  "selected": "C8-limit",
+  "profile_amount_variants": 672,
+  "comparisons": 6048,
+  "exception": 1,
+  "alternative": 3,
+  "flips": 192,
+  "metrics": {
+    "desired": {
+      "naive": {
+        "correct": 5184,
+        "false_pass": 192,
+        "false_fail": 0,
+        "review": 672
+      },
+      "guarded": {
+        "correct": 5088,
+        "false_pass": 0,
+        "false_fail": 0,
+        "review": 960
+      },
+      "hypothetical_answer": {
+        "correct": 5682,
+        "false_pass": 0,
+        "false_fail": 0,
+        "review": 366
+      }
+    },
+    "without_exception": {
+      "naive": {
+        "correct": 5376,
+        "false_pass": 0,
+        "false_fail": 0,
+        "review": 672
+      },
+      "guarded": {
+        "correct": 5088,
+        "false_pass": 0,
+        "false_fail": 0,
+        "review": 960
+      },
+      "hypothetical_answer": {
+        "correct": 5682,
+        "false_pass": 0,
+        "false_fail": 0,
+        "review": 366
+      }
+    },
+    "silent_change": {
+      "naive": {
+        "correct": 4992,
+        "false_pass": 384,
+        "false_fail": 0,
+        "review": 672
+      },
+      "guarded": {
+        "correct": 4896,
+        "false_pass": 192,
+        "false_fail": 0,
+        "review": 960
+      },
+      "hypothetical_answer": {
+        "correct": 5490,
+        "false_pass": 192,
+        "false_fail": 0,
+        "review": 366
+      }
+    }
+  },
+  "changed_by_answer": {
+    "right_1": 96,
+    "right_2": 96,
+    "right_3": 96,
+    "right_4": 96
+  },
+  "exposed_failures": [
+    {
+      "scope": "C8",
+      "variant": "right_2",
+      "after_answer": "FAIL",
+      "misclassified": 96
+    },
+    {
+      "scope": "C8",
+      "variant": "right_3",
+      "after_answer": "FAIL",
+      "misclassified": 96
+    }
+  ]
+}

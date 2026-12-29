@@ -1,0 +1,44 @@
+--- a/mm/memory.c
++++ b/mm/memory.c
+@@ -591,8 +591,8 @@
+  * order to support COWable mappings.
+  *
+  */
+-struct page *vm_normal_page(struct vm_area_struct *vma, unsigned long addr,
+-			    pte_t pte)
++static __always_inline struct page *
++vm_normal_page_local(struct vm_area_struct *vma, unsigned long addr, pte_t pte)
+ {
+ 	unsigned long pfn = pte_pfn(pte);
+ 
+@@ -657,6 +657,12 @@
+ 	return pfn_to_page(pfn);
+ }
+ 
++struct page *vm_normal_page(struct vm_area_struct *vma, unsigned long addr,
++			    pte_t pte)
++{
++	return vm_normal_page_local(vma, addr, pte);
++}
++
+ struct folio *vm_normal_folio(struct vm_area_struct *vma, unsigned long addr,
+ 			    pte_t pte)
+ {
+@@ -991,7 +997,7 @@
+ 	fpb_t flags = 0;
+ 	int err, nr;
+ 
+-	page = vm_normal_page(src_vma, addr, pte);
++	page = vm_normal_page_local(src_vma, addr, pte);
+ 	if (unlikely(!page))
+ 		goto copy_pte;
+ 
+@@ -1559,7 +1565,7 @@
+ 	struct page *page;
+ 	int nr;
+ 
+-	page = vm_normal_page(vma, addr, ptent);
++	page = vm_normal_page_local(vma, addr, ptent);
+ 	if (!page) {
+ 		/* We don't need up-to-date accessed/dirty bits. */
+ 		ptep_get_and_clear_full(mm, addr, pte, tlb->fullmm);

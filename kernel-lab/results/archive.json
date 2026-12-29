@@ -1,0 +1,34 @@
+{
+  "eligible": 578,
+  "examined": 5396,
+  "n": 49588,
+  "baseline": 357139,
+  "adaptive": 359977,
+  "better": 0,
+  "worse": 578,
+  "mean_error_pp": 0.5821084004855078,
+  "max_error_pp": 3.6192385692639606,
+  "mean_ratio": 1.0157050987315601,
+  "worst": {
+    "ordinary": 171,
+    "hinted": 179,
+    "directory": "linux-6.12.123/drivers/net/ethernet/microchip/lan966x",
+    "keys": 34,
+    "baseline": 171,
+    "prediction": 1.0492042220006412,
+    "adaptive": 179,
+    "measured": 1.0467836257309941,
+    "error_pp": 0.24205962696470795
+  },
+  "best": {
+    "ordinary": 16001,
+    "hinted": 16004,
+    "directory": "linux-6.12.123/include/linux",
+    "keys": 1471,
+    "baseline": 16001,
+    "prediction": 1.0002985660848907,
+    "adaptive": 16004,
+    "measured": 1.0001874882819823,
+    "error_pp": 0.011107780290831037
+  }
+}

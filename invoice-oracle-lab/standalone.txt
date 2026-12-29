@@ -1,0 +1,87 @@
+"""Generated oracle for one invoice layout. Python 3 standard library only.
+
+The learned part predicts an opacity plane for a legal four-digit amount.
+No renderer, source code, test-output lookup or network call is used to
+compute the expectation. The separate observations at the end demonstrate
+which measurements an external, simulated review accepted.
+"""
+import argparse
+import base64
+import hashlib
+import re
+import zlib
+
+SCOPE = @SCOPE@
+SHIFTS = @SHIFTS@
+TRAINING_EXAMPLES = 38
+SLOT_MAP = @SLOTS@
+LEVELS = @LEVELS@
+
+
+def unpack(value):
+    return zlib.decompress(base64.b64decode(value))
+
+
+def expected(amount):
+    """Return 8,000 predicted opacity bytes, in row-major order."""
+    if not isinstance(amount,str) or not re.fullmatch(r"\$[1-9],[0-9]{3}\.[0-9]{2}",amount):
+        raise ValueError("Only the recorded four-digit invoice format is supported")
+    digits=[int(c) for c in amount if c.isdigit()]
+    axes,table=unpack(SLOT_MAP),unpack(LEVELS)
+    if len(axes)!=8000 or len(table)!=80000:
+        raise ValueError("Incomplete learned data")
+    return bytes(table[8000*digits[axes[i]]+i] for i in range(8000))
+
+
+def decide(amount,observed,scope,policy="fixed"):
+    """Choose PASS, FAIL or REVIEW for an observed opacity plane."""
+    if scope!=SCOPE or policy not in SHIFTS or not isinstance(observed,bytes) or len(observed)!=8000:
+        return "REVIEW"
+    try:
+        want=expected(amount)
+    except ValueError:
+        return "REVIEW"
+    maxshift=SHIFTS[policy]
+    if any(want[i+196:i+200].strip(bytes([0])) for i in range(0,8000,200)):
+        return "REVIEW"
+    for shift in range(maxshift+1):
+        allowed=b"".join(bytes(shift)+want[i:i+200-shift] for i in range(0,8000,200))
+        if observed==allowed:
+            return "PASS"
+    return "FAIL"
+
+
+# These measured outputs are for demonstration only. Removing this section
+# leaves the two independent functions above available in a Python import.
+CASE="$3,260.55"
+OBSERVATIONS=@SAMPLES@
+
+
+def demo():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--amount", help="Predict another amount. Quote the dollar sign.")
+    args=parser.parse_args()
+    if args.amount is not None:
+        try:
+            predicted=expected(args.amount)
+        except ValueError as e:
+            parser.error(str(e))
+        print("Predicted image for",args.amount)
+        print("SHA-256",hashlib.sha256(predicted).hexdigest())
+        print("An actual observation is required for a verdict.")
+        return
+    print("Invoice",CASE,"in",SCOPE["family"],str(SCOPE["px"])+"px")
+    field=expected(CASE)
+    print("Predicted image SHA-256",hashlib.sha256(field).hexdigest())
+    print("Simulated policies. Fixed preserves placement. Flexible permits 0 to 2 px rightward.")
+    print(f"{'Measured output':<20} {'Changed pixels':>14}   {'Fixed':<8} Flexible")
+    for title,compressed in OBSERVATIONS.items():
+        y=unpack(compressed)
+        changed=sum(a!=b for a,b in zip(y,field))
+        left=decide(CASE,y,SCOPE,"fixed")
+        right=decide(CASE,y,SCOPE,"flexible")
+        print(f"{title:<20} {changed:14}   {left:<8} {right}")
+
+
+if __name__=="__main__":
+    demo()

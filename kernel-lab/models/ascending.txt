@@ -1,0 +1,220 @@
+|--- falls <= 0.500000
+|   |--- baseline_calls_per_key <= 8.569138
+|   |   |--- baseline_calls_per_key <= 6.404858
+|   |   |   |--- baseline_calls_per_key <= 5.344939
+|   |   |   |   |--- value: [0.195745]
+|   |   |   |--- baseline_calls_per_key >  5.344939
+|   |   |   |   |--- baseline_calls_per_key <= 5.768466
+|   |   |   |   |   |--- value: [0.171166]
+|   |   |   |   |--- baseline_calls_per_key >  5.768466
+|   |   |   |   |   |--- baseline_calls_per_key <= 5.992188
+|   |   |   |   |   |   |--- value: [0.165579]
+|   |   |   |   |   |--- baseline_calls_per_key >  5.992188
+|   |   |   |   |   |   |--- value: [0.163643]
+|   |   |--- baseline_calls_per_key >  6.404858
+|   |   |   |--- baseline_calls_per_key <= 7.390366
+|   |   |   |   |--- baseline_calls_per_key <= 7.102208
+|   |   |   |   |   |--- value: [0.142819]
+|   |   |   |   |--- baseline_calls_per_key >  7.102208
+|   |   |   |   |   |--- value: [0.138048]
+|   |   |   |--- baseline_calls_per_key >  7.390366
+|   |   |   |   |--- baseline_calls_per_key <= 8.008191
+|   |   |   |   |   |--- baseline_calls_per_key <= 7.635457
+|   |   |   |   |   |   |--- value: [0.129671]
+|   |   |   |   |   |--- baseline_calls_per_key >  7.635457
+|   |   |   |   |   |   |--- value: [0.127254]
+|   |   |   |   |--- baseline_calls_per_key >  8.008191
+|   |   |   |   |   |--- value: [0.121302]
+|   |--- baseline_calls_per_key >  8.569138
+|   |   |--- baseline_calls_per_key <= 12.274536
+|   |   |   |--- baseline_calls_per_key <= 10.175135
+|   |   |   |   |--- baseline_calls_per_key <= 9.410295
+|   |   |   |   |   |--- rises <= 446.000000
+|   |   |   |   |   |   |--- value: [0.111650]
+|   |   |   |   |   |--- rises >  446.000000
+|   |   |   |   |   |   |--- value: [0.107655]
+|   |   |   |   |--- baseline_calls_per_key >  9.410295
+|   |   |   |   |   |--- baseline_calls_per_key <= 9.568041
+|   |   |   |   |   |   |--- value: [0.103945]
+|   |   |   |   |   |--- baseline_calls_per_key >  9.568041
+|   |   |   |   |   |   |--- value: [0.101682]
+|   |   |   |--- baseline_calls_per_key >  10.175135
+|   |   |   |   |--- baseline_calls_per_key <= 10.951441
+|   |   |   |   |   |--- baseline_calls_per_key <= 10.382810
+|   |   |   |   |   |   |--- value: [0.096412]
+|   |   |   |   |   |--- baseline_calls_per_key >  10.382810
+|   |   |   |   |   |   |--- value: [0.093925]
+|   |   |   |   |--- baseline_calls_per_key >  10.951441
+|   |   |   |   |   |--- baseline_calls_per_key <= 11.464634
+|   |   |   |   |   |   |--- baseline_calls_per_key <= 11.373048
+|   |   |   |   |   |   |   |--- value: [0.089172]
+|   |   |   |   |   |   |--- baseline_calls_per_key >  11.373048
+|   |   |   |   |   |   |   |--- value: [0.087727]
+|   |   |   |   |   |--- baseline_calls_per_key >  11.464634
+|   |   |   |   |   |   |--- log2_n <= 8.002812
+|   |   |   |   |   |   |   |--- value: [0.086447]
+|   |   |   |   |   |   |--- log2_n >  8.002812
+|   |   |   |   |   |   |   |--- value: [0.084463]
+|   |   |--- baseline_calls_per_key >  12.274536
+|   |   |   |--- baseline_calls_per_key <= 15.171365
+|   |   |   |   |--- baseline_calls_per_key <= 13.176074
+|   |   |   |   |   |--- value: [0.078985]
+|   |   |   |   |--- baseline_calls_per_key >  13.176074
+|   |   |   |   |   |--- baseline_calls_per_key <= 13.517070
+|   |   |   |   |   |   |--- value: [0.073868]
+|   |   |   |   |   |--- baseline_calls_per_key >  13.517070
+|   |   |   |   |   |   |--- value: [0.070561]
+|   |   |   |--- baseline_calls_per_key >  15.171365
+|   |   |   |   |--- baseline_calls_per_key <= 16.173416
+|   |   |   |   |   |--- value: [0.064423]
+|   |   |   |   |--- baseline_calls_per_key >  16.173416
+|   |   |   |   |   |--- baseline_calls_per_key <= 18.170043
+|   |   |   |   |   |   |--- baseline_calls_per_key <= 17.502809
+|   |   |   |   |   |   |   |--- value: [0.058232]
+|   |   |   |   |   |   |--- baseline_calls_per_key >  17.502809
+|   |   |   |   |   |   |   |--- value: [0.057101]
+|   |   |   |   |   |--- baseline_calls_per_key >  18.170043
+|   |   |   |   |   |   |--- value: [0.052170]
+|--- falls >  0.500000
+|   |--- first_fall_fraction <= 0.501710
+|   |   |--- first_fall_fraction <= 0.165603
+|   |   |   |--- first_fall_fraction <= 0.026886
+|   |   |   |   |--- first_fall_fraction <= 0.010499
+|   |   |   |   |   |--- first_fall_fraction <= 0.004808
+|   |   |   |   |   |   |--- first_fall_fraction <= 0.002282
+|   |   |   |   |   |   |   |--- first_fall_fraction <= 0.001303
+|   |   |   |   |   |   |   |   |--- value: [1.000059]
+|   |   |   |   |   |   |   |--- first_fall_fraction >  0.001303
+|   |   |   |   |   |   |   |   |--- value: [1.000184]
+|   |   |   |   |   |   |--- first_fall_fraction >  0.002282
+|   |   |   |   |   |   |   |--- first_fall_fraction <= 0.003251
+|   |   |   |   |   |   |   |   |--- value: [1.000275]
+|   |   |   |   |   |   |   |--- first_fall_fraction >  0.003251
+|   |   |   |   |   |   |   |   |--- value: [1.000439]
+|   |   |   |   |   |--- first_fall_fraction >  0.004808
+|   |   |   |   |   |   |--- first_fall_fraction <= 0.006811
+|   |   |   |   |   |   |   |--- log2_n <= 8.079315
+|   |   |   |   |   |   |   |   |--- value: [1.000643]
+|   |   |   |   |   |   |   |--- log2_n >  8.079315
+|   |   |   |   |   |   |   |   |--- value: [1.000575]
+|   |   |   |   |   |   |--- first_fall_fraction >  0.006811
+|   |   |   |   |   |   |   |--- baseline_calls_per_key <= 8.237566
+|   |   |   |   |   |   |   |   |--- value: [1.001078]
+|   |   |   |   |   |   |   |--- baseline_calls_per_key >  8.237566
+|   |   |   |   |   |   |   |   |--- value: [1.000880]
+|   |   |   |   |--- first_fall_fraction >  0.010499
+|   |   |   |   |   |--- first_fall_fraction <= 0.019324
+|   |   |   |   |   |   |--- first_fall_fraction <= 0.013575
+|   |   |   |   |   |   |   |--- first_fall_fraction <= 0.011696
+|   |   |   |   |   |   |   |   |--- value: [1.001486]
+|   |   |   |   |   |   |   |--- first_fall_fraction >  0.011696
+|   |   |   |   |   |   |   |   |--- value: [1.001272]
+|   |   |   |   |   |   |--- first_fall_fraction >  0.013575
+|   |   |   |   |   |   |   |--- baseline_calls_per_key <= 6.929194
+|   |   |   |   |   |   |   |   |--- value: [1.002439]
+|   |   |   |   |   |   |   |--- baseline_calls_per_key >  6.929194
+|   |   |   |   |   |   |   |   |--- value: [1.002003]
+|   |   |   |   |   |--- first_fall_fraction >  0.019324
+|   |   |   |   |   |   |--- head <= 0.000000
+|   |   |   |   |   |   |   |--- baseline_calls_per_key <= 5.914894
+|   |   |   |   |   |   |   |   |--- value: [1.003685]
+|   |   |   |   |   |   |   |--- baseline_calls_per_key >  5.914894
+|   |   |   |   |   |   |   |   |--- value: [1.003514]
+|   |   |   |   |   |   |--- head >  0.000000
+|   |   |   |   |   |   |   |--- value: [1.002892]
+|   |   |   |--- first_fall_fraction >  0.026886
+|   |   |   |   |--- first_fall_fraction <= 0.080749
+|   |   |   |   |   |--- first_fall_fraction <= 0.053802
+|   |   |   |   |   |   |--- baseline_calls_per_key <= 6.398438
+|   |   |   |   |   |   |   |--- first_fall_fraction <= 0.037150
+|   |   |   |   |   |   |   |   |--- value: [1.005605]
+|   |   |   |   |   |   |   |--- first_fall_fraction >  0.037150
+|   |   |   |   |   |   |   |   |--- value: [1.007336]
+|   |   |   |   |   |   |--- baseline_calls_per_key >  6.398438
+|   |   |   |   |   |   |   |--- rises <= 423.000000
+|   |   |   |   |   |   |   |   |--- value: [1.004863]
+|   |   |   |   |   |   |   |--- rises >  423.000000
+|   |   |   |   |   |   |   |   |--- value: [1.003786]
+|   |   |   |   |   |--- first_fall_fraction >  0.053802
+|   |   |   |   |   |   |--- falls <= 14.000000
+|   |   |   |   |   |   |   |--- value: [1.008530]
+|   |   |   |   |   |   |--- falls >  14.000000
+|   |   |   |   |   |   |   |--- baseline_calls_per_key <= 5.399148
+|   |   |   |   |   |   |   |   |--- value: [1.012054]
+|   |   |   |   |   |   |   |--- baseline_calls_per_key >  5.399148
+|   |   |   |   |   |   |   |   |--- value: [1.010802]
+|   |   |   |   |--- first_fall_fraction >  0.080749
+|   |   |   |   |   |--- first_fall_fraction <= 0.107726
+|   |   |   |   |   |   |--- value: [1.015831]
+|   |   |   |   |   |--- first_fall_fraction >  0.107726
+|   |   |   |   |   |   |--- value: [1.020477]
+|   |   |--- first_fall_fraction >  0.165603
+|   |   |   |--- rises <= 60.500000
+|   |   |   |   |--- value: [1.053886]
+|   |   |   |--- rises >  60.500000
+|   |   |   |   |--- first_fall_fraction <= 0.500407
+|   |   |   |   |   |--- value: [1.038734]
+|   |   |   |   |--- first_fall_fraction >  0.500407
+|   |   |   |   |   |--- falls <= 639.000000
+|   |   |   |   |   |   |--- value: [1.048062]
+|   |   |   |   |   |--- falls >  639.000000
+|   |   |   |   |   |   |--- value: [1.044184]
+|   |--- first_fall_fraction >  0.501710
+|   |   |--- first_fall_fraction <= 0.671016
+|   |   |   |--- log2_n <= 5.988640
+|   |   |   |   |--- first_fall_fraction <= 0.538685
+|   |   |   |   |   |--- value: [1.095500]
+|   |   |   |   |--- first_fall_fraction >  0.538685
+|   |   |   |   |   |--- value: [1.114917]
+|   |   |   |--- log2_n >  5.988640
+|   |   |   |   |--- baseline_calls_per_key <= 8.921671
+|   |   |   |   |   |--- first_fall_fraction <= 0.513718
+|   |   |   |   |   |   |--- first_rise_fraction <= 0.006494
+|   |   |   |   |   |   |   |--- value: [1.061440]
+|   |   |   |   |   |   |--- first_rise_fraction >  0.006494
+|   |   |   |   |   |   |   |--- value: [1.070487]
+|   |   |   |   |   |--- first_fall_fraction >  0.513718
+|   |   |   |   |   |   |--- log2_n <= 7.785891
+|   |   |   |   |   |   |   |--- first_rise_fraction <= 0.009200
+|   |   |   |   |   |   |   |   |--- value: [1.089718]
+|   |   |   |   |   |   |   |--- first_rise_fraction >  0.009200
+|   |   |   |   |   |   |   |   |--- value: [1.081346]
+|   |   |   |   |   |   |--- log2_n >  7.785891
+|   |   |   |   |   |   |   |--- value: [1.078705]
+|   |   |   |   |--- baseline_calls_per_key >  8.921671
+|   |   |   |   |   |--- first_fall_fraction <= 0.667155
+|   |   |   |   |   |   |--- tail <= 0.000000
+|   |   |   |   |   |   |   |--- value: [1.053461]
+|   |   |   |   |   |   |--- tail >  0.000000
+|   |   |   |   |   |   |   |--- baseline_calls_per_key <= 10.665240
+|   |   |   |   |   |   |   |   |--- value: [1.066427]
+|   |   |   |   |   |   |   |--- baseline_calls_per_key >  10.665240
+|   |   |   |   |   |   |   |   |--- value: [1.057603]
+|   |   |   |   |   |--- first_fall_fraction >  0.667155
+|   |   |   |   |   |   |--- value: [1.068546]
+|   |   |--- first_fall_fraction >  0.671016
+|   |   |   |--- baseline_calls_per_key <= 6.192308
+|   |   |   |   |--- baseline_calls_per_key <= 5.648936
+|   |   |   |   |   |--- value: [1.175832]
+|   |   |   |   |--- baseline_calls_per_key >  5.648936
+|   |   |   |   |   |--- value: [1.152108]
+|   |   |   |--- baseline_calls_per_key >  6.192308
+|   |   |   |   |--- baseline_calls_per_key <= 9.704730
+|   |   |   |   |   |--- first_fall_fraction <= 0.833198
+|   |   |   |   |   |   |--- value: [1.102132]
+|   |   |   |   |   |--- first_fall_fraction >  0.833198
+|   |   |   |   |   |   |--- first_rise_fraction <= 0.006494
+|   |   |   |   |   |   |   |--- log2_n <= 8.293413
+|   |   |   |   |   |   |   |   |--- value: [1.122062]
+|   |   |   |   |   |   |   |--- log2_n >  8.293413
+|   |   |   |   |   |   |   |   |--- value: [1.107801]
+|   |   |   |   |   |   |--- first_rise_fraction >  0.006494
+|   |   |   |   |   |   |   |--- value: [1.139814]
+|   |   |   |   |--- baseline_calls_per_key >  9.704730
+|   |   |   |   |   |--- log2_n <= 10.293186
+|   |   |   |   |   |   |--- value: [1.097038]
+|   |   |   |   |   |--- log2_n >  10.293186
+|   |   |   |   |   |   |--- baseline_calls_per_key <= 11.407073
+|   |   |   |   |   |   |   |--- value: [1.088635]
+|   |   |   |   |   |   |--- baseline_calls_per_key >  11.407073
+|   |   |   |   |   |   |   |--- value: [1.083643]

@@ -1,0 +1,87 @@
+<div id="reverse-voi-lab">
+  <style>
+    #reverse-voi-lab { color:var(--foreground);container-type:inline-size }
+    #reverse-voi-lab .rv-head {padding-right:90px; margin-bottom:1.1em}
+    #reverse-voi-lab .rv-caption {margin-top:.8em;margin-bottom:.5em}
+    #reverse-voi-lab .rv-meters {display:grid;gap:.75em}
+    #reverse-voi-lab .rv-observation {
+      display:grid;grid-template-columns:minmax(11.5em,1fr) minmax(100px,1.7fr) 3.7em;
+      align-items:center;gap:.7em;
+    }
+    #reverse-voi-lab .rv-kind {font-weight:500}
+    #reverse-voi-lab .rv-number {font-weight:500;font-size:1.13em;text-align:right}
+    #reverse-voi-lab .rv-foot {
+      margin-top:1em;padding-top:.8em;border-top:1px solid var(--border);
+      display:flex;align-items:baseline;gap:.25em 1.1em;justify-content:space-between;flex-wrap:wrap
+    }
+    @container(max-width:445px) {
+      #reverse-voi-lab .rv-observation {grid-template-columns:1fr auto;gap:.05em .75em}
+      #reverse-voi-lab .rv-rail {grid-area:2/1/3/3}
+      #reverse-voi-lab .rv-meters {gap:.4em}
+    }
+  </style>
+  <div class="rv-head">
+    <h2>Which check goes next?</h2>
+    <div class="text-small text-muted">Example · One free slot · Equal costs</div>
+  </div>
+  <div class="viz-controls">
+    <label class="form-label" for="rv-repair-chance">
+      <span>Chance the first repair answers A in time</span>
+      <span class="tabular-nums" id="rv-pct">90%</span>
+      <input class="form-range" id="rv-repair-chance" type="range" min="0" max="100" step="1" value="90" aria-label="Chance the first repair answers A in time" aria-valuetext="90 percent">
+    </label>
+  </div>
+  <div class="rv-caption text-small text-muted">Expected additional cases with a next step</div>
+  <div class="rv-meters">
+    <div class="rv-observation">
+      <div><div class="rv-kind">A · Build record</div><div class="text-small text-muted">80 cases · 75% usable</div></div>
+      <div class="rv-rail"><div class="progress" role="meter" id="rv-meter-a" aria-label="Check A, additional cases" aria-valuenow="6" aria-valuemin="0" aria-valuemax="60">
+        <div class="progress-bar" id="rv-bar-a" style="width:10%"></div>
+      </div></div>
+      <div class="rv-number tabular-nums" id="rv-score-a">6</div>
+    </div>
+    <div class="rv-observation">
+      <div><div class="rv-kind">B · Owner record</div><div class="text-small text-muted">25 cases · 80% usable</div></div>
+      <div class="rv-rail"><div class="progress" role="meter" aria-label="Check B, additional cases" aria-valuenow="20" aria-valuemin="0" aria-valuemax="60">
+        <div class="progress-bar" style="width:33.333333%;background:var(--viz-series-2)"></div>
+      </div></div>
+      <div class="rv-number tabular-nums">20</div>
+    </div>
+  </div>
+  <div class="rv-foot">
+    <div id="rv-pick" aria-live="polite" aria-atomic="true">Choose B · 14 more expected cases</div>
+    <div class="text-small text-muted">Tie at 66⅔%</div>
+  </div>
+</div>
+<script>
+(() => {
+  const root = document.getElementById("reverse-voi-lab");
+  const node = key => root.querySelector("#rv-" + key);
+  const input = node("repair-chance");
+  const fmt = x => Number(x.toFixed(1)).toString();
+  function display(x) {
+    const q = Number.isInteger(x) && x >= 0 && x <= 100 ? x : 90;
+    if (input.valueAsNumber !== q) input.value = q;
+    const a = 60*(1-q/100);
+    node("pct").textContent = q+"%";
+    input.setAttribute("aria-valuetext", q+" percent");
+    node("score-a").textContent = fmt(a);
+    node("meter-a").setAttribute("aria-valuenow",fmt(a));
+    node("bar-a").style.width = (100-q)+"%";
+    const difference = fmt(Math.abs(a-20));
+    node("pick").textContent = "Choose "+(a > 20 ? "A" : "B")+" · "+difference+" more expected "+(difference === "1" ? "case" : "cases");
+  }
+  function restore(state) {display(state?.modelContent?.pendingPct)}
+  restore(window.openai?.widgetState);
+  input.addEventListener("input", () => display(input.valueAsNumber));
+  input.addEventListener("change", () => {
+    window.openai?.setWidgetState?.({
+      modelContent:{pendingPct:input.valueAsNumber}, privateContent:null
+    }).catch(() => {});
+  });
+  window.addEventListener("openai:set_globals", event => {
+    const globals = event.detail?.globals;
+    if (globals && "widgetState" in globals) restore(globals.widgetState);
+  });
+})();
+</script>

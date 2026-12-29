@@ -1,0 +1,37 @@
+id	group	title	split
+noop	control	BusyBox true	control
+copy	filesystem	Copy Linux sources to ext4	train
+archive	filesystem	Tar and gzip round trip	train
+metadata	filesystem	Find and stat the source tree	train
+du	filesystem	Disk usage and allocation	holdout
+grep	search	GNU grep recursive code search	train
+gitindex	development	Git add, commit and status	train
+gitdiff	development	Git working tree diff	holdout
+cc	development	GNU make, GCC and linker	train
+pycompile	development	Compile Python standard modules	train
+sqlwal	database	SQLite WAL transactions	train
+sqlread	database	SQLite indexed reads	holdout
+sqltemp	database	SQLite temporary database	train
+disk	storage	ext4 buffered write and sync	train
+mmap	storage	File-backed mmap and sync	holdout
+pipes	ipc	Two-process pipe stream	train
+fork	ipc	Fork and exec shell commands	train
+unix	ipc	Unix socket exchanges	train
+redis	network	Redis pipelined SET and GET	train
+redissync	network	Redis synchronous requests	holdout
+http	network	HTTP loopback downloads	train
+udp	network	Local UDP datagrams	train
+memstat	monitor	Memory and VM counters	train
+procstat	monitor	Process status and accounting	train
+smaps	monitor	Process mapping reports	train
+netstat	monitor	Extended TCP and IP counters	train
+snmp	monitor	SNMP and UDP counters	train
+interfaces	monitor	Network device counters	train
+sysstat	monitor	CPU, disk and scheduler counters	train
+free	utilities	procps free and vmstat	holdout
+ps	utilities	procps process listing	holdout
+pidstat	utilities	sysstat process sampling	train
+iostat	utilities	sysstat device statistics	holdout
+nettools	utilities	net-tools protocol report	holdout
+netdev	utilities	net-tools interface report	train
+collector	utilities	Combined metrics scrape	holdout

@@ -1,0 +1,19 @@
+Subject: [EXPERIMENT] procfs: reduce repeated work in network and memory reports
+
+Counter reporting repeatedly formats constant field names and unsigned
+counter values. Use the sequence-file name and decimal helpers in the
+IPv4 counter rows. Preserve the signed TCP MaxConn value, existing
+fallback paths, order and spacing.
+
+For single-digit unsigned values, emit the field directly after the
+existing delimiter, width normalization and sequence-space checks.
+Leave general conversion to num_to_str(). Inline the unchanged
+smaps accounting helper in the mapping walk.
+
+This combined patch is for reproduction against Linux 6.12.123.
+Independent component patches are included in the accompanying lab.
+The experiments use software emulation and do not establish a
+hardware throughput or latency improvement. Review the wider workload
+results and code-size tradeoffs before considering deployment.
+
+---

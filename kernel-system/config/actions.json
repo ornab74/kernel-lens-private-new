@@ -1,0 +1,785 @@
+{
+  "mib": {
+    "title": "Network counter rows",
+    "group": "Networking",
+    "files": [
+      "net/ipv4/proc.c"
+    ],
+    "features": [
+      [
+        "netstat_seq_show"
+      ],
+      [
+        "snmp_seq_show"
+      ]
+    ],
+    "primary": [
+      "netstat",
+      "snmp"
+    ],
+    "description": "Use sequence-file helpers for repeated IPv4 counter names and unsigned values. Keep the signed TCP MaxConn field and exceptional paths unchanged.",
+    "contract": "The header order, whitespace, signed sentinel and field counts must match. Net-tools must parse the result."
+  },
+  "digits": {
+    "title": "Single-digit reports",
+    "group": "Virtual filesystem",
+    "files": [
+      "fs/seq_file.c"
+    ],
+    "features": [
+      [
+        "seq_put_decimal_ull_width"
+      ],
+      [
+        "seq_put_decimal_ull"
+      ]
+    ],
+    "primary": [
+      "memstat",
+      "procstat",
+      "smaps",
+      "sysstat"
+    ],
+    "description": "Write a single digit and its leading spaces after the existing delimiter and capacity checks. Keep the general decimal conversion for larger values.",
+    "contract": "All field widths, delimiters, overflow states, and bytes written must match the original implementation."
+  },
+  "smaps": {
+    "title": "Memory accounting",
+    "group": "Process reports",
+    "files": [
+      "fs/proc/task_mmu.c"
+    ],
+    "features": [
+      [
+        "smaps_page_accumulate"
+      ]
+    ],
+    "primary": [
+      "smaps"
+    ],
+    "description": "Inline the unchanged per-page accounting helper into the memory-map walk. Do not change sharing, dirty-page, or locking rules.",
+    "contract": "The rollup of a stable mapping must agree with its constituent mappings. Process accounting tools must still parse the reports."
+  },
+  "batch": {
+    "title": "Page release batches",
+    "group": "Memory management",
+    "files": [
+      "mm/swap_state.c"
+    ],
+    "features": [
+      [
+        "free_swap_cache"
+      ],
+      [
+        "free_pages_and_swap_cache"
+      ]
+    ],
+    "primary": [
+      "fork",
+      "cc",
+      "http",
+      "pidstat",
+      "gitindex"
+    ],
+    "description": "Inline the existing cache membership check and release routine in the batch loop. Retain the ordinary public entry point and every locking and reference operation.",
+    "contract": "File contents, process exits, mappings and application outputs must agree. A swap-free guest provides no evidence about release under swap pressure."
+  },
+  "filemap": {
+    "title": "File mapping walk",
+    "group": "Page cache",
+    "features": [
+      [
+        "next_uptodate_folio"
+      ],
+      [
+        "filemap_map_pages"
+      ]
+    ],
+    "primary": [
+      "fork",
+      "redis",
+      "metadata",
+      "cc",
+      "http"
+    ],
+    "description": "Inline the helper that advances a page-cache walk into its two call sites. The original lookups, reference and locking operations stay in place.",
+    "contract": "Builds, database sums, archive comparisons, memory-mapped byte checks and process exits must agree. This change trades code size for fewer calls.",
+    "files": [
+      "mm/filemap.c"
+    ]
+  },
+  "stack": {
+    "title": "Selected source changes",
+    "group": "Combination",
+    "files": [
+      "fs/proc/task_mmu.c",
+      "fs/seq_file.c",
+      "net/ipv4/proc.c"
+    ],
+    "members": [
+      "mib",
+      "digits",
+      "smaps"
+    ],
+    "candidates": [
+      "mib",
+      "digits",
+      "smaps",
+      "batch",
+      "filemap"
+    ],
+    "pairs": 9,
+    "features": [
+      [
+        "netstat_seq_show"
+      ],
+      [
+        "snmp_seq_show"
+      ],
+      [
+        "seq_put_decimal_ull_width"
+      ],
+      [
+        "seq_put_decimal_ull"
+      ],
+      [
+        "smaps_page_accumulate"
+      ]
+    ],
+    "primary": [
+      "netstat",
+      "snmp",
+      "memstat",
+      "procstat",
+      "smaps",
+      "sysstat"
+    ],
+    "description": "Combined network counter rows, single-digit reports, memory accounting. The 25 training workloads determined which changes qualified.",
+    "contract": "All workload checks and KUnit results must match the original. Repeat comparisons on fresh guest pairs and review higher event counts."
+  },
+  "armbase": {
+    "title": "Arm64 original",
+    "group": "Architecture transfer",
+    "files": [],
+    "description": "Arm64 defconfig with KUnit, debug symbols and function profiling. The built-in drivers run on the QEMU virt machine with a Cortex-A72 CPU.",
+    "contract": "Compare against the Arm64 guest and application checks."
+  },
+  "armstack": {
+    "title": "Arm64 selected changes",
+    "group": "Architecture transfer",
+    "files": [
+      "fs/proc/task_mmu.c",
+      "fs/seq_file.c",
+      "net/ipv4/proc.c"
+    ],
+    "features": [
+      [
+        "netstat_seq_show"
+      ],
+      [
+        "snmp_seq_show"
+      ],
+      [
+        "seq_put_decimal_ull_width"
+      ],
+      [
+        "seq_put_decimal_ull"
+      ],
+      [
+        "smaps_page_accumulate"
+      ]
+    ],
+    "primary": [
+      "netstat",
+      "snmp",
+      "memstat",
+      "procstat",
+      "smaps",
+      "sysstat"
+    ],
+    "description": "The same selected Linux source patch, rebuilt for Arm64. The x86-64 model supplies the starting prediction for each job.",
+    "contract": "Use matched Arm64 boots and independent checks. Never compare raw instruction counts between different architectures.",
+    "pairs": 7
+  },
+  "guided": {
+    "title": "Profile-guided compilation",
+    "group": "Compiler",
+    "files": [],
+    "recipe": "config/feedback.json",
+    "features": [
+      [
+        "@all"
+      ],
+      [
+        "@path:mm/"
+      ],
+      [
+        "@path:fs/"
+      ],
+      [
+        "@path:net/"
+      ],
+      [
+        "@path:kernel/"
+      ],
+      [
+        "@path:drivers/"
+      ]
+    ],
+    "primary": [
+      "cc",
+      "gitindex",
+      "redis",
+      "fork",
+      "sqlwal",
+      "copy",
+      "http"
+    ],
+    "description": "GCC uses branch counts recorded by a separate instrumented Linux kernel on the 25 training jobs. The source and standard configuration stay unchanged.",
+    "contract": "The booted image must pass the full application and KUnit checks. Each accepted object requires GCC confirmation of actual edge counts and function feedback."
+  },
+  "locality": {
+    "title": "Profile-guided inlining",
+    "group": "Compiler",
+    "files": [],
+    "recipe": "models/locality/plan-compiler.json",
+    "features": [
+      [
+        "@all"
+      ],
+      [
+        "@path:mm/"
+      ],
+      [
+        "@path:fs/"
+      ],
+      [
+        "@path:net/"
+      ],
+      [
+        "@path:kernel/"
+      ],
+      [
+        "@path:drivers/"
+      ]
+    ],
+    "primary": [
+      "cc",
+      "gitindex",
+      "redis",
+      "fork",
+      "sqlwal",
+      "copy",
+      "http"
+    ],
+    "description": "Keep the compiler feedback and vary the inlining budget in 48 C units ranked by measured training calls. All architecture code and other units retain the prior settings.",
+    "contract": "Preserve all application checks. Require the same KUnit results, two-CPU audit, no extra compiler diagnostics and bounded text growth."
+  },
+  "plainbase": {
+    "title": "No entry hooks \u00b7 original",
+    "files": [],
+    "group": "Configuration control",
+    "description": "Original source with function-entry tracing and its dependent options disabled. Use this kernel as the reference for the matching optimized build.",
+    "contract": "Run the common output checks, KUnit, and two-CPU audit without collecting function profiles."
+  },
+  "vmlookup": {
+    "contract": "Keep the lookup logic and all reference operations intact. Verify process output, mapped bytes, rollup accounting and swap readback.",
+    "description": "Inline the existing page lookup in the copy and unmap loops. Keep its public entry point for other callers.",
+    "group": "Memory management",
+    "primary": [
+      "fork",
+      "redis",
+      "metadata",
+      "http",
+      "cc"
+    ],
+    "title": "Page lookup in map operations",
+    "files": [
+      "mm/memory.c"
+    ],
+    "features": [
+      [
+        "unmap_page_range"
+      ],
+      [
+        "finish_fault"
+      ],
+      [
+        "copy_page_range"
+      ]
+    ],
+    "automatic": true
+  },
+  "broadbase": {
+    "title": "Wider x86-64 reference",
+    "group": "Device configuration",
+    "files": [],
+    "description": "The original x86-64 guest with additional drivers, networking, storage and filesystem modules. Module count measures builds, not runtime use.",
+    "contract": "Keep the application and unit-test inputs fixed across this pair."
+  },
+  "broadstack": {
+    "title": "Wider x86-64 with source changes",
+    "group": "Device configuration",
+    "files": [
+      "fs/proc/task_mmu.c",
+      "fs/seq_file.c",
+      "net/ipv4/proc.c"
+    ],
+    "features": [
+      [
+        "netstat_seq_show"
+      ],
+      [
+        "snmp_seq_show"
+      ],
+      [
+        "seq_put_decimal_ull_width"
+      ],
+      [
+        "seq_put_decimal_ull"
+      ],
+      [
+        "smaps_page_accumulate"
+      ]
+    ],
+    "primary": [
+      "netstat",
+      "snmp",
+      "memstat",
+      "procstat",
+      "smaps",
+      "sysstat"
+    ],
+    "description": "The same three reporting changes with a larger driver configuration. The earlier x86-64 model supplies a frozen prediction.",
+    "contract": "Only compare counts within this configuration. Verify hardware outputs and load selected modules separately.",
+    "pairs": 7
+  },
+  "tuned": {
+    "title": "Follow-up combination",
+    "group": "Combination",
+    "files": [
+      "fs/proc/task_mmu.c",
+      "fs/seq_file.c",
+      "net/ipv4/proc.c"
+    ],
+    "members": [
+      "mib",
+      "digits",
+      "smaps",
+      "locality"
+    ],
+    "candidates": [
+      "mib",
+      "digits",
+      "smaps",
+      "locality"
+    ],
+    "pairs": 7,
+    "features": [
+      [
+        "netstat_seq_show"
+      ],
+      [
+        "snmp_seq_show"
+      ],
+      [
+        "seq_put_decimal_ull_width"
+      ],
+      [
+        "seq_put_decimal_ull"
+      ],
+      [
+        "smaps_page_accumulate"
+      ],
+      [
+        "@all"
+      ],
+      [
+        "@path:mm/"
+      ],
+      [
+        "@path:fs/"
+      ],
+      [
+        "@path:net/"
+      ],
+      [
+        "@path:kernel/"
+      ],
+      [
+        "@path:drivers/"
+      ]
+    ],
+    "primary": [
+      "netstat",
+      "snmp",
+      "memstat",
+      "procstat",
+      "smaps",
+      "sysstat",
+      "cc",
+      "gitindex",
+      "redis",
+      "fork",
+      "sqlwal",
+      "copy",
+      "http"
+    ],
+    "description": "Combined network counter rows, single-digit reports, memory accounting, profile-guided inlining. The 25 training workloads determined which changes qualified.",
+    "contract": "All workload checks and KUnit results must match the original. Repeat comparisons on fresh guest pairs and review higher event counts."
+  },
+  "refreshcov": {
+    "title": "Training on edited source",
+    "group": "Instrumentation",
+    "files": [
+      "fs/proc/task_mmu.c",
+      "fs/seq_file.c",
+      "net/ipv4/proc.c"
+    ],
+    "description": "Collect new branch counts after applying the selected C edits.",
+    "contract": "The 25 training jobs and KUnit must return the same results as the original."
+  },
+  "adapted": {
+    "title": "Refreshed compiler feedback",
+    "group": "Combination",
+    "files": [
+      "fs/proc/task_mmu.c",
+      "fs/seq_file.c",
+      "net/ipv4/proc.c"
+    ],
+    "members": [
+      "mib",
+      "digits",
+      "smaps",
+      "locality"
+    ],
+    "candidates": [
+      "mib",
+      "digits",
+      "smaps",
+      "locality"
+    ],
+    "pairs": 7,
+    "features": [
+      [
+        "netstat_seq_show"
+      ],
+      [
+        "snmp_seq_show"
+      ],
+      [
+        "seq_put_decimal_ull_width"
+      ],
+      [
+        "seq_put_decimal_ull"
+      ],
+      [
+        "smaps_page_accumulate"
+      ],
+      [
+        "@all"
+      ],
+      [
+        "@path:mm/"
+      ],
+      [
+        "@path:fs/"
+      ],
+      [
+        "@path:net/"
+      ],
+      [
+        "@path:kernel/"
+      ],
+      [
+        "@path:drivers/"
+      ]
+    ],
+    "primary": [
+      "netstat",
+      "snmp",
+      "memstat",
+      "procstat",
+      "smaps",
+      "sysstat",
+      "cc",
+      "gitindex",
+      "redis",
+      "fork",
+      "sqlwal",
+      "copy",
+      "http"
+    ],
+    "description": "Keep the first combined source and its compiler choices. Train the edited compilation units on the new source. Check all other objects and track generated boot offsets separately.",
+    "contract": "Compare with both the original and the first combined build on fresh inputs."
+  },
+  "plainopt": {
+    "title": "No entry hooks \u00b7 optimized",
+    "files": [
+      "fs/proc/task_mmu.c",
+      "fs/seq_file.c",
+      "net/ipv4/proc.c"
+    ],
+    "members": [
+      "mib",
+      "digits",
+      "smaps",
+      "locality"
+    ],
+    "group": "Configuration control",
+    "pairs": 7,
+    "teacher": "tuned",
+    "description": "Repeat the follow-up combination on the kernel without function-entry tracing. Compare it only to the matching original. The prediction uses earlier call data.",
+    "contract": "Use identical application inputs, kernel configuration within pairs and a full two-CPU audit."
+  },
+  "broadopt": {
+    "title": "Wider x86-64 with source and compiler changes",
+    "group": "Device configuration",
+    "files": [
+      "fs/proc/task_mmu.c",
+      "fs/seq_file.c",
+      "net/ipv4/proc.c"
+    ],
+    "features": [
+      [
+        "netstat_seq_show"
+      ],
+      [
+        "snmp_seq_show"
+      ],
+      [
+        "seq_put_decimal_ull_width"
+      ],
+      [
+        "seq_put_decimal_ull"
+      ],
+      [
+        "smaps_page_accumulate"
+      ],
+      [
+        "@all"
+      ],
+      [
+        "@path:mm/"
+      ],
+      [
+        "@path:fs/"
+      ],
+      [
+        "@path:net/"
+      ],
+      [
+        "@path:kernel/"
+      ],
+      [
+        "@path:drivers/"
+      ]
+    ],
+    "primary": [
+      "netstat",
+      "snmp",
+      "memstat",
+      "procstat",
+      "smaps",
+      "sysstat",
+      "cc",
+      "gitindex",
+      "redis",
+      "fork",
+      "sqlwal",
+      "copy",
+      "http"
+    ],
+    "teacher": "tuned",
+    "pairs": 7,
+    "description": "Apply fresh counters from the wider configuration to unchanged built-in C code. Carry over the earlier inlining policy where eligible.",
+    "contract": "Use the 25 training jobs only. Compare three matched guests per group and check that loadable modules stay byte-identical."
+  },
+  "zpages": {
+    "title": "Grouped comparisons in zram",
+    "group": "Loadable module",
+    "files": [
+      "drivers/block/zram/zram_drv.c"
+    ],
+    "module": "drivers/block/zram/zram.ko",
+    "description": "Check four consecutive words per iteration when deciding if a whole memory page has one repeated value. Preserve the fast last-word rejection and the scalar tail.",
+    "contract": "Keep the boot image fixed. Only the zram module may change. Require byte-identical direct readback and matching page accounting on both sides."
+  },
+  "broadcov": {
+    "title": "Wide x86-64 training",
+    "group": "Instrumentation",
+    "files": [],
+    "description": "Collect fresh counters from the wide configuration. This training image contains built-in code. It excludes the network buffer object from GCC counter collection.",
+    "contract": "Use 25 training workloads. Check an independent 35-job panel against the wide reference. Exclude the panel from compiler training."
+  },
+  "broadpilot": {
+    "title": "Wide coverage pilot with IOMMU diagnostics",
+    "group": "Instrumentation",
+    "files": [],
+    "description": "Record the wide guest before removing optional IOMMU diagnostics. This kernel is for isolated tests only.",
+    "contract": "Use the same 25-job subset and full 35-job coverage panel. Keep both recordings separate from optimization."
+  },
+  "joint": {
+    "title": "Optimized kernel with grouped zram page checks",
+    "group": "Combined system",
+    "files": [
+      "drivers/block/zram/zram_drv.c",
+      "fs/proc/task_mmu.c",
+      "fs/seq_file.c",
+      "net/ipv4/proc.c"
+    ],
+    "module": "drivers/block/zram/zram.ko",
+    "parents": [
+      "broadopt",
+      "zpages"
+    ],
+    "description": "Run the two previously separate changes together on one journaled filesystem.",
+    "contract": "Keep the optimized boot image, compiler policy and all other modules identical. Check all four combinations on the same application work."
+  },
+  "armplus": {
+    "title": "Wider Arm64 reference",
+    "group": "Device configuration",
+    "files": [],
+    "description": "The Arm64 guest with additional driver and audio modules. It preserves the original Arm64 unit tests.",
+    "contract": "Check output on the same virtual hardware and compare counts within this configuration."
+  },
+  "armplusstack": {
+    "title": "Wider Arm64 with source changes",
+    "group": "Device configuration",
+    "files": [
+      "fs/proc/task_mmu.c",
+      "fs/seq_file.c",
+      "net/ipv4/proc.c"
+    ],
+    "features": [
+      [
+        "netstat_seq_show"
+      ],
+      [
+        "snmp_seq_show"
+      ],
+      [
+        "seq_put_decimal_ull_width"
+      ],
+      [
+        "seq_put_decimal_ull"
+      ],
+      [
+        "smaps_page_accumulate"
+      ]
+    ],
+    "primary": [
+      "netstat",
+      "snmp",
+      "memstat",
+      "procstat",
+      "smaps",
+      "sysstat"
+    ],
+    "description": "The same three reporting edits on the wider Arm64 build. The initial forecast comes from the original x86-64 model.",
+    "contract": "Use matched Arm64 guests with identical inputs and the wider Arm64 configuration.",
+    "pairs": 7
+  },
+  "rvbase": {
+    "title": "RISC-V original",
+    "group": "Architecture transfer",
+    "files": [],
+    "description": "Linux RISC-V defconfig with KUnit, debug symbols and entry profiling in the QEMU virt machine with OpenSBI.",
+    "contract": "Check the same fixture, workload outputs and RISC-V unit suite before comparison."
+  },
+  "rvstack": {
+    "title": "RISC-V selected changes",
+    "group": "Architecture transfer",
+    "files": [
+      "fs/proc/task_mmu.c",
+      "fs/seq_file.c",
+      "net/ipv4/proc.c"
+    ],
+    "features": [
+      [
+        "netstat_seq_show"
+      ],
+      [
+        "snmp_seq_show"
+      ],
+      [
+        "seq_put_decimal_ull_width"
+      ],
+      [
+        "seq_put_decimal_ull"
+      ],
+      [
+        "smaps_page_accumulate"
+      ]
+    ],
+    "primary": [
+      "netstat",
+      "snmp",
+      "memstat",
+      "procstat",
+      "smaps",
+      "sysstat"
+    ],
+    "description": "Three reporting edits compiled for RISC-V. Compare performance against the matched RISC-V reference.",
+    "contract": "Require the same outputs in each matched pair. Keep RISC-V instruction counts separate from x86-64 and Arm64.",
+    "pairs": 7
+  },
+  "pairwrite": {
+    "title": "One-byte separator and digit",
+    "group": "Virtual filesystem",
+    "description": "Combine a one-byte separator and an unpadded single digit after the existing room check. Keep the original multi-digit and padded conversion.",
+    "contract": "Preserve exact output, widths, overflow state and all buffer positions. Validate the complete audit and compare every original application check.",
+    "primary": [
+      "memstat",
+      "procstat",
+      "smaps",
+      "sysstat"
+    ],
+    "files": [
+      "fs/seq_file.c"
+    ],
+    "features": [
+      [
+        "seq_put_decimal_ull_width"
+      ],
+      [
+        "seq_put_hex_ll"
+      ]
+    ],
+    "automatic": true
+  },
+  "reportpair": {
+    "title": "Network reporting with paired stores",
+    "group": "Reporting",
+    "description": "Combine the tested IPv4 row helpers and unchanged inline mapping accumulator with the one-byte separator and digit edit.",
+    "contract": "Preserve counter names and order, signed TCP MaxConn, fallback paths, spaces, overflow, mapping accounting and application outputs.",
+    "primary": [
+      "memstat",
+      "procstat",
+      "smaps",
+      "sysstat",
+      "netstat",
+      "snmp"
+    ],
+    "files": [
+      "fs/proc/task_mmu.c",
+      "fs/seq_file.c",
+      "net/ipv4/proc.c"
+    ],
+    "features": [
+      [
+        "smaps_page_accumulate"
+      ],
+      [
+        "seq_put_decimal_ull_width"
+      ],
+      [
+        "seq_put_hex_ll"
+      ],
+      [
+        "smaps_pte_range"
+      ]
+    ],
+    "automatic": true
+  }
+}

@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-only
+"""GCC 14 backend for measured, in-tree, nonzero gcov units only."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+
+args = sys.argv[1:]
+cc = os.environ.get("LENS_GCC", "gcc")
+
+
+def plain():
+    os.execvp(cc, [cc] + args)
+
+
+if "-c" not in args or "-o" not in args or not any(p.endswith(".c") for p in args):
+    plain()
+cwd = Path.cwd()
+obj = Path(os.environ["LENS_OBJECTS"]).resolve()
+out = Path(args[args.index("-o") + 1]).resolve()
+if not out.is_relative_to(obj) or out.suffix != ".o" or not out.with_suffix(".gcda").is_file():
+    plain()
+rel = str(out.relative_to(obj))
+data = out.with_suffix(".gcda")
+info = json.loads(Path(os.environ["LENS_INPUT"]).read_text())
+profile = info["files"].get(str(data.relative_to(obj)))
+if not profile or hashlib.sha256(data.read_bytes()).hexdigest() != profile["feedback"]:
+    raise ValueError("unregistered training input")
+log = Path(os.environ["LENS_REPORT"]) / (rel + ".json")
+log.parent.mkdir(parents=True, exist_ok=True)
+flags = ["-fbranch-probabilities", "-fprofile-correction", "-fprofile-partial-training",
+         "-Werror=coverage-mismatch", "-Werror=missing-profile"]
+with tempfile.TemporaryDirectory() as tmp:
+    report = Path(tmp) / "feedback"
+    attempt = subprocess.run([cc] + args + flags + ["-fdump-ipa-profile=" + str(report)],
+                             stderr=subprocess.PIPE, env=dict(os.environ, LC_ALL="C"))
+    notes = report.read_text(errors="replace") if report.exists() else ""
+    diagnostics = attempt.stderr.decode(errors="replace")
+    edges = sum(int(v) for v in re.findall(r"(\d+) edge counts read", notes))
+    functions = notes.count("Profile feedback for function is available")
+    result = {"object": rel, "arcs": edges, "functions": functions,
+              "missing": notes.count("Profile info is missing"), "flags": flags,
+              "input": profile["feedback"], "status": "applied"}
+    if attempt.returncode or not edges or not functions:
+        if attempt.returncode and not any(x in diagnostics for x in
+                ("coverage-mismatch", "missing-profile", "profile count data", "profile data",
+                 "profile for function", "profile feedback", "profile counter", "profile values")):
+            sys.stderr.buffer.write(attempt.stderr)
+            sys.exit(attempt.returncode)
+        result["status"] = "fallback"
+        result["reason"] = diagnostics[:800] or "no compiler-confirmed feedback"
+        log.write_text(json.dumps(result, sort_keys=True) + "\n")
+        plain()
+    sys.stderr.buffer.write(attempt.stderr)
+    log.write_text(json.dumps(result, sort_keys=True) + "\n")

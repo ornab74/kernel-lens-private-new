@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-only
+"""Compiler backend used by feedback-cc for the targeted inlining study."""
+from pathlib import Path
+import json
+import os
+import subprocess
+import sys
+
+args=sys.argv[1:]
+cc="gcc"
+
+
+def standard():
+    os.execvp(cc,[cc]+args)
+
+
+if "-fbranch-probabilities" not in args or "-o" not in args or "-c" not in args:
+    standard()
+obj=Path(args[args.index("-o")+1]).resolve()
+rel=obj.relative_to(Path(os.environ["LENS_OBJECTS"])).as_posix()
+plan=json.loads(Path(os.environ["LENS_LOCALITY"]).read_text())
+if rel not in plan["units"]:
+    standard()
+# These are the only additional options used by the second compiler study.
+options=plan["policy"]["flags"]
+for item in options:
+    if not item.startswith(("--param=max-inline-insns-auto=","--param=max-inline-insns-single=",
+                            "--param=inline-min-speedup=","--param=inline-unit-growth=")) or \
+            not item.split("=")[-1].isdigit():
+        raise ValueError("unexpected compiler option")
+result=subprocess.run([cc]+args+options,stderr=subprocess.PIPE)
+log=Path(os.environ["LENS_LOCAL_LOG"])/(rel+".json")
+log.parent.mkdir(parents=True,exist_ok=True)
+if result.returncode:
+    sys.stderr.buffer.write(result.stderr)
+    sys.exit(result.returncode)
+details={"object":rel,"options":options,"status":"applied"}
+if result.stderr:
+    details.update(status="standard",diagnostic=result.stderr.decode(errors="replace")[:500])
+log.write_text(json.dumps(details,sort_keys=True)+"\n")
+if result.stderr:
+    standard()

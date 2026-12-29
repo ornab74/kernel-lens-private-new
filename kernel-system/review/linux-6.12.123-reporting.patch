@@ -1,0 +1,165 @@
+Subject: [EXPERIMENT] procfs: reduce repeated work in network and memory reports
+
+Counter reporting repeatedly formats constant field names and unsigned
+counter values. Use the sequence-file name and decimal helpers in the
+IPv4 counter rows. Preserve the signed TCP MaxConn value, existing
+fallback paths, order and spacing.
+
+For single-digit unsigned values, emit the field directly after the
+existing delimiter, width normalization and sequence-space checks.
+Leave general conversion to num_to_str(). Inline the unchanged
+smaps accounting helper in the mapping walk.
+
+This combined patch is for reproduction against Linux 6.12.123.
+Independent component patches are included in the accompanying lab.
+The experiments use software emulation and do not establish a
+hardware throughput or latency improvement. Review the wider workload
+results and code-size tradeoffs before considering deployment.
+
+---
+--- a/net/ipv4/proc.c
++++ b/net/ipv4/proc.c
+@@ -380,6 +380,12 @@
+ 			   atomic_long_read(ptr + (icmpmibmap[i].index | 0x100)));
+ }
+ 
++static void snmp_seq_put_name(struct seq_file *seq, const char *name)
++{
++	seq_putc(seq, ' ');
++	seq_puts(seq, name);
++}
++
+ /*
+  *	Called from the PROCfs module. This outputs /proc/net/snmp.
+  */
+@@ -393,7 +399,7 @@
+ 
+ 	seq_puts(seq, "Ip: Forwarding DefaultTTL");
+ 	for (i = 0; snmp4_ipstats_list[i].name; i++)
+-		seq_printf(seq, " %s", snmp4_ipstats_list[i].name);
++		snmp_seq_put_name(seq, snmp4_ipstats_list[i].name);
+ 
+ 	seq_printf(seq, "\nIp: %d %d",
+ 		   IPV4_DEVCONF_ALL_RO(net, FORWARDING) ? 1 : 2,
+@@ -404,7 +410,7 @@
+ 				   net->mib.ip_statistics,
+ 				   offsetof(struct ipstats_mib, syncp));
+ 	for (i = 0; snmp4_ipstats_list[i].name; i++)
+-		seq_printf(seq, " %llu", buff64[i]);
++		seq_put_decimal_ull(seq, " ", buff64[i]);
+ 
+ 	return 0;
+ }
+@@ -419,7 +425,7 @@
+ 
+ 	seq_puts(seq, "\nTcp:");
+ 	for (i = 0; snmp4_tcp_list[i].name; i++)
+-		seq_printf(seq, " %s", snmp4_tcp_list[i].name);
++		snmp_seq_put_name(seq, snmp4_tcp_list[i].name);
+ 
+ 	seq_puts(seq, "\nTcp:");
+ 	snmp_get_cpu_field_batch(buff, snmp4_tcp_list,
+@@ -429,7 +435,7 @@
+ 		if (snmp4_tcp_list[i].entry == TCP_MIB_MAXCONN)
+ 			seq_printf(seq, " %ld", buff[i]);
+ 		else
+-			seq_printf(seq, " %lu", buff[i]);
++			seq_put_decimal_ull(seq, " ", buff[i]);
+ 	}
+ 
+ 	memset(buff, 0, TCPUDP_MIB_MAX * sizeof(unsigned long));
+@@ -438,10 +444,10 @@
+ 				 net->mib.udp_statistics);
+ 	seq_puts(seq, "\nUdp:");
+ 	for (i = 0; snmp4_udp_list[i].name; i++)
+-		seq_printf(seq, " %s", snmp4_udp_list[i].name);
++		snmp_seq_put_name(seq, snmp4_udp_list[i].name);
+ 	seq_puts(seq, "\nUdp:");
+ 	for (i = 0; snmp4_udp_list[i].name; i++)
+-		seq_printf(seq, " %lu", buff[i]);
++		seq_put_decimal_ull(seq, " ", buff[i]);
+ 
+ 	memset(buff, 0, TCPUDP_MIB_MAX * sizeof(unsigned long));
+ 
+@@ -450,10 +456,10 @@
+ 	snmp_get_cpu_field_batch(buff, snmp4_udp_list,
+ 				 net->mib.udplite_statistics);
+ 	for (i = 0; snmp4_udp_list[i].name; i++)
+-		seq_printf(seq, " %s", snmp4_udp_list[i].name);
++		snmp_seq_put_name(seq, snmp4_udp_list[i].name);
+ 	seq_puts(seq, "\nUdpLite:");
+ 	for (i = 0; snmp4_udp_list[i].name; i++)
+-		seq_printf(seq, " %lu", buff[i]);
++		seq_put_decimal_ull(seq, " ", buff[i]);
+ 
+ 	seq_putc(seq, '\n');
+ 	return 0;
+@@ -484,7 +490,7 @@
+ 
+ 	seq_puts(seq, "TcpExt:");
+ 	for (i = 0; i < tcp_cnt; i++)
+-		seq_printf(seq, " %s", snmp4_net_list[i].name);
++		snmp_seq_put_name(seq, snmp4_net_list[i].name);
+ 
+ 	seq_puts(seq, "\nTcpExt:");
+ 	buff = kzalloc(max(tcp_cnt * sizeof(long), ip_cnt * sizeof(u64)),
+@@ -493,7 +499,7 @@
+ 		snmp_get_cpu_field_batch(buff, snmp4_net_list,
+ 					 net->mib.net_statistics);
+ 		for (i = 0; i < tcp_cnt; i++)
+-			seq_printf(seq, " %lu", buff[i]);
++			seq_put_decimal_ull(seq, " ", buff[i]);
+ 	} else {
+ 		for (i = 0; i < tcp_cnt; i++)
+ 			seq_printf(seq, " %lu",
+@@ -502,7 +508,7 @@
+ 	}
+ 	seq_puts(seq, "\nIpExt:");
+ 	for (i = 0; i < ip_cnt; i++)
+-		seq_printf(seq, " %s", snmp4_ipextstats_list[i].name);
++		snmp_seq_put_name(seq, snmp4_ipextstats_list[i].name);
+ 
+ 	seq_puts(seq, "\nIpExt:");
+ 	if (buff) {
+@@ -513,7 +519,7 @@
+ 					   net->mib.ip_statistics,
+ 					   offsetof(struct ipstats_mib, syncp));
+ 		for (i = 0; i < ip_cnt; i++)
+-			seq_printf(seq, " %llu", buff64[i]);
++			seq_put_decimal_ull(seq, " ", buff64[i]);
+ 	} else {
+ 		for (i = 0; i < ip_cnt; i++)
+ 			seq_printf(seq, " %llu",
+--- a/fs/seq_file.c
++++ b/fs/seq_file.c
+@@ -709,6 +709,19 @@
+ 	if (m->count + width >= m->size)
+ 		goto overflow;
+ 
++	/* Most idle counters fit in a single digit. Keep the overflow checks
++	 * above identical for both paths, including the delimiter and padding.
++	 */
++	if (num < 10) {
++		char *field = m->buf + m->count;
++
++		if (width > 1)
++			memset(field, ' ', width - 1);
++		field[width - 1] = '0' + num;
++		m->count += width;
++		return;
++	}
++
+ 	len = num_to_str(m->buf + m->count, m->size - m->count, num, width);
+ 	if (!len)
+ 		goto overflow;
+--- a/fs/proc/task_mmu.c
++++ b/fs/proc/task_mmu.c
+@@ -683,7 +683,7 @@
+ 	u64 swap_pss;
+ };
+ 
+-static void smaps_page_accumulate(struct mem_size_stats *mss,
++static __always_inline void smaps_page_accumulate(struct mem_size_stats *mss,
+ 		struct folio *folio, unsigned long size, unsigned long pss,
+ 		bool dirty, bool locked, bool private)
+ {

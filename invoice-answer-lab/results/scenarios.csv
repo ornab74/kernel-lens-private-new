@@ -1,0 +1,23 @@
+scenario,decision,local_limits,objections,ignored,independently_supported_cells,complete_placement_drafts,partial_coverage,eligible_held,cases_closed
+reply_only,LOCAL_UNRESOLVED,0 1 2 3 4,,0,0,0,0,940,0
+hundred_copies,LOCAL_UNRESOLVED,0 1 2 3 4,,100,0,0,0,940,0
+positive_only,LOCAL_UNRESOLVED,1 2 3 4,,0,0,0,0,940,0
+wrong_at_origin,LOCAL_CONTRADICTION,2 3 4,,0,0,0,0,940,0
+zero_only_at_origin,LOCAL_CONTRADICTION,0,,0,0,0,0,940,0
+ambiguous_scope,UNSPECIFIED_SCOPE,1,,0,0,0,0,940,0
+first_only,FIRST_ONLY,1,,0,0,0,0,940,0
+same_setup_exception,SCOPE_CHALLENGE,1,P17-A,0,0,0,0,940,0
+other_setup_exception,SCOPE_CHALLENGE,1,P01-A,0,0,0,0,940,0
+no_policy,NO_CURRENT_POLICY,1,,0,0,0,0,940,0
+expired_policy,NO_CURRENT_POLICY,1,,0,0,0,0,940,0
+copied_policy,DEPENDENT_POLICY,1,,0,0,0,0,940,0
+policy_disagrees,POLICY_DISAGREES,1,,0,0,0,0,940,0
+copied_target,NO_INDEPENDENT_TARGET,1,,0,0,0,0,940,0
+single_amount,DRAFT_LIMIT,1,,0,1,5,5,935,0
+profile_only,DRAFT_LIMIT,1,,0,4,15,0,925,0
+narrow_policy,DRAFT_LIMIT,1,,0,4,15,0,925,0
+profile_with_other_exception,DRAFT_LIMIT,1,,0,4,15,0,925,0
+other_setup_missing,DRAFT_LIMIT,1,,0,1,5,5,935,0
+independent_catalogue,DRAFT_LIMIT,1,,0,96,330,0,610,0
+withdraw_one_ruling,DRAFT_LIMIT,1,,0,95,284,46,656,0
+contradiction_arrives,SCOPE_CHALLENGE,1,P00-A,0,0,0,0,940,0

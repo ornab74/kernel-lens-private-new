@@ -1,0 +1,113 @@
+<div id="answer-scope-replay">
+  <style>
+    #answer-scope-replay {display:grid;gap:14px;min-width:0}
+    #answer-scope-replay .as-head {display:grid;gap:3px;padding-inline-end:90px;min-height:50px}
+    #answer-scope-replay .as-results {display:grid;gap:10px;min-width:0}
+    #answer-scope-replay .as-number {font-size:1.4em;font-weight:500}
+    #answer-scope-replay .as-ready {color:color-mix(in srgb,var(--green) 57%,var(--foreground));font-weight:500}
+    #answer-scope-replay .as-block {color:color-mix(in srgb,var(--orange) 56%,var(--foreground));font-weight:500}
+  </style>
+  <div class="as-head">
+    <h2>Scope of a proposed 1 px limit</h2>
+    <div class="text-small text-muted">Simulated invoices · Screen billing v1</div>
+  </div>
+  <div class="viz-controls">
+    <label class="form-label">Original invoice review
+      <select id="as-source" class="form-select">
+        <option value="none">No separate review</option>
+        <option value="copies">100 copies of the reply</option>
+        <option value="lower">Only 1 px checked and allowed</option>
+        <option value="valid" selected>1 px allowed, 2 px rejected</option>
+        <option value="wrong">2 px allowed</option>
+      </select>
+    </label>
+    <label class="form-label">Policy and target evidence
+      <select id="as-other" class="form-select">
+        <option value="first">First repair only</option>
+        <option value="policy">No current policy</option>
+        <option value="conflict">Another setup allows 2 px</option>
+        <option value="amount" selected>Nimbus 20 px, A verified</option>
+        <option value="profile">Nimbus 20 px, all amounts</option>
+        <option value="all">All known setups verified</option>
+        <option value="withdraw">Open Sans 18 px, A withdrawn</option>
+      </select>
+    </label>
+  </div>
+  <div class="as-results" aria-live="polite" aria-atomic="true">
+    <div class="viz-row">
+      <span><span id="as-count" class="as-number tabular-nums">5</span> of 940 drafts supported</span>
+      <span id="as-status"></span>
+    </div>
+    <table class="table table-sm" aria-label="Placement rule eligibility for four actual rows of the simulated queue">
+      <thead>
+        <tr><th scope="col" class="text-nowrap">Case</th><th scope="col">Setup and amounts</th><th class="text-end" scope="col">Limit</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>2</td><td>Nimbus Roman 20 px · A</td><td class="text-end text-nowrap"><span id="as-c2"></span></td></tr>
+        <tr><td>280</td><td>Nimbus Roman 20 px · A, B</td><td class="text-end text-nowrap"><span id="as-c280"></span></td></tr>
+        <tr><td>56</td><td>Open Sans 18 px · A, B, C</td><td class="text-end text-nowrap"><span id="as-c56"></span></td></tr>
+        <tr><td>6</td><td>Unknown setup · A</td><td class="text-end">Hold</td></tr>
+      </tbody>
+    </table>
+    <div class="text-small tabular-nums" id="as-foot"></div>
+  </div>
+</div>
+<script>
+(() => {
+  const root = document.getElementById("answer-scope-replay")
+  const at = name => root.querySelector("#as-" + name)
+  const source = at("source")
+  const other = at("other")
+  const local = {
+    none:"No independent evidence",
+    copies:"No independent evidence",
+    lower:"Maximum unresolved",
+    wrong:"Local contradiction",
+    valid:"Confirmed locally"
+  }
+  const groups = {
+    first:[0,"Local permission only",[],[]],
+    policy:[0,"No authority for reuse",[],[]],
+    conflict:[0,"Scope contradicted",[],[]],
+    amount:[5,"One verified amount",[2],[280]],
+    profile:[15,"One verified setup",[2,280],[]],
+    all:[330,"Known setups only",[2,280,56],[]],
+    withdraw:[284,"46 drafts on hold again",[2,280],[56]]
+  }
+  function draw() {
+    const [count,status,supported,partial] = source.value === "valid"
+      ? groups[other.value] : [0,local[source.value],[],[]]
+    at("count").textContent = count
+    at("status").textContent = status
+    at("status").className = count === 0 ? "as-block" : "as-ready"
+    for (const id of [2,280,56]) {
+      const target = at("c" + id)
+      const draft = supported.includes(id)
+      const missing = partial.includes(id)
+      target.textContent = draft ? "1 px draft" : missing ? (id === 280 ? "Needs B" : "Needs A") : "Hold"
+      target.className = draft ? "as-ready" : missing ? "as-block" : ""
+    }
+    at("foot").textContent = (330-count) + " held with known setup · 610 missing setup · 8,285 pending"
+  }
+  function restore(snapshot) {
+    const item = snapshot?.modelContent?.invoiceScopeStudy
+    const valid = typeof item?.source === "string" && typeof item?.other === "string" &&
+      Object.hasOwn(local,item.source) && Object.hasOwn(groups,item.other)
+    source.value = valid ? item.source : "valid"
+    other.value = valid ? item.other : "amount"
+    draw()
+  }
+  function change() {
+    draw()
+    const invoiceScopeStudy = {source:source.value,other:other.value}
+    window.openai?.setWidgetState?.({modelContent:{invoiceScopeStudy},privateContent:null}).catch(() => {})
+  }
+  source.addEventListener("change",change)
+  other.addEventListener("change",change)
+  window.addEventListener("openai:set_globals",event => {
+    const obj = event.detail?.globals
+    if (obj && Object.hasOwn(obj,"widgetState")) restore(obj.widgetState)
+  })
+  restore(window.openai?.widgetState)
+})()
+</script>

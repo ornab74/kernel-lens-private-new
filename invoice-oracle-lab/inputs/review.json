@@ -1,0 +1,19 @@
+{
+  "source": "Simulated answers for the training exercise. These are design choices, with no user or production approval.",
+  "questions": {
+    "cut_total": "Is the total acceptable when the 112 px column visibly cuts off the last digit?",
+    "digits_swapped": "Is a different monetary amount acceptable when all 17 layout summaries are identical?",
+    "right_1": "May the intact total move one pixel to the right?",
+    "right_2": "May the intact total move two pixels to the right?",
+    "right_3": "May the intact total move three pixels to the right?",
+    "right_4": "May the intact total move four pixels to the right?"
+  },
+  "fixed": {
+    "cut_total": false, "digits_swapped": false,
+    "right_1": false, "right_2": false, "right_3": false, "right_4": false
+  },
+  "flexible": {
+    "cut_total": false, "digits_swapped": false,
+    "right_1": true, "right_2": true, "right_3": false, "right_4": false
+  }
+}

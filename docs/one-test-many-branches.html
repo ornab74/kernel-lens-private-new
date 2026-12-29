@@ -1,0 +1,124 @@
+<div id="triage-invoice-branches">
+  <style>
+    #triage-invoice-branches {
+      --fit:color-mix(in srgb, var(--green) 68%, var(--foreground));
+      --lost:color-mix(in srgb, var(--orange) 63%, var(--foreground));
+      --standard:url(data:image/png;base64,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);
+      --wideface:url(data:image/png;base64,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);
+      --shortened:url(data:image/png;base64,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);
+      container-type:inline-size;
+      color:var(--foreground);
+    }
+    #triage-invoice-branches .print-heading {padding-inline-end:88px; margin-bottom:1.05em}
+    #triage-invoice-branches .print-result {
+      display:grid;grid-template-columns:1.12fr 1fr 1fr 1.08fr; align-items:center;gap:.65em;
+      border-bottom:1px solid var(--border);padding:.85em 0;
+    }
+    #triage-invoice-branches .print-heads {padding:0 0 .55em}
+    #triage-invoice-branches .print-result>div {min-width:0}
+    #triage-invoice-branches .print-heads .print-extra,
+    #triage-invoice-branches .print-font .print-extra {font-size:calc(var(--font-size-base) * .86); display:block; margin-top:.14em}
+    #triage-invoice-branches .ink {
+      display:block; width:100%;max-width:132px;aspect-ratio:132/40;background-color:currentColor;
+      mask:var(--ink) 0 50%/151.51515% 100% no-repeat;
+    }
+    #triage-invoice-branches .ok {color:var(--fit)}
+    #triage-invoice-branches .missing {color:var(--lost)}
+    #triage-invoice-branches .branch-heading {margin:1.4em 0 .75em}
+    #triage-invoice-branches .branch-outcomes {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1em; margin:1.1em 0 .1em}
+    #triage-invoice-branches .branch-state {padding-top:.6em;border-top:2px solid var(--border)}
+    #triage-invoice-branches .branch-state:first-child {border-color:var(--fit)}
+    #triage-invoice-branches .branch-state:nth-child(2) {border-color:var(--lost)}
+    #triage-invoice-branches .branch-names {margin-top:.35em;font-weight:500}
+    #triage-invoice-branches .east {font-weight:600}
+    @container (max-width:404px) {
+      #triage-invoice-branches .east-label {flex-basis:100%}
+    }
+    @container (max-width:580px) {
+      #triage-invoice-branches .print-result {grid-template-columns:repeat(2,minmax(0,1fr));gap:.35em 1em}
+      #triage-invoice-branches .print-result .print-font {grid-area:1/1}
+      #triage-invoice-branches .print-result .check-mark {grid-area:1/2}
+      #triage-invoice-branches .print-result .print-font .print-extra {display:none}
+      #triage-invoice-branches .print-heads .margin-head {display:none}
+      #triage-invoice-branches .print-heading {margin-bottom:.7em}
+      #triage-invoice-branches .branch-outcomes {grid-template-columns:1fr;gap:.55em}
+      #triage-invoice-branches .branch-state {display:grid;grid-template-columns:1fr 1fr;gap:1em;align-items:baseline;border:0;border-left:3px solid var(--border);padding:.12em 0 .12em .8em}
+      #triage-invoice-branches .branch-names {margin:0}
+    }
+  </style>
+  <div class="print-heading">
+    <h2>The missing digit</h2>
+    <div class="text-small text-muted">Measured invoice totals</div>
+  </div>
+  <div role="group" aria-label="Render comparison">
+    <div class="print-result print-heads">
+      <div class="margin-head">Font</div>
+      <div>Original<span class="print-extra text-muted">144 px column</span></div>
+      <div>Revised<span class="print-extra text-muted">112 px column</span></div>
+      <div class="margin-head">Result</div>
+    </div>
+    <div class="print-result" role="group" aria-label="Standard font, Open Sans">
+      <div class="print-font">Standard<span class="print-extra text-muted">Open Sans</span></div>
+      <div><span class="ink" style="--ink:var(--standard)" role="img" aria-label="Original, $1,024.87"></span></div>
+      <div><span class="ink" style="--ink:var(--standard)" role="img" aria-label="Revised, $1,024.87"></span></div>
+      <div class="check-mark ok">Unchanged</div>
+    </div>
+    <div class="print-result" role="group" aria-label="Wider font, DejaVu Sans Mono">
+      <div class="print-font">Wider<span class="print-extra text-muted">DejaVu Sans Mono</span></div>
+      <div><span class="ink" style="--ink:var(--wideface)" role="img" aria-label="Original, $1,024.87"></span></div>
+      <div><span class="ink missing" style="--ink:var(--shortened)" role="img" aria-label="Revised, $1,024.8. The final 7 is missing."></span></div>
+      <div class="check-mark missing">Last digit lost</div>
+    </div>
+  </div>
+  <div class="branch-heading">
+    <h3>Fictional branch decisions</h3>
+    <div class="text-small text-muted">North and South use the standard font. West uses the wider font.</div>
+  </div>
+  <div class="viz-controls" role="group" aria-label="Font installed at East">
+    <span class="east-label">East’s font</span>
+    <button type="button" class="btn" data-font="unknown" aria-pressed="true">Unknown</button>
+    <button type="button" class="btn" data-font="standard" aria-pressed="false">Standard</button>
+    <button type="button" class="btn" data-font="wider" aria-pressed="false">Wider</button>
+  </div>
+  <div class="branch-outcomes" aria-live="polite" aria-atomic="true">
+    <div class="branch-state"><div>Continue review</div><div class="branch-names">North, South<span data-where="standard"></span></div></div>
+    <div class="branch-state"><div>Hold for layout</div><div class="branch-names">West<span data-where="wider"></span></div></div>
+    <div class="branch-state"><div>Confirm font</div><div class="branch-names" data-where="unknown"><span class="east">East</span></div></div>
+  </div>
+</div>
+<script>
+(() => {
+  const root = document.getElementById("triage-invoice-branches");
+  const buttons = [...root.querySelectorAll("button[data-font]")];
+  const groups = [...root.querySelectorAll("[data-where]")];
+  const options = buttons.map(b => b.dataset.font);
+  function render(next) {
+    const active = options.includes(next) ? next : "unknown";
+    for (const b of buttons) b.setAttribute("aria-pressed", String(b.dataset.font === active));
+    for (const el of groups) {
+      const key = el.dataset.where;
+      el.textContent = key === "unknown" ? "None" : "";
+      if (key === active) {
+        el.textContent = key === "unknown" ? "" : ", ";
+        const label = document.createElement("span");
+        label.className = "east";
+        label.textContent = "East";
+        el.append(label);
+      }
+    }
+  }
+  function restore(state) { render(state?.modelContent?.eastFont); }
+  for (const b of buttons) {
+    b.addEventListener("click", () => {
+      const eastFont = b.dataset.font;
+      render(eastFont);
+      window.openai?.setWidgetState?.({modelContent:{eastFont}, privateContent:null}).catch(() => {});
+    });
+  }
+  restore(window.openai?.widgetState);
+  window.addEventListener("openai:set_globals", event => {
+    const globals = event.detail?.globals;
+    if (globals && "widgetState" in globals) restore(globals.widgetState);
+  });
+})();
+</script>

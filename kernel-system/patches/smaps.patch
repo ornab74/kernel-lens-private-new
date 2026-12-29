@@ -1,0 +1,11 @@
+--- a/fs/proc/task_mmu.c
++++ b/fs/proc/task_mmu.c
+@@ -683,7 +683,7 @@
+ 	u64 swap_pss;
+ };
+ 
+-static void smaps_page_accumulate(struct mem_size_stats *mss,
++static __always_inline void smaps_page_accumulate(struct mem_size_stats *mss,
+ 		struct folio *folio, unsigned long size, unsigned long pss,
+ 		bool dirty, bool locked, bool private)
+ {

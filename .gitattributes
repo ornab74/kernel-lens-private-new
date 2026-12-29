@@ -1,0 +1,15 @@
+# Journal hashes cover exact bytes, including line endings.
+* -text
+*.ko binary
+*.gz binary
+*.zip binary
+*.xz binary
+*.zst binary
+*.pdf binary
+**/bzImage binary
+**/Image binary
+*.patch diff
+*.md diff
+*.py diff
+*.js diff
+*.c diff

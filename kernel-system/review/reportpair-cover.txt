@@ -1,0 +1,12 @@
+Subject: [EXPERIMENT] procfs: pair one-byte delimiters with small counters
+
+Use the sequence helpers in IPv4 reporting, keep the signed and
+fallback cases, and inline the existing mapping accumulator. For a
+one-byte separator and an unpadded single digit, use the entry space
+check in seq_put_decimal_ull_width() for both stores.
+
+Apply this alternative on its own to Linux 6.12.123. The existing
+reporting patch uses a different small-number branch. The two
+patches are compared separately in the lab.
+
+---

@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-only
+"""Reproduce GCC's training paths using only audited C line markers."""
+from pathlib import Path
+import json
+import os
+import sys
+import subprocess
+
+args=sys.argv[1:]
+cc=os.environ.get("LENS_BACKEND","gcc")
+sources=[i for i,a in enumerate(args) if a.endswith(".c") and not a.startswith("-")]
+primary=os.environ.get("LENS_PRIMARY_ONLY")=="1"
+if not primary and "-fbranch-probabilities" not in args and not os.environ.get("LENS_RECORDED_NAMES"):
+    os.execvp(cc,[cc]+args)
+if "-c" not in args or "-o" not in args or len(sources)!=1:
+    os.execvp(cc,[cc]+args)
+
+old=Path(os.environ["LENS_RECORDED_SOURCE"])
+current=Path(os.environ["LENS_CURRENT_SOURCE"])
+if current==old:
+    os.execvp(cc,[cc]+args)
+src=Path(args[sources[0]])
+temp=Path(os.environ["LENS_ANNOTATED"])
+if primary:
+    # GCC 14 may enter two main files into the DWARF line table with only
+    # -fdebug-prefix-map. Give its main input the recorded logical name.
+    # Each compilation gets its own disposable copy. Do not annotate headers.
+    if not src.is_relative_to(current):
+        os.execvp(cc,[cc]+args)
+    import tempfile
+    if "-fbranch-probabilities" in args:
+        raise ValueError("a primary-file marker alone cannot match a training profile")
+    rel=src.relative_to(current)
+    if not src.resolve().is_relative_to(current.resolve()):
+        raise ValueError("source outside the main release tree")
+    # Kbuild uses names like drivers/gpu/drm/../../accel/drm_accel.c.
+    # Preserve that spelling for GCC, but never traverse above either root.
+    depth=0
+    for part in rel.parts[:-1]:
+        depth+=-1 if part==".." else 1
+        if depth<0:
+            raise ValueError("source outside the main release tree")
+    temp.mkdir(parents=True,exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=temp) as folder:
+        temp=Path(folder)
+        copy=temp/rel
+        if ".." in rel.parts:
+            parent=temp
+            for part in rel.parts[:-1]:
+                if part=="..":
+                    parent=parent.parent
+                else:
+                    parent/=part
+                    parent.mkdir(exist_ok=True)
+        else:
+            copy.parent.mkdir(parents=True,exist_ok=True)
+        recorded=os.fsencode(old/rel)
+        if any(c in recorded for c in [b'"',b'\\',b'\r',b'\n']):
+            raise ValueError("unsupported compiler input name")
+        copy.write_bytes(b'#line 1 "'+recorded+b'"\n'+src.read_bytes())
+        mapped=list(args)
+        mapped[sources[0]]=str(copy)
+        mapped.extend(["-iquote",str(src.parent),"-fdebug-prefix-map="+str(temp)+"="+str(old),
+                       "-fmacro-prefix-map="+str(old)+"/=","-fmacro-prefix-map="+str(temp)+"/="])
+        status=subprocess.call([cc]+mapped)
+        if not status:
+            for opt in args:
+                if opt.startswith("-Wp,-MMD,"):
+                    dep=Path(opt.split(",",2)[2])
+                    if dep.is_file():
+                        dep.write_bytes(dep.read_bytes().replace(os.fsencode(copy),os.fsencode(src)))
+        raise SystemExit(status)
+if (not src.is_relative_to(current) or ".." in src.parts or
+        not (temp/src.relative_to(current)).is_file()):
+    if "-fbranch-probabilities" in args:
+        raise ValueError("unexpected training source")
+    os.execvp(cc,[cc]+args)
+def remap(token):
+    if token.startswith(str(current)+"/"):
+        return str(temp)+token[len(str(current)):]
+    if token.startswith("-I"+str(current)+"/"):
+        return "-I"+str(temp)+token[2+len(str(current)):]
+    return token
+
+mapped=[remap(a) for a in args]
+out=Path(args[args.index("-o")+1]).resolve()
+if os.environ.get("LENS_RECORDED_NAMES") and out.is_relative_to(os.environ["LENS_OBJECTS"]):
+    rel=out.relative_to(os.environ["LENS_OBJECTS"]).as_posix()
+    names=json.loads(Path(os.environ["LENS_RECORDED_NAMES"]).read_text())
+    for i,n in enumerate(names):
+        if rel==n["unit"]:
+            mapped.append("-D__KERNEL_LENS_PATH_"+str(i))
+mapped.extend(["-fdebug-prefix-map="+str(temp)+"="+str(old),
+               "-fmacro-prefix-map="+str(old)+"/=","-fmacro-prefix-map="+str(temp)+"/="])
+status=subprocess.call([cc]+mapped)
+if not status:
+    # Restore the physical files as Kbuild's dependencies.
+    for opt in args:
+        if opt.startswith("-Wp,-MMD,"):
+            dep=Path(opt.split(",",2)[2])
+            if dep.is_file():
+                dep.write_bytes(dep.read_bytes().replace(os.fsencode(temp)+b"/",os.fsencode(current)+b"/"))
+raise SystemExit(status)

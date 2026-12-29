@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "metric": "Guest kernel high-half instruction events, measured from the fork boundary through successful wait. Smaller is better.",
+  "design": "Full guest, fixed order, clean ext4 snapshot, fixed one-vCPU emulation and separate ftrace passes. No timing claims.",
+  "split": "guest/cases.tsv defines 25 calibration jobs, 10 holdouts and 1 excluded control. Only baseline profiles and baseline costs are available for holdout features. Release holdout labels for evaluation, then train the next-use model.",
+  "active": "Choose at most four jobs from 25 by reduction in summed posterior variance per estimated cost. Test the subset with a matching baseline. Lock its predictions before evaluating full counts.",
+  "min_screen_repeats": 3,
+  "screen": "Keep the change if the median primary training case improves by at least 1 percentage point or total kernel events on the training panel fall by 0.4 percent. Flag any training slowdown above 2 percent for repeat testing. Require checks to agree and KUnit to pass with only the baseline skip. No deployment decision is automatic.",
+  "confirmation": "For the selected stack run at least 7 fresh paired full passes, report total and per-job changes and dispersion across pairs. A 2 percent median slowdown on a workload requires review.",
+  "limitations": "These are emulated instruction counts. They include guest interrupts and scheduling. They are not native CPU times, wall-clock latency or measurements on other architectures."
+}

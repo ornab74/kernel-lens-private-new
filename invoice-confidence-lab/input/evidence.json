@@ -1,0 +1,1399 @@
+{
+  "contexts": [
+    {
+      "key": "C1",
+      "revision": "v1",
+      "medium": "paper",
+      "layout": "table",
+      "feed": "orders"
+    },
+    {
+      "key": "C2",
+      "revision": "v1",
+      "medium": "paper",
+      "layout": "table",
+      "feed": "billing"
+    },
+    {
+      "key": "C3",
+      "revision": "v1",
+      "medium": "paper",
+      "layout": "card",
+      "feed": "orders"
+    },
+    {
+      "key": "C4",
+      "revision": "v1",
+      "medium": "paper",
+      "layout": "card",
+      "feed": "billing"
+    },
+    {
+      "key": "C5",
+      "revision": "v1",
+      "medium": "screen",
+      "layout": "table",
+      "feed": "orders"
+    },
+    {
+      "key": "C6",
+      "revision": "v1",
+      "medium": "screen",
+      "layout": "table",
+      "feed": "billing"
+    },
+    {
+      "key": "C7",
+      "revision": "v1",
+      "medium": "screen",
+      "layout": "card",
+      "feed": "orders"
+    },
+    {
+      "key": "C8",
+      "revision": "v1",
+      "medium": "screen",
+      "layout": "card",
+      "feed": "billing"
+    },
+    {
+      "key": "C9",
+      "revision": "v2",
+      "medium": "screen",
+      "layout": "card",
+      "feed": "orders"
+    }
+  ],
+  "rules": [
+    {
+      "comparison": "full image",
+      "preview_permitted": false,
+      "max_right_px": 0
+    },
+    {
+      "comparison": "full image",
+      "preview_permitted": false,
+      "max_right_px": 1
+    },
+    {
+      "comparison": "full image",
+      "preview_permitted": false,
+      "max_right_px": 2
+    },
+    {
+      "comparison": "full image",
+      "preview_permitted": false,
+      "max_right_px": 3
+    },
+    {
+      "comparison": "full image",
+      "preview_permitted": false,
+      "max_right_px": 4
+    },
+    {
+      "comparison": "full image",
+      "preview_permitted": true,
+      "max_right_px": 0
+    },
+    {
+      "comparison": "full image",
+      "preview_permitted": true,
+      "max_right_px": 1
+    },
+    {
+      "comparison": "full image",
+      "preview_permitted": true,
+      "max_right_px": 2
+    },
+    {
+      "comparison": "full image",
+      "preview_permitted": true,
+      "max_right_px": 3
+    },
+    {
+      "comparison": "full image",
+      "preview_permitted": true,
+      "max_right_px": 4
+    },
+    {
+      "comparison": "17 summaries",
+      "preview_permitted": false,
+      "max_right_px": 0
+    },
+    {
+      "comparison": "17 summaries",
+      "preview_permitted": false,
+      "max_right_px": 1
+    },
+    {
+      "comparison": "17 summaries",
+      "preview_permitted": false,
+      "max_right_px": 2
+    },
+    {
+      "comparison": "17 summaries",
+      "preview_permitted": false,
+      "max_right_px": 3
+    },
+    {
+      "comparison": "17 summaries",
+      "preview_permitted": false,
+      "max_right_px": 4
+    },
+    {
+      "comparison": "17 summaries",
+      "preview_permitted": true,
+      "max_right_px": 0
+    },
+    {
+      "comparison": "17 summaries",
+      "preview_permitted": true,
+      "max_right_px": 1
+    },
+    {
+      "comparison": "17 summaries",
+      "preview_permitted": true,
+      "max_right_px": 2
+    },
+    {
+      "comparison": "17 summaries",
+      "preview_permitted": true,
+      "max_right_px": 3
+    },
+    {
+      "comparison": "17 summaries",
+      "preview_permitted": true,
+      "max_right_px": 4
+    }
+  ],
+  "cut": 60,
+  "screened": {
+    "records": 152,
+    "copies": 64,
+    "unattributed": 16,
+    "later": 8,
+    "retained": 64
+  },
+  "episodes": [
+    {
+      "scope": "C1",
+      "family": "R001",
+      "available": 4,
+      "ruling": "confirmed_repair",
+      "applicable": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "scope": "C2",
+      "family": "R012",
+      "available": 5,
+      "ruling": "confirmed_repair",
+      "applicable": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "scope": "C3",
+      "family": "R023",
+      "available": 6,
+      "ruling": "confirmed_repair",
+      "applicable": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "scope": "C1",
+      "family": "R002",
+      "available": 7,
+      "ruling": "confirmed_repair",
+      "applicable": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "scope": "C4",
+      "family": "R034",
+      "available": 7,
+      "ruling": "confirmed_repair",
+      "applicable": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "scope": "C2",
+      "family": "R013",
+      "available": 8,
+      "ruling": "confirmed_repair",
+      "applicable": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "scope": "C5",
+      "family": "R045",
+      "available": 8,
+      "ruling": "confirmed_repair",
+      "applicable": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "scope": "C1",
+      "family": "R003",
+      "available": 9,
+      "ruling": "approved_variation",
+      "applicable": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "scope": "C3",
+      "family": "R024",
+      "available": 9,
+      "ruling": "confirmed_repair",
+      "applicable": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "scope": "C6",
+      "family": "R056",
+      "available": 9,
+      "ruling": "confirmed_repair",
+      "applicable": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "scope": "C2",
+      "family": "R014",
+      "available": 10,
+      "ruling": "approved_variation",
+      "applicable": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "scope": "C4",
+      "family": "R035",
+      "available": 10,
+      "ruling": "confirmed_repair",
+      "applicable": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "scope": "C7",
+      "family": "R067",
+      "available": 10,
+      "ruling": "confirmed_repair",
+      "applicable": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "scope": "C1",
+      "family": "R004",
+      "available": 11,
+      "ruling": "confirmed_regression",
+      "applicable": [
+        0,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "scope": "C3",
+      "family": "R025",
+      "available": 11,
+      "ruling": "approved_variation",
+      "applicable": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "scope": "C5",
+      "family": "R046",
+      "available": 11,
+      "ruling": "confirmed_repair",
+      "applicable": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "scope": "C9",
+      "family": "R078",
+      "available": 11,
+      "ruling": "confirmed_repair",
+      "applicable": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "scope": "C2",
+      "family": "R015",
+      "available": 12,
+      "ruling": "confirmed_regression",
+      "applicable": [
+        0,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "scope": "C4",
+      "family": "R036",
+      "available": 12,
+      "ruling": "approved_variation",
+      "applicable": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "scope": "C6",
+      "family": "R057",
+      "available": 12,
+      "ruling": "confirmed_repair",
+      "applicable": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "scope": "C3",
+      "family": "R026",
+      "available": 13,
+      "ruling": "confirmed_regression",
+      "applicable": [
+        0,
+        1,
+        5,
+        6,
+        10,
+        11,
+        15,
+        16
+      ]
+    },
+    {
+      "scope": "C5",
+      "family": "R047",
+      "available": 13,
+      "ruling": "approved_variation",
+      "applicable": [
+        2,
+        3,
+        4,
+        7,
+        8,
+        9,
+        12,
+        13,
+        14,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "scope": "C7",
+      "family": "R068",
+      "available": 13,
+      "ruling": "confirmed_repair",
+      "applicable": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "scope": "C4",
+      "family": "R037",
+      "available": 14,
+      "ruling": "confirmed_regression",
+      "applicable": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        13,
+        15,
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "scope": "C6",
+      "family": "R058",
+      "available": 14,
+      "ruling": "approved_variation",
+      "applicable": [
+        2,
+        3,
+        4,
+        7,
+        8,
+        9,
+        12,
+        13,
+        14,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "scope": "C9",
+      "family": "R079",
+      "available": 14,
+      "ruling": "confirmed_repair",
+      "applicable": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "scope": "C5",
+      "family": "R048",
+      "available": 15,
+      "ruling": "confirmed_regression",
+      "applicable": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        15,
+        16,
+        17
+      ]
+    },
+    {
+      "scope": "C7",
+      "family": "R069",
+      "available": 15,
+      "ruling": "approved_variation",
+      "applicable": [
+        3,
+        4,
+        8,
+        9,
+        13,
+        14,
+        18,
+        19
+      ]
+    },
+    {
+      "scope": "C6",
+      "family": "R059",
+      "available": 16,
+      "ruling": "confirmed_regression",
+      "applicable": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        15,
+        16,
+        17
+      ]
+    },
+    {
+      "scope": "C9",
+      "family": "R080",
+      "available": 16,
+      "ruling": "approved_variation",
+      "applicable": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "scope": "C7",
+      "family": "R070",
+      "available": 17,
+      "ruling": "confirmed_regression",
+      "applicable": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        13,
+        15,
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "scope": "C9",
+      "family": "R081",
+      "available": 18,
+      "ruling": "confirmed_regression",
+      "applicable": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        15,
+        16,
+        17
+      ]
+    },
+    {
+      "scope": "C1",
+      "family": "R005",
+      "available": 22,
+      "ruling": "confirmed_repair",
+      "applicable": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "scope": "C2",
+      "family": "R016",
+      "available": 23,
+      "ruling": "confirmed_repair",
+      "applicable": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "scope": "C3",
+      "family": "R027",
+      "available": 24,
+      "ruling": "confirmed_repair",
+      "applicable": [
+        1,
+        2,
+        3,
+        4,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "scope": "C1",
+      "family": "R006",
+      "available": 25,
+      "ruling": "confirmed_repair",
+      "applicable": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "scope": "C4",
+      "family": "R038",
+      "available": 25,
+      "ruling": "confirmed_repair",
+      "applicable": [
+        1,
+        2,
+        3,
+        4,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "scope": "C2",
+      "family": "R017",
+      "available": 26,
+      "ruling": "confirmed_repair",
+      "applicable": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "scope": "C5",
+      "family": "R049",
+      "available": 26,
+      "ruling": "confirmed_repair",
+      "applicable": [
+        2,
+        3,
+        4,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "scope": "C1",
+      "family": "R007",
+      "available": 27,
+      "ruling": "approved_variation",
+      "applicable": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "scope": "C3",
+      "family": "R028",
+      "available": 27,
+      "ruling": "confirmed_repair",
+      "applicable": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "scope": "C6",
+      "family": "R060",
+      "available": 27,
+      "ruling": "confirmed_repair",
+      "applicable": [
+        2,
+        3,
+        4,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "scope": "C2",
+      "family": "R018",
+      "available": 28,
+      "ruling": "approved_variation",
+      "applicable": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "scope": "C4",
+      "family": "R039",
+      "available": 28,
+      "ruling": "confirmed_repair",
+      "applicable": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "scope": "C7",
+      "family": "R071",
+      "available": 28,
+      "ruling": "confirmed_repair",
+      "applicable": [
+        3,
+        4,
+        13,
+        14
+      ]
+    },
+    {
+      "scope": "C1",
+      "family": "R008",
+      "available": 29,
+      "ruling": "confirmed_regression",
+      "applicable": [
+        0,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "scope": "C3",
+      "family": "R029",
+      "available": 29,
+      "ruling": "approved_variation",
+      "applicable": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "scope": "C5",
+      "family": "R050",
+      "available": 29,
+      "ruling": "confirmed_repair",
+      "applicable": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "scope": "C9",
+      "family": "R082",
+      "available": 29,
+      "ruling": "confirmed_repair",
+      "applicable": [
+        1,
+        2,
+        3,
+        4,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "scope": "C2",
+      "family": "R019",
+      "available": 30,
+      "ruling": "confirmed_regression",
+      "applicable": [
+        0,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "scope": "C4",
+      "family": "R040",
+      "available": 30,
+      "ruling": "approved_variation",
+      "applicable": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "scope": "C6",
+      "family": "R061",
+      "available": 30,
+      "ruling": "confirmed_repair",
+      "applicable": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "scope": "C3",
+      "family": "R030",
+      "available": 31,
+      "ruling": "confirmed_regression",
+      "applicable": [
+        0,
+        1,
+        5,
+        6,
+        10,
+        11,
+        15,
+        16
+      ]
+    },
+    {
+      "scope": "C5",
+      "family": "R051",
+      "available": 31,
+      "ruling": "approved_variation",
+      "applicable": [
+        2,
+        3,
+        4,
+        7,
+        8,
+        9,
+        12,
+        13,
+        14,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "scope": "C7",
+      "family": "R072",
+      "available": 31,
+      "ruling": "confirmed_repair",
+      "applicable": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "scope": "C4",
+      "family": "R041",
+      "available": 32,
+      "ruling": "confirmed_regression",
+      "applicable": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        13,
+        15,
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "scope": "C6",
+      "family": "R062",
+      "available": 32,
+      "ruling": "approved_variation",
+      "applicable": [
+        2,
+        3,
+        4,
+        7,
+        8,
+        9,
+        12,
+        13,
+        14,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "scope": "C9",
+      "family": "R083",
+      "available": 32,
+      "ruling": "confirmed_repair",
+      "applicable": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "scope": "C5",
+      "family": "R052",
+      "available": 33,
+      "ruling": "confirmed_regression",
+      "applicable": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        15,
+        16,
+        17
+      ]
+    },
+    {
+      "scope": "C7",
+      "family": "R073",
+      "available": 33,
+      "ruling": "approved_variation",
+      "applicable": [
+        3,
+        4,
+        8,
+        9,
+        13,
+        14,
+        18,
+        19
+      ]
+    },
+    {
+      "scope": "C6",
+      "family": "R063",
+      "available": 34,
+      "ruling": "confirmed_regression",
+      "applicable": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        15,
+        16,
+        17
+      ]
+    },
+    {
+      "scope": "C9",
+      "family": "R084",
+      "available": 34,
+      "ruling": "approved_variation",
+      "applicable": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "scope": "C7",
+      "family": "R074",
+      "available": 35,
+      "ruling": "confirmed_regression",
+      "applicable": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        13,
+        15,
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "scope": "C9",
+      "family": "R085",
+      "available": 36,
+      "ruling": "confirmed_regression",
+      "applicable": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        15,
+        16,
+        17
+      ]
+    }
+  ]
+}

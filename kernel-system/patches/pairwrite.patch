@@ -1,0 +1,25 @@
+--- a/fs/seq_file.c
++++ b/fs/seq_file.c
+@@ -697,10 +697,20 @@
+ 		goto overflow;
+ 
+ 	if (delimiter && delimiter[0]) {
+-		if (delimiter[1] == 0)
++		if (delimiter[1] == 0) {
++			/* The initial room check covers both bytes. */
++			if (width <= 1 && num < 10) {
++				char *out = m->buf + m->count;
++
++				out[0] = delimiter[0];
++				out[1] = '0' + num;
++				m->count += 2;
++				return;
++			}
+ 			seq_putc(m, delimiter[0]);
+-		else
++		} else {
+ 			seq_puts(m, delimiter);
++		}
+ 	}
+ 
+ 	if (!width)

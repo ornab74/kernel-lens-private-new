@@ -1,0 +1,30 @@
+{
+  "queues": 64,
+  "opening": 5500,
+  "intake_per_minute": 300,
+  "acceptance_per_minute": 250,
+  "flat": {
+    "cumulative_cache_hits": 1139.4375,
+    "cumulative_routed": 4622.21875,
+    "cumulative_accepted": 3746.953125,
+    "awaiting_evidence": 5377.78125,
+    "awaiting_acceptance": 875.265625,
+    "open_to_acceptance": 6253.046875
+  },
+  "trees": {
+    "cumulative_cache_hits": 1340.625,
+    "cumulative_routed": 5305.015625,
+    "cumulative_accepted": 3750.0,
+    "awaiting_evidence": 4694.984375,
+    "awaiting_acceptance": 1555.015625,
+    "open_to_acceptance": 6250.0
+  },
+  "trees_no_cache": {
+    "cumulative_cache_hits": 0.0,
+    "cumulative_routed": 4029.4375,
+    "cumulative_accepted": 3746.515625,
+    "awaiting_evidence": 5970.5625,
+    "awaiting_acceptance": 282.921875,
+    "open_to_acceptance": 6253.484375
+  }
+}

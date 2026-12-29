@@ -1,0 +1,81 @@
+#!/bin/busybox sh
+# SPDX-License-Identifier: GPL-2.0-only
+# This init runs only on a fresh QEMU guest with no external disks or NICs.
+set -eu
+export PATH=/bin LC_ALL=C
+/bin/busybox --install -s /bin
+trap 'echo MODULES_INCOMPLETE; /bin/busybox sync; /bin/busybox reboot -f' EXIT
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev
+mount -t tmpfs tmpfs /tmp
+mount -t tracefs tracefs /sys/kernel/tracing
+trace=/sys/kernel/tracing
+echo "MODULES_BEGIN $(uname -r)"
+insmod /mods/brd.ko rd_nr=3 rd_size=8192
+insmod /mods/minix.ko
+insmod /mods/mtd.ko
+insmod /mods/cramfs.ko
+insmod /mods/bfs.ko
+insmod /mods/dummy.ko numdummies=32
+for mod in brd minix mtd cramfs bfs dummy; do
+    test -d "/sys/module/$mod"
+    grep -q "^$mod " /proc/modules
+    echo "MODULE_LOADED $mod"
+done
+awk '{print $1}' /proc/modules | sort >/tmp/loaded
+cmp /tmp/loaded /expected
+echo 1 >"$trace/function_profile_enabled"
+# All writes are to RAM disks created above.
+dd if=/images/cramfs of=/dev/ram0 bs=4096
+dd if=/images/minix of=/dev/ram1 bs=4096
+dd if=/images/bfs of=/dev/ram2 bs=4096
+mount -t cramfs -o ro /dev/ram0 /archive
+mount -t minix /dev/ram1 /files
+mount -t bfs /dev/ram2 /backup
+(cd /archive && sha256sum -c sums) >/tmp/original
+cp -R /archive/tree /files/
+sync
+umount /files
+mount -t minix -o ro /dev/ram1 /files
+(cd /files && sha256sum -c /archive/sums) >/tmp/copy
+cmp /tmp/original /tmp/copy
+tar -C /files -cf /backup/tree.tar tree
+sync
+umount /backup
+mount -t bfs -o ro /dev/ram2 /backup
+tar -C /tmp -xf /backup/tree.tar
+(cd /tmp && sha256sum -c /archive/sums) >/tmp/restored
+cmp /tmp/original /tmp/restored
+echo "MODULE_FILES $(wc -l </tmp/restored) $(sha256sum /archive/sums | cut -d' ' -f1)"
+# Use the guest's dummy interfaces only. No packets leave this machine.
+i=0
+while test "$i" -lt 32; do
+    mtu=$((1400+i))
+    ip link set dev "dummy$i" mtu "$mtu"
+    ip link set dev "dummy$i" up
+    test "$(cat "/sys/class/net/dummy$i/mtu")" = "$mtu"
+    i=$((i+1))
+done
+i=0
+while test "$i" -lt 24; do
+    test "$(grep -c 'dummy[0-9]*:' /proc/net/dev)" -eq 32
+    cat /proc/net/snmp /proc/net/netstat >/dev/null
+    i=$((i+1))
+done
+echo "MODULE_LINKS 32 24"
+umount /backup
+umount /files
+umount /archive
+echo 0 >"$trace/function_profile_enabled"
+awk 'NR==FNR {known[$1]=1; next} ($1 in known) && $NF+0>0 {print "MODULE_HITS", $1, $NF}' /functions "$trace/trace_stat/function0"
+for mod in dummy bfs cramfs mtd minix brd; do
+    rmmod "$mod"
+    test ! -d "/sys/module/$mod"
+    echo "MODULE_REMOVED $mod"
+done
+test -z "$(cat /proc/modules)"
+echo MODULES_COMPLETE
+trap - EXIT
+sync
+reboot -f

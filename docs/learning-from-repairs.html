@@ -1,0 +1,135 @@
+<div id="invoice-history-learner">
+  <style>
+    #invoice-history-learner {display:grid;gap:14px;min-width:0}
+    #invoice-history-learner .ih-lead {display:grid;gap:4px;padding-inline-end:92px;min-height:50px}
+    #invoice-history-learner .ih-band {display:grid;gap:8px;min-width:0}
+    #invoice-history-learner .ih-answer {font-weight:500}
+    #invoice-history-learner .ih-answer[data-outcome="Pass"] {color:color-mix(in srgb,var(--green) 56%,var(--foreground))}
+    #invoice-history-learner .ih-answer[data-outcome="Fail"] {color:color-mix(in srgb,var(--red) 57%,var(--foreground))}
+    #invoice-history-learner .ih-change {font-weight:500;color:color-mix(in srgb,var(--viz-series-1) 65%,var(--foreground))}
+  </style>
+  <div class="ih-lead">
+    <h2>Learning from repairs</h2>
+    <div class="text-small text-muted">8,285 simulated cases</div>
+  </div>
+  <div class="text-small">16 approved variations plus selected history</div>
+  <div class="viz-row" role="group" aria-label="Additional historical evidence">
+    <label class="form-check form-switch">
+      <input class="form-check-input" type="checkbox" id="ih-fixes" checked>
+      <span class="form-check-label">32 confirmed repairs</span>
+    </label>
+    <label class="form-check form-switch">
+      <input class="form-check-input" type="checkbox" id="ih-losses" checked>
+      <span class="form-check-label">16 confirmed regressions</span>
+    </label>
+  </div>
+  <hr>
+  <div class="ih-band">
+    <div class="text-small text-muted">Screen orders v2 · 864 shared drafts</div>
+    <h3 id="ih-question">May the complete amount move two pixels right?</h3>
+    <div class="viz-row" role="group" aria-labelledby="ih-question">
+      <button class="btn" type="button" data-judgment="open" aria-pressed="true">Undecided</button>
+      <button class="btn" type="button" data-judgment="yes" aria-pressed="false">Allow</button>
+      <button class="btn" type="button" data-judgment="no" aria-pressed="false">Reject</button>
+    </div>
+    <div class="ih-band" aria-live="polite" aria-atomic="true">
+      <div class="viz-row">
+        <span>Case 1420 · 2 px shift</span>
+        <span id="ih-outcome" class="ih-answer"></span>
+      </div>
+      <div class="text-small text-muted tabular-nums" id="ih-limits"></div>
+    </div>
+  </div>
+  <div class="ih-band" aria-live="polite" aria-atomic="true">
+    <table class="table table-sm" aria-label="Draft status across the simulated queue">
+      <thead><tr><th scope="col">Pending cases</th><th scope="col" class="text-end text-nowrap">Count</th><th scope="col" class="text-end text-nowrap">Change</th></tr></thead>
+      <tbody>
+        <tr><td>One rule, setup known</td><td class="text-end" id="ih-known"></td><td class="text-end"><span id="ih-known-d"></span></td></tr>
+        <tr><td>One rule, setup missing</td><td class="text-end" id="ih-missing"></td><td class="text-end"><span id="ih-missing-d"></span></td></tr>
+        <tr><td>Several rules fit</td><td class="text-end" id="ih-partial"></td><td class="text-end"><span id="ih-partial-d"></span></td></tr>
+        <tr><td>No shared draft</td><td class="text-end">1,440</td><td class="text-end">0</td></tr>
+      </tbody>
+    </table>
+    <div class="text-small text-muted">Change relative to leaving the question undecided · 0 cases closed</div>
+  </div>
+</div>
+<script>
+(() => {
+  const root = document.getElementById("invoice-history-learner")
+  const field = name => root.querySelector("#ih-" + name)
+  const buttons = Array.from(root.querySelectorAll("[data-judgment]"))
+  const groups = {"C1":[1048575,31,33825,944,240],"C2":[1048575,31,33825,963,335],"C3":[1014750,30,101475,840,338],"C4":[1014750,30,507375,809,315],"C5":[947100,28,236775,774,262],"C6":[947100,28,236775,770,272],"C7":[811800,24,507375,881,349],"C8":[1048575,1048575,1048575,940,330],"C9":[1014750,30,236775,864,269]}
+  const actions = ["open","yes","no"]
+  const format = n => n.toLocaleString("en-US")
+  let judgment = "open"
+  function infer(answer) {
+    let known = 0
+    let missing = 0
+    let partial = 0
+    let c9 = []
+    for (const [key,[approved,repairs,regressions,all,bound]] of Object.entries(groups)) {
+      if (key === "C8") continue
+      let supported = approved
+      if (field("fixes").checked) supported &= repairs
+      if (field("losses").checked) supported &= regressions
+      const remaining = []
+      for (let i = 0; i < 20; i++) {
+        if (!(supported & (1 << i))) continue
+        const limit = i % 5
+        if (key === "C9" && answer !== "open" && (limit >= 2) !== (answer === "yes")) continue
+        remaining.push(limit)
+      }
+      if (key === "C9") c9 = remaining
+      if (remaining.length === 1) {
+        known += bound
+        missing += all - bound
+      } else {
+        partial += all
+      }
+    }
+    return {known,missing,partial,c9}
+  }
+  function show() {
+    const previous = infer("open")
+    const current = infer(judgment)
+    const options = current.c9
+    const possible = [...new Set(options)]
+    const outcome = options.every(d => d >= 2) ? "Pass" : options.every(d => d < 2) ? "Fail" : "Review"
+    for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.judgment === judgment))
+    field("outcome").dataset.outcome = outcome
+    field("outcome").textContent = outcome
+    const choices = new Intl.ListFormat("en-US",{type:"disjunction"}).format(possible.map(String))
+    field("limits").textContent = options.length + (options.length === 1 ? " compatible rule" : " compatible rules") + " · Maximum shift of " + choices + " px"
+    for (const key of ["known","missing","partial"]) {
+      field(key).textContent = format(current[key])
+      const delta = current[key] - previous[key]
+      const target = field(key + "-d")
+      target.textContent = (delta > 0 ? "+" : "") + format(delta)
+      target.className = delta ? "ih-change" : ""
+    }
+  }
+  function restore(snapshot) {
+    const saved = snapshot?.modelContent?.invoiceHistory
+    const valid = typeof saved?.repairs === "boolean" && typeof saved?.regressions === "boolean" && actions.includes(saved?.twoPixels)
+    field("fixes").checked = valid ? saved.repairs : true
+    field("losses").checked = valid ? saved.regressions : true
+    judgment = valid ? saved.twoPixels : "open"
+    show()
+  }
+  function save() {
+    show()
+    const invoiceHistory = {repairs:field("fixes").checked,regressions:field("losses").checked,twoPixels:judgment}
+    window.openai?.setWidgetState?.({modelContent:{invoiceHistory},privateContent:null}).catch(() => {})
+  }
+  for (const b of buttons) b.addEventListener("click",() => {
+    judgment = b.dataset.judgment
+    save()
+  })
+  for (const key of ["fixes","losses"]) field(key).addEventListener("change",save)
+  window.addEventListener("openai:set_globals",event => {
+    const globals = event.detail?.globals
+    if (globals && "widgetState" in globals) restore(globals.widgetState)
+  })
+  restore(window.openai?.widgetState)
+})()
+</script>

@@ -1,0 +1,117 @@
+{
+  "amount": "$1,024.87",
+  "font_size_px": 24,
+  "fonts": {
+    "std": {
+      "family": "Open Sans",
+      "file": "OpenSans-Regular.ttf",
+      "sha256": "e64e508b2aa2880f907e470c4550980ec4c0694d103a43f36150ac3f93189bee"
+    },
+    "alt": {
+      "family": "DejaVu Sans Mono",
+      "file": "DejaVuSansMono.ttf",
+      "sha256": "54bf827eb99404e8f430c330ad30f063334f637eba0109b6a18d4f566a8e9dd8"
+    }
+  },
+  "cairo": "1.18.4",
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "layout_source_sha256": "587c42f2ee08a703031c57f42682c90eb378bf2ebe606b2af8722fbd436dbcf5",
+  "comparator_sha256": "9e5738cc238fd62623b8ec0cb1733814177f89cd3bfb16d2c88b9432411645c6",
+  "builds": {
+    "original": {
+      "box_px": 144,
+      "sha256": "732899eef16999dc9e1338eeb4542ea2b6d5dc7820db2d6d4c40574c034e1371"
+    },
+    "candidate": {
+      "box_px": 112,
+      "sha256": "439fff8ba0d0ec8f533bbdc956699d9bd1b6df0875776cfc512ace3484b9e493"
+    }
+  },
+  "checks": {
+    "std": {
+      "match": true,
+      "changed_pixels": 0,
+      "lost_pixels": 0,
+      "changed_columns_inclusive": null,
+      "original_ink_extent_px": 109,
+      "candidate_ink_extent_px": 109
+    },
+    "alt": {
+      "match": false,
+      "changed_pixels": 91,
+      "lost_pixels": 91,
+      "changed_columns_inclusive": [
+        113,
+        124
+      ],
+      "original_ink_extent_px": 125,
+      "candidate_ink_extent_px": 111
+    }
+  },
+  "fictional_branches": {
+    "North": "std",
+    "South": "std",
+    "West": "alt",
+    "East": null
+  },
+  "replay": {
+    "per_branch": {
+      "paired_checks": 3,
+      "renders": 6,
+      "next": {
+        "North": "Continue review",
+        "South": "Continue review",
+        "West": "Hold for layout review",
+        "East": "Confirm the installed font"
+      },
+      "disagreements": []
+    },
+    "same_builds_and_font": {
+      "paired_checks": 2,
+      "renders": 4,
+      "next": {
+        "North": "Continue review",
+        "South": "Continue review",
+        "West": "Hold for layout review",
+        "East": "Confirm the installed font"
+      },
+      "disagreements": []
+    },
+    "ignore_font": {
+      "paired_checks": 1,
+      "renders": 2,
+      "next": {
+        "North": "Continue review",
+        "South": "Continue review",
+        "West": "Continue review",
+        "East": "Confirm the installed font"
+      },
+      "disagreements": [
+        "West"
+      ]
+    }
+  },
+  "order_test": {
+    "per_branch": {
+      "orders": 24,
+      "with_disagreement": 0,
+      "wrong_continue": 0,
+      "wrong_hold": 0,
+      "unknown_kept_open": 24
+    },
+    "same_builds_and_font": {
+      "orders": 24,
+      "with_disagreement": 0,
+      "wrong_continue": 0,
+      "wrong_hold": 0,
+      "unknown_kept_open": 24
+    },
+    "ignore_font": {
+      "orders": 24,
+      "with_disagreement": 24,
+      "wrong_continue": 16,
+      "wrong_hold": 8,
+      "unknown_kept_open": 24
+    }
+  }
+}

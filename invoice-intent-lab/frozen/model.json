@@ -1,0 +1,659 @@
+{
+  "rule_language": [
+    {
+      "comparison": "full image",
+      "preview_permitted": false,
+      "max_right_px": 0
+    },
+    {
+      "comparison": "full image",
+      "preview_permitted": false,
+      "max_right_px": 1
+    },
+    {
+      "comparison": "full image",
+      "preview_permitted": false,
+      "max_right_px": 2
+    },
+    {
+      "comparison": "full image",
+      "preview_permitted": false,
+      "max_right_px": 3
+    },
+    {
+      "comparison": "full image",
+      "preview_permitted": false,
+      "max_right_px": 4
+    },
+    {
+      "comparison": "full image",
+      "preview_permitted": true,
+      "max_right_px": 0
+    },
+    {
+      "comparison": "full image",
+      "preview_permitted": true,
+      "max_right_px": 1
+    },
+    {
+      "comparison": "full image",
+      "preview_permitted": true,
+      "max_right_px": 2
+    },
+    {
+      "comparison": "full image",
+      "preview_permitted": true,
+      "max_right_px": 3
+    },
+    {
+      "comparison": "full image",
+      "preview_permitted": true,
+      "max_right_px": 4
+    },
+    {
+      "comparison": "17 summaries",
+      "preview_permitted": false,
+      "max_right_px": 0
+    },
+    {
+      "comparison": "17 summaries",
+      "preview_permitted": false,
+      "max_right_px": 1
+    },
+    {
+      "comparison": "17 summaries",
+      "preview_permitted": false,
+      "max_right_px": 2
+    },
+    {
+      "comparison": "17 summaries",
+      "preview_permitted": false,
+      "max_right_px": 3
+    },
+    {
+      "comparison": "17 summaries",
+      "preview_permitted": false,
+      "max_right_px": 4
+    },
+    {
+      "comparison": "17 summaries",
+      "preview_permitted": true,
+      "max_right_px": 0
+    },
+    {
+      "comparison": "17 summaries",
+      "preview_permitted": true,
+      "max_right_px": 1
+    },
+    {
+      "comparison": "17 summaries",
+      "preview_permitted": true,
+      "max_right_px": 2
+    },
+    {
+      "comparison": "17 summaries",
+      "preview_permitted": true,
+      "max_right_px": 3
+    },
+    {
+      "comparison": "17 summaries",
+      "preview_permitted": true,
+      "max_right_px": 4
+    }
+  ],
+  "by_context": {
+    "C1": {
+      "context": {
+        "key": "C1",
+        "revision": "v1",
+        "medium": "paper",
+        "layout": "table",
+        "feed": "orders"
+      },
+      "kind": "unique",
+      "episodes": [
+        "R001",
+        "R002",
+        "R003",
+        "R004",
+        "R005",
+        "R006",
+        "R007",
+        "R008"
+      ],
+      "compatible": [
+        0
+      ],
+      "top": [
+        0
+      ],
+      "weight": 1.0,
+      "probabilities": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "C2": {
+      "context": {
+        "key": "C2",
+        "revision": "v1",
+        "medium": "paper",
+        "layout": "table",
+        "feed": "billing"
+      },
+      "kind": "unique",
+      "episodes": [
+        "R012",
+        "R013",
+        "R014",
+        "R015",
+        "R016",
+        "R017",
+        "R018",
+        "R019"
+      ],
+      "compatible": [
+        0
+      ],
+      "top": [
+        0
+      ],
+      "weight": 1.0,
+      "probabilities": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "C3": {
+      "context": {
+        "key": "C3",
+        "revision": "v1",
+        "medium": "paper",
+        "layout": "card",
+        "feed": "orders"
+      },
+      "kind": "unique",
+      "episodes": [
+        "R023",
+        "R024",
+        "R025",
+        "R026",
+        "R027",
+        "R028",
+        "R029",
+        "R030"
+      ],
+      "compatible": [
+        1
+      ],
+      "top": [
+        1
+      ],
+      "weight": 1.0,
+      "probabilities": [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "C4": {
+      "context": {
+        "key": "C4",
+        "revision": "v1",
+        "medium": "paper",
+        "layout": "card",
+        "feed": "billing"
+      },
+      "kind": "partial",
+      "episodes": [
+        "R034",
+        "R035",
+        "R036",
+        "R037",
+        "R038",
+        "R039",
+        "R040",
+        "R041"
+      ],
+      "compatible": [
+        1,
+        2,
+        3
+      ],
+      "top": [
+        1
+      ],
+      "weight": 0.9997500937148569,
+      "probabilities": [
+        0.0,
+        0.9997500937148569,
+        0.00012495314257153568,
+        0.00012495314257153568,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "C5": {
+      "context": {
+        "key": "C5",
+        "revision": "v1",
+        "medium": "screen",
+        "layout": "table",
+        "feed": "orders"
+      },
+      "kind": "unique",
+      "episodes": [
+        "R045",
+        "R046",
+        "R047",
+        "R048",
+        "R049",
+        "R050",
+        "R051",
+        "R052"
+      ],
+      "compatible": [
+        2
+      ],
+      "top": [
+        2
+      ],
+      "weight": 1.0,
+      "probabilities": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "C6": {
+      "context": {
+        "key": "C6",
+        "revision": "v1",
+        "medium": "screen",
+        "layout": "table",
+        "feed": "billing"
+      },
+      "kind": "unique",
+      "episodes": [
+        "R056",
+        "R057",
+        "R058",
+        "R059",
+        "R060",
+        "R061",
+        "R062",
+        "R063"
+      ],
+      "compatible": [
+        2
+      ],
+      "top": [
+        2
+      ],
+      "weight": 1.0,
+      "probabilities": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "C7": {
+      "context": {
+        "key": "C7",
+        "revision": "v1",
+        "medium": "screen",
+        "layout": "card",
+        "feed": "orders"
+      },
+      "kind": "unique",
+      "episodes": [
+        "R067",
+        "R068",
+        "R069",
+        "R070",
+        "R071",
+        "R072",
+        "R073",
+        "R074"
+      ],
+      "compatible": [
+        3
+      ],
+      "top": [
+        3
+      ],
+      "weight": 1.0,
+      "probabilities": [
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "C8": {
+      "context": {
+        "key": "C8",
+        "revision": "v1",
+        "medium": "screen",
+        "layout": "card",
+        "feed": "billing"
+      },
+      "kind": "no history",
+      "episodes": [],
+      "compatible": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "top": [
+        3
+      ],
+      "weight": 0.9996438835436712,
+      "probabilities": [
+        1.874297138573035e-05,
+        1.874297138573035e-05,
+        1.874297138573035e-05,
+        0.9996438835436712,
+        1.874297138573035e-05,
+        1.874297138573035e-05,
+        1.874297138573035e-05,
+        1.874297138573035e-05,
+        1.874297138573035e-05,
+        1.874297138573035e-05,
+        1.874297138573035e-05,
+        1.874297138573035e-05,
+        1.874297138573035e-05,
+        1.874297138573035e-05,
+        1.874297138573035e-05,
+        1.874297138573035e-05,
+        1.874297138573035e-05,
+        1.874297138573035e-05,
+        1.874297138573035e-05,
+        1.874297138573035e-05
+      ]
+    },
+    "C9": {
+      "context": {
+        "key": "C9",
+        "revision": "v2",
+        "medium": "screen",
+        "layout": "card",
+        "feed": "orders"
+      },
+      "kind": "partial",
+      "episodes": [
+        "R078",
+        "R079",
+        "R080",
+        "R081",
+        "R082",
+        "R083",
+        "R084",
+        "R085"
+      ],
+      "compatible": [
+        1,
+        2
+      ],
+      "top": [
+        1,
+        2
+      ],
+      "weight": 0.5,
+      "probabilities": [
+        0.0,
+        0.5,
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "partitions": [
+    {
+      "revision": "v1",
+      "features": "none",
+      "probability": 0.0,
+      "exact": "0"
+    },
+    {
+      "revision": "v1",
+      "features": "medium",
+      "probability": 0.0,
+      "exact": "0"
+    },
+    {
+      "revision": "v1",
+      "features": "layout",
+      "probability": 0.0,
+      "exact": "0"
+    },
+    {
+      "revision": "v1",
+      "features": "feed",
+      "probability": 0.0,
+      "exact": "0"
+    },
+    {
+      "revision": "v1",
+      "features": "medium+layout",
+      "probability": 0.9996251405722854,
+      "exact": "8000/8003"
+    },
+    {
+      "revision": "v1",
+      "features": "medium+feed",
+      "probability": 0.0,
+      "exact": "0"
+    },
+    {
+      "revision": "v1",
+      "features": "layout+feed",
+      "probability": 0.0,
+      "exact": "0"
+    },
+    {
+      "revision": "v1",
+      "features": "medium+layout+feed",
+      "probability": 0.000374859427714607,
+      "exact": "3/8003"
+    },
+    {
+      "revision": "v2",
+      "features": "none",
+      "probability": 0.125,
+      "exact": "1/8"
+    },
+    {
+      "revision": "v2",
+      "features": "medium",
+      "probability": 0.125,
+      "exact": "1/8"
+    },
+    {
+      "revision": "v2",
+      "features": "layout",
+      "probability": 0.125,
+      "exact": "1/8"
+    },
+    {
+      "revision": "v2",
+      "features": "feed",
+      "probability": 0.125,
+      "exact": "1/8"
+    },
+    {
+      "revision": "v2",
+      "features": "medium+layout",
+      "probability": 0.125,
+      "exact": "1/8"
+    },
+    {
+      "revision": "v2",
+      "features": "medium+feed",
+      "probability": 0.125,
+      "exact": "1/8"
+    },
+    {
+      "revision": "v2",
+      "features": "layout+feed",
+      "probability": 0.125,
+      "exact": "1/8"
+    },
+    {
+      "revision": "v2",
+      "features": "medium+layout+feed",
+      "probability": 0.125,
+      "exact": "1/8"
+    }
+  ]
+}

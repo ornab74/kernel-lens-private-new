@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "limit": 48,
+  "minimum_training_jobs": 3,
+  "minimum_calls": 10000,
+  "allowed_prefixes": ["block/", "drivers/", "fs/", "kernel/", "lib/", "mm/", "net/"],
+  "flags": ["--param=max-inline-insns-auto=72", "--param=max-inline-insns-single=156", "--param=inline-min-speedup=15", "--param=inline-unit-growth=35"],
+  "text_increase_limit_percent": 1.0,
+  "selection": "Select the eligible compiler variant with the largest aggregate training reduction. Require a passing screen, no training regression flags, confirmed profile use, clean builds and no more than one percent text growth. Consider a separate page lookup change only if it independently qualifies.",
+  "pairs": 7
+}

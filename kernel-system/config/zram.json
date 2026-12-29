@@ -1,0 +1,84 @@
+{
+  "applications": [
+    "tree",
+    "catalog",
+    "pruned",
+    "volume",
+    "packed",
+    "erofs"
+  ],
+  "builds": [
+    "broadbase",
+    "zpages"
+  ],
+  "checks": "Keep the same boot image and module dependencies. Read back every byte. Confirm the number of uniform pages and stored bytes, a clean device status and the restored Ext4 files.",
+  "controls": [
+    "offsets",
+    "nonzero"
+  ],
+  "forecast": "Fit per-page event savings to the three frozen input features using the probe pairs. Use a separate original-only run to convert to percentages. Freeze before any candidate runs on the new panel.",
+  "jobs": {
+    "catalog": {
+      "codec": "lzo",
+      "title": "SQLite release catalog"
+    },
+    "early": {
+      "codec": "lzo-rle",
+      "title": "First interior word differs"
+    },
+    "edges": {
+      "codec": "lzo-rle",
+      "title": "Different last word"
+    },
+    "empty": {
+      "codec": "lzo-rle",
+      "title": "Zero pages"
+    },
+    "erofs": {
+      "codec": "842",
+      "title": "Compressed EROFS archive"
+    },
+    "middle": {
+      "codec": "lzo-rle",
+      "title": "Middle word differs"
+    },
+    "nonzero": {
+      "codec": "lz4hc",
+      "title": "Uniform nonzero pages"
+    },
+    "offsets": {
+      "codec": "deflate",
+      "title": "One different word per page"
+    },
+    "packed": {
+      "codec": "zstd",
+      "title": "Compressed CramFS archive"
+    },
+    "pruned": {
+      "codec": "lzo",
+      "title": "Overwrite after a bulk deletion"
+    },
+    "tree": {
+      "codec": "lz4hc",
+      "title": "Kernel source archive"
+    },
+    "volume": {
+      "codec": "lz4",
+      "title": "Ext4 source volume"
+    }
+  },
+  "limitations": "One author-selected workload mix. An Ext4 image can contain many unused pages. Report dense files, the complete real group without Ext4, readback and synthetic controls separately. No native-time claims.",
+  "page_bytes": 4096,
+  "pairs": 7,
+  "primary": "Median percentage change in total kernel instructions during direct writes for the six real images. Pair totals within each boot group.",
+  "probe_pairs": 3,
+  "schema": 1,
+  "training": [
+    "edges",
+    "early",
+    "middle",
+    "empty"
+  ],
+  "transfer_bytes": 65536,
+  "word_bytes": 8
+}

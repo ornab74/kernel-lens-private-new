@@ -1,0 +1,87 @@
+"""Generated oracle for one invoice layout. Python 3 standard library only.
+
+The learned part predicts an opacity plane for a legal four-digit amount.
+No renderer, source code, test-output lookup or network call is used to
+compute the expectation. The separate observations at the end demonstrate
+which measurements an external, simulated review accepted.
+"""
+import argparse
+import base64
+import hashlib
+import re
+import zlib
+
+SCOPE = {'family': 'DejaVu Serif', 'px': 24, 'font': '8cb29f7db250ebb2551a6ce2c1e0bfd5a0eb520e9e233370db0493e82e1f36f7', 'cairo': '1.18.4', 'width': 200, 'height': 40, 'format': 'USD four digits plus cents'}
+SHIFTS = {'fixed': 0, 'flexible': 2}
+TRAINING_EXAMPLES = 38
+SLOT_MAP = 'eNrt0ysSADEIBNHwyf2vvEimCp9kq9uNQDzBWkRERERvZa2a3qoZrXaUrZq7dQHDlOHKiJmRysCBAwcOHDhwnGWYMlwZMTNSGVc4TB0eM0QduS+A/MXBn+PAQURERHSyD2McDfM='
+LEVELS = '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'
+
+
+def unpack(value):
+    return zlib.decompress(base64.b64decode(value))
+
+
+def expected(amount):
+    """Return 8,000 predicted opacity bytes, in row-major order."""
+    if not isinstance(amount,str) or not re.fullmatch(r"\$[1-9],[0-9]{3}\.[0-9]{2}",amount):
+        raise ValueError("Only the recorded four-digit invoice format is supported")
+    digits=[int(c) for c in amount if c.isdigit()]
+    axes,table=unpack(SLOT_MAP),unpack(LEVELS)
+    if len(axes)!=8000 or len(table)!=80000:
+        raise ValueError("Incomplete learned data")
+    return bytes(table[8000*digits[axes[i]]+i] for i in range(8000))
+
+
+def decide(amount,observed,scope,policy="fixed"):
+    """Choose PASS, FAIL or REVIEW for an observed opacity plane."""
+    if scope!=SCOPE or policy not in SHIFTS or not isinstance(observed,bytes) or len(observed)!=8000:
+        return "REVIEW"
+    try:
+        want=expected(amount)
+    except ValueError:
+        return "REVIEW"
+    maxshift=SHIFTS[policy]
+    if any(want[i+196:i+200].strip(bytes([0])) for i in range(0,8000,200)):
+        return "REVIEW"
+    for shift in range(maxshift+1):
+        allowed=b"".join(bytes(shift)+want[i:i+200-shift] for i in range(0,8000,200))
+        if observed==allowed:
+            return "PASS"
+    return "FAIL"
+
+
+# These measured outputs are for demonstration only. Removing this section
+# leaves the two independent functions above available in a Python import.
+CASE="$3,260.55"
+OBSERVATIONS={'incident': 'eNrtWGtMFFcY3UV8IRFbQFjUarRWU00lkCW1ghjWGk3F4gMUfMSqtEZ++EBR0fhum0ar1IZoUjUkahU02CaaCFq1aSJRsgmrJixBSKBYBBG2uwu7s4qnc++dK3fI2qSJs2gz58d+93zzzWRO7nyPuwaDDh06dOjQoUPHm4QIRPPloDmFVc5nbbfWDVBFhKwobZRctu9iXnrMp+o97Q+KMpQnHK7zNp+LVT82FhwRnGqtw8SXJWjJS/44uxZ3Q4WACa2wLkuwnEBHiuI50F2cGp9aDju73tyVm5BVLy3qpcOtIJxTDUUM/abaiy7rsWQjYRelScSY2rFfiElEZTCxh+AYTh3bsYmYYCvVMaAG6bIZ7fJMUOsY9i/0NePd6hcFaUgr6MYOQg+eZO5f8ZtKxwKm+TlyiR3ntbILCXQHcmCj7DBK+kzHEZym+bERe0T3BfwssDGHwtmiHkXspg1icCX2UpsMKayvdDzEOqoj2CXqiGjHbP/RhcQ8wlRxS4F5dBEKpPWVjnb5zWi9snzIXUFR6dXur/wFD/QiSzYjgJjM3//22A/SbEkCprDrT7FT9eKryhs7G4pTeqh2OirhWx3ZU3dlzJXr45WxfoMX4c/+spkJlDq3TZ15Bn+RqpAFjGDX7Tiu0tGxY5o5pwmFRk6107FEfusmfCIWsNjpm5u6tvmJNVZgLrEZ8j0WsvgJNbKuLwElfapwVgh//9oHxIx8gi0C1QprHKRT3V/bX9VR6pTUVSEXP1C7EviDLmK6kSnqsKl0cOTBMTgA3fydXCtRcu890bkUkql34OznF4P4Hn7LXDU4+ervimMKkBKgueRoK3BHdEUBy3tFJXdeHchWs8Dr7k2UvzrPOcKBLwI1X0XbgYliKgB56qAkd9kgZTkSrB0SHWVC3R2irrs9jw+Ajt1xbE5cTDd/vD2OucOAtWoZruvkIx86irXDAvFD4n1wOnxiHzz32ct50SJQbeDYy3Qk0f2YzOYmg+FzIE4Mm+a6QXN1cxv53Y8qnuepdC5h9HtlLjGFUOM+xe7dCudggWqko2EI1bEP9w1ER2sUrb0PcIvYfkAik3GTvRvTEfYY84k9jgojmxMXymaU00M/zdUvHtO8d3snKXU3X6AaoQW2jERY9vkc8aTG+9CyxRK/yo57tDVGA5Gy+cgJD5vApTY2H3Z05ptnFMEWo8ztnZvMmXVSOmW/gMoyNMORn2LOeYQTQZxqp2NY9qUGCVLdsTGURq+/3OD1NZdls3PUfNxWGgYH02EwHX3odVZs5H0h8oh8jjqvnKPmtN0JY4ev4lqP1FjyKT+LFdcG7DzYCzf8FqC34Fyrxtf40fA/0NGvdJfxbdIRsidU/7NFhw4dOnT8B/wDvJsOeQ==', 'revision': 'eNrtWGtMFFcU3gV8IRErUFh81PhObSqBLNEKYljbaBSLD6hQ27RYWiM/rKJU0fh+xGgVNUQTHyHRakGDmmgi1FfTRGLJJqySsEQhgWIRirDdXdidVfyce++M3sFZE5MhqJnvx577nTkzuV/uveecuwaDDh06dOjQoUPH24RwRMnDgXMKq5xP2m6t6K+ICP62tFFw2fZEv/CYT9Z72quL0qUv7K/zNp+NUX42BjLCVWiv6DDJwxK05CVNzb6Pv0O4gImtsC6NtxxHR7Lk2dFdnBKXUg47e97clRufWS8s7qHDLSFMhWqNIbtqvOiyHkkyEnZemEyMqR3buZgEVAYRuw+OD6ljPVYTE2SlOvrXIk00H7k8E5U6hr6GaoxhNc8KUpFa0I0NhO49wdyXcF2hYyHT/BS5xI71WtmDeLoCObBRth8lfabjAE7R87EKW3j3OZzh2Oh90laoRxF76Wc+uBJbqU2CENpXOh5gBdUR5OJ1hLdjtnp0ITEPMY1fUmA+HYQAqX2lo12cGc1Xlo9lV0BkWo37J7XgAV5kimY4EJ3x5/8e+156WhKBKez5Y2xUTDyrvLGzoThZlWqMSviWRbzMuyLmiZnxyhjV4MX4p59oZgGlznXTZp3GvyQrZALD2XM7jip0dGyYbs5pQqFRhWqMJeKsm/AZn8BiZqxp6lqnEmuswDxi08V3LGRwDLWirh8B6fhU4TcufNwfE4gZ8R/WqlCt8YODlKZ7y/spKkqddHQVyMVBar8D/qKD6G5k8DpsCh0y8uAY5J9qhg9yrUTJ3VG882sIpp6Bs5+eD5DXcDdz1eKE/30lYwqQ7J9qWs8PtQJ3eFck8E2PqKTOqwPY6AvIefcmyv2fcxlhwPf+qbb9VZQdmMQfBSBPGZToLhsoDUeAlUOio4zLu4OVeffl5xUTD+8VHZtjWZ/4FV3t8fZY5g4FlitluK6RXT1kJCuHBfxGkuvgDPj4Onh27ot+0fIq1RiOrUxHIl2PT1jfZDB8CcTyYdNdN+jhXNNGfrejSj7nKbQvYfRXqS8xBVPjPsne/QXOQa9SrXU0DKY6tuGegehojaS5txq3iA0EEpiMm2xuTEfoIywg9igqjKxPXCSakU4P3ZrLnj2i597tnSwl2nwVqjFaYEtPgGWbzxFHcrwPLWstcVl23KWlMQqIEM2nTnhYyy20sf6wozPfPLMItmipb+9cbc6oE9Iouwgqy9AMR36yOechjgeoUI0xNPtCgwCh7shoSqNWXm7w+prLstk9agFuSwVDBtNhMB164HVWrJI3SMQB8R71u3SPmtN2J5Rdvorve4TGks/lu5iC9u59sAduqCagd+Beq8ROHDa8BzoCSzcZ3yUdwVtC9D9bdOjQoUPHG+A5jSI8DQ==', 'move_2': 'eNrtWGtMFFcU3gV8IRErUFh81PhObSqBLNEKYljbaBSLD6hQ27RYWiM/rKJU0fh+xGgVNUQTHyHRakGDmmgi1FfTRGLJJqySsEQhgWIRirDdXdidVfyce++M3sFZ448hqJnvx577nTkzuV/uveecuwaDDh06dOjQoUPH24VwRMnDgXMKq5xP2m6t6K+ICP62tFFw2fZEv/CYT9Z72quL0qUv7K/zNp+NUX42BjLCVWiv6DDJwxK05CVNzb6Pv0O4gImtsC6NtxxHR7Lk2dFdnBKXUg47e97clRufWS8s7qHDLSFMhWqNIbtqvOiyHkkyEnZemEyMqR3buZgEVAYRuw+OD6ljPVYTE2SlOvrXIk00H7k8E5U6hr6GaoxhNc8KUpFa0I0NhO49wdyXcF2hYyHT/BS5xI71WtmDeLoCObBRth8lfabjAE7R87EKW3j3OZzh2Oh90laoRxF76Wc+uBJbqU2CENpXOh5gBdUR5OJ1hLdjtnp0ITEPMY1fUmA+HYQAqX2lo12cGc1Xlo9lV0BkWo37J7XgAV5kimY4EJ3x5/8e+156WhKBKez5Y2xUTDyrvLGzoThZlWqMSviWRbzMuyLmiZnxyhjV4MX4p59oZgGlznXTZp3GvyQrZALD2XM7jip0dGyYbs5pQqFRhWqMJeKsm/AZn8BiZqxp6lqnEmuswDxi08V3LGRwDLWirh8B6fhU4TcufNwfE4gZ8R/WqlCt8YODlKZ7y/spKkqddHQVyMVBar8D/qKD6G5k8DpsCh0y8uAY5J9qhg9yrUTJ3VG882sIpp6Bs5+eD5DXcDdz1eKE/30lYwqQ7J9qWs8PtQJ3eFck8E2PqKTOqwPY6AvIefcmyv2fcxlhwPf+qbb9VZQdmMQfBSBPGZToLhsoDUeAlUOio4zLu4OVeffl5xUTD+8VHZtjWZ/4FV3t8fZY5g4FlitluK6RXT1kJCuHBfxGkuvgDPj4Onh27ot+0fIq1RiOrUxHIl2PT1jfZDB8CcTyYdNdN+jhXNNGfrejSj7nKbQvYfRXqS8xBVPjPsne/QXOQa9SrXU0DKY6tuGegehojaS5txq3iA0EEpiMm2xuTEfoIywg9igqjKxPXCSakU4P3ZrLnj2i597tnSwl2nwVqjFaYEtPgGWbzxFHcrwPLWstcVl23KWlMQqIEM2nTnhYyy20sf6wozPfPLMItmipb+9cbc6oE9Iouwgqy9AMR36yOechjgeoUI0xNPtCgwCh7shoSqNWXm7w+prLstk9agFuSwVDBtNhMB164HVWrJI3SMQB8R71u3SPmtN2J5Rdvorve4TGks/lu5iC9u59sAduqCagd+Beq8ROHDa8BzoCSzcZ3yUdwVtC9D9bdOjQoUPHG+M5FQo8DQ==', 'move_3': 'eNrtWGtMFFcU3gV8IRErUFh81PhObSqBLNEKYljbaBSLD6hQ27RYWiM/rKJU0fh+xGgVNUQTHyHRakGDmmgi1FfTRGLJJqySsEQhgWIRirDdXdidVfyce++M3sFZ448hqJnvx577nTkzuV/uveecuwaDDh06dOjQoUPHW4ZwRMnDgXMKq5xP2m6t6K+ICP62tFFw2fZEv/CYT9Z72quL0qUv7K/zNp+NUX42BjLCVWiv6DDJwxK05CVNzb6Pv0O4gImtsC6NtxxHR7Lk2dFdnBKXUg47e97clRufWS8s7qHDLSFMhWqNIbtqvOiyHkkyEnZemEyMqR3buZgEVAYRuw+OD6ljPVYTE2SlOvrXIk00H7k8E5U6hr6GaoxhNc8KUpFa0I0NhO49wdyXcF2hYyHT/BS5xI71WtmDeLoCObBRth8lfabjAE7R87EKW3j3OZzh2Oh90laoRxF76Wc+uBJbqU2CENpXOh5gBdUR5OJ1hLdjtnp0ITEPMY1fUmA+HYQAqX2lo12cGc1Xlo9lV0BkWo37J7XgAV5kimY4EJ3x5/8e+156WhKBKez5Y2xUTDyrvLGzoThZlWqMSviWRbzMuyLmiZnxyhjV4MX4p59oZgGlznXTZp3GvyQrZALD2XM7jip0dGyYbs5pQqFRhWqMJeKsm/AZn8BiZqxp6lqnEmuswDxi08V3LGRwDLWirh8B6fhU4TcufNwfE4gZ8R/WqlCt8YODlKZ7y/spKkqddHQVyMVBar8D/qKD6G5k8DpsCh0y8uAY5J9qhg9yrUTJ3VG882sIpp6Bs5+eD5DXcDdz1eKE/30lYwqQ7J9qWs8PtQJ3eFck8E2PqKTOqwPY6AvIefcmyv2fcxlhwPf+qbb9VZQdmMQfBSBPGZToLhsoDUeAlUOio4zLu4OVeffl5xUTD+8VHZtjWZ/4FV3t8fZY5g4FlitluK6RXT1kJCuHBfxGkuvgDPj4Onh27ot+0fIq1RiOrUxHIl2PT1jfZDB8CcTyYdNdN+jhXNNGfrejSj7nKbQvYfRXqS8xBVPjPsne/QXOQa9SrXU0DKY6tuGegehojaS5txq3iA0EEpiMm2xuTEfoIywg9igqjKxPXCSakU4P3ZrLnj2i597tnSwl2nwVqjFaYEtPgGWbzxFHcrwPLWstcVl23KWlMQqIEM2nTnhYyy20sf6wozPfPLMItmipb+9cbc6oE9Iouwgqy9AMR36yOechjgeoUI0xNPtCgwCh7shoSqNWXm7w+prLstk9agFuSwVDBtNhMB164HVWrJI3SMQB8R71u3SPmtN2J5Rdvorve4TGks/lu5iC9u59sAduqCagd+Beq8ROHDa8BzoCSzcZ3yUdwVtC9D9bdOjQoUPHm+I52O88DQ==', 'other_total': 'eNrtWGtMFFcUnkVQQSJWQVh8plYx0lQCWVIrSMOq0SgWLVChj7RaqpEfraLUYtP6aDXGF2qIJj5C0oeChmrSJgWfTZMSSzZh1YQlCgmIIkhhu7uwO1vx69x7Z+AOzjYxGYI28/055ztzZnK/vfeee+4KggEDBgwYMGDAwPOESMQo7uilpXWufzqvbxg5OMlyusnbdbssh/hhH1S2iG773tj+Lxxs9LWdSVC/kQAFkRp0SHSYFbcC7UVpr+ffwZ/h6pxv+sozkjKq4ZD8uA7Y3ku2nkR3OnsY19ZbmJzXJGYN0uGRMUGD6o2xu+t96LUdSzMRdl6MJ8bchV2qrC+wiZhgG9GRgtpgwvbDOZHYkQ3Ilsw0tzdOrWPcf1CdMb7+SUkmMkv6sI3QfadY+CKu8FkzfDbmJGdRHavYT/AYhcQWwE75QVQMm45D+I7uj43YzofP4Ud11mccm75fXhlNKCOmFjsoTYMYMVw67mID1RHs5nVEdmEJn3Uf87RfLiVTCqygNBzIHC4dXdJQaL2yzlFCQdHZ9Z51fNIkIDb3t7+9jn0T+fAoH/IkkwrMZYG/8KVq4GuqW3qay9M1qc6ohX9t1EDdlbBcqoy/vKxKWghUurbOW/g9HsRz4SzcC5FMHjCJBRw4rtLRvW2+paAVpSYNqjNWS6NuxRt8AUtYsLm1dyuflCMlWYlzAg0h/VFTDZYT+wkg75c6/MC99cqlWcRMfoQtGlRvfOwkR9Ot9SGqE6VR3roMHwK/Uye2D7n90UIcFtQ67CodCorgDA1MdcNLhTai5OZUPvguRLNq0vYwrwGnlOCSx+eDqBNoXSmYC6QHprqe50c6gBt8KBp4f4AthlJ3r6FajqX1/DqKeYH2uYIJwEeBqb79VYwDmM2FTEDRAJsMduARHVXy4D1Vo5WjVKm7Y9R1d+DzqoFHDomOrxNZn/gOne2ZjkQWjgDWc1lNKFGvnFT3ZbLIx07hz8EF8PPn4Jll/f2i9WmqM5w7mI5UOh+vsjZKEN4CErmsXahT9nkGsfPdV+le3dzJ+hL29IDcl5jDqPGcZi9/Dlfo01RvHc1jqI6duCUQHR3RtPbexnViRwApdHoeYiWxx1FjojKusaEyHVKf+LZkpri8dGmuffKQ7nuPL14utMUaVGe0w56TAutOvzOJ1Hg/2rdYk9Y4cJMejTFAFOsPu3uKLW+WwU6uHK+54GUduNgp9+09myy5jWI2ZRdAZQltcBanWwru42SQBtUZ4/J/ahYhNh6bTmnMpz83+/xtVfnsHrUSf8h55iN3fa6ajaHycaKA6RCiDkn3qLPyPWpp540Idtsqv+MVWyoWsfAgOrT3wUG4qlmAXoB7rRrf4qjwP9AxovIr04ukI2x7uPFniwEDBgwYeAb8C3UbPA0=', 'moved_incident': 'eNrtWG1MU1cYbgFFgYAKCEVxZPNjmYsSSIlOkIWyRTLZQAEHTjNBNiM/pqDocNlUpsaAwlyIJlNDsg8FCWqiibANXZZIHGlC1YQShQSGQxhCbQvtreKze865V88lNdmflrHc50ef8773vTf3ybnvx6lGo0KFChUqVKhQ8d9CGCLl5Yy0mnbrk6Eb26crIgI2N/YKNtPRqOce/dlux/Dd2hzpCce7nP3nYpWPjYWMMGZ6XodOXtZjoDR5ReE9/BHEBSwZhPGjBMNpjKRInq/H69Lj05thZtf7x0oS8rqFrAk67BJCvaAj+HCHE2PGk8laYjUISwnphlHOxSSizY9wJSxzqeNzFBPyM1Id0zuRLdIrNscSpY5ZStOTMuZ0PKvOQEb1OPYRs+IMc1/Grwod65jmpygh/JrTyC4k0B0ogolax1E/aTqq8D3Nj53Yz7sv4CfOiqkMZYtu1LKbdvDBbThAORlCyGTpuI/tVIefjdcRNow17qNrCD3ASn5LgffpIgjImCwdw+Kb0XpleEN2+URkd9g/dRfs70SeSPOAqNzfHjvMFTRbkoDl7PojfKF48fzm3tGeuhRv6GiDqyD8Rd0VsVYslFdfdRuchT+niZQKNFr3rkz9AX+RqpAHzGPXzTil0DGyb5W+qA81Ws/r+FB86z68xRew2NW7+sb2uonVtmIt4RzxHgNZfIdOUdcngJQ+7fiRC1/482JC8//GbmZ6tO5utZBOdWfbNEVH6ZJSV4ESfEP5Y+B3uogaRy6vw6TQIaMUlple6OazS4xEye0FvHMjBN3EwDVPG3zkPTzCXJ048/LvSsZyIMVLc8mJQeAW74oANk2ISh695s9W70Kuu9fR/PI8lxEKbPHWfBVpBl7nUwEoVQYl2ZtmSMv5YO2Q6Gji6m6gsu6+eLwXdHwVx+bEDXTzF5njmDsE2KaUYfuFfOTB0awdVvMfktwHV8PF98Fz7z2fFw2c6RlYDjAdSXQ/3mRzk0bzARDHh62ytdBc3TVEfsvRLud5Op1LmHlMmkt0AZTsZ9m9e2CdyZke0tETSHUcxB0N0TEYQWvvXdwg7AskMhnX2bsxHSEPkUn4FFq1bE5cL1K01UE/zYJnD2ne251LpbpbxkxP6hiAKScRhoMuSzyp8S4M7DbE55txm7bGSCBcpGVWONgELgyx+XBktEz/di1MUdLcPlqsz+0Ssql1CVSWph+WshR90QOc9mGmJ3XMKrzYI0DoOhlDzcjPrvQ4Xf1NhewclYmbUsOQwXRodCfuO62tO+W+EF4lnqPOS+eotKFbIezwVXfPIfTWvyOfxbx4HpyAFrcFaAqca5U4hG81/wMdvo1faqeSjoD9QeqfLSpUqFCh4l/jHwvcBI4='}
+
+
+def demo():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--amount", help="Predict another amount. Quote the dollar sign.")
+    args=parser.parse_args()
+    if args.amount is not None:
+        try:
+            predicted=expected(args.amount)
+        except ValueError as e:
+            parser.error(str(e))
+        print("Predicted image for",args.amount)
+        print("SHA-256",hashlib.sha256(predicted).hexdigest())
+        print("An actual observation is required for a verdict.")
+        return
+    print("Invoice",CASE,"in",SCOPE["family"],str(SCOPE["px"])+"px")
+    field=expected(CASE)
+    print("Predicted image SHA-256",hashlib.sha256(field).hexdigest())
+    print("Simulated policies. Fixed preserves placement. Flexible permits 0 to 2 px rightward.")
+    print(f"{'Measured output':<20} {'Changed pixels':>14}   {'Fixed':<8} Flexible")
+    for title,compressed in OBSERVATIONS.items():
+        y=unpack(compressed)
+        changed=sum(a!=b for a,b in zip(y,field))
+        left=decide(CASE,y,SCOPE,"fixed")
+        right=decide(CASE,y,SCOPE,"flexible")
+        print(f"{title:<20} {changed:14}   {left:<8} {right}")
+
+
+if __name__=="__main__":
+    demo()

@@ -1,0 +1,117 @@
+{
+  "variants": 7,
+  "profiles": 24,
+  "inputs": 4,
+  "distinct_measurements": 672,
+  "policy_comparisons": 6048,
+  "algorithms": {
+    "initial": {
+      "total": 6048,
+      "correct_pass": 2448,
+      "correct_fail": 2640,
+      "false_pass": 0,
+      "false_fail": 0,
+      "review": 960,
+      "decided": 5088
+    },
+    "top95": {
+      "total": 6048,
+      "correct_pass": 2448,
+      "correct_fail": 2736,
+      "false_pass": 192,
+      "false_fail": 0,
+      "review": 672,
+      "decided": 5376
+    },
+    "exact": {
+      "total": 6048,
+      "correct_pass": 1674,
+      "correct_fail": 3318,
+      "false_pass": 0,
+      "false_fail": 1056,
+      "review": 0,
+      "decided": 6048
+    },
+    "stale_revision": {
+      "total": 6048,
+      "correct_pass": 2448,
+      "correct_fail": 2544,
+      "false_pass": 192,
+      "false_fail": 0,
+      "review": 864,
+      "decided": 5184
+    },
+    "only_approvals": {
+      "total": 6048,
+      "correct_pass": 2448,
+      "correct_fail": 192,
+      "false_pass": 0,
+      "false_fail": 0,
+      "review": 3408,
+      "decided": 2640
+    },
+    "no_regressions": {
+      "total": 6048,
+      "correct_pass": 2448,
+      "correct_fail": 816,
+      "false_pass": 0,
+      "false_fail": 0,
+      "review": 2784,
+      "decided": 3264
+    },
+    "no_repairs": {
+      "total": 6048,
+      "correct_pass": 2448,
+      "correct_fail": 2016,
+      "false_pass": 0,
+      "false_fail": 0,
+      "review": 1584,
+      "decided": 4464
+    },
+    "with_clarification": {
+      "total": 6048,
+      "correct_pass": 2448,
+      "correct_fail": 2736,
+      "false_pass": 0,
+      "false_fail": 0,
+      "review": 864,
+      "decided": 5184
+    }
+  },
+  "no_exception": {
+    "total": 6048,
+    "correct_pass": 2640,
+    "correct_fail": 2736,
+    "false_pass": 0,
+    "false_fail": 0,
+    "review": 672,
+    "decided": 5376
+  },
+  "if_requirement_changed_silently": {
+    "total": 6048,
+    "correct_pass": 2256,
+    "correct_fail": 2640,
+    "false_pass": 192,
+    "false_fail": 0,
+    "review": 960,
+    "decided": 5088
+  },
+  "impact": {
+    "fully_bound_before": 1796,
+    "fully_bound_after": 2065,
+    "more_bound": 269,
+    "more_unique": 864,
+    "missing_profile": 4465,
+    "local_before": 500,
+    "local_after": 500
+  },
+  "opposite_impact": {
+    "fully_bound_before": 1796,
+    "fully_bound_after": 2065,
+    "more_bound": 269,
+    "more_unique": 864,
+    "missing_profile": 4465,
+    "local_before": 500,
+    "local_after": 500
+  }
+}

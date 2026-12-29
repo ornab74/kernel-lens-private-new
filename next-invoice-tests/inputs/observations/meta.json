@@ -1,0 +1,734 @@
+{
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "cairo": "1.18.4",
+  "source_sha256": "af0201a9669598819a3990469bffd531f0fee979b14d5333e7bcb6d19805aa1e",
+  "fonts": {
+    "Liberation Serif": {
+      "family": "Liberation Serif",
+      "file": "LiberationSerif-Regular.ttf",
+      "sha256": "9caef765d2e891c10dd73658894f01e660fe0c1c83e0bda7d6edf561d8f623d4"
+    },
+    "Noto Mono": {
+      "family": "Noto Mono",
+      "file": "NotoMono-Regular.ttf",
+      "sha256": "41fd7ccc82375e2a1e47f0cc2c941c14d7c99ba2f57cf69c9f738d07fb257686"
+    },
+    "Liberation Mono": {
+      "family": "Liberation Mono",
+      "file": "LiberationMono-Regular.ttf",
+      "sha256": "5883330d94debd992952cd8f0571b225f478c2d797d3f36c7521b0a5c9bde0f2"
+    },
+    "Nimbus Sans": {
+      "family": "Nimbus Sans",
+      "file": "NimbusSans-Regular.otf",
+      "sha256": "7c25be4d78155523080ab85b10277150657ff7dabbcad7037bdd536c9b6d0d08"
+    },
+    "Noto Serif Display": {
+      "family": "Noto Serif Display",
+      "file": "NotoSerifDisplay-Regular.ttf",
+      "sha256": "bcdc596729c24044e28c54815ecbe6004f83b10169a49a51160b22f59116249f"
+    },
+    "Latin Modern Sans": {
+      "family": "Latin Modern Sans",
+      "file": "lmsans10-regular.otf",
+      "sha256": "d431b786b9b603662718e79cfe9b441f47a8b0b3e854dde89d5acb3ed7cfd682"
+    },
+    "C059": {
+      "family": "C059",
+      "file": "C059-Roman.otf",
+      "sha256": "e00cc7b88f0cf25ae43f0e48de39d0043fe042b55719a3ac32669ab3369542ec"
+    },
+    "P052": {
+      "family": "P052",
+      "file": "P052-Roman.otf",
+      "sha256": "f054a7389d8d0e9f4c5f7b4c21feb7e2b14bec8004a1e92778a78d149524eea9"
+    },
+    "URW Gothic": {
+      "family": "URW Gothic",
+      "file": "URWGothic-Book.otf",
+      "sha256": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903"
+    },
+    "Noto Sans Display": {
+      "family": "Noto Sans Display",
+      "file": "NotoSansDisplay-Regular.ttf",
+      "sha256": "3dd456595e9226472ab8adaf9408400c671b97dbba241d883d05e2ab70ceadac"
+    },
+    "Nimbus Mono PS": {
+      "family": "Nimbus Mono PS",
+      "file": "NimbusMonoPS-Regular.otf",
+      "sha256": "4f225ca8e13acb16f733ce741693105e527d5f7a5443901b9ecc190fca4e149b"
+    },
+    "Latin Modern Mono": {
+      "family": "Latin Modern Mono",
+      "file": "lmmono10-regular.otf",
+      "sha256": "22deb6d3be3ffcb40b33f0e010afb256c677d97c2a2bdee1f5740cdc97751558"
+    },
+    "DejaVu Sans": {
+      "family": "DejaVu Sans",
+      "file": "DejaVuSans.ttf",
+      "sha256": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e"
+    },
+    "Noto Serif": {
+      "family": "Noto Serif",
+      "file": "NotoSerif-Regular.ttf",
+      "sha256": "9d7583b7dc9e812afd32a14280c5cac3160012efe50c8d08938f4fea266ff67f"
+    },
+    "Noto Sans Mono": {
+      "family": "Noto Sans Mono",
+      "file": "NotoSansMono-Regular.ttf",
+      "sha256": "6b692c4b6d15ccf59f1c1fe8d11cb8a92f51960f3e9f1f523781755a3af7e29f"
+    },
+    "URW Bookman": {
+      "family": "URW Bookman",
+      "file": "URWBookman-Light.otf",
+      "sha256": "7b1bc8e6a16cef53785ce03d4848f8971f3ba38cd9e266e4786a50e08bd9235b"
+    },
+    "Latin Modern Roman": {
+      "family": "Latin Modern Roman",
+      "file": "lmroman10-regular.otf",
+      "sha256": "1aa18cfefa58132c52ce5de70db1fd1154201c19cd2b2cdaffba4906a33e6852"
+    },
+    "Nimbus Sans Narrow": {
+      "family": "Nimbus Sans Narrow",
+      "file": "NimbusSansNarrow-Regular.pfb",
+      "sha256": "16c9e663fd33375edc6c7ef8141646f38bea5826a0b8e5e7292628f5dd3d8bdb"
+    },
+    "Open Sans": {
+      "family": "Open Sans",
+      "file": "OpenSans-Regular.ttf",
+      "sha256": "e64e508b2aa2880f907e470c4550980ec4c0694d103a43f36150ac3f93189bee"
+    },
+    "DejaVu Sans Mono": {
+      "family": "DejaVu Sans Mono",
+      "file": "DejaVuSansMono.ttf",
+      "sha256": "54bf827eb99404e8f430c330ad30f063334f637eba0109b6a18d4f566a8e9dd8"
+    },
+    "Liberation Sans": {
+      "family": "Liberation Sans",
+      "file": "LiberationSans-Regular.ttf",
+      "sha256": "bade59d822652f76e6941aa87b40a87c13d1cc70db98ededb5011127efafd1d3"
+    },
+    "Noto Sans": {
+      "family": "Noto Sans",
+      "file": "NotoSans-Regular.ttf",
+      "sha256": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d"
+    },
+    "Nimbus Roman": {
+      "family": "Nimbus Roman",
+      "file": "NimbusRoman-Regular.otf",
+      "sha256": "fd41669443616a7ae890c42e53a58f47fa24a940fd1e367acaff665cf5b6e9d8"
+    },
+    "DejaVu Serif": {
+      "family": "DejaVu Serif",
+      "file": "DejaVuSerif.ttf",
+      "sha256": "8cb29f7db250ebb2551a6ce2c1e0bfd5a0eb520e9e233370db0493e82e1f36f7"
+    }
+  },
+  "sizes": [
+    18,
+    20,
+    22,
+    24
+  ],
+  "split": {
+    "fit": [
+      "Liberation Serif",
+      "Noto Mono",
+      "Liberation Mono",
+      "Nimbus Sans",
+      "Noto Serif Display",
+      "Latin Modern Sans",
+      "C059",
+      "P052",
+      "URW Gothic",
+      "Noto Sans Display",
+      "Nimbus Mono PS",
+      "Latin Modern Mono"
+    ],
+    "cal": [
+      "DejaVu Sans",
+      "Noto Serif",
+      "Noto Sans Mono",
+      "URW Bookman",
+      "Latin Modern Roman",
+      "Nimbus Sans Narrow"
+    ],
+    "test": [
+      "Open Sans",
+      "DejaVu Sans Mono",
+      "Liberation Sans",
+      "Noto Sans",
+      "Nimbus Roman",
+      "DejaVu Serif"
+    ]
+  },
+  "measurement_names": [
+    "rightmost_ink_plus_one",
+    "ink_height",
+    "occupied_columns",
+    "equivalent_opaque_pixels",
+    "occupied_pixels",
+    "vertical_centroid",
+    "row_spread",
+    "fraction_rows_00_03",
+    "fraction_rows_04_07",
+    "fraction_rows_08_11",
+    "fraction_rows_12_15",
+    "fraction_rows_16_19",
+    "fraction_rows_20_23",
+    "fraction_rows_24_27",
+    "fraction_rows_28_31",
+    "fraction_rows_32_35",
+    "fraction_rows_36_39"
+  ],
+  "catalogue_amounts": [
+    "$5,513.50",
+    "$3,057.47",
+    "$8,242.43",
+    "$5,030.77",
+    "$8,453.54",
+    "$7,922.58",
+    "$4,679.01",
+    "$9,383.32",
+    "$8,097.04",
+    "$7,359.74",
+    "$9,021.24",
+    "$2,420.28"
+  ],
+  "archive_amounts": [
+    "$4,450.47",
+    "$8,100.83",
+    "$9,422.43",
+    "$2,291.32",
+    "$8,241.93",
+    "$6,930.86",
+    "$4,075.92",
+    "$7,417.30",
+    "$9,865.09",
+    "$7,119.98",
+    "$4,081.59",
+    "$5,580.67",
+    "$2,793.44",
+    "$6,826.60",
+    "$5,752.13",
+    "$3,280.07",
+    "$3,521.62",
+    "$9,195.54",
+    "$2,256.47",
+    "$6,030.23",
+    "$9,967.98",
+    "$1,504.99",
+    "$2,434.91",
+    "$9,964.33",
+    "$8,534.91",
+    "$9,522.60",
+    "$8,878.42",
+    "$6,135.86",
+    "$6,653.53",
+    "$4,980.36",
+    "$9,787.56",
+    "$1,112.73",
+    "$3,629.39",
+    "$8,690.36",
+    "$2,845.29",
+    "$4,742.73"
+  ],
+  "held_out_amounts": [
+    "$1,024.87",
+    "$17.99",
+    "$313.59",
+    "$8,888.88"
+  ],
+  "profiles": [
+    {
+      "family": "Liberation Serif",
+      "px": 18,
+      "split": "fit"
+    },
+    {
+      "family": "Liberation Serif",
+      "px": 20,
+      "split": "fit"
+    },
+    {
+      "family": "Liberation Serif",
+      "px": 22,
+      "split": "fit"
+    },
+    {
+      "family": "Liberation Serif",
+      "px": 24,
+      "split": "fit"
+    },
+    {
+      "family": "Noto Mono",
+      "px": 18,
+      "split": "fit"
+    },
+    {
+      "family": "Noto Mono",
+      "px": 20,
+      "split": "fit"
+    },
+    {
+      "family": "Noto Mono",
+      "px": 22,
+      "split": "fit"
+    },
+    {
+      "family": "Noto Mono",
+      "px": 24,
+      "split": "fit"
+    },
+    {
+      "family": "Liberation Mono",
+      "px": 18,
+      "split": "fit"
+    },
+    {
+      "family": "Liberation Mono",
+      "px": 20,
+      "split": "fit"
+    },
+    {
+      "family": "Liberation Mono",
+      "px": 22,
+      "split": "fit"
+    },
+    {
+      "family": "Liberation Mono",
+      "px": 24,
+      "split": "fit"
+    },
+    {
+      "family": "Nimbus Sans",
+      "px": 18,
+      "split": "fit"
+    },
+    {
+      "family": "Nimbus Sans",
+      "px": 20,
+      "split": "fit"
+    },
+    {
+      "family": "Nimbus Sans",
+      "px": 22,
+      "split": "fit"
+    },
+    {
+      "family": "Nimbus Sans",
+      "px": 24,
+      "split": "fit"
+    },
+    {
+      "family": "Noto Serif Display",
+      "px": 18,
+      "split": "fit"
+    },
+    {
+      "family": "Noto Serif Display",
+      "px": 20,
+      "split": "fit"
+    },
+    {
+      "family": "Noto Serif Display",
+      "px": 22,
+      "split": "fit"
+    },
+    {
+      "family": "Noto Serif Display",
+      "px": 24,
+      "split": "fit"
+    },
+    {
+      "family": "Latin Modern Sans",
+      "px": 18,
+      "split": "fit"
+    },
+    {
+      "family": "Latin Modern Sans",
+      "px": 20,
+      "split": "fit"
+    },
+    {
+      "family": "Latin Modern Sans",
+      "px": 22,
+      "split": "fit"
+    },
+    {
+      "family": "Latin Modern Sans",
+      "px": 24,
+      "split": "fit"
+    },
+    {
+      "family": "C059",
+      "px": 18,
+      "split": "fit"
+    },
+    {
+      "family": "C059",
+      "px": 20,
+      "split": "fit"
+    },
+    {
+      "family": "C059",
+      "px": 22,
+      "split": "fit"
+    },
+    {
+      "family": "C059",
+      "px": 24,
+      "split": "fit"
+    },
+    {
+      "family": "P052",
+      "px": 18,
+      "split": "fit"
+    },
+    {
+      "family": "P052",
+      "px": 20,
+      "split": "fit"
+    },
+    {
+      "family": "P052",
+      "px": 22,
+      "split": "fit"
+    },
+    {
+      "family": "P052",
+      "px": 24,
+      "split": "fit"
+    },
+    {
+      "family": "URW Gothic",
+      "px": 18,
+      "split": "fit"
+    },
+    {
+      "family": "URW Gothic",
+      "px": 20,
+      "split": "fit"
+    },
+    {
+      "family": "URW Gothic",
+      "px": 22,
+      "split": "fit"
+    },
+    {
+      "family": "URW Gothic",
+      "px": 24,
+      "split": "fit"
+    },
+    {
+      "family": "Noto Sans Display",
+      "px": 18,
+      "split": "fit"
+    },
+    {
+      "family": "Noto Sans Display",
+      "px": 20,
+      "split": "fit"
+    },
+    {
+      "family": "Noto Sans Display",
+      "px": 22,
+      "split": "fit"
+    },
+    {
+      "family": "Noto Sans Display",
+      "px": 24,
+      "split": "fit"
+    },
+    {
+      "family": "Nimbus Mono PS",
+      "px": 18,
+      "split": "fit"
+    },
+    {
+      "family": "Nimbus Mono PS",
+      "px": 20,
+      "split": "fit"
+    },
+    {
+      "family": "Nimbus Mono PS",
+      "px": 22,
+      "split": "fit"
+    },
+    {
+      "family": "Nimbus Mono PS",
+      "px": 24,
+      "split": "fit"
+    },
+    {
+      "family": "Latin Modern Mono",
+      "px": 18,
+      "split": "fit"
+    },
+    {
+      "family": "Latin Modern Mono",
+      "px": 20,
+      "split": "fit"
+    },
+    {
+      "family": "Latin Modern Mono",
+      "px": 22,
+      "split": "fit"
+    },
+    {
+      "family": "Latin Modern Mono",
+      "px": 24,
+      "split": "fit"
+    },
+    {
+      "family": "DejaVu Sans",
+      "px": 18,
+      "split": "cal"
+    },
+    {
+      "family": "DejaVu Sans",
+      "px": 20,
+      "split": "cal"
+    },
+    {
+      "family": "DejaVu Sans",
+      "px": 22,
+      "split": "cal"
+    },
+    {
+      "family": "DejaVu Sans",
+      "px": 24,
+      "split": "cal"
+    },
+    {
+      "family": "Noto Serif",
+      "px": 18,
+      "split": "cal"
+    },
+    {
+      "family": "Noto Serif",
+      "px": 20,
+      "split": "cal"
+    },
+    {
+      "family": "Noto Serif",
+      "px": 22,
+      "split": "cal"
+    },
+    {
+      "family": "Noto Serif",
+      "px": 24,
+      "split": "cal"
+    },
+    {
+      "family": "Noto Sans Mono",
+      "px": 18,
+      "split": "cal"
+    },
+    {
+      "family": "Noto Sans Mono",
+      "px": 20,
+      "split": "cal"
+    },
+    {
+      "family": "Noto Sans Mono",
+      "px": 22,
+      "split": "cal"
+    },
+    {
+      "family": "Noto Sans Mono",
+      "px": 24,
+      "split": "cal"
+    },
+    {
+      "family": "URW Bookman",
+      "px": 18,
+      "split": "cal"
+    },
+    {
+      "family": "URW Bookman",
+      "px": 20,
+      "split": "cal"
+    },
+    {
+      "family": "URW Bookman",
+      "px": 22,
+      "split": "cal"
+    },
+    {
+      "family": "URW Bookman",
+      "px": 24,
+      "split": "cal"
+    },
+    {
+      "family": "Latin Modern Roman",
+      "px": 18,
+      "split": "cal"
+    },
+    {
+      "family": "Latin Modern Roman",
+      "px": 20,
+      "split": "cal"
+    },
+    {
+      "family": "Latin Modern Roman",
+      "px": 22,
+      "split": "cal"
+    },
+    {
+      "family": "Latin Modern Roman",
+      "px": 24,
+      "split": "cal"
+    },
+    {
+      "family": "Nimbus Sans Narrow",
+      "px": 18,
+      "split": "cal"
+    },
+    {
+      "family": "Nimbus Sans Narrow",
+      "px": 20,
+      "split": "cal"
+    },
+    {
+      "family": "Nimbus Sans Narrow",
+      "px": 22,
+      "split": "cal"
+    },
+    {
+      "family": "Nimbus Sans Narrow",
+      "px": 24,
+      "split": "cal"
+    },
+    {
+      "family": "Open Sans",
+      "px": 18,
+      "split": "test"
+    },
+    {
+      "family": "Open Sans",
+      "px": 20,
+      "split": "test"
+    },
+    {
+      "family": "Open Sans",
+      "px": 22,
+      "split": "test"
+    },
+    {
+      "family": "Open Sans",
+      "px": 24,
+      "split": "test"
+    },
+    {
+      "family": "DejaVu Sans Mono",
+      "px": 18,
+      "split": "test"
+    },
+    {
+      "family": "DejaVu Sans Mono",
+      "px": 20,
+      "split": "test"
+    },
+    {
+      "family": "DejaVu Sans Mono",
+      "px": 22,
+      "split": "test"
+    },
+    {
+      "family": "DejaVu Sans Mono",
+      "px": 24,
+      "split": "test"
+    },
+    {
+      "family": "Liberation Sans",
+      "px": 18,
+      "split": "test"
+    },
+    {
+      "family": "Liberation Sans",
+      "px": 20,
+      "split": "test"
+    },
+    {
+      "family": "Liberation Sans",
+      "px": 22,
+      "split": "test"
+    },
+    {
+      "family": "Liberation Sans",
+      "px": 24,
+      "split": "test"
+    },
+    {
+      "family": "Noto Sans",
+      "px": 18,
+      "split": "test"
+    },
+    {
+      "family": "Noto Sans",
+      "px": 20,
+      "split": "test"
+    },
+    {
+      "family": "Noto Sans",
+      "px": 22,
+      "split": "test"
+    },
+    {
+      "family": "Noto Sans",
+      "px": 24,
+      "split": "test"
+    },
+    {
+      "family": "Nimbus Roman",
+      "px": 18,
+      "split": "test"
+    },
+    {
+      "family": "Nimbus Roman",
+      "px": 20,
+      "split": "test"
+    },
+    {
+      "family": "Nimbus Roman",
+      "px": 22,
+      "split": "test"
+    },
+    {
+      "family": "Nimbus Roman",
+      "px": 24,
+      "split": "test"
+    },
+    {
+      "family": "DejaVu Serif",
+      "px": 18,
+      "split": "test"
+    },
+    {
+      "family": "DejaVu Serif",
+      "px": 20,
+      "split": "test"
+    },
+    {
+      "family": "DejaVu Serif",
+      "px": 22,
+      "split": "test"
+    },
+    {
+      "family": "DejaVu Serif",
+      "px": 24,
+      "split": "test"
+    }
+  ],
+  "binaries": {
+    "old": {
+      "width": 144,
+      "sha256": "2597fab7d6f120958310112ce89f4045f396f6a047af532650c0a85ffc2cca7b"
+    },
+    "new": {
+      "width": 112,
+      "sha256": "6d9944080f8611b5bd5df36136d74c45fe4231c100c625d52822594302c9c921"
+    }
+  }
+}

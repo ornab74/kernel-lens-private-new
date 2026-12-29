@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Workload results · Kernel Lens</title>
+<style>{{STYLE}}</style>
+</head>
+<body>
+<header><div class="wrap mast">
+  <div class="brand"><svg viewBox="0 0 34 34" width="34" height="34" aria-hidden="true"><path d="M2 11 17 3 32 11 17 19Z M2 18 17 26 32 18 M2 25 17 33 32 25" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.4"/><circle cx="17" cy="11" r="2.4" fill="currentColor"/></svg><span>Kernel Lens<small>LINUX 6.12.123</small></span></div>
+  <button type="button" id="export"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v9m-4-4 4 4 4-4M2 10v4h12v-4" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round"/></svg>Export data</button>
+</div></header>
+<main class="wrap">
+  <h1>Workload results</h1>
+  <p class="lead">Negative percentages mean fewer guest instructions in QEMU. These counts do not measure native elapsed time.</p>
+  <nav id="panels" aria-label="Workload panel"></nav>
+  <section id="overview" aria-label="Compare kernel builds">
+    <div class="summary-title"><h2>Matched comparisons</h2><span id="scope"></span></div>
+    <div class="build-grid labels" aria-hidden="true"><span>Build and reference</span><span>Kernel change</span><span>With userspace</span><span>Pairs lower</span><span>Error</span></div>
+    <div id="builds"></div>
+    <p id="caption"></p>
+    <details id="weights" hidden>
+      <summary><span>Estimate a workload mix</span><small id="weight-tag"></small></summary>
+      <div class="scenario">
+        <div class="weight-head">
+          <div>
+            <h2 id="weight-pair"></h2>
+            <p id="weight-lead"></p>
+          </div>
+          <button type="button" id="weight-save" disabled>Save mix</button>
+        </div>
+        <div id="weight-metrics" aria-live="polite" aria-atomic="true"></div>
+        <div id="weight-shares"></div>
+        <div class="weight-tools">
+          <button id="weight-panel" type="button">Current panel</button>
+          <button id="weight-all" type="button">All jobs</button>
+          <button id="weight-clear" type="button">Clear</button>
+          <button id="weight-active" type="button" aria-pressed="false">Selected only</button>
+          <input type="search" id="weight-query" aria-label="Find a job to weight" placeholder="Find a job to weight">
+        </div>
+        <div id="weight-jobs" tabindex="0" role="region" aria-label="Repetitions by workload"></div>
+        <p id="weight-count"></p>
+        <p id="weight-method"></p>
+      </div>
+    </details>
+  </section>
+  <section id="inspection" aria-labelledby="subject">
+    <div class="block-title"><h2 id="subject"></h2><span id="context"></span></div>
+    <div id="indicators"></div>
+    <p id="note"></p>
+    <div class="filters">
+      <input type="search" id="query" aria-label="Filter workloads" placeholder="Filter workloads">
+      <label><input id="scored" type="checkbox"> Scored jobs only</label>
+      <select id="order" aria-label="Order workloads">
+        <option value="error">Largest forecast error</option>
+        <option value="lowest">Largest cost decrease</option>
+        <option value="highest">Largest cost increase</option>
+        <option value="name">Workload name</option>
+      </select>
+    </div>
+    <div class="job-grid labels" aria-hidden="true"><span>Workload</span><span>Forecast</span><span>Kernel</span><span>With userspace</span><span>Error</span></div>
+    <div id="rows"></div>
+    <div id="status" aria-live="polite" role="status"></div>
+    <details id="identity"><summary>Build identities and measurement method</summary><div id="ids"></div></details>
+  </section>
+  <footer>Kernel Lens &nbsp; / &nbsp; Linux 6.12.123 &nbsp; / &nbsp; Offline results</footer>
+  <noscript>Enable local JavaScript to explore measurements, or read REPORT.md in the experiment folder.</noscript>
+</main>
+<script type="application/json" id="records">{{RECORDS}}</script>
+<script>{{SCRIPT}}</script>
+</body></html>

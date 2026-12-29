@@ -1,0 +1,13 @@
+{
+  "contract": "Keep the lookup logic and all reference operations intact. Verify process output, mapped bytes, rollup accounting and swap readback.",
+  "description": "Inline the existing page lookup in the copy and unmap loops. Keep its public entry point for other callers.",
+  "group": "Memory management",
+  "primary": [
+    "fork",
+    "redis",
+    "metadata",
+    "http",
+    "cc"
+  ],
+  "title": "Page lookup in map operations"
+}

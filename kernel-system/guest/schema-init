@@ -1,0 +1,24 @@
+#!/bin/busybox sh
+# SPDX-License-Identifier: GPL-2.0-only
+# Emit only ordered column headings and counter names used by the invariant check.
+set -eu
+export LC_ALL=C PATH=/usr/bin:/bin:/usr/sbin PYTHONHASHSEED=17 PYTHONDONTWRITEBYTECODE=1
+/bin/busybox --install -s /bin
+trap 'echo SCHEMA_ERROR; /bin/busybox reboot -f' EXIT
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev
+echo "SCHEMA_START $(uname -r) $(cat /sys/devices/system/cpu/online)"
+python3.13 /bench/work.py invariants
+for path in net/snmp net/netstat net/dev meminfo vmstat; do
+    echo "SCHEMA_FILE $path"
+    case "$path" in
+        net/snmp|net/netstat) awk 'NR%2==1 { print "SCHEMA_FIELD " $0 }' "/proc/$path" ;;
+        net/dev) awk 'NR<=2 { print "SCHEMA_FIELD " $0 }' "/proc/$path" ;;
+        meminfo) awk -F: '{ print "SCHEMA_FIELD " $1 }' "/proc/$path" ;;
+        vmstat) awk '{ print "SCHEMA_FIELD " $1 }' "/proc/$path" ;;
+    esac
+done
+echo SCHEMA_COMPLETE
+trap - EXIT
+reboot -f

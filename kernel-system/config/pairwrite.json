@@ -1,0 +1,7 @@
+{
+  "title": "One-byte separator and digit",
+  "group": "Virtual filesystem",
+  "description": "Combine a one-byte separator and an unpadded single digit after the existing room check. Keep the original multi-digit and padded conversion.",
+  "contract": "Preserve exact output, widths, overflow state and all buffer positions. Validate the complete audit and compare every original application check.",
+  "primary": ["memstat", "procstat", "smaps", "sysstat"]
+}

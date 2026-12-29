@@ -1,0 +1,96 @@
+<div id="invoice-uncertainty-replay">
+  <style>
+    #invoice-uncertainty-replay {display:grid;gap:14px;min-width:0}
+    #invoice-uncertainty-replay .uq-header {display:grid;gap:3px;padding-inline-end:92px;min-height:50px}
+    #invoice-uncertainty-replay .uq-results {display:grid;gap:10px;min-width:0}
+    #invoice-uncertainty-replay .uq-key {font-weight:500;color:color-mix(in srgb,var(--viz-series-1) 60%,var(--foreground))}
+  </style>
+  <div class="uq-header">
+    <h2>One answer, two forecasts</h2>
+    <div class="text-muted text-small">Simulated billing cards · Version 1</div>
+  </div>
+  <div class="viz-controls">
+    <label class="form-label">On-screen shift limit
+      <select id="uq-limit" class="form-select">
+        <option value="open">No answer</option>
+        <option value="0">0 px</option>
+        <option value="1" selected>1 px</option>
+        <option value="2">2 px</option>
+        <option value="3">3 px</option>
+        <option value="4">4 px</option>
+        <option value="varies">Varies by setup</option>
+        <option value="other">Outside these limits</option>
+      </select>
+    </label>
+    <label class="form-label">Engineer’s authority
+      <select id="uq-ownership" class="form-select">
+        <option value="all" selected>All supported setups</option>
+        <option value="one">One setup only</option>
+        <option value="none">Unverified</option>
+      </select>
+    </label>
+  </div>
+  <div class="uq-results" aria-live="polite" aria-atomic="true">
+    <table class="table table-sm" aria-label="Model weights for the two original rules and evidence available for a two-pixel rightward move">
+      <thead>
+        <tr><th scope="col">Billing cards</th><th class="text-end" scope="col">Screen</th><th class="text-end" scope="col">Print</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Original forecast</td><td class="text-end">3 px</td><td class="text-end">1 px</td></tr>
+        <tr><td>Weight before</td><td class="text-end text-nowrap">99.9644%</td><td class="text-end text-nowrap">99.9750%</td></tr>
+        <tr><td>Same rule after</td><td class="text-end text-nowrap"><span id="uq-screen" class="uq-key"></span></td><td class="text-end text-nowrap"><span id="uq-print" class="uq-key"></span></td></tr>
+        <tr><td>Possible rules</td><td class="text-end text-nowrap" id="uq-rules"></td><td class="text-end text-nowrap">3 → 3</td></tr>
+        <tr><td>2 px shift</td><td class="text-end" id="uq-verdict"></td><td class="text-end">Review</td></tr>
+        <tr><td>Cases with limit</td><td class="text-end" id="uq-direct"></td><td class="text-end">0</td></tr>
+      </tbody>
+    </table>
+    <div class="text-small tabular-nums" id="uq-detail"></div>
+  </div>
+</div>
+<script>
+(() => {
+  const root = document.getElementById("invoice-uncertainty-replay")
+  const at = key => root.querySelector("#uq-" + key)
+  const limit = at("limit")
+  const owner = at("ownership")
+  const limits = Array.from(limit.options, e => e.value)
+  const roles = Array.from(owner.options, e => e.value)
+  const percent = value => value === 0 ? "0%" : (100 * value).toFixed(4) + "%"
+  function show() {
+    const reply = limit.value
+    const authorized = owner.value === "all"
+    const usable = authorized && ["0","1","2","3","4"].includes(reply)
+    const common = !usable ? 8000 / 8003 : reply === "3" ? 40000 / 40003 : 0
+    const screen = usable && reply !== "3" ? 0 : common + (1 - common) / (usable ? 4 : 20)
+    const printed = common + (1 - common) / 3
+    at("screen").textContent = percent(screen)
+    at("print").textContent = percent(printed)
+    at("rules").textContent = usable ? "20 → 4" : "20 → 20"
+    at("verdict").textContent = !usable ? "Review" : Number(reply) >= 2 ? "Allowed" : "Rejected"
+    at("direct").textContent = usable ? "940" : "0"
+    const status = usable ? "809 print cases with revised weights only" :
+      !authorized ? "No shared authority" : reply === "open" ? "Awaiting a reply" :
+      reply === "varies" ? "Setup-specific review" : "Outside the rule set"
+    at("detail").textContent = status + " · 8,285 pending"
+  }
+  function restore(state) {
+    const saved = state?.modelContent?.simulatedBilling
+    const valid = limits.includes(saved?.limit) && roles.includes(saved?.authority)
+    limit.value = valid ? saved.limit : "1"
+    owner.value = valid ? saved.authority : "all"
+    show()
+  }
+  function save() {
+    show()
+    const simulatedBilling = {limit:limit.value,authority:owner.value}
+    window.openai?.setWidgetState?.({modelContent:{simulatedBilling},privateContent:null}).catch(() => {})
+  }
+  limit.addEventListener("change",save)
+  owner.addEventListener("change",save)
+  window.addEventListener("openai:set_globals",event => {
+    const globals = event.detail?.globals
+    if (globals && Object.hasOwn(globals,"widgetState")) restore(globals.widgetState)
+  })
+  restore(window.openai?.widgetState)
+})()
+</script>

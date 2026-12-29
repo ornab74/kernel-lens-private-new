@@ -1,0 +1,183 @@
+<div id="new-invoice-draw">
+  <style>
+    #new-invoice-draw {display:grid;gap:1em}
+    #new-invoice-draw .invoice-head {padding-inline-end:94px}
+    #new-invoice-draw .invoice-digits {list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.4em;margin:0;padding:0}
+    #new-invoice-draw .invoice-digits li {background:var(--muted);color:var(--foreground);padding:.7em .18em;display:grid;gap:.35em;text-align:center;border-radius:.5em}
+    #new-invoice-draw .invoice-digits li:last-child {background:color-mix(in srgb,var(--viz-series-1) 14%,var(--background))}
+    #new-invoice-draw .invoice-sample {font-family:ui-monospace,monospace;white-space:nowrap}
+    #new-invoice-draw .invoice-sample b {text-decoration:underline;text-underline-offset:.18em}
+    #new-invoice-draw .invoice-answer {display:flex;align-items:center;justify-content:space-between;gap:.8em;flex-wrap:wrap}
+    #new-invoice-draw .invoice-value {font-size:calc(var(--font-size-base) * 1.63);line-height:1.3;font-weight:500}
+    @media(max-width:588px) {#new-invoice-draw .invoice-digits {grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:307px) {#new-invoice-draw .invoice-digits {grid-template-columns:repeat(2,minmax(0,1fr))}}
+  </style>
+  <div class="invoice-head">
+    <h3>Draw a total from a layout target</h3>
+    <div class="text-small text-muted">DejaVu Serif · 24 px · Model estimates only</div>
+  </div>
+  <div class="viz-controls">
+    <label class="form-label" for="ng-edge">
+      <span>Right edge <strong id="ng-edge-v" class="tabular-nums"></strong></span>
+      <input type="range" class="form-range" min="118" max="121" step="1" value="120" id="ng-edge">
+    </label>
+    <label class="form-label" for="ng-ink">
+      <span>Ink mass <strong id="ng-ink-v" class="tabular-nums"></strong></span>
+      <input type="range" class="form-range" min="485" max="620" step="0.1" value="571.1" id="ng-ink">
+    </label>
+  </div>
+  <ol class="invoice-digits" id="ng-trace" aria-label="The six draws in order, each new digit underlined"></ol>
+  <div class="invoice-answer">
+    <div aria-live="polite" aria-atomic="true">
+      <div class="invoice-value tabular-nums" id="ng-total"></div>
+      <div class="text-small tabular-nums" id="ng-measurements"></div>
+    </div>
+    <button type="button" class="btn" id="ng-again"><i data-lucide="shuffle" aria-hidden="true"></i>Draw another total</button>
+  </div>
+</div>
+<script>
+(() => {
+  const root = document.getElementById("new-invoice-draw")
+  const el = key => root.querySelector("#ng-" + key)
+  const model = {"b":[119.77956358991925,568.6511435432518],"regular":[[0.0027631265585911363,8.78452556381601],[-0.02202873310724439,-19.925765139594194],[0.0018395387840394947,-4.015168174199788],[-0.008734398028053751,-5.008958019146197],[-0.004131782742898077,5.372976713381545],[0.011540365931000107,-2.9032854401678008],[-0.010787287087313274,11.557529100299728],[0.005648189144338539,-21.91257445936091],[0.016054013553047662,17.695456671640784],[0.007836966994491462,10.35526318333026]],"last":[[0.22444981314669893,8.5286822868574],[-1.693018003943391,-20.11963940291794],[-0.7541457214798075,-4.130518010374681],[0.21463092617649818,-5.02000995297349],[1.1848355896166136,5.441502523757672],[0.011540365931000107,-2.9032854401678008],[0.19293205398295618,11.739045208711655],[0.20559227182445247,-22.046975389849536],[0.20850244436908216,17.81838254538949],[0.20468026037594622,10.692815631566509]],"noise":[[0.005548780401076817,-0.006137130791864276],[-0.006137130791864276,0.21159562361084489]],"known":["001388","002336","002378","003577","004789","012249","012478","013477","013555","014589","014599","014679","022248","022569","024579","026668","034577","034689","036689","044457","055678","056899","111237","117899","122239","122356","123449","123489","123557","134589","135668","145599","223448","223449","224567","224589","225789","233389","233699","234477","234479","247888","334699","335566","344558","345779","567789","678999","888888"],"rng":["119508670102170654402969258145560027722","271164166083794571050065201007534730025"]}
+  const skip = new Set(model.known)
+  const slots = [5,0,1,2,3,4]
+  const start = BigInt(model.rng[0])
+  const inc = BigInt(model.rng[1])
+  let seed = start, cursor = start, result = null
+  const nextUniform = () => {
+    cursor = BigInt.asUintN(128, cursor * 47026247687942121848144207491837523525n + inc)
+    const x = BigInt.asUintN(64, (cursor >> 64n) ^ cursor)
+    const r = cursor >> 122n
+    const v = BigInt.asUintN(64, (x >> r) | (x << (64n-r)))
+    return Number(v >> 11n) / 9007199254740992
+  }
+  function kernel(ink) {
+    let meanX=0,meanY=0
+    let a=model.noise[0][0]+0.25,b=model.noise[0][1],c=model.noise[1][1]+(ink*.01)**2
+    const matrices=[]
+    for (const slot of [...slots].reverse()) {
+      const first = slot===0 ? 1 : 0
+      const options = (slot===5 ? model.last : model.regular).slice(first)
+      matrices.unshift({slot,first,options,a,b,c,meanX,meanY})
+      const n=options.length
+      const x=options.reduce((s,w)=>s+w[0],0)/n
+      const y=options.reduce((s,w)=>s+w[1],0)/n
+      for (const [u,v] of options) {
+        a+=(u-x)**2/n
+        b+=(u-x)*(v-y)/n
+        c+=(v-y)**2/n
+      }
+      meanX+=x
+      meanY+=y
+    }
+    return matrices
+  }
+  function sample(width,ink,steps) {
+    let x=width-model.b[0],y=ink-model.b[1]
+    const digits=Array(6).fill("·"), trace=[]
+    for(const {slot,first,options,a,b,c,meanX,meanY} of steps) {
+      const scores=options.map(([u,v])=>{
+        const dx=x-u-meanX,dy=y-v-meanY
+        return -.5*(c*dx*dx-2*b*dx*dy+a*dy*dy)/(a*c-b*b)
+      })
+      const peak=Math.max(...scores)
+      const mass=scores.map(z=>Math.exp(z-peak))
+      let threshold=nextUniform()*mass.reduce((s,v)=>s+v,0), k=0
+      while(k<mass.length-1 && threshold>=mass[k]) {threshold-=mass[k]; k++}
+      digits[slot]=String(first+k)
+      x-=options[k][0]
+      y-=options[k][1]
+      trace.push({slot,digits:digits.slice()})
+    }
+    const values=digits.join("")
+    return {trace,total:"$"+values[0]+","+values.slice(1,4)+"."+values.slice(4),
+            composition:digits.slice().sort().join(""),width:width-x,ink:ink-y,
+            ok:Math.abs(x)<=1 && Math.abs(y)<=.02*ink}
+  }
+  function propose(width,ink) {
+    cursor=seed
+    const params=kernel(ink)
+    for (let i=1;i<=16;i++) {
+      let draw=null
+      for (let j=0;j<128;j++) {
+        draw=sample(width,ink,params)
+        if(!skip.has(draw.composition)) break
+        draw=null
+      }
+      if(!draw) return null
+      if(draw.ok) return draw
+    }
+    return null
+  }
+  function render() {
+    const width=el("edge").valueAsNumber, ink=el("ink").valueAsNumber
+    el("edge-v").textContent=width+" px"
+    el("ink-v").textContent=ink.toFixed(1)+" px"
+    el("edge").setAttribute("aria-valuetext",width+" pixels")
+    el("ink").setAttribute("aria-valuetext",ink.toFixed(1)+" opaque pixel equivalents")
+    result=propose(width,ink)
+    const trace=el("trace")
+    trace.replaceChildren()
+    if(result) {
+      result.trace.forEach(({slot,digits},i)=>{
+        const step=document.createElement("li")
+        step.setAttribute("aria-label","Draw "+(i+1)+", digit "+digits[slot]+" in position "+(slot+1))
+        const head=document.createElement("span")
+        head.className="text-small"
+        head.textContent="Draw "+(i+1)
+        const value=document.createElement("span")
+        value.className="invoice-sample text-small"
+        value.append("$")
+        digits.forEach((digit,index)=>{
+          if(index===1) value.append(",")
+          if(index===4) value.append(".")
+          if(index===slot) {
+            const active=document.createElement("b")
+            active.textContent=digit
+            value.append(active)
+          } else value.append(digit)
+        })
+        step.append(head,value)
+        trace.append(step)
+      })
+    }
+    el("total").textContent=result ? result.total : "No proposal"
+    el("measurements").textContent=result ? "Predicted edge "+result.width.toFixed(2)+" px · Ink "+result.ink.toFixed(2)+" px" : "No match within 16 proposals"
+  }
+  function save() {
+    window.openai?.setWidgetState?.({
+      modelContent:{edgePx:el("edge").valueAsNumber,inkPx:el("ink").valueAsNumber,
+                    suggestedInvoice:result?.total??null},
+      privateContent:{drawState:String(seed)}
+    }).catch(()=>{})
+  }
+  function restore(state) {
+    const x=state?.modelContent?.edgePx,y=state?.modelContent?.inkPx
+    const raw=state?.privateContent?.drawState
+    seed=typeof raw==="string" && /^[0-9]{1,39}$/.test(raw) && BigInt(raw)<(1n<<128n) ? BigInt(raw) : start
+    const values=[["edge",Number.isInteger(x)&&x>=118&&x<=121 ? x:120],
+                  ["ink",Number.isFinite(y)&&y>=485&&y<=620 ? Math.round(y*10)/10:571.1]]
+    for (const [id,v] of values) if(el(id).valueAsNumber!==v) el(id).value=String(v)
+    render()
+  }
+  for(const id of ["edge","ink"]) {
+    el(id).addEventListener("input",render)
+    el(id).addEventListener("change",save)
+  }
+  el("again").addEventListener("click",()=>{
+    const last=result?.total
+    for (let i=0;i<6;i++) {
+      seed=cursor
+      render()
+      if(!result||last!==result.total) break
+    }
+    save()
+  })
+  window.addEventListener("openai:set_globals", event=>{
+    const globals=event.detail?.globals
+    if(globals && Object.hasOwn(globals,"widgetState")) restore(globals.widgetState)
+  })
+  restore(window.openai?.widgetState)
+})()
+</script>

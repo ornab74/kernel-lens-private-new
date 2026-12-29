@@ -1,0 +1,15 @@
+{
+  "reference": "broadbase",
+  "candidate": "broadopt",
+  "teacher": "tuned",
+  "pairs": 7,
+  "panels": [
+    "applications",
+    "exporter",
+    "postgres"
+  ],
+  "decision": "First record 35 workloads on the alternate configuration. Lock forecasts before the seven application comparisons. Only after scoring those jobs, lock forecasts for the three service comparisons. After evaluating the service comparisons, use those 45 observations to predict four PostgreSQL jobs. Retain every valid result.",
+  "estimate": "Use the effects measured on the original x86-64 configuration as a prior. Transfer errors from already measured wider-configuration jobs with the original frozen response matrix. Compare against copying the prior and predicting no change.",
+  "cost": "Median over seven fresh paired boots per panel. Use kernel events as primary, then kernel plus userspace. Compare each job only within the alternate configuration.",
+  "limits": "These applications were measured previously in the original configuration. The wider configuration uses fresh compiler counters from the 25 main training jobs, three shared source edits and the earlier inlining policy. Hold those changes fixed for all panels."
+}

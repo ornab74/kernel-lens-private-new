@@ -1,0 +1,60 @@
+{
+  "calibration": 7,
+  "code": {
+    "tools/joint_build.py": "7fc5916d2683fa6de62ff8e88ea22978a678fe950ebdbd985c944576761bece6",
+    "tools/joint_study.py": "7b7a5f2abe052ce652c8818198f6e7b176fb144baefb6500d05611e1df37cc0a",
+    "tools/zdrive.py": "6ec71a992e4a05d343cd1e70994d86c64a24de9138dd9789a6881cac818dd3a9",
+    "tools/zramguest.py": "2d3e0f3e253be372d98129048b39c4dc9a4c5308b7837e5de779bc48908d1446",
+    "tools/zramstudy.py": "ab1ebf83bc174cf9f76da569e3a2222bb40f21c60e691c38806821a9a0e5a0a3"
+  },
+  "design": "Rotate the launch order. Reuse job inputs, never a measurement boot. Verify every output after a read-only remount.",
+  "edges": {
+    "combined": [
+      "broadbase",
+      "joint"
+    ],
+    "driver": [
+      "broadbase",
+      "zpages"
+    ],
+    "driver_on_kernel": [
+      "broadopt",
+      "joint"
+    ],
+    "kernel": [
+      "broadbase",
+      "broadopt"
+    ],
+    "kernel_on_driver": [
+      "zpages",
+      "joint"
+    ]
+  },
+  "estimand": "Median paired instruction change. For each group report (joint - kernel - driver + original) / original times 100. Positive interactions cost more than an additive model.",
+  "groups": 7,
+  "guest": "892fd7bf912420ac023d5c24f765994c104a3378026f7918b9d3b157d1d49f31",
+  "identity": "091fe1a7f1548a1f1ec3bfd15bb32637773e8debd68e25d2a104b9335d7b0651",
+  "labels": {
+    "za_disk": "Write full Ext4 image",
+    "zb_sparse": "Preserve zero blocks as holes",
+    "zc_copy": "Restore SQLite catalog",
+    "zd_sql": "Delete three quarters of catalog",
+    "ze_pack": "Commit and repack Git tree"
+  },
+  "prediction": "Add the earlier model's estimated instruction saving to each calibration pair's kernel-only saving. Take the median percentage per job. Git has no input features.",
+  "schema": 1,
+  "scope": "Generalization to a new combination on known data. The repeated groups are descriptive, with no statistical independence assumption.",
+  "scored": [
+    "za_disk",
+    "zb_sparse",
+    "zc_copy",
+    "zd_sql"
+  ],
+  "source": "0a8447dc2941b8830c8a4f6340985d96340f877b6b3924cc7bf76304bbcaf65e",
+  "systems": [
+    "broadbase",
+    "broadopt",
+    "zpages",
+    "joint"
+  ]
+}

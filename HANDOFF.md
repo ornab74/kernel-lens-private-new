@@ -1,0 +1,37 @@
+# Project handoff
+
+**Checkpoint on 29 December 2026 at 09:42 UTC.** This file is the starting point for another session. Use the measured files and the journal to check later progress.
+
+## What is complete
+
+- The [synthetic exercises](README.md#earlier-studies) and [sorting lab](kernel-lab/README.md) are complete.
+- The systems experiment has **28 registered builds** through `armplus`. Its [journal](kernel-system/models/ledger.jsonl) ends at `c63005e0cc764978c4cb0f076011e54ccc87233eeee3e878d45938b711d90551`. The current [report](kernel-system/REPORT.md) and [workload dashboard](kernel-system/Workload-Results.html) were built after the previous 27-build checkpoint.
+- The [wide x86-64 comparison](kernel-system/results/wide-workloads.csv) measured 49 workloads across four suites. The three source changes used on their own reduced main-panel kernel instructions by 1.412%. The larger 7.472% result includes compiler feedback and inlining. Keep those comparisons separate.
+- The wider ARM64 reference has 1,998 modules. The first-appearance model selected 10,485 correct file and line pairs from 10,534 proposals, versus 10,123 for the opening brace. In the [confidence study](kernel-system/results/entry-confidence.json), 2 of 3,916 proposals at or above 99.96% were wrong. These were development data.
+- A second ARM64 build completed seven paired workload runs. Profiling, the two-vCPU audit and journal registration are separate steps. RISC-V compilation and independent x86-64 rebuilds are in progress. The `fieldmix` kernel compiled. Its guest confirmation is pending.
+
+## What to do next
+
+1. Validate the wider ARM64 treatment and register `armplusstack`. Keep incomplete trials out of the model. Update the file ranker and forecast returning and new source entries before registering `rvbase`.
+2. Preserve the [confidence policy](kernel-system/models/entry-confidence/plan.json). Freeze the RISC-V confidence scores before registration. Run the same workload panel, KUnit, profiling and filesystem checks on both RISC-V builds. Only measured results can enter the journal.
+3. Run the [combined reporting experiment](kernel-system/tools/mix_study.py). Keep the two parent changes and release build as independent controls. Record unfavorable results as well as improvements.
+4. Check every module in the independent wide rebuild. One earlier attempt reproduced the boot image but failed the full comparison. Only an exact comparison of all recorded fields is a reproducible build.
+5. Regenerate reports and both explorers, then run the complete evidence and browser checks. The latest successful generated page can lag the journal. See [the replay instructions](kernel-system/README.md#repeat-the-experiment).
+
+## How to resume safely
+
+A Git checkout preserves the project and recorded data. A running VM or compiler process cannot be restored from Git. In a continuing workspace, check active jobs and the journal before running another phase. Use only one writer per kernel source tree. On another machine, use the documented clean lab procedure in a fresh directory. It constructs the required guests and object directories. Avoid treating an incomplete run as evidence.
+
+```sh
+cd kernel-system
+python3 - <<'PY'
+from pathlib import Path
+import json
+rows = [json.loads(line) for line in Path("models/ledger.jsonl").read_text().splitlines()]
+print(len(rows), rows[-1]["build"], rows[-1]["hash"])
+PY
+```
+
+The pinned source archive for the systems experiment is `linux-6.12.123.tar.gz` with SHA-256 `392e4f76ff9c70efabf4dc6d35ed340934b8b8c58e1c02fe8e19c53d842d37d5`. Use the exact archive for verification. Repacking the same files can change the digest.
+
+The machines ran under software emulation without changing the host kernel. A Linux source inventory does not imply every path ran. The wide instrumented run measured 54,162 of 1,069,903 measurable lines. The model rates compiler locations and predicts workload behavior. It cannot certify software safety or production performance.

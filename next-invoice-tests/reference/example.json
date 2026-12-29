@@ -1,0 +1,227 @@
+{
+  "inventory": {
+    "lookups": 16,
+    "scope": "",
+    "forecast": 65.0,
+    "already_confirmed": 0,
+    "existing": 65,
+    "from_test": 0,
+    "additional": 65,
+    "open_after": 8183,
+    "branches": [
+      973,
+      4,
+      29,
+      31,
+      45,
+      56,
+      136,
+      142,
+      185,
+      220,
+      270,
+      276,
+      326,
+      350,
+      362,
+      411
+    ]
+  },
+  "single": {
+    "lookups": 16,
+    "scope": "Noto Sans 18 px [A]",
+    "forecast": 194.0,
+    "already_confirmed": 95,
+    "existing": 21,
+    "from_test": 173,
+    "additional": 194,
+    "open_after": 8054,
+    "branches": [
+      878,
+      880,
+      343,
+      891,
+      125,
+      173,
+      969,
+      189,
+      727,
+      756,
+      973,
+      148,
+      4,
+      29,
+      31,
+      45
+    ]
+  },
+  "suite": {
+    "lookups": 16,
+    "scope": "Noto Sans 18 px [ABCD]",
+    "forecast": 536.0,
+    "already_confirmed": 254,
+    "existing": 0,
+    "from_test": 536,
+    "additional": 536,
+    "open_after": 7712,
+    "branches": [
+      878,
+      880,
+      343,
+      173,
+      891,
+      125,
+      727,
+      74,
+      969,
+      402,
+      787,
+      109,
+      756,
+      799,
+      189,
+      701
+    ]
+  },
+  "extend_single": {
+    "lookups": 16,
+    "scope": "Noto Sans 18 px [A]",
+    "forecast": 194.0,
+    "already_confirmed": 95,
+    "existing": 21,
+    "from_test": 173,
+    "additional": 194,
+    "open_after": 8054,
+    "branches": [
+      878,
+      880,
+      343,
+      891,
+      125,
+      173,
+      969,
+      189,
+      727,
+      756,
+      973,
+      148,
+      4,
+      29,
+      31,
+      45
+    ]
+  },
+  "expired_sensitivity": {
+    "coverage_before_retesting": 0,
+    "to_reestablish_every_shareable_case": 9500,
+    "fresh_comparisons": 96,
+    "launches": 24
+  },
+  "alternatives": {
+    "fresh": {
+      "as_saved": {
+        "comparison": "Noto Sans 18 px [A]",
+        "gain": 95
+      },
+      "confirmed": {
+        "comparison": "Noto Sans 18 px [A]",
+        "gain": 219
+      }
+    },
+    "extend": {
+      "as_saved": {
+        "comparison": "Nimbus Roman 22 px [D]",
+        "gain": 105
+      },
+      "confirmed": {
+        "comparison": "Noto Sans 18 px [A]",
+        "gain": 219
+      }
+    },
+    "launch": {
+      "as_saved": {
+        "comparison": "Noto Sans 18 px [ABCD]",
+        "gain": 254
+      },
+      "confirmed": {
+        "comparison": "Noto Sans 18 px [ABCD]",
+        "gain": 644
+      }
+    }
+  },
+  "first_forecast_all_lookups": {
+    "decision": "Noto Sans 18 px [A]",
+    "forecast": 212.8023456400512,
+    "after_lookup": 219.0
+  },
+  "audit_layout_changed": {
+    "inventory": 20,
+    "single": 8,
+    "suite": 0
+  },
+  "amounts": [
+    "$1,024.87",
+    "$17.99",
+    "$313.59",
+    "$8,888.88"
+  ],
+  "entry": {
+    "seed": 22500,
+    "open": 8248,
+    "inventory_lookups": 571,
+    "recoverable": 317,
+    "shared_remaining": 7431,
+    "local": 500,
+    "independent_comparisons": 12320,
+    "available_comparisons": 18,
+    "profiles_needing_all_four": 24,
+    "fresh_min": 96,
+    "fresh_first": 219,
+    "fresh_first_now": 95,
+    "fresh_at50": 31,
+    "fresh_at75": 54,
+    "fresh_at90": 71,
+    "fresh_at95": 79,
+    "extend_min": 78,
+    "extend_first": 219,
+    "extend_first_now": 105,
+    "extend_at50": 31,
+    "extend_at75": 52,
+    "extend_at90": 67,
+    "extend_at95": 72,
+    "launch_min": 24,
+    "launch_first": 644,
+    "launch_first_now": 254,
+    "launch_at50": 9,
+    "launch_at75": 14,
+    "launch_at90": 18,
+    "launch_at95": 20,
+    "dp_1": 219,
+    "forecast_choice_1": 219,
+    "known_choice_1": 219,
+    "dp_4": 679,
+    "forecast_choice_4": 679,
+    "known_choice_4": 645,
+    "dp_8": 1244,
+    "forecast_choice_8": 1230,
+    "known_choice_8": 1206,
+    "dp_16": 2273,
+    "forecast_choice_16": 2264,
+    "known_choice_16": 1928,
+    "dp_32": 3830,
+    "forecast_choice_32": 3830,
+    "known_choice_32": 3309,
+    "inventory_actual": 65,
+    "inventory_expected": 65.0,
+    "inventory_uniform": 0,
+    "single_actual": 194,
+    "single_expected": 194.0,
+    "single_uniform": 122,
+    "suite_actual": 536,
+    "suite_expected": 536.0,
+    "suite_uniform": 323,
+    "extend_single_actual": 194,
+    "extend_single_expected": 194.0,
+    "extend_single_uniform": 105
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "reference": "plainbase",
+  "candidate": "plainopt",
+  "teacher": "tuned",
+  "pairs": 7,
+  "decision": "Use the selected compiler policy and unrefreshed source edits. Freeze the model from tuned before either side of the new pairs. Require an identical configuration within pairs, passing KUnit and a full two-CPU audit.",
+  "question": "Does the change still reduce kernel events after removing CONFIG_FUNCTION_TRACER and its dependent functions from both builds?",
+  "features": "Use call features only from the original traced reference as a proxy. There are no per-function observations on the control builds. Measure four new baselines for noise and score transfer on identical jobs in the alternate configuration.",
+  "limits": "This is a configuration transfer test. Other dependent Kconfig options, compiler decisions, code layout and scheduling may also change."
+}

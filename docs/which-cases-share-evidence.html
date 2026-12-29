@@ -1,0 +1,88 @@
+<div id="case-links-800">
+  <style>
+    #case-links-800{container-type:inline-size;color:var(--foreground)}
+    #case-links-800 .cm-head{padding-right:92px;margin-bottom:1em}
+    #case-links-800 .cm-note{margin-top:1em}
+    #case-links-800 .cm-scope{margin:.85em 0 .6em;font-weight:500}
+    #case-links-800 .cm-matrix{display:grid;grid-template-columns:1fr 1.5fr 1.5fr;gap:.35em;align-items:stretch}
+    #case-links-800 .cm-axis{align-content:center;font-weight:500;padding:.25em 0}
+    #case-links-800 .cm-title{align-content:end;text-align:center}
+    #case-links-800 .cm-detail{font-size:var(--font-size-small,12px);font-weight:400}
+    #case-links-800 .cm-cell{text-align:center;align-content:center;padding:.55em .12em;border-radius:5px;font-weight:500;background:var(--muted)}
+    #case-links-800 .cm-cell[data-level="hint"]{background:color-mix(in srgb,var(--viz-series-2) 22%,transparent)}
+    #case-links-800 .cm-cell[data-level="yes"]{background:color-mix(in srgb,var(--viz-series-1) 26%,transparent)}
+    #case-links-800 .cm-cell[data-level="no"]{background:transparent;font-weight:400}
+    @container(max-width:420px){
+      #case-links-800 .cm-matrix{grid-template-columns:1fr 1.4fr 1.4fr;gap:.27em;font-size:13px}
+      #case-links-800 .cm-detail{font-size:12px}
+    }
+  </style>
+  <div class="cm-head">
+    <h2>Which record applies?</h2>
+    <div class="text-muted text-small">Invoice replay · Branch 800 · 10 cases</div>
+  </div>
+  <div class="viz-row" role="group" aria-label="Inventory lookup stage">
+    <button id="cm-before" class="btn" type="button" aria-pressed="true">Before lookup</button>
+    <button id="cm-after" class="btn" type="button" aria-pressed="false">After lookup</button>
+  </div>
+  <div class="cm-scope" id="cm-scope">Model estimate · Open Sans, 22 px</div>
+  <div class="cm-matrix tabular-nums" role="table" aria-label="Case groups by required checks and evidence record">
+    <div role="row" style="display:contents">
+      <div role="columnheader" class="cm-axis">Needs</div>
+      <div role="columnheader" class="cm-title"><strong>5 · Noto Sans</strong><div class="cm-detail">Covers A, B, C</div></div>
+      <div role="columnheader" class="cm-title"><strong>8 · Open Sans</strong><div class="cm-detail">Covers A, B</div></div>
+    </div>
+    <div role="row" style="display:contents">
+      <div role="rowheader" class="cm-axis">A<div class="cm-detail">6 cases</div></div>
+      <div role="cell" class="cm-cell" data-key="noto">&lt;0.1%</div>
+      <div role="cell" class="cm-cell" data-key="open" data-level="hint">&gt;99.9%</div>
+    </div>
+    <div role="row" style="display:contents">
+      <div role="rowheader" class="cm-axis">A, C<div class="cm-detail">2 cases</div></div>
+      <div role="cell" class="cm-cell" data-key="noto">&lt;0.1%</div>
+      <div role="cell" class="cm-cell" data-level="no">Missing C</div>
+    </div>
+    <div role="row" style="display:contents">
+      <div role="rowheader" class="cm-axis">A, B, C<div class="cm-detail">1 case</div></div>
+      <div role="cell" class="cm-cell" data-key="noto">&lt;0.1%</div>
+      <div role="cell" class="cm-cell" data-level="no">Missing C</div>
+    </div>
+    <div role="row" style="display:contents">
+      <div role="rowheader" class="cm-axis">A, D<div class="cm-detail">1 case</div></div>
+      <div role="cell" class="cm-cell" data-level="no">Missing D</div>
+      <div role="cell" class="cm-cell" data-level="no">Missing D</div>
+    </div>
+  </div>
+  <div class="cm-note" aria-live="polite" aria-atomic="true" id="cm-note">6 suggested · 0 verified · 10 open</div>
+</div>
+<script>
+(() => {
+  const root = document.getElementById("case-links-800");
+  const before = root.querySelector("#cm-before");
+  const after = root.querySelector("#cm-after");
+  const show = (checked) => {
+    before.setAttribute("aria-pressed",String(!checked));
+    after.setAttribute("aria-pressed",String(checked));
+    root.querySelector("#cm-scope").textContent = checked ? "Verified inventory · Noto Sans, 22 px" : "Model estimate · Open Sans, 22 px";
+    for (const cell of root.querySelectorAll("[data-key]")) {
+      const noto = cell.dataset.key === "noto";
+      cell.textContent = checked ? (noto ? "Verified" : "Wrong font") : (noto ? "<0.1%" : ">99.9%");
+      cell.dataset.level = checked ? (noto ? "yes" : "no") : (noto ? "low" : "hint");
+    }
+    root.querySelector("#cm-note").textContent = checked ? "9 verified with record 5 · 1 still needs test D" : "6 suggested · 0 verified · 10 open";
+  };
+  const restore = state => show(state?.modelContent?.inventoryChecked === true);
+  restore(window.openai?.widgetState);
+  for (const button of [before,after]) {
+    button.addEventListener("click",() => {
+      const checked = button === after;
+      show(checked);
+      window.openai?.setWidgetState?.({modelContent:{inventoryChecked:checked},privateContent:null}).catch(()=>{});
+    });
+  }
+  window.addEventListener("openai:set_globals", e => {
+    const globals = e.detail?.globals;
+    if (globals && "widgetState" in globals) restore(globals.widgetState);
+  });
+})();
+</script>

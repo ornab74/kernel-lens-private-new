@@ -1,0 +1,64 @@
+<div id="invoice-target-plans">
+  <div style="display:grid;gap:1em">
+    <div style="padding-inline-end:94px">
+      <h3>Minimum testing for a coverage target</h3>
+      <div class="text-small text-muted">7,431 layout questions · confirmed inventory · original records valid</div>
+    </div>
+    <label class="form-label" for="invoice-target-share">
+      <span class="tabular-nums">Target <strong id="invoice-percent">90%</strong> · at least <span id="invoice-count">6,688</span> answers</span>
+      <input id="invoice-target-share" class="form-range" type="range" min="0" max="100" step="1" value="90">
+    </label>
+    <div class="viz-grid" aria-live="polite" aria-atomic="true">
+      <div class="card viz-stat">
+        <span class="text-small">Minimum fresh comparisons</span>
+        <span class="viz-stat-value tabular-nums" id="invoice-fresh-cost">71</span>
+        <span class="text-small tabular-nums" id="invoice-fresh-gain">6,728 answers</span>
+      </div>
+      <div class="card viz-stat">
+        <span class="text-small">Minimum four-amount batches</span>
+        <span class="viz-stat-value tabular-nums" id="invoice-batch-cost">18</span>
+        <span class="text-small tabular-nums" id="invoice-batch-gain">6,779 answers</span>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+  const root = document.getElementById("invoice-target-plans")
+  const select = id => root.querySelector("#invoice-" + id)
+  const slider = select("target-share")
+  const plans = {
+    fresh: [0,219,393,536,679,819,961,1104,1244,1384,1520,1655,1787,1913,2038,2157,2273,2386,2495,2602,2698,2805,2900,3007,3096,3199,3288,3384,3473,3564,3653,3742,3830,3919,4006,4093,4177,4264,4347,4431,4514,4595,4675,4756,4836,4916,4995,5075,5147,5223,5295,5368,5440,5512,5582,5652,5724,5796,5866,5932,6004,6076,6146,6212,6278,6344,6409,6474,6536,6601,6666,6728,6779,6780,6845,6907,6958,6958,7006,7064,7115,7115,7115,7173,7224,7224,7224,7244,7295,7295,7295,7314,7365,7365,7365,7380,7431],
+    batch: [0,644,1093,1523,1938,2346,2753,3129,3498,3863,4227,4586,4942,5298,5611,5914,6215,6499,6779,6958,7115,7224,7295,7365,7431]
+  }
+  const number = n => n.toLocaleString("en-US")
+  function show(percent) {
+    const p = Number.isInteger(percent) && percent >= 0 && percent <= 100 ? percent : 90
+    if (slider.valueAsNumber !== p) slider.value = String(p)
+    const count = Math.ceil(7431 * p / 100)
+    select("percent").textContent = p + "%"
+    select("count").textContent = number(count)
+    slider.setAttribute("aria-valuetext", p + "% of 7,431 cases")
+    for (const [key, gains] of Object.entries(plans)) {
+      const cost = gains.findIndex(value => value >= count)
+      select(key + "-cost").textContent = number(cost)
+      select(key + "-gain").textContent = number(gains[cost]) + " answers"
+    }
+  }
+  function restore(state) {
+    show(state?.modelContent?.invoiceTargetPercent)
+  }
+  restore(window.openai?.widgetState)
+  slider.addEventListener("input", () => show(slider.valueAsNumber))
+  slider.addEventListener("change", () => {
+    window.openai?.setWidgetState?.({
+      modelContent: {invoiceTargetPercent: slider.valueAsNumber},
+      privateContent: null
+    }).catch(() => {})
+  })
+  window.addEventListener("openai:set_globals", event => {
+    const globals = event.detail?.globals
+    if (globals && Object.hasOwn(globals, "widgetState")) restore(globals.widgetState)
+  })
+})()
+</script>

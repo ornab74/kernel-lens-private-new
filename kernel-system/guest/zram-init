@@ -1,0 +1,70 @@
+#!/bin/busybox sh
+# SPDX-License-Identifier: GPL-2.0-only
+# A new emulator process has no host disks, network, other guests or shared mounts.
+set -eu
+export PATH=/bin LC_ALL=C
+/bin/busybox --install -s /bin
+trap 'echo Z_INCOMPLETE; /bin/busybox reboot -f' EXIT
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev
+mount -t tmpfs tmpfs /tmp
+mount -t tracefs tracefs /sys/kernel/tracing
+trace=/sys/kernel/tracing
+echo "Z_START $(uname -r) $(cat /mode)"
+while read -r name; do
+    if test "$name" = zram;then
+        insmod /mods/zram.ko num_devices=1
+    else
+        insmod "/mods/$name.ko"
+    fi
+    test -d "/sys/module/$name"
+    echo "Z_LOAD $name"
+done </order
+awk '{print $1}' /proc/modules | sort >/tmp/loaded
+sort /order >/tmp/expected
+cmp /tmp/loaded /tmp/expected
+test -b /dev/zram0
+dev=/sys/block/zram0
+test "$(cat "$dev/disksize")" = 0
+while read -r job method bytes; do
+    echo "Z_CASE $job $method $bytes"
+    if test "$job" != pruned;then
+        test "$(cat "$dev/disksize")" = 0
+        echo "$method" >"$dev/comp_algorithm"
+        echo "$bytes" >"$dev/disksize"
+    fi
+    grep -F -q "[$method]" "$dev/comp_algorithm"
+    test "$(cat "$dev/disksize")" = "$bytes"
+    if test -f /profile;then
+        echo 1 >"$trace/function_profile_enabled"
+    fi
+    /transfer "/data/$job" || { echo "Z_IO_ERROR $?";exit 1; }
+    if test -f /profile;then
+        echo 0 >"$trace/function_profile_enabled"
+        awk 'NR==FNR {known[$1]=1;next} ($1 in known)&&$NF+0>0 {print "Z_CALL",$1,$NF}' /functions "$trace/trace_stat/function0"
+    fi
+    echo Z_STATS $(cat "$dev/mm_stat")
+    echo Z_IO $(cat "$dev/io_stat")
+    if test "$job" = volume;then
+        mount -t ext4 -o ro,noload /dev/zram0 /volume
+        (cd /volume && sha256sum -c sums) >/tmp/checked
+        echo "Z_FILES $(wc -l </tmp/checked) $(sha256sum /volume/sums | cut -d' ' -f1)"
+        umount /volume
+    fi
+    if test "$job" != catalog;then
+        echo 1 >"$dev/reset"
+        test "$(cat "$dev/disksize")" = 0
+    fi
+    echo "Z_END $job"
+done </jobs
+while read -r name;do
+    rmmod "$name"
+    test ! -d "/sys/module/$name"
+    echo "Z_DROP $name"
+done </reverse
+test -z "$(cat /proc/modules)"
+echo Z_COMPLETE
+trap - EXIT
+sync
+reboot -f

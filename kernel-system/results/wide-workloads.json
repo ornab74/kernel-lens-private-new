@@ -1,0 +1,50 @@
+{
+  "boots": 56,
+  "candidate": "broadopt",
+  "jobs": "bf881b7e07bd4b3048be9b5022ab413687aaf3bec35089c6c29d05090d71a102",
+  "kernel": {
+    "all_seven": 49,
+    "best_median": -33.943679217,
+    "lower": 343,
+    "worst_median": -4.141516564
+  },
+  "measurements": "QEMU instruction counts. Negative cost means fewer instructions.",
+  "observations": 343,
+  "pairs": "b7a8b8db4a12273a1115b3f955891a0012434be6ff867ee8eb8e1757b45121be",
+  "pairs_per_workload": 7,
+  "panels": {
+    "applications": {
+      "count": 7,
+      "input": "e90375150997b05f1c0276c1603b0cef030f6550a4dcdb45e940948ed2c5683b",
+      "kernel": -6.154550669,
+      "total": -0.665886882
+    },
+    "exporter": {
+      "count": 3,
+      "input": "77677a95b85192907d3fa96db6da745b54177c1b299224fced3721aa6c97d36f",
+      "kernel": -11.324682375,
+      "total": -0.821794032
+    },
+    "postgres": {
+      "count": 4,
+      "input": "b2c5471126050b4b6d5d0cd773fc68b5a430a6d0508b7015166cad72fce588b7",
+      "kernel": -5.67903853,
+      "total": -0.76106881
+    },
+    "standard": {
+      "count": 35,
+      "input": "ffd191ce14d56eb4d713bb41dec94577040a8cc8fa36ef3164f4c92679a42cd7",
+      "kernel": -7.471540099,
+      "total": -1.748931937
+    }
+  },
+  "reference": "broadbase",
+  "scope": "Each guest runs a sequence of jobs. Workload pairs in the same guest are related. No cross-panel weighting.",
+  "total": {
+    "all_seven": 49,
+    "best_median": -11.755548505,
+    "lower": 343,
+    "worst_median": -0.243232329
+  },
+  "workloads": 49
+}

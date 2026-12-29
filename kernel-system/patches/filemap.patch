@@ -1,0 +1,11 @@
+--- a/mm/filemap.c
++++ b/mm/filemap.c
+@@ -3496,7 +3496,7 @@
+ 	return false;
+ }
+ 
+-static struct folio *next_uptodate_folio(struct xa_state *xas,
++static __always_inline struct folio *next_uptodate_folio(struct xa_state *xas,
+ 		struct address_space *mapping, pgoff_t end_pgoff)
+ {
+ 	struct folio *folio = xas_next_entry(xas, end_pgoff);

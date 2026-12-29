@@ -1,0 +1,32 @@
+--- a/mm/swap_state.c
++++ b/mm/swap_state.c
+@@ -286,7 +286,7 @@
+  * folio_free_swap() _with_ the lock.
+  * 					- Marcelo
+  */
+-void free_swap_cache(struct folio *folio)
++static __always_inline void free_swap_cache_local(struct folio *folio)
+ {
+ 	if (folio_test_swapcache(folio) && !folio_mapped(folio) &&
+ 	    folio_trylock(folio)) {
+@@ -295,6 +295,11 @@
+ 	}
+ }
+ 
++void free_swap_cache(struct folio *folio)
++{
++	free_swap_cache_local(folio);
++}
++
+ /*
+  * Perform a free_page(), also freeing any swap cache associated with
+  * this page if it is the last user of the page.
+@@ -322,7 +327,7 @@
+ 	for (int i = 0; i < nr; i++) {
+ 		struct folio *folio = page_folio(encoded_page_ptr(pages[i]));
+ 
+-		free_swap_cache(folio);
++		free_swap_cache_local(folio);
+ 		refs[folios.nr] = 1;
+ 		if (unlikely(encoded_page_flags(pages[i]) &
+ 			     ENCODED_PAGE_BIT_NR_PAGES_NEXT))

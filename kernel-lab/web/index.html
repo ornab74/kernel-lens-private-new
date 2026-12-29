@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Kernel Lens · Linux 6.12.123</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" fill="#173e35" rx="10"/><path d="M9 8v20m18-20L16 18l11 10M9 18h7" fill="none" stroke="#caff89" stroke-width="3.5" stroke-linejoin="round"/></svg>Kernel Lens</div>
+    <span class="edition">Linux 6.12.123 <i>/</i> x86-64</span>
+    <div class="controls">
+      <label for="build" class="visuallyHidden">Kernel build</label>
+      <select id="build" disabled><option>Opt-in</option></select>
+      <button id="open" class="subtle" disabled><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M3 12v5h14v-5M10 14V3m-5 5 5-5 5 5"/></svg>Identify binary</button>
+      <input id="file" type="file" hidden>
+    </div>
+  </div>
+</header>
+<main>
+  <section id="identity" role="status" aria-live="polite">Opening the local build index…</section>
+  <noscript>This offline tool uses JavaScript to read the included measurements and model.</noscript>
+  <section class="grid" id="grid" hidden>
+    <article class="left">
+      <div class="nav" role="group" aria-label="Workspace">
+        <button id="askTab" aria-pressed="true">Ask a question</button>
+        <button id="tryTab" aria-pressed="false">Run the model</button>
+        <button id="findTab" aria-pressed="false">Find a symbol</button>
+      </div>
+      <section id="askPanel">
+        <h1>Explore this build</h1>
+        <form id="askForm" class="field">
+          <input id="question" aria-label="Question about this build" maxlength="360" placeholder="Ask about source, timings or a case…" autocomplete="off" required>
+          <button class="solid" type="submit" aria-label="Ask">Ask <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12"/></svg></button>
+        </form>
+        <div id="examples" class="buttons"></div>
+        <div class="history"><button id="prev" aria-label="Previous answer" disabled>←</button><button id="next" aria-label="Next answer" disabled>→</button><div id="query"></div></div>
+        <div id="response" aria-live="polite"></div>
+      </section>
+      <section id="tryPanel" hidden>
+        <h1>Forecast comparison cost</h1>
+        <p class="intro">The local forest estimates calls to the comparator for the Adaptive build at -Os, in ascending order with the default swap. It uses the same 128 measured examples as the second audit.</p>
+        <div class="row">
+          <label>Pattern<select id="pattern"><option value="middle">Displaced middle</option><option value="ordered">Ordered</option><option value="reverse">Reversed</option><option value="two">Two pairs</option><option value="random">Random</option><option value="custom">Custom keys</option></select></label>
+          <label>Key count<input type="number" id="size" value="4096" min="32" max="4096" step="1"></label>
+        </div>
+        <label id="manual" hidden>Unsigned integer keys<textarea rows="5" id="keys" maxlength="65536" placeholder="Paste 32 to 4,096 integers separated by spaces or commas"></textarea></label>
+        <button id="run" class="solid big">Run inference <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12"/></svg></button>
+        <div id="forecast" aria-live="polite"></div>
+      </section>
+      <section id="findPanel" hidden>
+        <h1>Follow a symbol</h1>
+        <p class="intro">Search linked names, paths and excerpts. Select a match to read or save the complete source file for this build.</p>
+        <div class="field"><input aria-label="Find symbol" type="search" id="find" placeholder="Try start_kernel or schedule" autocomplete="off"></div>
+        <div id="hits"></div>
+      </section>
+    </article>
+    <aside id="evidence" class="right" aria-label="Supporting evidence">
+      <div class="sourcehead"><div class="lights"><i></i><i></i><i></i></div><div id="filetitle"></div><button id="save">Save patch ↓</button></div>
+      <div class="tabs" role="group" aria-label="Evidence">
+        <button aria-pressed="true" id="src">Source</button><button aria-pressed="false" id="diff">Patch</button><button aria-pressed="false" id="timing">Timings</button><button aria-pressed="false" id="proof">Build</button>
+      </div>
+      <div id="pane" tabindex="0"></div>
+      <div id="caption"></div>
+    </aside>
+  </section>
+</main>
+<footer>
+  <span>Local matching and recorded evidence · No network requests</span>
+  <span>Experimental test kernels · No host installation</span>
+</footer>
+<script type="application/octet-stream" id="bundle">@@BUNDLE@@</script>
+<script>@@MODEL@@</script>
+<script>@@ENGINE@@</script>
+<script>@@APP@@</script>
+</body>
+</html>

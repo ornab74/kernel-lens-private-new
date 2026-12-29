@@ -1,0 +1,117 @@
+{
+  "builds": {
+    "armplus": {
+      "forecast": "ef8809b772546d5d93bd4df2c33ef06bfd66668945678be611c49efe58a9208f",
+      "methods": {
+        "disjoint": {
+          "above_99": {
+            "brier": 0.001571217216363665,
+            "expected": 17.262713,
+            "misses": 15,
+            "n": 9506
+          },
+          "above_9996": {
+            "brier": 0.0005104708269233913,
+            "expected": 0.108426,
+            "misses": 2,
+            "n": 3916
+          },
+          "all": {
+            "brier": 0.0044038647734592744,
+            "expected": 55.617754,
+            "misses": 49,
+            "n": 10534
+          },
+          "review": {
+            "asked": 40,
+            "first": {
+              "exact": true,
+              "file": "drivers/crypto/sahara.c",
+              "index": 1562,
+              "line": 733,
+              "module": "drivers/crypto/sahara.ko",
+              "score": 999467,
+              "symbol": "sahara_sha_init_hdr.isra.0"
+            },
+            "labelled": 40,
+            "misses": 1
+          }
+        },
+        "empirical": {
+          "above_99": {
+            "brier": 0.0015776851089212077,
+            "expected": 27.362379,
+            "misses": 15,
+            "n": 9506
+          },
+          "above_9996": {
+            "brier": 0.0005102653211846272,
+            "expected": 0.923103,
+            "misses": 2,
+            "n": 3916
+          },
+          "all": {
+            "brier": 0.004538874641598823,
+            "expected": 47.284288,
+            "misses": 49,
+            "n": 10534
+          },
+          "review": {
+            "asked": 40,
+            "first": {
+              "exact": true,
+              "file": "sound/soc/soc-ac97.c",
+              "index": 30,
+              "line": 69,
+              "module": "",
+              "score": 999328,
+              "symbol": "snd_soc_ac97_gpio_direction_in"
+            },
+            "labelled": 40,
+            "misses": 0
+          }
+        },
+        "original": {
+          "above_99": {
+            "brier": 0.0015713297867654113,
+            "expected": 17.12882,
+            "misses": 15,
+            "n": 9506
+          },
+          "above_9996": {
+            "brier": 0.0005106196275051073,
+            "expected": 0.083084,
+            "misses": 2,
+            "n": 3916
+          },
+          "all": {
+            "brier": 0.004407523216947598,
+            "expected": 55.525142,
+            "misses": 49,
+            "n": 10534
+          },
+          "review": {
+            "asked": 40,
+            "first": {
+              "exact": true,
+              "file": "sound/soc/soc-ac97.c",
+              "index": 30,
+              "line": 69,
+              "module": "",
+              "score": 999603,
+              "symbol": "snd_soc_ac97_gpio_direction_in"
+            },
+            "labelled": 40,
+            "misses": 0
+          }
+        }
+      },
+      "no_label": 0,
+      "proposed": 10534,
+      "result": "2e1fd01f902cf8669abcf7cc64f8d64c16fa631e1f3cebe7bff9932d0cb21832",
+      "sample": 314497,
+      "stage": "historical development"
+    }
+  },
+  "policy": "c87673650822aca41180e31b0951f8fb030b610f5d340153dcd8e54be0060649"
+}

@@ -1,0 +1,16 @@
+Subject: [EXPERIMENT] procfs and zram: reduce repeated formatting and page checks
+
+Use the sequence-file helpers for IPv4 counters and emit small
+single-digit values directly after the usual width and space checks.
+Inline the smaps accounting helper in the mapping walk.
+
+For zram, keep the first and final word comparison. Check the remaining
+words in groups of four with short-circuit evaluation, then finish with
+the scalar tail. Report a match only after all words have matched.
+
+This patch combines the two experiments for Linux 6.12.123. Use it on
+the original source once. The measured joint build also requires the
+wider configuration and the recorded GCC profiles and inlining options.
+The individual reporting and zram patches remain available separately.
+
+---

@@ -1,0 +1,13 @@
+The deeper possibility is that fixing one vulnerability could help triage the reports piling up behind it. Imagine an engineer halfway through a repair. A test finishes, and before the patch has even shipped, several other teams know what to do next.
+
+I’d call this continuous triage. For every incoming report, ask what single fact would change our next decision. Two reports can describe entirely different vulnerabilities and still be waiting for the same answer about which build is running.
+
+A binary execution field would record how a particular build behaved under different conditions. An inference surface would use that history to predict what a repair might change. Now imagine working backward from the most urgent decisions in the queue. Which observation would help us make those decisions sooner?
+
+Take something as ordinary as the total on an invoice. In a small experiment, we compiled two versions of a program that prints that total. The original printed every digit with either font we tried. The revised version gave the amount a little less room. With the standard font, it still printed perfectly.
+
+Then we switched to the wider font. The last digit disappeared. Each change worked on its own. Together they changed what the customer would see. If we mapped all the places where one change alters the effect of another, we’d have what I call an interference surface.
+
+Now imagine two branches use the exact setup that passed. Both can move on to their next check. The branch with the wider font has a reason to pause. If another branch has an outdated inventory, we can ask which font it uses. Each branch still needs independent confirmation that the security fix works.
+
+The next time someone proposes a change to this layout, the system can ask about fonts before anyone starts testing. That’s how the work of repair begins to pay for the work of triage. One answer can move several cases forward today, and one unexpected result can teach us which question to ask first tomorrow.

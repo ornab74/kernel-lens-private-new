@@ -1,0 +1,10 @@
+{
+  "design_revisions": ["base", "mib", "digits", "smaps", "filemap", "batch", "stack", "coverage", "guided", "locality"],
+  "evidence_classes": ["family", "neighbors"],
+  "minimum_previous_answers": 50,
+  "maximum_historical_error_percent": 2,
+  "recent_block_minimum": 25,
+  "maximum_recent_error_percent": 5,
+  "description": "Filter the link-order replay using only earlier verified answers in the same evidence class. A compiler-family match with or without agreement from adjacent names belongs to the family class. Withhold conflicts, unknown names without agreement, generated paths and paths specific to another architecture. Record each model error before incorporating the true file.",
+  "scope": "These thresholds were chosen after reviewing the first ten revisions. Their replay is illustrative. Later revisions test the fixed rule, and each supplies examples for the next build. Error fractions are empirical. They do not bound future errors."
+}

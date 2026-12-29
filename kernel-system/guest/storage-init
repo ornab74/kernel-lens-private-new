@@ -1,0 +1,104 @@
+#!/bin/busybox sh
+# SPDX-License-Identifier: GPL-2.0-only
+# Appended to the checked workload initramfs. The only drive is a snapshot.
+set -eu
+export PATH=/usr/bin:/bin:/usr/sbin LC_ALL=C TZ=UTC HOME=/tmp/home
+export GIT_CONFIG_NOSYSTEM=1 GIT_TERMINAL_PROMPT=0 GIT_PAGER=cat
+export PYTHONHASHSEED=17 PYTHONDONTWRITEBYTECODE=1
+export GIT_AUTHOR_NAME=Lab GIT_AUTHOR_EMAIL=lab@localhost
+export GIT_COMMITTER_NAME=Lab GIT_COMMITTER_EMAIL=lab@localhost
+export GIT_AUTHOR_DATE=2026-12-24T00:00:00Z GIT_COMMITTER_DATE=2026-12-24T00:00:00Z
+/bin/busybox --install -s /bin
+trap 'echo "STORAGE_ERROR"; /bin/busybox sync; /bin/busybox reboot -f' EXIT
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev
+mount -t tmpfs tmpfs /tmp
+mount -t tracefs tracefs /sys/kernel/tracing
+mkdir -p /tmp/home /tmp/db /tmp/restore
+kind=$(cat /vol/name)
+case "$kind" in
+    ext4|xfs|btrfs|f2fs) rw=yes ;;
+    erofs|squashfs) rw=no ;;
+    *) exit 1 ;;
+esac
+echo "STORAGE_BEGIN $kind $(uname -r)"
+for mod in $(cat /vol/order); do
+    insmod "/vol/$mod.ko"
+    grep -q "^$mod " /proc/modules
+    echo "STORAGE_LOAD $mod"
+done
+awk '{print $1}' /proc/modules | sort >/tmp/loaded
+cmp /tmp/loaded /vol/expected
+trace=/sys/kernel/tracing
+echo 1 >"$trace/function_profile_enabled"
+if test "$rw" = yes; then
+    mount -t "$kind" -o noatime /dev/vda /data
+    /usr/bin/cp -a /fixture/project /data/project
+    repo=/data/project
+else
+    mount -t "$kind" -o ro /dev/vda /data
+    /usr/bin/cp -a /data /tmp/project
+    repo=/tmp/project
+fi
+test "$(awk '$2=="/data" {print $3}' /proc/mounts)" = "$kind"
+verify_files() {
+    (cd "$1" && sha256sum -c /vol/sums) >/tmp/check
+    test "$(wc -l </tmp/check)" -eq "$(cat /fixture/count)"
+}
+verify_files "$repo"
+echo "STORAGE_FILES $(wc -l </tmp/check) $(sha256sum /vol/sums | cut -d' ' -f1)"
+# The archive and source tree must compare exactly across the copy.
+(
+    cd "$repo"
+    /usr/bin/tar -cf /tmp/tree.tar .
+    /usr/bin/tar -C /tmp/restore -xf /tmp/tree.tar
+    /usr/bin/diff -qr . /tmp/restore
+    /usr/bin/git init --template=/empty -q -b main
+    /usr/bin/git add .
+    /usr/bin/git commit -qm initial
+    test -z "$(/usr/bin/git status --porcelain=v1)"
+    /usr/bin/git repack -adq
+    /usr/bin/git fsck --full --no-progress
+    echo "STORAGE_TREE $(/usr/bin/git rev-parse 'HEAD^{tree}')"
+)
+verify_files /tmp/restore
+if test "$rw" = yes; then
+    python3.13 /bench/work.py prepare
+    python3.13 /bench/work.py sqlwal
+    cp /fixture/payload /data/before
+    mv /data/before /data/after
+    ln /data/after /data/alias
+    rm /data/after
+fi
+sync
+umount /data
+mount -o ro -t "$kind" /dev/vda /data
+awk -v t="$kind" '$2=="/data" && $3==t && $4~/^ro,/ {hit=1} END{exit !hit}' /proc/mounts
+if test "$rw" = yes; then
+    verify_files /data/project
+    cmp /fixture/payload /data/alias
+    test ! -e /data/before && test ! -e /data/after
+    (cd /data/project && /usr/bin/git fsck --full --no-progress)
+    echo "STORAGE_STORED $(cd /data/project && /usr/bin/git rev-parse 'HEAD^{tree}')"
+    python3.13 /bench/work.py sqlread
+    cp /data/wal.db /tmp/restored.db
+    python3.13 /vol/check.py
+else
+    verify_files /data
+    /usr/bin/diff -qr /data /tmp/restore
+fi
+umount /data
+echo 0 >"$trace/function_profile_enabled"
+echo "STORAGE_REMOUNT $kind"
+awk 'NR==FNR {known[$1]=1; next} ($1 in known) && $2+0>0 {print "STORAGE_HIT", $1, $2}' /vol/symbols "$trace/trace_stat/function0"
+for mod in $(cat /vol/reverse); do
+    rmmod "$mod"
+    test ! -d "/sys/module/$mod"
+    echo "STORAGE_UNLOAD $mod"
+done
+test -z "$(cat /proc/modules)"
+echo "STORAGE_COMPLETE $kind"
+trap - EXIT
+sync
+reboot -f

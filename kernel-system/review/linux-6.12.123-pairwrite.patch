@@ -1,0 +1,37 @@
+Subject: [EXPERIMENT] seq_file: write a one-byte separator and digit together
+
+seq_put_decimal_ull_width() already checks for space for two bytes
+before inspecting the separator. For a one-byte separator and a
+single digit with no padding, use that check for both stores. Keep
+the general conversion for multi-digit and padded fields.
+
+The lab tests this candidate separately against the original helper
+and the other small-number optimization. Apply to Linux 6.12.123 on
+its own. The two alternatives change the same helper.
+
+---
+--- a/fs/seq_file.c
++++ b/fs/seq_file.c
+@@ -697,10 +697,20 @@
+ 		goto overflow;
+ 
+ 	if (delimiter && delimiter[0]) {
+-		if (delimiter[1] == 0)
++		if (delimiter[1] == 0) {
++			/* The initial room check covers both bytes. */
++			if (width <= 1 && num < 10) {
++				char *out = m->buf + m->count;
++
++				out[0] = delimiter[0];
++				out[1] = '0' + num;
++				m->count += 2;
++				return;
++			}
+ 			seq_putc(m, delimiter[0]);
+-		else
++		} else {
+ 			seq_puts(m, delimiter);
++		}
+ 	}
+ 
+ 	if (!width)

@@ -1,0 +1,27 @@
+Subject: [PATCH] zram: Compare four words at a time in page_same_filled()
+
+The inner loop checks every word on uniform pages. Reduce loop control
+work by comparing four consecutive words per iteration. Keep the cheap
+last-word rejection, short-circuit the comparisons in ascending order
+and finish any remaining words with the scalar loop. The output element
+is still set only after a full match.
+
+---
+--- a/drivers/block/zram/zram_drv.c
++++ b/drivers/block/zram/zram_drv.c
+@@ -203,7 +203,14 @@
+ 	if (val != page[last_pos])
+ 		return false;
+ 
+-	for (pos = 1; pos < last_pos; pos++) {
++	/* Check four words per iteration on a uniform page. */
++	for (pos = 1; pos + 3 < last_pos; pos += 4) {
++		if (page[pos] != val || page[pos + 1] != val ||
++		    page[pos + 2] != val || page[pos + 3] != val)
++			return false;
++	}
++
++	for (; pos < last_pos; pos++) {
+ 		if (val != page[pos])
+ 			return false;
+ 	}
