@@ -12,4 +12,5 @@ From a regular clone with the main branch checked out, run the following command
 
 | Destination | Group | Bytes | SHA-256 |
 |---|---|---:|---|
+| kernel-lab/linux-6.12.123.tar.xz | source | 149272836 | 392e4f76ff9c70efabf4dc6d35ed340934b8b8c58e1c02fe8e19c53d842d37d5 |
 | kernel-system/linux-6.12.123.tar.gz | source | 250708021 | 3cff9c72a80503f9a7ba546794b72705d31a0e81578b13a237983b9f38432d30 |
