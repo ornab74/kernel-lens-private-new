@@ -1,6 +1,6 @@
 # Project handoff
 
-**Checkpoint on 29 December 2026 at 09:42 UTC.** This file is the starting point for another session. Use the measured files and the journal to check later progress.
+**Checkpoint on 29 December 2026 at 09:54 UTC.** This file is the starting point for another session. Use the measured files and the journal to check later progress.
 
 ## What is complete
 
@@ -8,7 +8,7 @@
 - The systems experiment has **28 registered builds** through `armplus`. Its [journal](kernel-system/models/ledger.jsonl) ends at `c63005e0cc764978c4cb0f076011e54ccc87233eeee3e878d45938b711d90551`. The current [report](kernel-system/REPORT.md) and [workload dashboard](kernel-system/Workload-Results.html) were built after the previous 27-build checkpoint.
 - The [wide x86-64 comparison](kernel-system/results/wide-workloads.csv) measured 49 workloads across four suites. The three source changes used on their own reduced main-panel kernel instructions by 1.412%. The larger 7.472% result includes compiler feedback and inlining. Keep those comparisons separate.
 - The wider ARM64 reference has 1,998 modules. The first-appearance model selected 10,485 correct file and line pairs from 10,534 proposals, versus 10,123 for the opening brace. In the [confidence study](kernel-system/results/entry-confidence.json), 2 of 3,916 proposals at or above 99.96% were wrong. These were development data.
-- A second ARM64 build completed seven paired workload runs. Profiling, the two-vCPU audit and journal registration are separate steps. RISC-V compilation and independent x86-64 rebuilds are in progress. The `fieldmix` kernel compiled. Its guest confirmation is pending.
+- The second ARM64 build completed seven paired runs and profiling. The 35-job median fell 1.487% in kernel instructions and 0.225% including userspace. The remaining 21 jobs after excluding monitoring and utilities rose 0.759% in the kernel. The two-vCPU audit and journal registration are separate steps. RISC-V compilation and independent x86-64 rebuilds are in progress. The `fieldmix` kernel compiled. Its guest confirmation is pending.
 
 ## What to do next
 
@@ -30,6 +30,14 @@ import json
 rows = [json.loads(line) for line in Path("models/ledger.jsonl").read_text().splitlines()]
 print(len(rows), rows[-1]["build"], rows[-1]["hash"])
 PY
+```
+
+To restore the large inputs from a normal Git clone, run these commands from the repository root. The restore tool refuses to replace a different file. It verifies every part and then the full file. A GitHub source ZIP contains only one branch, so use a Git clone for this step.
+
+```sh
+git fetch origin artifacts:refs/remotes/origin/artifacts
+python3 restore.py --list
+python3 restore.py --group source
 ```
 
 The two [Linux source archives](https://github.com/ornab74/kernel-lens-private-new/tree/artifacts) contain the same upstream TAR. Their compressed hashes differ. Use the exact files for verification.
