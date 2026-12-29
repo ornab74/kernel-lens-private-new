@@ -1,0 +1,18 @@
+{
+  "build": "vmlookup",
+  "cases": [
+    "noop",
+    "sata",
+    "usb",
+    "scsi",
+    "adapter"
+  ],
+  "checks": {
+    "adapter": "http=2 payload=4194304",
+    "sata": "fs=ext4 roundtrip=346 payload=2097152",
+    "scsi": "fs=ext4 roundtrip=346 payload=2097152",
+    "usb": "fs=vfat roundtrip=346 payload=2097152"
+  },
+  "image": "3a8a7222471961936408bba4dce156178aa482d7b38e261b86e2baf80fca9a1c",
+  "trace": "f203febe3863e1ff42c829c6ea2ff20e1a9d4584dda35ff52026803e722765a1"
+}

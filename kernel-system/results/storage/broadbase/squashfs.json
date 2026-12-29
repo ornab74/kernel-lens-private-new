@@ -1,0 +1,339 @@
+{
+  "build": "broadbase",
+  "calls": 141515,
+  "drivers": [
+    {
+      "dependencies": [],
+      "name": "squashfs",
+      "path": "fs/squashfs/squashfs.ko",
+      "sha256": "11568f5802d0495cb5636fe481972cbaf010673012fd61061295c2f4a6947c05"
+    }
+  ],
+  "files": 346,
+  "functions": 45,
+  "image": "908c2e351c7313d495dc0f4b7c330b1611731ae258293f40222455aa98606453",
+  "kind": "squashfs",
+  "paths": 14,
+  "receipt": "0ec4e90cd076de4a455356d948bbe92e8617dcea26655ee123b2ded929a0ebb6",
+  "serial": "cad3aaea126a434760785a03c40d0219629737a946a7fdf2d1ae9373497189a3",
+  "traces": {
+    "cache_finish_page": {
+      "calls": 58,
+      "line": 39,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "cache_finish_page",
+      "path": "fs/squashfs/page_actor.c"
+    },
+    "cache_first_page": {
+      "calls": 58,
+      "line": 25,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "cache_first_page",
+      "path": "fs/squashfs/page_actor.c"
+    },
+    "cache_next_page": {
+      "calls": 1152,
+      "line": 31,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "cache_next_page",
+      "path": "fs/squashfs/page_actor.c"
+    },
+    "direct_first_page": {
+      "calls": 692,
+      "line": 90,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "direct_first_page",
+      "path": "fs/squashfs/page_actor.c"
+    },
+    "direct_next_page": {
+      "calls": 1550,
+      "line": 95,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "direct_next_page",
+      "path": "fs/squashfs/page_actor.c"
+    },
+    "handle_next_page": {
+      "calls": 2242,
+      "line": 69,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "handle_next_page",
+      "path": "fs/squashfs/page_actor.c"
+    },
+    "squashfs_alloc_inode": {
+      "calls": 728,
+      "line": 668,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "squashfs_alloc_inode",
+      "path": "fs/squashfs/super.c"
+    },
+    "squashfs_bio_read": {
+      "calls": 68,
+      "line": 191,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "squashfs_bio_read",
+      "path": "fs/squashfs/block.c"
+    },
+    "squashfs_cache_delete": {
+      "calls": 6,
+      "line": 198,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "squashfs_cache_delete",
+      "path": "fs/squashfs/cache.c"
+    },
+    "squashfs_cache_delete.part.0": {
+      "calls": 6,
+      "line": 197,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "squashfs_cache_delete.part.0",
+      "path": "fs/squashfs/cache.c"
+    },
+    "squashfs_cache_get": {
+      "calls": 31672,
+      "line": 54,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "squashfs_cache_get",
+      "path": "fs/squashfs/cache.c"
+    },
+    "squashfs_cache_init": {
+      "calls": 6,
+      "line": 225,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "squashfs_cache_init",
+      "path": "fs/squashfs/cache.c"
+    },
+    "squashfs_cache_put": {
+      "calls": 31672,
+      "line": 174,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "squashfs_cache_put",
+      "path": "fs/squashfs/cache.c"
+    },
+    "squashfs_copy_data": {
+      "calls": 32530,
+      "line": 295,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "squashfs_copy_data",
+      "path": "fs/squashfs/cache.c"
+    },
+    "squashfs_decompressor_setup": {
+      "calls": 2,
+      "line": 129,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "squashfs_decompressor_setup",
+      "path": "fs/squashfs/decompressor.c"
+    },
+    "squashfs_fill_super": {
+      "calls": 2,
+      "line": 181,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "squashfs_fill_super",
+      "path": "fs/squashfs/super.c"
+    },
+    "squashfs_frag_lookup": {
+      "calls": 692,
+      "line": 37,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "squashfs_frag_lookup",
+      "path": "fs/squashfs/fragment.c"
+    },
+    "squashfs_free_fs_context": {
+      "calls": 2,
+      "line": 508,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "squashfs_free_fs_context",
+      "path": "fs/squashfs/super.c"
+    },
+    "squashfs_free_inode": {
+      "calls": 728,
+      "line": 677,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "squashfs_free_inode",
+      "path": "fs/squashfs/super.c"
+    },
+    "squashfs_get_fragment": {
+      "calls": 692,
+      "line": 384,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "squashfs_get_fragment",
+      "path": "fs/squashfs/cache.c"
+    },
+    "squashfs_get_id": {
+      "calls": 1452,
+      "line": 34,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "squashfs_get_id",
+      "path": "fs/squashfs/id.c"
+    },
+    "squashfs_get_tree": {
+      "calls": 2,
+      "line": 489,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "squashfs_get_tree",
+      "path": "fs/squashfs/super.c"
+    },
+    "squashfs_iget": {
+      "calls": 724,
+      "line": 77,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "squashfs_iget",
+      "path": "fs/squashfs/inode.c"
+    },
+    "squashfs_init_fs_context": {
+      "calls": 2,
+      "line": 546,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "squashfs_init_fs_context",
+      "path": "fs/squashfs/super.c"
+    },
+    "squashfs_listxattr": {
+      "calls": 34,
+      "line": 28,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "squashfs_listxattr",
+      "path": "fs/squashfs/xattr.c"
+    },
+    "squashfs_lookup": {
+      "calls": 724,
+      "line": 122,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "squashfs_lookup",
+      "path": "fs/squashfs/namei.c"
+    },
+    "squashfs_lookup_decompressor": {
+      "calls": 2,
+      "line": 76,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "squashfs_lookup_decompressor",
+      "path": "fs/squashfs/decompressor.c"
+    },
+    "squashfs_page_actor_init": {
+      "calls": 32,
+      "line": 45,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "squashfs_page_actor_init",
+      "path": "fs/squashfs/page_actor.c"
+    },
+    "squashfs_page_actor_init_speci": {
+      "calls": 692,
+      "line": 112,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "squashfs_page_actor_init_special",
+      "path": "fs/squashfs/page_actor.c"
+    },
+    "squashfs_parse_param": {
+      "calls": 2,
+      "line": 128,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "squashfs_parse_param",
+      "path": "fs/squashfs/super.c"
+    },
+    "squashfs_put_super": {
+      "calls": 2,
+      "line": 589,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "squashfs_put_super",
+      "path": "fs/squashfs/super.c"
+    },
+    "squashfs_read_data": {
+      "calls": 58,
+      "line": 265,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "squashfs_read_data",
+      "path": "fs/squashfs/block.c"
+    },
+    "squashfs_read_folio": {
+      "calls": 692,
+      "line": 447,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "squashfs_read_folio",
+      "path": "fs/squashfs/file.c"
+    },
+    "squashfs_read_fragment_index_t": {
+      "calls": 2,
+      "line": 65,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "squashfs_read_fragment_index_table",
+      "path": "fs/squashfs/fragment.c"
+    },
+    "squashfs_read_id_index_table": {
+      "calls": 2,
+      "line": 62,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "squashfs_read_id_index_table",
+      "path": "fs/squashfs/id.c"
+    },
+    "squashfs_read_inode": {
+      "calls": 726,
+      "line": 104,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "squashfs_read_inode",
+      "path": "fs/squashfs/inode.c"
+    },
+    "squashfs_read_inode_lookup_tab": {
+      "calls": 2,
+      "line": 117,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "squashfs_read_inode_lookup_table",
+      "path": "fs/squashfs/export.c"
+    },
+    "squashfs_read_metadata": {
+      "calls": 30980,
+      "line": 333,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "squashfs_read_metadata",
+      "path": "fs/squashfs/cache.c"
+    },
+    "squashfs_read_table": {
+      "calls": 8,
+      "line": 410,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "squashfs_read_table",
+      "path": "fs/squashfs/cache.c"
+    },
+    "squashfs_readahead": {
+      "calls": 692,
+      "line": 567,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "squashfs_readahead",
+      "path": "fs/squashfs/file.c"
+    },
+    "squashfs_readdir": {
+      "calls": 68,
+      "line": 98,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "squashfs_readdir",
+      "path": "fs/squashfs/dir.c"
+    },
+    "squashfs_show_options": {
+      "calls": 7,
+      "line": 520,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "squashfs_show_options",
+      "path": "fs/squashfs/super.c"
+    },
+    "zstd_free": {
+      "calls": 2,
+      "line": 52,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "zstd_free",
+      "path": "fs/squashfs/zstd_wrapper.c"
+    },
+    "zstd_init": {
+      "calls": 2,
+      "line": 30,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "zstd_init",
+      "path": "fs/squashfs/zstd_wrapper.c"
+    },
+    "zstd_uncompress": {
+      "calls": 48,
+      "line": 64,
+      "module": "fs/squashfs/squashfs.ko",
+      "name": "zstd_uncompress",
+      "path": "fs/squashfs/zstd_wrapper.c"
+    }
+  },
+  "tree": "55fbecfc0dfab11b972dffd79450dd7e199a6edb",
+  "wal": null,
+  "writable": false
+}

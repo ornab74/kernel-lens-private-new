@@ -1,0 +1,1235 @@
+build,reference,arch,panel,job,title,metric,pairs,median_cost_pct,min_cost_pct,max_cost_pct,lower_in
+stack,base,x86_64,standard,all,all,kernel,9,-1.438514253,-1.601915571,-1.31106465,9
+stack,base,x86_64,standard,all,all,total,9,-0.36077213,-0.399251403,-0.323083399,9
+stack,base,x86_64,standard,non_monitor,non_monitor,kernel,9,-0.018146852,-0.23042265,0.154912452,6
+stack,base,x86_64,standard,non_monitor,non_monitor,total,9,-0.030243002,-0.078907357,0.005788459,6
+stack,base,x86_64,standard,train,train,kernel,9,-1.387456572,-1.600400644,-1.161699831,9
+stack,base,x86_64,standard,train,train,total,9,-0.280810422,-0.346912976,-0.256409551,9
+stack,base,x86_64,standard,holdout,holdout,kernel,9,-1.633058725,-1.839182597,-1.436606088,9
+stack,base,x86_64,standard,holdout,holdout,total,9,-0.760564123,-0.892256647,-0.641782097,9
+stack,base,x86_64,standard,copy,Copy Linux sources to ext4,kernel,9,0.010305739,-2.447587017,0.66139943,3
+stack,base,x86_64,standard,copy,Copy Linux sources to ext4,total,9,0.008806415,-2.24879042,0.606229466,3
+stack,base,x86_64,standard,archive,Tar and gzip round trip,kernel,9,0.003076707,-0.215068044,0.150055061,4
+stack,base,x86_64,standard,archive,Tar and gzip round trip,total,9,0.000705591,-0.056642744,0.039606263,4
+stack,base,x86_64,standard,metadata,Find and stat the source tree,kernel,9,0.014697477,-0.324924842,0.306467168,4
+stack,base,x86_64,standard,metadata,Find and stat the source tree,total,9,0.011822015,-0.244078151,0.231985127,4
+stack,base,x86_64,standard,du,Disk usage and allocation,kernel,9,-0.149885132,-0.581709405,0.775935038,6
+stack,base,x86_64,standard,du,Disk usage and allocation,total,9,-0.125801102,-0.479912921,0.645301075,6
+stack,base,x86_64,standard,grep,GNU grep recursive code search,kernel,9,0.087331019,-0.101899973,0.287275992,3
+stack,base,x86_64,standard,grep,GNU grep recursive code search,total,9,0.049924595,-0.058726989,0.168291578,3
+stack,base,x86_64,standard,gitindex,"Git add, commit and status",kernel,9,0.173553595,-0.930815867,0.969786833,3
+stack,base,x86_64,standard,gitindex,"Git add, commit and status",total,9,0.066756031,-0.353149153,0.364384253,3
+stack,base,x86_64,standard,gitdiff,Git working tree diff,kernel,9,-0.074010116,-1.400376983,0.71094927,5
+stack,base,x86_64,standard,gitdiff,Git working tree diff,total,9,-0.046501273,-0.9162556,0.4634888,5
+stack,base,x86_64,standard,cc,"GNU make, GCC and linker",kernel,9,0.030494605,-0.458999286,0.590442868,3
+stack,base,x86_64,standard,cc,"GNU make, GCC and linker",total,9,-0.01710287,-0.051559004,0.03968581,6
+stack,base,x86_64,standard,pycompile,Compile Python standard modules,kernel,9,-0.126692737,-0.873814729,0.788069141,6
+stack,base,x86_64,standard,pycompile,Compile Python standard modules,total,9,-0.069144153,-0.191137262,0.005447559,8
+stack,base,x86_64,standard,sqlwal,SQLite WAL transactions,kernel,9,0.056221473,-5.477813508,2.331043642,4
+stack,base,x86_64,standard,sqlwal,SQLite WAL transactions,total,9,-0.090320865,-0.432475309,0.279642174,7
+stack,base,x86_64,standard,sqlread,SQLite indexed reads,kernel,9,-0.082768962,-1.564330393,1.87090624,6
+stack,base,x86_64,standard,sqlread,SQLite indexed reads,total,9,-0.032239597,-0.31196295,0.195116801,7
+stack,base,x86_64,standard,sqltemp,SQLite temporary database,kernel,9,0.918061757,-1.060493689,1.570238672,3
+stack,base,x86_64,standard,sqltemp,SQLite temporary database,total,9,0.119643128,-0.138431379,0.224141518,3
+stack,base,x86_64,standard,disk,ext4 buffered write and sync,kernel,9,0.160662147,-0.154897932,0.2498818,1
+stack,base,x86_64,standard,disk,ext4 buffered write and sync,total,9,0.150436926,-0.144836843,0.233039923,1
+stack,base,x86_64,standard,mmap,File-backed mmap and sync,kernel,9,0.261607436,-0.682706129,0.824266751,3
+stack,base,x86_64,standard,mmap,File-backed mmap and sync,total,9,0.090507576,-0.271003097,0.257444397,3
+stack,base,x86_64,standard,pipes,Two-process pipe stream,kernel,9,-0.03993881,-0.251687111,0.201634648,6
+stack,base,x86_64,standard,pipes,Two-process pipe stream,total,9,-0.00404478,-0.025429819,0.020260908,6
+stack,base,x86_64,standard,fork,Fork and exec shell commands,kernel,9,0.036834805,-0.930759975,0.82094961,4
+stack,base,x86_64,standard,fork,Fork and exec shell commands,total,9,0.025613174,-0.700285812,0.615188846,4
+stack,base,x86_64,standard,unix,Unix socket exchanges,kernel,9,-0.044704858,-0.36248922,0.349597536,5
+stack,base,x86_64,standard,unix,Unix socket exchanges,total,9,-0.03032739,-0.11157236,-0.013638589,9
+stack,base,x86_64,standard,redis,Redis pipelined SET and GET,kernel,9,0.216612677,-0.838070982,0.579947551,3
+stack,base,x86_64,standard,redis,Redis pipelined SET and GET,total,9,0.169042993,-0.510306038,0.355236219,2
+stack,base,x86_64,standard,redissync,Redis synchronous requests,kernel,9,-0.038262091,-0.725530749,0.84610677,5
+stack,base,x86_64,standard,redissync,Redis synchronous requests,total,9,-0.052881529,-0.462935497,0.522403626,6
+stack,base,x86_64,standard,http,HTTP loopback downloads,kernel,9,-0.117194766,-0.376067297,0.455115953,5
+stack,base,x86_64,standard,http,HTTP loopback downloads,total,9,-0.064418256,-0.246558627,0.008554431,8
+stack,base,x86_64,standard,udp,Local UDP datagrams,kernel,9,-0.007498492,-0.162897751,0.539949683,5
+stack,base,x86_64,standard,udp,Local UDP datagrams,total,9,0.003927714,-0.208076112,0.207993319,4
+stack,base,x86_64,standard,memstat,Memory and VM counters,kernel,9,-3.103003029,-3.708896442,-2.864409863,9
+stack,base,x86_64,standard,memstat,Memory and VM counters,total,9,-0.67138202,-0.97243111,-0.600507619,9
+stack,base,x86_64,standard,procstat,Process status and accounting,kernel,9,-0.969480088,-1.05171309,-0.731638299,9
+stack,base,x86_64,standard,procstat,Process status and accounting,total,9,-0.166138615,-0.299921327,-0.137760401,9
+stack,base,x86_64,standard,smaps,Process mapping reports,kernel,9,-5.198988449,-5.548845136,-4.939052226,9
+stack,base,x86_64,standard,smaps,Process mapping reports,total,9,-2.059564256,-2.190352186,-1.991343976,9
+stack,base,x86_64,standard,netstat,Extended TCP and IP counters,kernel,9,-37.786280787,-38.195009065,-37.1780151,9
+stack,base,x86_64,standard,netstat,Extended TCP and IP counters,total,9,-11.27031609,-11.40858735,-11.083845644,9
+stack,base,x86_64,standard,snmp,SNMP and UDP counters,kernel,9,-16.095924958,-16.435772975,-15.153819569,9
+stack,base,x86_64,standard,snmp,SNMP and UDP counters,total,9,-3.923137734,-4.091094022,-3.660105872,9
+stack,base,x86_64,standard,interfaces,Network device counters,kernel,9,-0.229664113,-0.902246951,0.18128481,6
+stack,base,x86_64,standard,interfaces,Network device counters,total,9,-0.00989838,-0.234383723,0.061278369,6
+stack,base,x86_64,standard,sysstat,"CPU, disk and scheduler counters",kernel,9,-0.563863391,-1.376495084,-0.421163164,9
+stack,base,x86_64,standard,sysstat,"CPU, disk and scheduler counters",total,9,-0.17180265,-0.414298299,-0.052063734,9
+stack,base,x86_64,standard,free,procps free and vmstat,kernel,9,-0.443949116,-0.618122659,-0.054130505,9
+stack,base,x86_64,standard,free,procps free and vmstat,total,9,-0.318004501,-0.449775187,-0.039782036,9
+stack,base,x86_64,standard,ps,procps process listing,kernel,9,-1.507509676,-1.806118788,-1.437596232,9
+stack,base,x86_64,standard,ps,procps process listing,total,9,-0.988841585,-1.191503469,-0.94589792,9
+stack,base,x86_64,standard,pidstat,sysstat process sampling,kernel,9,-1.189325762,-1.390516121,-0.893056347,9
+stack,base,x86_64,standard,pidstat,sysstat process sampling,total,9,-0.742386862,-0.861050021,-0.553008207,9
+stack,base,x86_64,standard,iostat,sysstat device statistics,kernel,9,-0.154685247,-0.747778676,0.660838192,5
+stack,base,x86_64,standard,iostat,sysstat device statistics,total,9,-0.15557157,-0.564595315,0.525910181,5
+stack,base,x86_64,standard,nettools,net-tools protocol report,kernel,9,-4.143470383,-4.623687153,-2.774915821,9
+stack,base,x86_64,standard,nettools,net-tools protocol report,total,9,-3.127376167,-3.59512333,-2.116985543,9
+stack,base,x86_64,standard,netdev,net-tools interface report,kernel,9,0.055019122,-0.541256289,0.879995698,4
+stack,base,x86_64,standard,netdev,net-tools interface report,total,9,0.041178704,-0.428492249,0.671180379,4
+stack,base,x86_64,standard,collector,Combined metrics scrape,kernel,9,-9.833409829,-10.476951462,-9.41704729,9
+stack,base,x86_64,standard,collector,Combined metrics scrape,total,9,-4.11002585,-4.382079242,-3.877936338,9
+stack,base,x86_64,applications,all,all,kernel,7,0.054907764,-0.071928224,0.135539982,2
+stack,base,x86_64,applications,all,all,total,7,0.0137719,-0.021144606,0.038840635,2
+stack,base,x86_64,applications,kbuild,Linux sample module builds,kernel,7,0.027170371,-0.026984739,0.050587804,2
+stack,base,x86_64,applications,kbuild,Linux sample module builds,total,7,0.002322744,-0.003000318,0.024232517,3
+stack,base,x86_64,applications,repack,Git repack and fsck,kernel,7,0.044867586,-1.038212491,0.171272576,3
+stack,base,x86_64,applications,repack,Git repack and fsck,total,7,-0.013825608,-0.113423725,0.05277463,4
+stack,base,x86_64,applications,aio,fio · Linux AIO,kernel,7,-0.045978631,-0.770590383,2.576502744,4
+stack,base,x86_64,applications,aio,fio · Linux AIO,total,7,-0.071576737,-0.123582354,0.341106615,4
+stack,base,x86_64,applications,ring,fio · io_uring,kernel,7,0.516382468,-0.446249164,0.964431883,2
+stack,base,x86_64,applications,ring,fio · io_uring,total,7,0.081517142,-0.091672126,0.204075519,1
+stack,base,x86_64,applications,keepalive,NGINX · keep-alive,kernel,7,-0.203587374,-1.075398246,0.54192273,5
+stack,base,x86_64,applications,keepalive,NGINX · keep-alive,total,7,-0.003458748,-0.092345597,0.104820955,4
+stack,base,x86_64,applications,connect,NGINX · new connections,kernel,7,0.431481885,-0.662810905,0.688012391,2
+stack,base,x86_64,applications,connect,NGINX · new connections,total,7,0.002791925,-0.146066332,0.116043901,3
+stack,base,x86_64,applications,threads,hackbench · threads,kernel,7,-0.04083521,-0.454251107,0.65635434,4
+stack,base,x86_64,applications,threads,hackbench · threads,total,7,0.040494603,-0.090809552,0.137682661,3
+stack,base,x86_64,exporter,all,all,kernel,7,-5.801000268,-7.622490523,-5.113167341,7
+stack,base,x86_64,exporter,all,all,total,7,-0.37506847,-0.512371862,-0.25351941,7
+stack,base,x86_64,exporter,netprobe,Network counters,kernel,7,-9.826888249,-16.20350646,-3.660202217,7
+stack,base,x86_64,exporter,netprobe,Network counters,total,7,-0.518455113,-1.048895298,-0.176923819,7
+stack,base,x86_64,exporter,hostprobe,Five system collectors,kernel,7,-5.212488659,-11.012672283,-2.041260332,7
+stack,base,x86_64,exporter,hostprobe,Five system collectors,total,7,-0.65033855,-0.896050949,0.345509867,5
+stack,base,x86_64,exporter,fullprobe,All enabled collectors,kernel,7,-3.427070123,-4.388989455,-1.784019313,7
+stack,base,x86_64,exporter,fullprobe,All enabled collectors,total,7,0.110310255,-1.002697497,0.398231321,3
+stack,base,x86_64,postgres,all,all,kernel,7,-0.169521944,-0.349720508,0.123483498,5
+stack,base,x86_64,postgres,all,all,total,7,-0.024311034,-0.068697179,0.025798894,4
+stack,base,x86_64,postgres,pgread,PostgreSQL indexed reads,kernel,7,-0.305806451,-0.605424147,0.139814145,6
+stack,base,x86_64,postgres,pgread,PostgreSQL indexed reads,total,7,-0.021036955,-0.047511819,0.003504025,6
+stack,base,x86_64,postgres,pgwrite,PostgreSQL durable updates,kernel,7,-0.427629993,-1.520143663,0.157097584,5
+stack,base,x86_64,postgres,pgwrite,PostgreSQL durable updates,total,7,-0.033604375,-0.265774107,0.093475998,4
+stack,base,x86_64,postgres,pggroup,Grouped SQL totals,kernel,7,0.443166273,-1.064772017,0.790803175,2
+stack,base,x86_64,postgres,pggroup,Grouped SQL totals,total,7,-0.003284038,-0.065448068,0.151140598,4
+stack,base,x86_64,postgres,pgbackup,Logical backup and restore,kernel,7,-0.018026704,-0.190743304,0.22681418,5
+stack,base,x86_64,postgres,pgbackup,Logical backup and restore,total,7,-0.028124066,-0.067089594,0.075076032,4
+armstack,armbase,arm64,standard,all,all,kernel,7,-1.965431231,-3.014050171,-1.262264389,7
+armstack,armbase,arm64,standard,all,all,total,7,-0.393632686,-0.696718167,-0.160643744,7
+armstack,armbase,arm64,standard,non_monitor,non_monitor,kernel,7,-0.036042619,-1.575933739,1.015938987,4
+armstack,armbase,arm64,standard,non_monitor,non_monitor,total,7,-0.007225146,-0.360913887,0.265777584,4
+armstack,armbase,arm64,standard,train,train,kernel,7,-2.08941454,-2.587854707,-1.560906257,7
+armstack,armbase,arm64,standard,train,train,total,7,-0.342686437,-0.4258308,-0.26119876,7
+armstack,armbase,arm64,standard,holdout,holdout,kernel,7,-2.222414193,-4.065832308,-0.343669039,7
+armstack,armbase,arm64,standard,holdout,holdout,total,7,-0.963297369,-2.497871491,0.612747945,5
+armstack,armbase,arm64,standard,copy,Copy Linux sources to ext4,kernel,7,-0.047159079,-1.646662462,0.094024869,5
+armstack,armbase,arm64,standard,copy,Copy Linux sources to ext4,total,7,-0.041936288,-1.463203949,0.082584369,5
+armstack,armbase,arm64,standard,archive,Tar and gzip round trip,kernel,7,-0.005198519,-0.083982935,0.395718582,4
+armstack,armbase,arm64,standard,archive,Tar and gzip round trip,total,7,-0.000825974,-0.018283435,0.083681873,4
+armstack,armbase,arm64,standard,metadata,Find and stat the source tree,kernel,7,-0.081832679,-1.218236352,-0.004161798,7
+armstack,armbase,arm64,standard,metadata,Find and stat the source tree,total,7,-0.057134697,-0.845385787,-0.002853217,7
+armstack,armbase,arm64,standard,du,Disk usage and allocation,kernel,7,-0.020847694,-0.171654975,0.853236852,4
+armstack,armbase,arm64,standard,du,Disk usage and allocation,total,7,-0.016272849,-0.134287705,0.667673791,4
+armstack,armbase,arm64,standard,grep,GNU grep recursive code search,kernel,7,0.013845254,-0.214836186,0.154070503,3
+armstack,armbase,arm64,standard,grep,GNU grep recursive code search,total,7,0.005093271,-0.101669683,0.075233421,3
+armstack,armbase,arm64,standard,gitindex,"Git add, commit and status",kernel,7,0.054938038,-1.00986148,0.615239427,2
+armstack,armbase,arm64,standard,gitindex,"Git add, commit and status",total,7,0.017057277,-0.353524113,0.213912173,2
+armstack,armbase,arm64,standard,gitdiff,Git working tree diff,kernel,7,-0.117701009,-0.259284275,0.068414241,6
+armstack,armbase,arm64,standard,gitdiff,Git working tree diff,total,7,-0.078612589,-0.173393541,0.045766204,6
+armstack,armbase,arm64,standard,cc,"GNU make, GCC and linker",kernel,7,0.119973375,-0.311235477,0.818101585,2
+armstack,armbase,arm64,standard,cc,"GNU make, GCC and linker",total,7,0.025477265,-0.016650831,0.067264785,1
+armstack,armbase,arm64,standard,pycompile,Compile Python standard modules,kernel,7,0.172512945,-10.022417315,8.5272143,3
+armstack,armbase,arm64,standard,pycompile,Compile Python standard modules,total,7,0.005546969,-0.319019918,0.202894468,3
+armstack,armbase,arm64,standard,sqlwal,SQLite WAL transactions,kernel,7,-0.37456866,-13.571893423,5.578298694,4
+armstack,armbase,arm64,standard,sqlwal,SQLite WAL transactions,total,7,0.082848861,-1.606541477,0.594632283,3
+armstack,armbase,arm64,standard,sqlread,SQLite indexed reads,kernel,7,0.020275852,-4.762924985,0.270878699,3
+armstack,armbase,arm64,standard,sqlread,SQLite indexed reads,total,7,-0.014926689,-0.34105925,0.043774945,4
+armstack,armbase,arm64,standard,sqltemp,SQLite temporary database,kernel,7,0.081425352,-0.389816872,7.259471497,2
+armstack,armbase,arm64,standard,sqltemp,SQLite temporary database,total,7,-0.003066055,-0.093928997,0.592350986,4
+armstack,armbase,arm64,standard,disk,ext4 buffered write and sync,kernel,7,-1.225750979,-6.826359584,1.112140142,5
+armstack,armbase,arm64,standard,disk,ext4 buffered write and sync,total,7,-1.057772223,-5.947365213,0.959227609,5
+armstack,armbase,arm64,standard,mmap,File-backed mmap and sync,kernel,7,0.343897801,-2.130027581,7.318983989,3
+armstack,armbase,arm64,standard,mmap,File-backed mmap and sync,total,7,0.083071825,-0.682927557,2.014271449,3
+armstack,armbase,arm64,standard,pipes,Two-process pipe stream,kernel,7,0.148472859,-0.093189804,0.400224986,2
+armstack,armbase,arm64,standard,pipes,Two-process pipe stream,total,7,0.009626321,-0.006050534,0.02587947,2
+armstack,armbase,arm64,standard,fork,Fork and exec shell commands,kernel,7,0.036016008,-0.520178455,0.80338021,3
+armstack,armbase,arm64,standard,fork,Fork and exec shell commands,total,7,0.028770028,-0.407497937,0.628418272,3
+armstack,armbase,arm64,standard,unix,Unix socket exchanges,kernel,7,-0.28139459,-2.852580254,0.404642845,4
+armstack,armbase,arm64,standard,unix,Unix socket exchanges,total,7,-0.086923815,-0.190150782,0.031470329,6
+armstack,armbase,arm64,standard,redis,Redis pipelined SET and GET,kernel,7,-1.323954951,-2.044629533,0.613264794,5
+armstack,armbase,arm64,standard,redis,Redis pipelined SET and GET,total,7,-0.88635191,-1.280856417,0.417278677,5
+armstack,armbase,arm64,standard,redissync,Redis synchronous requests,kernel,7,-0.22779394,-7.226248574,7.183801357,5
+armstack,armbase,arm64,standard,redissync,Redis synchronous requests,total,7,-0.181373539,-7.323161358,7.688023631,5
+armstack,armbase,arm64,standard,http,HTTP loopback downloads,kernel,7,0.597734802,-4.170881878,2.764409653,2
+armstack,armbase,arm64,standard,http,HTTP loopback downloads,total,7,0.085980025,-0.225081228,0.185981079,2
+armstack,armbase,arm64,standard,udp,Local UDP datagrams,kernel,7,-0.330397467,-0.759812923,1.438121494,5
+armstack,armbase,arm64,standard,udp,Local UDP datagrams,total,7,-0.030099533,-0.077723308,0.154186063,4
+armstack,armbase,arm64,standard,memstat,Memory and VM counters,kernel,7,-3.774900035,-3.851691833,-2.772407636,7
+armstack,armbase,arm64,standard,memstat,Memory and VM counters,total,7,-0.795193326,-0.884557767,-0.655005611,7
+armstack,armbase,arm64,standard,procstat,Process status and accounting,kernel,7,-1.087037309,-1.558969896,-0.507964914,7
+armstack,armbase,arm64,standard,procstat,Process status and accounting,total,7,-0.228935165,-0.29453909,-0.10945817,7
+armstack,armbase,arm64,standard,smaps,Process mapping reports,kernel,7,-10.433304874,-10.468481193,-9.871843875,7
+armstack,armbase,arm64,standard,smaps,Process mapping reports,total,7,-4.005780548,-4.039104666,-3.818578308,7
+armstack,armbase,arm64,standard,netstat,Extended TCP and IP counters,kernel,7,-43.786151299,-44.04057251,-42.964542983,7
+armstack,armbase,arm64,standard,netstat,Extended TCP and IP counters,total,7,-12.184467449,-12.270836203,-11.932305342,7
+armstack,armbase,arm64,standard,snmp,SNMP and UDP counters,kernel,7,-18.743633398,-19.306623064,-17.497338504,7
+armstack,armbase,arm64,standard,snmp,SNMP and UDP counters,total,7,-4.164960625,-4.208931533,-3.929035,7
+armstack,armbase,arm64,standard,interfaces,Network device counters,kernel,7,-0.102278975,-0.216152574,0.039046555,6
+armstack,armbase,arm64,standard,interfaces,Network device counters,total,7,-0.053772888,-0.062880605,0.053537606,6
+armstack,armbase,arm64,standard,sysstat,"CPU, disk and scheduler counters",kernel,7,-0.646462616,-1.443291339,-0.165613246,7
+armstack,armbase,arm64,standard,sysstat,"CPU, disk and scheduler counters",total,7,-0.143452479,-0.470587727,-0.094074561,7
+armstack,armbase,arm64,standard,free,procps free and vmstat,kernel,7,-0.232216748,-0.535906334,-0.093329479,7
+armstack,armbase,arm64,standard,free,procps free and vmstat,total,7,-0.163953197,-0.378609986,-0.065906612,7
+armstack,armbase,arm64,standard,ps,procps process listing,kernel,7,-1.556964753,-1.71244125,-1.281834115,7
+armstack,armbase,arm64,standard,ps,procps process listing,total,7,-0.989310877,-1.072414735,-0.81311529,7
+armstack,armbase,arm64,standard,pidstat,sysstat process sampling,kernel,7,-1.118178957,-1.327080545,-1.045618523,7
+armstack,armbase,arm64,standard,pidstat,sysstat process sampling,total,7,-0.682612485,-0.797744937,-0.615384369,7
+armstack,armbase,arm64,standard,iostat,sysstat device statistics,kernel,7,-0.172908021,-0.392788485,0.081203115,6
+armstack,armbase,arm64,standard,iostat,sysstat device statistics,total,7,-0.154849479,-0.290847622,0.063166031,6
+armstack,armbase,arm64,standard,nettools,net-tools protocol report,kernel,7,-4.360838085,-4.654797575,-4.003405462,7
+armstack,armbase,arm64,standard,nettools,net-tools protocol report,total,7,-3.28179617,-3.504401237,-3.007469437,7
+armstack,armbase,arm64,standard,netdev,net-tools interface report,kernel,7,-0.115114892,-0.230544369,0.131026311,4
+armstack,armbase,arm64,standard,netdev,net-tools interface report,total,7,-0.087203872,-0.179169828,0.104801984,4
+armstack,armbase,arm64,standard,collector,Combined metrics scrape,kernel,7,-13.897944893,-14.178391287,-13.695636788,7
+armstack,armbase,arm64,standard,collector,Combined metrics scrape,total,7,-5.610331386,-5.799840459,-5.585421009,7
+broadstack,broadbase,x86_64,standard,all,all,kernel,7,-1.412206129,-1.518002835,-1.308700747,7
+broadstack,broadbase,x86_64,standard,all,all,total,7,-0.327272001,-0.376206172,-0.308420712,7
+broadstack,broadbase,x86_64,standard,non_monitor,non_monitor,kernel,7,-0.011226314,-0.189902286,0.127715675,5
+broadstack,broadbase,x86_64,standard,non_monitor,non_monitor,total,7,-0.00140757,-0.063460046,0.025899396,5
+broadstack,broadbase,x86_64,standard,train,train,kernel,7,-1.325868752,-1.419362831,-1.158748081,7
+broadstack,broadbase,x86_64,standard,train,train,total,7,-0.264685332,-0.299345663,-0.228862158,7
+broadstack,broadbase,x86_64,standard,holdout,holdout,kernel,7,-1.687440599,-1.799577537,-1.487951897,7
+broadstack,broadbase,x86_64,standard,holdout,holdout,total,7,-0.797331007,-0.879553757,-0.710106137,7
+broadstack,broadbase,x86_64,standard,copy,Copy Linux sources to ext4,kernel,7,0.077171447,-0.046134178,0.117200209,3
+broadstack,broadbase,x86_64,standard,copy,Copy Linux sources to ext4,total,7,0.071106673,-0.042447378,0.107694456,3
+broadstack,broadbase,x86_64,standard,archive,Tar and gzip round trip,kernel,7,0.039380212,-0.025877743,0.373520352,2
+broadstack,broadbase,x86_64,standard,archive,Tar and gzip round trip,total,7,0.010598823,-0.006883976,0.099500336,2
+broadstack,broadbase,x86_64,standard,metadata,Find and stat the source tree,kernel,7,-0.098278557,-1.018972283,0.303392727,4
+broadstack,broadbase,x86_64,standard,metadata,Find and stat the source tree,total,7,-0.073974833,-0.769517984,0.229040543,4
+broadstack,broadbase,x86_64,standard,du,Disk usage and allocation,kernel,7,-0.229729411,-0.581140784,0.497985134,4
+broadstack,broadbase,x86_64,standard,du,Disk usage and allocation,total,7,-0.181629855,-0.479616367,0.411951037,4
+broadstack,broadbase,x86_64,standard,grep,GNU grep recursive code search,kernel,7,-0.093714127,-0.324078937,0.376017353,4
+broadstack,broadbase,x86_64,standard,grep,GNU grep recursive code search,total,7,-0.05247994,-0.188816555,0.216450983,4
+broadstack,broadbase,x86_64,standard,gitindex,"Git add, commit and status",kernel,7,-0.003512355,-0.71989552,1.660922456,4
+broadstack,broadbase,x86_64,standard,gitindex,"Git add, commit and status",total,7,-0.004391261,-0.270553846,0.631907737,4
+broadstack,broadbase,x86_64,standard,gitdiff,Git working tree diff,kernel,7,0.086069791,-0.344859329,0.860338959,3
+broadstack,broadbase,x86_64,standard,gitdiff,Git working tree diff,total,7,0.05517279,-0.224210824,0.560892384,3
+broadstack,broadbase,x86_64,standard,cc,"GNU make, GCC and linker",kernel,7,-0.182973097,-0.472106714,0.13560125,6
+broadstack,broadbase,x86_64,standard,cc,"GNU make, GCC and linker",total,7,-0.014989998,-0.058827235,0.048579564,5
+broadstack,broadbase,x86_64,standard,pycompile,Compile Python standard modules,kernel,7,0.56791492,-0.855074346,0.983995213,3
+broadstack,broadbase,x86_64,standard,pycompile,Compile Python standard modules,total,7,0.035602699,-0.162593883,0.139260691,3
+broadstack,broadbase,x86_64,standard,sqlwal,SQLite WAL transactions,kernel,7,-0.291632907,-1.644413065,3.097276896,4
+broadstack,broadbase,x86_64,standard,sqlwal,SQLite WAL transactions,total,7,-0.033534807,-0.421942359,0.325677922,4
+broadstack,broadbase,x86_64,standard,sqlread,SQLite indexed reads,kernel,7,-0.068830125,-2.140196095,0.120245038,5
+broadstack,broadbase,x86_64,standard,sqlread,SQLite indexed reads,total,7,-0.085939011,-0.325996582,-0.032771116,7
+broadstack,broadbase,x86_64,standard,sqltemp,SQLite temporary database,kernel,7,0.030753424,-0.393793716,0.196790332,3
+broadstack,broadbase,x86_64,standard,sqltemp,SQLite temporary database,total,7,0.025218014,-0.070831108,0.229938302,3
+broadstack,broadbase,x86_64,standard,disk,ext4 buffered write and sync,kernel,7,-0.067432011,-0.162136418,0.263729419,5
+broadstack,broadbase,x86_64,standard,disk,ext4 buffered write and sync,total,7,-0.063229093,-0.152638191,0.246039009,5
+broadstack,broadbase,x86_64,standard,mmap,File-backed mmap and sync,kernel,7,-0.108104315,-0.838849499,0.223916255,4
+broadstack,broadbase,x86_64,standard,mmap,File-backed mmap and sync,total,7,-0.051293154,-0.284444529,0.129167556,4
+broadstack,broadbase,x86_64,standard,pipes,Two-process pipe stream,kernel,7,-0.024825859,-0.218503746,0.237122501,4
+broadstack,broadbase,x86_64,standard,pipes,Two-process pipe stream,total,7,-0.002430336,-0.02187645,0.023931031,4
+broadstack,broadbase,x86_64,standard,fork,Fork and exec shell commands,kernel,7,0.291497556,-0.961878874,0.566984263,3
+broadstack,broadbase,x86_64,standard,fork,Fork and exec shell commands,total,7,0.221825207,-0.723059639,0.427580603,3
+broadstack,broadbase,x86_64,standard,unix,Unix socket exchanges,kernel,7,-0.141128539,-0.408363496,0.329123338,4
+broadstack,broadbase,x86_64,standard,unix,Unix socket exchanges,total,7,-0.041947943,-0.108175959,0.054153953,4
+broadstack,broadbase,x86_64,standard,redis,Redis pipelined SET and GET,kernel,7,-0.025448771,-0.47338219,0.748319331,4
+broadstack,broadbase,x86_64,standard,redis,Redis pipelined SET and GET,total,7,-0.005549005,-0.239799312,0.374778993,4
+broadstack,broadbase,x86_64,standard,redissync,Redis synchronous requests,kernel,7,-0.292475946,-1.143151996,0.258794415,5
+broadstack,broadbase,x86_64,standard,redissync,Redis synchronous requests,total,7,-0.206200821,-0.740726324,0.165786323,4
+broadstack,broadbase,x86_64,standard,http,HTTP loopback downloads,kernel,7,-0.065121554,-1.004197936,0.608903487,5
+broadstack,broadbase,x86_64,standard,http,HTTP loopback downloads,total,7,-0.001432049,-0.115656186,0.151639762,4
+broadstack,broadbase,x86_64,standard,udp,Local UDP datagrams,kernel,7,-0.01066862,-0.381531143,0.304645044,5
+broadstack,broadbase,x86_64,standard,udp,Local UDP datagrams,total,7,-0.005932533,-0.241044239,0.121233218,4
+broadstack,broadbase,x86_64,standard,memstat,Memory and VM counters,kernel,7,-3.040249499,-3.217872093,-2.921785081,7
+broadstack,broadbase,x86_64,standard,memstat,Memory and VM counters,total,7,-0.771392674,-0.865371472,-0.696007823,7
+broadstack,broadbase,x86_64,standard,procstat,Process status and accounting,kernel,7,-1.024125598,-1.344071624,0.416278717,6
+broadstack,broadbase,x86_64,standard,procstat,Process status and accounting,total,7,-0.244475964,-0.266395287,0.064145895,6
+broadstack,broadbase,x86_64,standard,smaps,Process mapping reports,kernel,7,-4.982958185,-5.490599122,-4.791655401,7
+broadstack,broadbase,x86_64,standard,smaps,Process mapping reports,total,7,-2.004776279,-2.120475695,-1.849827733,7
+broadstack,broadbase,x86_64,standard,netstat,Extended TCP and IP counters,kernel,7,-30.321269963,-30.816647455,-29.922263469,7
+broadstack,broadbase,x86_64,standard,netstat,Extended TCP and IP counters,total,7,-10.536500435,-10.669430689,-10.460868242,7
+broadstack,broadbase,x86_64,standard,snmp,SNMP and UDP counters,kernel,7,-16.2267386,-16.614120099,-16.028660265,7
+broadstack,broadbase,x86_64,standard,snmp,SNMP and UDP counters,total,7,-3.958149214,-4.018241423,-3.87675881,7
+broadstack,broadbase,x86_64,standard,interfaces,Network device counters,kernel,7,0.021663989,-0.767493837,0.416527734,3
+broadstack,broadbase,x86_64,standard,interfaces,Network device counters,total,7,0.053990972,-0.232606881,0.176370324,3
+broadstack,broadbase,x86_64,standard,sysstat,"CPU, disk and scheduler counters",kernel,7,-0.457708934,-0.683086837,0.094205605,6
+broadstack,broadbase,x86_64,standard,sysstat,"CPU, disk and scheduler counters",total,7,-0.061243965,-0.226499488,0.046541509,6
+broadstack,broadbase,x86_64,standard,free,procps free and vmstat,kernel,7,-0.123654483,-0.526069422,0.302330349,4
+broadstack,broadbase,x86_64,standard,free,procps free and vmstat,total,7,-0.08511795,-0.3811137,0.210874263,4
+broadstack,broadbase,x86_64,standard,ps,procps process listing,kernel,7,-1.578213053,-1.763712912,-1.466226324,7
+broadstack,broadbase,x86_64,standard,ps,procps process listing,total,7,-1.041266302,-1.155012086,-0.953250275,7
+broadstack,broadbase,x86_64,standard,pidstat,sysstat process sampling,kernel,7,-1.195655469,-1.454919062,-1.015773199,7
+broadstack,broadbase,x86_64,standard,pidstat,sysstat process sampling,total,7,-0.743439855,-0.908480823,-0.629763516,7
+broadstack,broadbase,x86_64,standard,iostat,sysstat device statistics,kernel,7,-0.155075576,-0.644248389,0.473399909,5
+broadstack,broadbase,x86_64,standard,iostat,sysstat device statistics,total,7,-0.084750229,-0.522359372,0.336169788,5
+broadstack,broadbase,x86_64,standard,nettools,net-tools protocol report,kernel,7,-3.387003707,-4.404588755,-2.695147177,7
+broadstack,broadbase,x86_64,standard,nettools,net-tools protocol report,total,7,-2.646395105,-3.37714436,-2.065710663,7
+broadstack,broadbase,x86_64,standard,netdev,net-tools interface report,kernel,7,-0.152803923,-0.604493028,0.878984283,4
+broadstack,broadbase,x86_64,standard,netdev,net-tools interface report,total,7,-0.116084154,-0.465898598,0.671007737,4
+broadstack,broadbase,x86_64,standard,collector,Combined metrics scrape,kernel,7,-9.397419328,-9.796681533,-9.051875117,7
+broadstack,broadbase,x86_64,standard,collector,Combined metrics scrape,total,7,-3.988963405,-4.210604262,-3.861701857,7
+broadopt,broadbase,x86_64,standard,all,all,kernel,7,-7.471540099,-7.561263548,-7.351707318,7
+broadopt,broadbase,x86_64,standard,all,all,total,7,-1.748931937,-1.764003517,-1.723417161,7
+broadopt,broadbase,x86_64,standard,non_monitor,non_monitor,kernel,7,-6.135183051,-6.255476027,-5.989460699,7
+broadopt,broadbase,x86_64,standard,non_monitor,non_monitor,total,7,-1.17111523,-1.183843558,-1.143079045,7
+broadopt,broadbase,x86_64,standard,train,train,kernel,7,-7.396797471,-7.537586125,-7.26890205,7
+broadopt,broadbase,x86_64,standard,train,train,total,7,-1.475734627,-1.497249776,-1.459175129,7
+broadopt,broadbase,x86_64,standard,holdout,holdout,kernel,7,-7.588584155,-8.118312005,-7.506779529,7
+broadopt,broadbase,x86_64,standard,holdout,holdout,total,7,-3.494171173,-3.754104641,-3.427447585,7
+broadopt,broadbase,x86_64,standard,copy,Copy Linux sources to ext4,kernel,7,-6.968236458,-7.405234252,-4.520482627,7
+broadopt,broadbase,x86_64,standard,copy,Copy Linux sources to ext4,total,7,-6.399898836,-6.803999564,-4.151275467,7
+broadopt,broadbase,x86_64,standard,archive,Tar and gzip round trip,kernel,7,-6.08005054,-6.237861221,-5.895813483,7
+broadopt,broadbase,x86_64,standard,archive,Tar and gzip round trip,total,7,-1.622901936,-1.667190046,-1.574378085,7
+broadopt,broadbase,x86_64,standard,metadata,Find and stat the source tree,kernel,7,-6.388987274,-6.930994645,-6.233145666,7
+broadopt,broadbase,x86_64,standard,metadata,Find and stat the source tree,total,7,-4.816515799,-5.224672599,-4.699029394,7
+broadopt,broadbase,x86_64,standard,du,Disk usage and allocation,kernel,7,-6.519793719,-6.705497333,-5.70747358,7
+broadopt,broadbase,x86_64,standard,du,Disk usage and allocation,total,7,-5.367873234,-5.529928411,-4.700551609,7
+broadopt,broadbase,x86_64,standard,grep,GNU grep recursive code search,kernel,7,-5.185101722,-6.119490142,-4.337410685,7
+broadopt,broadbase,x86_64,standard,grep,GNU grep recursive code search,total,7,-2.97196736,-3.527498165,-2.489400936,7
+broadopt,broadbase,x86_64,standard,gitindex,"Git add, commit and status",kernel,7,-6.506606193,-7.225053595,-5.699857313,7
+broadopt,broadbase,x86_64,standard,gitindex,"Git add, commit and status",total,7,-2.48322443,-2.779023365,-2.167143194,7
+broadopt,broadbase,x86_64,standard,gitdiff,Git working tree diff,kernel,7,-7.607482509,-8.997839221,-7.356015231,7
+broadopt,broadbase,x86_64,standard,gitdiff,Git working tree diff,total,7,-4.963705563,-5.90374872,-4.794509092,7
+broadopt,broadbase,x86_64,standard,cc,"GNU make, GCC and linker",kernel,7,-7.307132271,-7.54476667,-6.791586177,7
+broadopt,broadbase,x86_64,standard,cc,"GNU make, GCC and linker",total,7,-0.829253674,-0.864020123,-0.734428731,7
+broadopt,broadbase,x86_64,standard,pycompile,Compile Python standard modules,kernel,7,-5.876386779,-6.703038138,-5.167252495,7
+broadopt,broadbase,x86_64,standard,pycompile,Compile Python standard modules,total,7,-0.243232329,-0.321322265,-0.13372483,7
+broadopt,broadbase,x86_64,standard,sqlwal,SQLite WAL transactions,kernel,7,-6.49767956,-7.577495679,-5.258113906,7
+broadopt,broadbase,x86_64,standard,sqlwal,SQLite WAL transactions,total,7,-0.751742273,-0.858028232,-0.652478328,7
+broadopt,broadbase,x86_64,standard,sqlread,SQLite indexed reads,kernel,7,-6.309395918,-6.950082645,-5.288266673,7
+broadopt,broadbase,x86_64,standard,sqlread,SQLite indexed reads,total,7,-0.724414754,-0.806598978,-0.592420122,7
+broadopt,broadbase,x86_64,standard,sqltemp,SQLite temporary database,kernel,7,-6.054774958,-6.802057897,-5.939170573,7
+broadopt,broadbase,x86_64,standard,sqltemp,SQLite temporary database,total,7,-0.628657915,-0.786018376,-0.530359921,7
+broadopt,broadbase,x86_64,standard,disk,ext4 buffered write and sync,kernel,7,-4.141516564,-4.520824428,-4.032252636,7
+broadopt,broadbase,x86_64,standard,disk,ext4 buffered write and sync,total,7,-3.874483898,-4.231154437,-3.771658331,7
+broadopt,broadbase,x86_64,standard,mmap,File-backed mmap and sync,kernel,7,-5.265071926,-9.102666003,-4.175933742,7
+broadopt,broadbase,x86_64,standard,mmap,File-backed mmap and sync,total,7,-1.762766959,-3.220863341,-1.390950395,7
+broadopt,broadbase,x86_64,standard,pipes,Two-process pipe stream,kernel,7,-5.445564177,-5.664684271,-5.145272496,7
+broadopt,broadbase,x86_64,standard,pipes,Two-process pipe stream,total,7,-0.54761727,-0.570157889,-0.516113579,7
+broadopt,broadbase,x86_64,standard,fork,Fork and exec shell commands,kernel,7,-6.173025562,-6.529970056,-5.418623191,7
+broadopt,broadbase,x86_64,standard,fork,Fork and exec shell commands,total,7,-4.638486882,-4.902731437,-4.067430832,7
+broadopt,broadbase,x86_64,standard,unix,Unix socket exchanges,kernel,7,-4.986938401,-5.644274938,-4.758993368,7
+broadopt,broadbase,x86_64,standard,unix,Unix socket exchanges,total,7,-0.481038116,-0.68033279,-0.355195268,7
+broadopt,broadbase,x86_64,standard,redis,Redis pipelined SET and GET,kernel,7,-5.750709516,-6.998844528,-5.502639818,7
+broadopt,broadbase,x86_64,standard,redis,Redis pipelined SET and GET,total,7,-2.583253774,-3.344594138,-2.51720256,7
+broadopt,broadbase,x86_64,standard,redissync,Redis synchronous requests,kernel,7,-6.254633083,-6.653454706,-5.425085414,7
+broadopt,broadbase,x86_64,standard,redissync,Redis synchronous requests,total,7,-3.238046157,-3.473003913,-2.678888411,7
+broadopt,broadbase,x86_64,standard,http,HTTP loopback downloads,kernel,7,-6.021148851,-6.578575145,-5.279837718,7
+broadopt,broadbase,x86_64,standard,http,HTTP loopback downloads,total,7,-0.421770288,-0.587473507,-0.3830144,7
+broadopt,broadbase,x86_64,standard,udp,Local UDP datagrams,kernel,7,-5.514080738,-5.979892274,-5.011030985,7
+broadopt,broadbase,x86_64,standard,udp,Local UDP datagrams,total,7,-0.622712102,-0.649640715,-0.604885961,7
+broadopt,broadbase,x86_64,standard,memstat,Memory and VM counters,kernel,7,-7.277550538,-7.504531679,-6.45514347,7
+broadopt,broadbase,x86_64,standard,memstat,Memory and VM counters,total,7,-1.739933901,-1.843919421,-1.506195855,7
+broadopt,broadbase,x86_64,standard,procstat,Process status and accounting,kernel,7,-7.241939073,-7.624049777,-6.93049583,7
+broadopt,broadbase,x86_64,standard,procstat,Process status and accounting,total,7,-1.709449391,-1.812712178,-1.516642748,7
+broadopt,broadbase,x86_64,standard,smaps,Process mapping reports,kernel,7,-8.670545555,-9.17891014,-8.477042429,7
+broadopt,broadbase,x86_64,standard,smaps,Process mapping reports,total,7,-3.367209944,-3.630500135,-3.29767289,7
+broadopt,broadbase,x86_64,standard,netstat,Extended TCP and IP counters,kernel,7,-33.943679217,-34.146046485,-33.587442548,7
+broadopt,broadbase,x86_64,standard,netstat,Extended TCP and IP counters,total,7,-11.755548505,-11.821753702,-11.589316102,7
+broadopt,broadbase,x86_64,standard,snmp,SNMP and UDP counters,kernel,7,-20.953744276,-21.397928552,-20.52276561,7
+broadopt,broadbase,x86_64,standard,snmp,SNMP and UDP counters,total,7,-5.154521712,-5.303396064,-4.983843389,7
+broadopt,broadbase,x86_64,standard,interfaces,Network device counters,kernel,7,-8.75802389,-9.017645339,-8.358781798,7
+broadopt,broadbase,x86_64,standard,interfaces,Network device counters,total,7,-2.696734211,-2.814889686,-2.44187005,7
+broadopt,broadbase,x86_64,standard,sysstat,"CPU, disk and scheduler counters",kernel,7,-7.289998971,-7.850514722,-6.931904494,7
+broadopt,broadbase,x86_64,standard,sysstat,"CPU, disk and scheduler counters",total,7,-1.873443319,-2.134669765,-1.847894443,7
+broadopt,broadbase,x86_64,standard,free,procps free and vmstat,kernel,7,-6.418284647,-6.880481822,-6.102792872,7
+broadopt,broadbase,x86_64,standard,free,procps free and vmstat,total,7,-4.619290774,-4.949829017,-4.37638214,7
+broadopt,broadbase,x86_64,standard,ps,procps process listing,kernel,7,-8.369349715,-8.533173773,-8.169632828,7
+broadopt,broadbase,x86_64,standard,ps,procps process listing,total,7,-5.50441634,-5.605179246,-5.371138936,7
+broadopt,broadbase,x86_64,standard,pidstat,sysstat process sampling,kernel,7,-8.283997426,-8.426805871,-8.145211381,7
+broadopt,broadbase,x86_64,standard,pidstat,sysstat process sampling,total,7,-5.125941646,-5.216496052,-5.035103954,7
+broadopt,broadbase,x86_64,standard,iostat,sysstat device statistics,kernel,7,-6.40846518,-7.035001584,-5.59618065,7
+broadopt,broadbase,x86_64,standard,iostat,sysstat device statistics,total,7,-5.084791305,-5.565136007,-4.421782014,7
+broadopt,broadbase,x86_64,standard,nettools,net-tools protocol report,kernel,7,-9.55118621,-10.366051223,-9.401447402,7
+broadopt,broadbase,x86_64,standard,nettools,net-tools protocol report,total,7,-7.356888574,-7.975841211,-7.285783821,7
+broadopt,broadbase,x86_64,standard,netdev,net-tools interface report,kernel,7,-6.366275473,-6.682038519,-5.996456355,7
+broadopt,broadbase,x86_64,standard,netdev,net-tools interface report,total,7,-4.981480133,-5.242303401,-4.691959017,7
+broadopt,broadbase,x86_64,standard,collector,Combined metrics scrape,kernel,7,-13.501074124,-13.983440981,-13.170494068,7
+broadopt,broadbase,x86_64,standard,collector,Combined metrics scrape,total,7,-5.754766425,-5.933019208,-5.605630372,7
+broadopt,broadbase,x86_64,applications,all,all,kernel,7,-6.154550669,-6.37139158,-5.742934856,7
+broadopt,broadbase,x86_64,applications,all,all,total,7,-0.665886882,-0.716152688,-0.640629984,7
+broadopt,broadbase,x86_64,applications,kbuild,Linux sample module builds,kernel,7,-6.395914059,-6.436131012,-6.253573803,7
+broadopt,broadbase,x86_64,applications,kbuild,Linux sample module builds,total,7,-0.826244203,-0.842090927,-0.786650404,7
+broadopt,broadbase,x86_64,applications,repack,Git repack and fsck,kernel,7,-6.457412204,-6.678096238,-6.267540227,7
+broadopt,broadbase,x86_64,applications,repack,Git repack and fsck,total,7,-0.641451869,-0.743520204,-0.630543918,7
+broadopt,broadbase,x86_64,applications,aio,fio · Linux AIO,kernel,7,-5.040913274,-8.376808115,-2.820767727,7
+broadopt,broadbase,x86_64,applications,aio,fio · Linux AIO,total,7,-0.617664137,-1.038543612,-0.365741026,7
+broadopt,broadbase,x86_64,applications,ring,fio · io_uring,kernel,7,-5.722073922,-6.720277184,-1.541591673,7
+broadopt,broadbase,x86_64,applications,ring,fio · io_uring,total,7,-0.671336985,-0.84332636,-0.148681443,7
+broadopt,broadbase,x86_64,applications,keepalive,NGINX · keep-alive,kernel,7,-5.646650435,-6.097760802,-5.006210932,7
+broadopt,broadbase,x86_64,applications,keepalive,NGINX · keep-alive,total,7,-0.250743681,-0.304736479,-0.132713766,7
+broadopt,broadbase,x86_64,applications,connect,NGINX · new connections,kernel,7,-5.580948944,-6.566762825,-5.240486385,7
+broadopt,broadbase,x86_64,applications,connect,NGINX · new connections,total,7,-0.305527591,-0.375265422,-0.205079219,7
+broadopt,broadbase,x86_64,applications,threads,hackbench · threads,kernel,7,-5.680601229,-6.624329979,-5.164318427,7
+broadopt,broadbase,x86_64,applications,threads,hackbench · threads,total,7,-0.398820684,-0.453142522,-0.2277807,7
+broadopt,broadbase,x86_64,exporter,all,all,kernel,7,-11.324682375,-12.332062821,-10.140136557,7
+broadopt,broadbase,x86_64,exporter,all,all,total,7,-0.821794032,-0.859659796,-0.586917295,7
+broadopt,broadbase,x86_64,exporter,netprobe,Network counters,kernel,7,-13.995340037,-17.355754575,-13.435362618,7
+broadopt,broadbase,x86_64,exporter,netprobe,Network counters,total,7,-0.861908507,-0.971010767,-0.60677935,7
+broadopt,broadbase,x86_64,exporter,hostprobe,Five system collectors,kernel,7,-13.307574174,-14.572293666,-10.190339517,7
+broadopt,broadbase,x86_64,exporter,hostprobe,Five system collectors,total,7,-0.829666112,-1.032680039,-0.399675026,7
+broadopt,broadbase,x86_64,exporter,fullprobe,All enabled collectors,kernel,7,-7.224550692,-8.154635148,-4.621778659,7
+broadopt,broadbase,x86_64,exporter,fullprobe,All enabled collectors,total,7,-0.733815594,-1.040248836,-0.121764435,7
+broadopt,broadbase,x86_64,postgres,all,all,kernel,7,-5.67903853,-6.145450517,-5.364739148,7
+broadopt,broadbase,x86_64,postgres,all,all,total,7,-0.76106881,-0.825345129,-0.713416934,7
+broadopt,broadbase,x86_64,postgres,pgread,PostgreSQL indexed reads,kernel,7,-5.698695482,-6.471077684,-5.396253114,7
+broadopt,broadbase,x86_64,postgres,pgread,PostgreSQL indexed reads,total,7,-0.655682141,-0.846153711,-0.620654621,7
+broadopt,broadbase,x86_64,postgres,pgwrite,PostgreSQL durable updates,kernel,7,-6.064503273,-6.568802774,-4.484002384,7
+broadopt,broadbase,x86_64,postgres,pgwrite,PostgreSQL durable updates,total,7,-0.727875247,-0.788004307,-0.561081274,7
+broadopt,broadbase,x86_64,postgres,pggroup,Grouped SQL totals,kernel,7,-6.401564326,-7.259975488,-5.596280369,7
+broadopt,broadbase,x86_64,postgres,pggroup,Grouped SQL totals,total,7,-0.357157746,-0.428363819,-0.30467057,7
+broadopt,broadbase,x86_64,postgres,pgbackup,Logical backup and restore,kernel,7,-5.480519786,-5.984201113,-5.346369204,7
+broadopt,broadbase,x86_64,postgres,pgbackup,Logical backup and restore,total,7,-1.017255495,-1.092964405,-0.943787782,7
+locality,base,x86_64,standard,all,all,kernel,7,-6.244693106,-6.340712975,-6.008227896,7
+locality,base,x86_64,standard,all,all,total,7,-1.418515878,-1.465121445,-1.363977667,7
+locality,base,x86_64,standard,non_monitor,non_monitor,kernel,7,-5.936215939,-6.110047204,-5.612321657,7
+locality,base,x86_64,standard,non_monitor,non_monitor,total,7,-1.101120833,-1.163420705,-1.042031889,7
+locality,base,x86_64,standard,train,train,kernel,7,-6.150110352,-6.306496633,-5.871590866,7
+locality,base,x86_64,standard,train,train,total,7,-1.178360641,-1.24465695,-1.128042261,7
+locality,base,x86_64,standard,holdout,holdout,kernel,7,-6.395783203,-6.62102066,-6.292357564,7
+locality,base,x86_64,standard,holdout,holdout,total,7,-2.920626175,-3.049094287,-2.836665429,7
+locality,base,x86_64,standard,copy,Copy Linux sources to ext4,kernel,7,-6.72131215,-7.522397303,-4.449812188,7
+locality,base,x86_64,standard,copy,Copy Linux sources to ext4,total,7,-6.162631671,-6.901508849,-4.079940453,7
+locality,base,x86_64,standard,archive,Tar and gzip round trip,kernel,7,-5.989445388,-6.314407091,-5.726346727,7
+locality,base,x86_64,standard,archive,Tar and gzip round trip,total,7,-1.575173093,-1.665930941,-1.506644861,7
+locality,base,x86_64,standard,metadata,Find and stat the source tree,kernel,7,-6.359444426,-6.859800238,-5.970718264,7
+locality,base,x86_64,standard,metadata,Find and stat the source tree,total,7,-4.78299765,-5.163152373,-4.493717794,7
+locality,base,x86_64,standard,du,Disk usage and allocation,kernel,7,-6.435340213,-6.84072734,-5.668008511,7
+locality,base,x86_64,standard,du,Disk usage and allocation,total,7,-5.29915418,-5.63093059,-4.6541969,7
+locality,base,x86_64,standard,grep,GNU grep recursive code search,kernel,7,-5.306699041,-5.992678396,-4.622160225,7
+locality,base,x86_64,standard,grep,GNU grep recursive code search,total,7,-3.032232733,-3.445613546,-2.643711944,7
+locality,base,x86_64,standard,gitindex,"Git add, commit and status",kernel,7,-6.622326906,-7.324348594,-6.443291843,7
+locality,base,x86_64,standard,gitindex,"Git add, commit and status",total,7,-2.492856149,-2.773563882,-2.423313475,7
+locality,base,x86_64,standard,gitdiff,Git working tree diff,kernel,7,-7.318099968,-9.206702785,-7.087369319,7
+locality,base,x86_64,standard,gitdiff,Git working tree diff,total,7,-4.770345284,-6.033393037,-4.615093075,7
+locality,base,x86_64,standard,cc,"GNU make, GCC and linker",kernel,7,-6.970297403,-7.223284585,-6.291077262,7
+locality,base,x86_64,standard,cc,"GNU make, GCC and linker",total,7,-0.754201479,-0.798066142,-0.681745977,7
+locality,base,x86_64,standard,pycompile,Compile Python standard modules,kernel,7,-5.510500088,-5.623158429,-4.972059728,7
+locality,base,x86_64,standard,pycompile,Compile Python standard modules,total,7,-0.255050539,-0.389353613,-0.078350316,7
+locality,base,x86_64,standard,sqlwal,SQLite WAL transactions,kernel,7,-6.297470597,-6.920873669,-3.403087504,7
+locality,base,x86_64,standard,sqlwal,SQLite WAL transactions,total,7,-0.753805814,-0.872472287,-0.405481066,7
+locality,base,x86_64,standard,sqlread,SQLite indexed reads,kernel,7,-6.083713738,-7.208221505,-5.969109883,7
+locality,base,x86_64,standard,sqlread,SQLite indexed reads,total,7,-0.664736587,-0.814336688,-0.513107737,7
+locality,base,x86_64,standard,sqltemp,SQLite temporary database,kernel,7,-5.745304427,-6.996424436,-4.544426489,7
+locality,base,x86_64,standard,sqltemp,SQLite temporary database,total,7,-0.608261202,-0.702533281,-0.428408813,7
+locality,base,x86_64,standard,disk,ext4 buffered write and sync,kernel,7,-3.991600626,-4.158437196,-3.495306957,7
+locality,base,x86_64,standard,disk,ext4 buffered write and sync,total,7,-3.731607182,-3.886385228,-3.26731815,7
+locality,base,x86_64,standard,mmap,File-backed mmap and sync,kernel,7,-4.861632213,-5.038658677,-4.439500208,7
+locality,base,x86_64,standard,mmap,File-backed mmap and sync,total,7,-1.714789578,-1.749948872,-1.55759178,7
+locality,base,x86_64,standard,pipes,Two-process pipe stream,kernel,7,-5.273049807,-5.471748799,-4.736583399,7
+locality,base,x86_64,standard,pipes,Two-process pipe stream,total,7,-0.528513584,-0.54820163,-0.473341228,7
+locality,base,x86_64,standard,fork,Fork and exec shell commands,kernel,7,-5.635643496,-6.907057245,-4.673967725,7
+locality,base,x86_64,standard,fork,Fork and exec shell commands,total,7,-4.232784227,-5.196124492,-3.505974415,7
+locality,base,x86_64,standard,unix,Unix socket exchanges,kernel,7,-5.083264759,-5.598074853,-4.834842708,7
+locality,base,x86_64,standard,unix,Unix socket exchanges,total,7,-0.482278064,-0.50265693,-0.350067064,7
+locality,base,x86_64,standard,redis,Redis pipelined SET and GET,kernel,7,-4.909909935,-6.144109567,-4.673218199,7
+locality,base,x86_64,standard,redis,Redis pipelined SET and GET,total,7,-2.17935373,-2.893151984,-1.959952828,7
+locality,base,x86_64,standard,redissync,Redis synchronous requests,kernel,7,-5.669137137,-6.358102516,-5.105374139,7
+locality,base,x86_64,standard,redissync,Redis synchronous requests,total,7,-2.836777877,-3.319238108,-2.582217019,7
+locality,base,x86_64,standard,http,HTTP loopback downloads,kernel,7,-5.951107655,-6.106478465,-5.23910651,7
+locality,base,x86_64,standard,http,HTTP loopback downloads,total,7,-0.345750564,-0.405890317,-0.184525677,7
+locality,base,x86_64,standard,udp,Local UDP datagrams,kernel,7,-5.243547097,-5.508658651,-4.801203922,7
+locality,base,x86_64,standard,udp,Local UDP datagrams,total,7,-0.651507924,-0.675461911,-0.470091507,7
+locality,base,x86_64,standard,memstat,Memory and VM counters,kernel,7,-5.707183766,-6.557646953,-5.202172278,7
+locality,base,x86_64,standard,memstat,Memory and VM counters,total,7,-1.36221129,-1.647984538,-1.194187869,7
+locality,base,x86_64,standard,procstat,Process status and accounting,kernel,7,-6.651637374,-6.989775859,-6.473286444,7
+locality,base,x86_64,standard,procstat,Process status and accounting,total,7,-1.493868959,-1.587056944,-1.405547822,7
+locality,base,x86_64,standard,smaps,Process mapping reports,kernel,7,-7.932354624,-8.118404284,-7.60193352,7
+locality,base,x86_64,standard,smaps,Process mapping reports,total,7,-3.137795444,-3.231009358,-3.061299476,7
+locality,base,x86_64,standard,netstat,Extended TCP and IP counters,kernel,7,-5.823001914,-6.084020592,-5.515005618,7
+locality,base,x86_64,standard,netstat,Extended TCP and IP counters,total,7,-1.768802214,-1.797130773,-1.56991358,7
+locality,base,x86_64,standard,snmp,SNMP and UDP counters,kernel,7,-5.956473898,-6.275435902,-5.653987141,7
+locality,base,x86_64,standard,snmp,SNMP and UDP counters,total,7,-1.439025177,-1.576967804,-1.335140388,7
+locality,base,x86_64,standard,interfaces,Network device counters,kernel,7,-7.606796038,-8.035326574,-6.823175393,7
+locality,base,x86_64,standard,interfaces,Network device counters,total,7,-1.950227669,-2.141698554,-1.835538209,7
+locality,base,x86_64,standard,sysstat,"CPU, disk and scheduler counters",kernel,7,-7.224106951,-7.305101169,-6.350914681,7
+locality,base,x86_64,standard,sysstat,"CPU, disk and scheduler counters",total,7,-1.923452477,-2.009601784,-1.804418718,7
+locality,base,x86_64,standard,free,procps free and vmstat,kernel,7,-6.05460539,-6.579459497,-5.434682203,7
+locality,base,x86_64,standard,free,procps free and vmstat,total,7,-4.337180649,-4.739807627,-3.905932886,7
+locality,base,x86_64,standard,ps,procps process listing,kernel,7,-7.682105827,-7.788081418,-7.172147908,7
+locality,base,x86_64,standard,ps,procps process listing,total,7,-5.065257905,-5.140808797,-4.719057379,7
+locality,base,x86_64,standard,pidstat,sysstat process sampling,kernel,7,-7.44712893,-7.570289958,-7.266025659,7
+locality,base,x86_64,standard,pidstat,sysstat process sampling,total,7,-4.648295435,-4.732946583,-4.533366966,7
+locality,base,x86_64,standard,iostat,sysstat device statistics,kernel,7,-6.051775052,-6.793824909,-5.594853213,7
+locality,base,x86_64,standard,iostat,sysstat device statistics,total,7,-4.768522252,-5.33232806,-4.404415158,7
+locality,base,x86_64,standard,nettools,net-tools protocol report,kernel,7,-6.498361195,-6.760687814,-5.721711505,7
+locality,base,x86_64,standard,nettools,net-tools protocol report,total,7,-5.011150519,-5.227817977,-4.34429696,7
+locality,base,x86_64,standard,netdev,net-tools interface report,kernel,7,-6.194662859,-6.798224661,-5.613019439,7
+locality,base,x86_64,standard,netdev,net-tools interface report,total,7,-4.827348859,-5.31947764,-4.386307438,7
+locality,base,x86_64,standard,collector,Combined metrics scrape,kernel,7,-7.506202116,-7.801166313,-7.127658806,7
+locality,base,x86_64,standard,collector,Combined metrics scrape,total,7,-3.149007408,-3.272446537,-2.917254422,7
+locality,base,x86_64,applications,all,all,kernel,7,-5.926508316,-6.844461187,-5.774859343,7
+locality,base,x86_64,applications,all,all,total,7,-0.64713008,-0.740214296,-0.628767736,7
+locality,base,x86_64,applications,kbuild,Linux sample module builds,kernel,7,-6.189005701,-6.232058197,-6.134943811,7
+locality,base,x86_64,applications,kbuild,Linux sample module builds,total,7,-0.792834072,-0.809575266,-0.758652412,7
+locality,base,x86_64,applications,repack,Git repack and fsck,kernel,7,-6.423068164,-6.5507811,-5.096459757,7
+locality,base,x86_64,applications,repack,Git repack and fsck,total,7,-0.632704713,-0.670548918,-0.487690123,7
+locality,base,x86_64,applications,aio,fio · Linux AIO,kernel,7,-4.997405247,-12.003097827,-4.215263399,7
+locality,base,x86_64,applications,aio,fio · Linux AIO,total,7,-0.601887157,-1.552987959,-0.478754655,7
+locality,base,x86_64,applications,ring,fio · io_uring,kernel,7,-4.56547383,-11.031658831,-2.726660279,7
+locality,base,x86_64,applications,ring,fio · io_uring,total,7,-0.558787522,-1.331738609,-0.298331213,7
+locality,base,x86_64,applications,keepalive,NGINX · keep-alive,kernel,7,-5.103899119,-5.27112054,-4.41651075,7
+locality,base,x86_64,applications,keepalive,NGINX · keep-alive,total,7,-0.262517151,-0.400786586,-0.163815659,7
+locality,base,x86_64,applications,connect,NGINX · new connections,kernel,7,-5.666293761,-5.883468445,-5.162711821,7
+locality,base,x86_64,applications,connect,NGINX · new connections,total,7,-0.23778818,-0.337955693,-0.199114775,7
+locality,base,x86_64,applications,threads,hackbench · threads,kernel,7,-5.898844488,-6.126777964,-5.335415054,7
+locality,base,x86_64,applications,threads,hackbench · threads,total,7,-0.351147665,-0.397899664,-0.268665532,7
+locality,base,x86_64,exporter,all,all,kernel,7,-6.329633686,-9.512913293,-4.774820391,7
+locality,base,x86_64,exporter,all,all,total,7,-0.323019026,-0.440381454,-0.205692282,7
+locality,base,x86_64,exporter,netprobe,Network counters,kernel,7,-6.90337821,-10.187929626,-0.049374721,7
+locality,base,x86_64,exporter,netprobe,Network counters,total,7,-0.447624819,-0.61607468,0.036865224,6
+locality,base,x86_64,exporter,hostprobe,Five system collectors,kernel,7,-3.060983793,-11.751698995,-2.231441281,7
+locality,base,x86_64,exporter,hostprobe,Five system collectors,total,7,-0.126565718,-0.621457047,0.592941192,4
+locality,base,x86_64,exporter,fullprobe,All enabled collectors,kernel,7,-7.553178766,-9.959473487,-4.729040326,7
+locality,base,x86_64,exporter,fullprobe,All enabled collectors,total,7,-0.743414866,-1.072639631,0.074824938,6
+locality,base,x86_64,postgres,all,all,kernel,7,-5.940799925,-5.995338608,-5.510034194,7
+locality,base,x86_64,postgres,all,all,total,7,-0.796569561,-0.8271516,-0.706391098,7
+locality,base,x86_64,postgres,pgread,PostgreSQL indexed reads,kernel,7,-6.184867879,-6.660367683,-5.433448847,7
+locality,base,x86_64,postgres,pgread,PostgreSQL indexed reads,total,7,-0.746556275,-0.823314225,-0.696281403,7
+locality,base,x86_64,postgres,pgwrite,PostgreSQL durable updates,kernel,7,-6.38633255,-7.87247234,-6.062550512,7
+locality,base,x86_64,postgres,pgwrite,PostgreSQL durable updates,total,7,-0.791825262,-0.962689031,-0.595786435,7
+locality,base,x86_64,postgres,pggroup,Grouped SQL totals,kernel,7,-5.975291309,-6.840677295,-4.98841647,7
+locality,base,x86_64,postgres,pggroup,Grouped SQL totals,total,7,-0.353064787,-0.420296755,-0.243679555,7
+locality,base,x86_64,postgres,pgbackup,Logical backup and restore,kernel,7,-5.580569084,-5.703608672,-5.386114485,7
+locality,base,x86_64,postgres,pgbackup,Logical backup and restore,total,7,-1.015648653,-1.068758706,-0.863537691,7
+tuned,base,x86_64,standard,all,all,kernel,7,-7.259384029,-7.459485138,-7.202527508,7
+tuned,base,x86_64,standard,all,all,total,7,-1.668344637,-1.718150306,-1.631445537,7
+tuned,base,x86_64,standard,non_monitor,non_monitor,kernel,7,-5.904949259,-6.196942073,-5.872064775,7
+tuned,base,x86_64,standard,non_monitor,non_monitor,total,7,-1.129235896,-1.176827545,-1.082940866,7
+tuned,base,x86_64,standard,train,train,kernel,7,-7.236402245,-7.430417152,-7.170592591,7
+tuned,base,x86_64,standard,train,train,total,7,-1.419637484,-1.464021809,-1.366187632,7
+tuned,base,x86_64,standard,holdout,holdout,kernel,7,-7.380817621,-7.541960577,-7.263002167,7
+tuned,base,x86_64,standard,holdout,holdout,total,7,-3.332106068,-3.456671786,-3.271686865,7
+tuned,base,x86_64,standard,copy,Copy Linux sources to ext4,kernel,7,-7.016546112,-9.280816402,-6.910252321,7
+tuned,base,x86_64,standard,copy,Copy Linux sources to ext4,total,7,-6.434187707,-8.528993801,-6.336065766,7
+tuned,base,x86_64,standard,archive,Tar and gzip round trip,kernel,7,-6.000148878,-6.554415016,-5.934114863,7
+tuned,base,x86_64,standard,archive,Tar and gzip round trip,total,7,-1.577457976,-1.72970923,-1.560691604,7
+tuned,base,x86_64,standard,metadata,Find and stat the source tree,kernel,7,-6.35195588,-6.449671885,-6.169754422,7
+tuned,base,x86_64,standard,metadata,Find and stat the source tree,total,7,-4.774294246,-4.853764431,-4.637886847,7
+tuned,base,x86_64,standard,du,Disk usage and allocation,kernel,7,-6.265758295,-6.956453342,-6.170643577,7
+tuned,base,x86_64,standard,du,Disk usage and allocation,total,7,-5.152885693,-5.7254183,-5.074203753,7
+tuned,base,x86_64,standard,grep,GNU grep recursive code search,kernel,7,-5.096388311,-5.995763265,-4.617615774,7
+tuned,base,x86_64,standard,grep,GNU grep recursive code search,total,7,-2.905464713,-3.448211628,-2.641543358,7
+tuned,base,x86_64,standard,gitindex,"Git add, commit and status",kernel,7,-6.565940086,-7.476251712,-5.738802163,7
+tuned,base,x86_64,standard,gitindex,"Git add, commit and status",total,7,-2.463400869,-2.831525843,-2.164303449,7
+tuned,base,x86_64,standard,gitdiff,Git working tree diff,kernel,7,-7.479347607,-9.21479427,-6.768568284,7
+tuned,base,x86_64,standard,gitdiff,Git working tree diff,total,7,-4.876189167,-6.042710742,-4.407319353,7
+tuned,base,x86_64,standard,cc,"GNU make, GCC and linker",kernel,7,-6.876516693,-7.517820687,-6.569995915,7
+tuned,base,x86_64,standard,cc,"GNU make, GCC and linker",total,7,-0.760500057,-0.836887875,-0.722995106,7
+tuned,base,x86_64,standard,pycompile,Compile Python standard modules,kernel,7,-5.589212742,-6.584594856,-4.954674864,7
+tuned,base,x86_64,standard,pycompile,Compile Python standard modules,total,7,-0.329147469,-0.407520353,-0.151809816,7
+tuned,base,x86_64,standard,sqlwal,SQLite WAL transactions,kernel,7,-6.198589392,-8.553608888,-5.386081358,7
+tuned,base,x86_64,standard,sqlwal,SQLite WAL transactions,total,7,-0.769111909,-1.065641307,-0.490281151,7
+tuned,base,x86_64,standard,sqlread,SQLite indexed reads,kernel,7,-6.006852622,-7.114297239,-4.591602345,7
+tuned,base,x86_64,standard,sqlread,SQLite indexed reads,total,7,-0.65077832,-0.793374628,-0.504799466,7
+tuned,base,x86_64,standard,sqltemp,SQLite temporary database,kernel,7,-5.724742891,-7.044031802,-4.718762287,7
+tuned,base,x86_64,standard,sqltemp,SQLite temporary database,total,7,-0.596735005,-0.727111565,-0.438900436,7
+tuned,base,x86_64,standard,disk,ext4 buffered write and sync,kernel,7,-3.96721275,-4.16089818,-3.633561822,7
+tuned,base,x86_64,standard,disk,ext4 buffered write and sync,total,7,-3.708434481,-3.889240372,-3.396925714,7
+tuned,base,x86_64,standard,mmap,File-backed mmap and sync,kernel,7,-4.793284762,-5.183058331,-4.128600241,7
+tuned,base,x86_64,standard,mmap,File-backed mmap and sync,total,7,-1.650936026,-1.788560998,-1.431095696,7
+tuned,base,x86_64,standard,pipes,Two-process pipe stream,kernel,7,-5.331976131,-5.44191274,-5.149152921,7
+tuned,base,x86_64,standard,pipes,Two-process pipe stream,total,7,-0.534119341,-0.545270816,-0.515287897,7
+tuned,base,x86_64,standard,fork,Fork and exec shell commands,kernel,7,-6.019881175,-6.906254845,-4.474122331,7
+tuned,base,x86_64,standard,fork,Fork and exec shell commands,total,7,-4.521925716,-5.193601169,-3.355778997,7
+tuned,base,x86_64,standard,unix,Unix socket exchanges,kernel,7,-4.995761256,-5.198493649,-4.777205594,7
+tuned,base,x86_64,standard,unix,Unix socket exchanges,total,7,-0.464243461,-0.590820926,-0.264982184,7
+tuned,base,x86_64,standard,redis,Redis pipelined SET and GET,kernel,7,-4.933228915,-5.593063241,-4.756526219,7
+tuned,base,x86_64,standard,redis,Redis pipelined SET and GET,total,7,-2.124463957,-2.604159388,-2.046190563,7
+tuned,base,x86_64,standard,redissync,Redis synchronous requests,kernel,7,-5.798944111,-6.27860178,-5.384594181,7
+tuned,base,x86_64,standard,redissync,Redis synchronous requests,total,7,-2.898094196,-3.186415224,-2.696678414,7
+tuned,base,x86_64,standard,http,HTTP loopback downloads,kernel,7,-5.871781833,-6.088677734,-4.817057007,7
+tuned,base,x86_64,standard,http,HTTP loopback downloads,total,7,-0.355511516,-0.41968811,-0.233103252,7
+tuned,base,x86_64,standard,udp,Local UDP datagrams,kernel,7,-5.208377859,-5.567939728,-5.059035044,7
+tuned,base,x86_64,standard,udp,Local UDP datagrams,total,7,-0.598309795,-0.709831938,-0.488025677,7
+tuned,base,x86_64,standard,memstat,Memory and VM counters,kernel,7,-6.951207177,-8.032496608,-6.628144602,7
+tuned,base,x86_64,standard,memstat,Memory and VM counters,total,7,-1.673560551,-1.959660307,-1.53444807,7
+tuned,base,x86_64,standard,procstat,Process status and accounting,kernel,7,-7.004086461,-7.117539337,-6.910996778,7
+tuned,base,x86_64,standard,procstat,Process status and accounting,total,7,-1.559842604,-1.620812916,-1.507846009,7
+tuned,base,x86_64,standard,smaps,Process mapping reports,kernel,7,-8.626736715,-8.906294266,-8.205476986,7
+tuned,base,x86_64,standard,smaps,Process mapping reports,total,7,-3.372060748,-3.55792916,-3.273415162,7
+tuned,base,x86_64,standard,netstat,Extended TCP and IP counters,kernel,7,-40.756583093,-41.178839764,-40.26041484,7
+tuned,base,x86_64,standard,netstat,Extended TCP and IP counters,total,7,-12.134254714,-12.307568969,-11.92531893,7
+tuned,base,x86_64,standard,snmp,SNMP and UDP counters,kernel,7,-20.827042983,-21.24936216,-20.144131871,7
+tuned,base,x86_64,standard,snmp,SNMP and UDP counters,total,7,-5.118374377,-5.20819773,-4.81552542,7
+tuned,base,x86_64,standard,interfaces,Network device counters,kernel,7,-7.79409562,-8.784430974,-7.431199537,7
+tuned,base,x86_64,standard,interfaces,Network device counters,total,7,-2.014751306,-2.138547749,-1.924444554,7
+tuned,base,x86_64,standard,sysstat,"CPU, disk and scheduler counters",kernel,7,-7.31527026,-7.438334156,-6.608529635,7
+tuned,base,x86_64,standard,sysstat,"CPU, disk and scheduler counters",total,7,-1.949911357,-2.060113968,-1.801086849,7
+tuned,base,x86_64,standard,free,procps free and vmstat,kernel,7,-6.12094273,-6.428615403,-5.549878626,7
+tuned,base,x86_64,standard,free,procps free and vmstat,total,7,-4.393687008,-4.63119439,-3.983340607,7
+tuned,base,x86_64,standard,ps,procps process listing,kernel,7,-8.040169622,-8.192904767,-7.862327528,7
+tuned,base,x86_64,standard,ps,procps process listing,total,7,-5.301673052,-5.397757653,-5.179092404,7
+tuned,base,x86_64,standard,pidstat,sysstat process sampling,kernel,7,-7.902555243,-8.036354741,-7.728750571,7
+tuned,base,x86_64,standard,pidstat,sysstat process sampling,total,7,-4.921450231,-5.025958457,-4.826152247,7
+tuned,base,x86_64,standard,iostat,sysstat device statistics,kernel,7,-6.164144261,-6.665088603,-5.630108619,7
+tuned,base,x86_64,standard,iostat,sysstat device statistics,total,7,-4.872437607,-5.252963211,-4.441074255,7
+tuned,base,x86_64,standard,nettools,net-tools protocol report,kernel,7,-9.755632449,-10.139573531,-9.529301344,7
+tuned,base,x86_64,standard,nettools,net-tools protocol report,total,7,-7.435064308,-7.815308052,-7.320133475,7
+tuned,base,x86_64,standard,netdev,net-tools interface report,kernel,7,-6.353621093,-7.223322801,-6.151211858,7
+tuned,base,x86_64,standard,netdev,net-tools interface report,total,7,-4.950282646,-5.639069338,-4.799111604,7
+tuned,base,x86_64,standard,collector,Combined metrics scrape,kernel,7,-13.604610886,-13.812145832,-13.253823668,7
+tuned,base,x86_64,standard,collector,Combined metrics scrape,total,7,-5.647547737,-5.790430645,-5.500583144,7
+tuned,base,x86_64,applications,all,all,kernel,7,-5.988087386,-6.050343258,-5.572088949,7
+tuned,base,x86_64,applications,all,all,total,7,-0.651945162,-0.678430744,-0.608736098,7
+tuned,base,x86_64,applications,kbuild,Linux sample module builds,kernel,7,-6.176994478,-6.24355246,-6.124381066,7
+tuned,base,x86_64,applications,kbuild,Linux sample module builds,total,7,-0.795473621,-0.805671603,-0.776980578,7
+tuned,base,x86_64,applications,repack,Git repack and fsck,kernel,7,-6.390532579,-7.301575907,-6.180630032,7
+tuned,base,x86_64,applications,repack,Git repack and fsck,total,7,-0.634198635,-0.751350733,-0.565150483,7
+tuned,base,x86_64,applications,aio,fio · Linux AIO,kernel,7,-5.327415539,-6.735027351,-1.374154444,7
+tuned,base,x86_64,applications,aio,fio · Linux AIO,total,7,-0.598731336,-0.835969776,-0.117677516,7
+tuned,base,x86_64,applications,ring,fio · io_uring,kernel,7,-4.361886118,-6.16258871,-2.760747308,7
+tuned,base,x86_64,applications,ring,fio · io_uring,total,7,-0.571534682,-0.777548721,-0.291920421,7
+tuned,base,x86_64,applications,keepalive,NGINX · keep-alive,kernel,7,-5.87326188,-6.219520859,-5.150585058,7
+tuned,base,x86_64,applications,keepalive,NGINX · keep-alive,total,7,-0.271641092,-0.291734331,-0.204487839,7
+tuned,base,x86_64,applications,connect,NGINX · new connections,kernel,7,-5.249025093,-5.518419981,-4.637423373,7
+tuned,base,x86_64,applications,connect,NGINX · new connections,total,7,-0.230187982,-0.250164458,-0.151354971,7
+tuned,base,x86_64,applications,threads,hackbench · threads,kernel,7,-5.743714193,-5.922843147,-5.443353055,7
+tuned,base,x86_64,applications,threads,hackbench · threads,total,7,-0.315861923,-0.430045563,-0.268843471,7
+tuned,base,x86_64,exporter,all,all,kernel,7,-12.563969552,-13.174723548,-9.39936094,7
+tuned,base,x86_64,exporter,all,all,total,7,-0.788370379,-0.86064247,-0.430266393,7
+tuned,base,x86_64,exporter,netprobe,Network counters,kernel,7,-15.302110022,-19.292926586,-12.161922581,7
+tuned,base,x86_64,exporter,netprobe,Network counters,total,7,-0.912143658,-1.264045434,-0.846928347,7
+tuned,base,x86_64,exporter,hostprobe,Five system collectors,kernel,7,-14.89607788,-17.54809413,-10.587218932,7
+tuned,base,x86_64,exporter,hostprobe,Five system collectors,total,7,-0.384373886,-1.279199121,0.030816882,6
+tuned,base,x86_64,exporter,fullprobe,All enabled collectors,kernel,7,-8.241704545,-9.977279649,-4.742771372,7
+tuned,base,x86_64,exporter,fullprobe,All enabled collectors,total,7,-0.970900637,-1.486776433,0.016493739,6
+tuned,base,x86_64,postgres,all,all,kernel,7,-5.817130841,-6.115046455,-5.628944272,7
+tuned,base,x86_64,postgres,all,all,total,7,-0.796916776,-0.846802087,-0.724185424,7
+tuned,base,x86_64,postgres,pgread,PostgreSQL indexed reads,kernel,7,-5.963751692,-6.885740563,-5.592831543,7
+tuned,base,x86_64,postgres,pgread,PostgreSQL indexed reads,total,7,-0.690306687,-0.862449559,-0.656795685,7
+tuned,base,x86_64,postgres,pgwrite,PostgreSQL durable updates,kernel,7,-6.620062085,-7.397210362,-6.013144564,7
+tuned,base,x86_64,postgres,pgwrite,PostgreSQL durable updates,total,7,-0.810049308,-0.967245071,-0.795982103,7
+tuned,base,x86_64,postgres,pggroup,Grouped SQL totals,kernel,7,-5.592533487,-7.068870152,-4.825853892,7
+tuned,base,x86_64,postgres,pggroup,Grouped SQL totals,total,7,-0.37573478,-0.397390164,-0.224372525,7
+tuned,base,x86_64,postgres,pgbackup,Logical backup and restore,kernel,7,-5.59497432,-5.711980548,-5.421200422,7
+tuned,base,x86_64,postgres,pgbackup,Logical backup and restore,total,7,-1.051181737,-1.081364221,-0.92662412,7
+adapted,base,x86_64,standard,all,all,kernel,7,-7.387126962,-7.527513916,-7.30487932,7
+adapted,base,x86_64,standard,all,all,total,7,-1.702693127,-1.730098757,-1.680893922,7
+adapted,base,x86_64,standard,non_monitor,non_monitor,kernel,7,-5.893616761,-6.106648093,-5.775447295,7
+adapted,base,x86_64,standard,non_monitor,non_monitor,total,7,-1.116308793,-1.156210845,-1.098031012,7
+adapted,base,x86_64,standard,train,train,kernel,7,-7.327227386,-7.560821013,-7.188190216,7
+adapted,base,x86_64,standard,train,train,total,7,-1.434642342,-1.466802382,-1.411550647,7
+adapted,base,x86_64,standard,holdout,holdout,kernel,7,-7.560488842,-7.697470088,-7.410642898,7
+adapted,base,x86_64,standard,holdout,holdout,total,7,-3.426007491,-3.52979522,-3.364172788,7
+adapted,base,x86_64,standard,copy,Copy Linux sources to ext4,kernel,7,-7.017879152,-7.187645041,-6.416639086,7
+adapted,base,x86_64,standard,copy,Copy Linux sources to ext4,total,7,-6.435257463,-6.591931923,-5.883230361,7
+adapted,base,x86_64,standard,archive,Tar and gzip round trip,kernel,7,-5.947367891,-6.104822316,-5.71419204,7
+adapted,base,x86_64,standard,archive,Tar and gzip round trip,total,7,-1.563561032,-1.606173356,-1.503049438,7
+adapted,base,x86_64,standard,metadata,Find and stat the source tree,kernel,7,-6.407431077,-6.617845521,-5.865694741,7
+adapted,base,x86_64,standard,metadata,Find and stat the source tree,total,7,-4.825733683,-4.983152007,-4.411936294,7
+adapted,base,x86_64,standard,du,Disk usage and allocation,kernel,7,-6.283038276,-7.02864317,-5.936242566,7
+adapted,base,x86_64,standard,du,Disk usage and allocation,total,7,-5.162251356,-5.792394619,-4.885076919,7
+adapted,base,x86_64,standard,grep,GNU grep recursive code search,kernel,7,-5.234860687,-5.50696442,-4.947920352,7
+adapted,base,x86_64,standard,grep,GNU grep recursive code search,total,7,-2.997445896,-3.155564389,-2.81883173,7
+adapted,base,x86_64,standard,gitindex,"Git add, commit and status",kernel,7,-6.67664296,-7.496177013,-6.535682203,7
+adapted,base,x86_64,standard,gitindex,"Git add, commit and status",total,7,-2.513440462,-2.835755464,-2.453722665,7
+adapted,base,x86_64,standard,gitdiff,Git working tree diff,kernel,7,-7.575300364,-7.693219203,-6.479317799,7
+adapted,base,x86_64,standard,gitdiff,Git working tree diff,total,7,-4.935679246,-5.008717144,-4.223716191,7
+adapted,base,x86_64,standard,cc,"GNU make, GCC and linker",kernel,7,-6.858669613,-7.131413479,-6.454425734,7
+adapted,base,x86_64,standard,cc,"GNU make, GCC and linker",total,7,-0.759491041,-0.79275569,-0.712913282,7
+adapted,base,x86_64,standard,pycompile,Compile Python standard modules,kernel,7,-5.493290519,-6.525310877,-4.986117815,7
+adapted,base,x86_64,standard,pycompile,Compile Python standard modules,total,7,-0.292493437,-0.445264068,-0.119299851,7
+adapted,base,x86_64,standard,sqlwal,SQLite WAL transactions,kernel,7,-6.076302758,-9.598889823,-3.980924899,7
+adapted,base,x86_64,standard,sqlwal,SQLite WAL transactions,total,7,-0.706139712,-1.160676293,-0.520444012,7
+adapted,base,x86_64,standard,sqlread,SQLite indexed reads,kernel,7,-6.072977608,-6.27999786,-5.092718189,7
+adapted,base,x86_64,standard,sqlread,SQLite indexed reads,total,7,-0.668064222,-0.735126204,-0.521976826,7
+adapted,base,x86_64,standard,sqltemp,SQLite temporary database,kernel,7,-5.727963258,-6.162331509,-5.016551959,7
+adapted,base,x86_64,standard,sqltemp,SQLite temporary database,total,7,-0.612177333,-0.860423046,-0.353112587,7
+adapted,base,x86_64,standard,disk,ext4 buffered write and sync,kernel,7,-4.059590817,-4.209356946,-3.743771656,7
+adapted,base,x86_64,standard,disk,ext4 buffered write and sync,total,7,-3.794767803,-3.935145639,-3.500133478,7
+adapted,base,x86_64,standard,mmap,File-backed mmap and sync,kernel,7,-4.844133541,-5.356467524,-4.139075974,7
+adapted,base,x86_64,standard,mmap,File-backed mmap and sync,total,7,-1.618244171,-1.873560529,-1.448478766,7
+adapted,base,x86_64,standard,pipes,Two-process pipe stream,kernel,7,-5.109070403,-5.241829787,-5.004823551,7
+adapted,base,x86_64,standard,pipes,Two-process pipe stream,total,7,-0.511022184,-0.525531024,-0.500512344,7
+adapted,base,x86_64,standard,fork,Fork and exec shell commands,kernel,7,-5.280771949,-7.206587673,-4.777790166,7
+adapted,base,x86_64,standard,fork,Fork and exec shell commands,total,7,-3.956258729,-5.423481741,-3.588206895,7
+adapted,base,x86_64,standard,unix,Unix socket exchanges,kernel,7,-5.085120503,-5.351377044,-4.777455425,7
+adapted,base,x86_64,standard,unix,Unix socket exchanges,total,7,-0.529880371,-0.581175659,-0.409982948,7
+adapted,base,x86_64,standard,redis,Redis pipelined SET and GET,kernel,7,-5.60898972,-6.165443403,-4.801901025,7
+adapted,base,x86_64,standard,redis,Redis pipelined SET and GET,total,7,-2.495552489,-2.902103439,-2.008147526,7
+adapted,base,x86_64,standard,redissync,Redis synchronous requests,kernel,7,-5.717256619,-6.01860639,-4.658847109,7
+adapted,base,x86_64,standard,redissync,Redis synchronous requests,total,7,-2.867965016,-3.054744948,-2.269227929,7
+adapted,base,x86_64,standard,http,HTTP loopback downloads,kernel,7,-5.862220232,-6.204719247,-5.568510173,7
+adapted,base,x86_64,standard,http,HTTP loopback downloads,total,7,-0.402243087,-0.42601683,-0.259514909,7
+adapted,base,x86_64,standard,udp,Local UDP datagrams,kernel,7,-5.247816535,-5.556215657,-4.440577876,7
+adapted,base,x86_64,standard,udp,Local UDP datagrams,total,7,-0.632482429,-0.735763793,-0.556283626,7
+adapted,base,x86_64,standard,memstat,Memory and VM counters,kernel,7,-7.304294159,-7.63536052,-7.173879318,7
+adapted,base,x86_64,standard,memstat,Memory and VM counters,total,7,-1.695582498,-1.777211067,-1.661090287,7
+adapted,base,x86_64,standard,procstat,Process status and accounting,kernel,7,-7.127289746,-7.342375365,-6.862422903,7
+adapted,base,x86_64,standard,procstat,Process status and accounting,total,7,-1.56231045,-1.736382595,-1.451302889,7
+adapted,base,x86_64,standard,smaps,Process mapping reports,kernel,7,-10.916377017,-11.2095361,-10.766492526,7
+adapted,base,x86_64,standard,smaps,Process mapping reports,total,7,-4.318058718,-4.436334075,-4.249776315,7
+adapted,base,x86_64,standard,netstat,Extended TCP and IP counters,kernel,7,-41.354434382,-41.680302483,-41.230414424,7
+adapted,base,x86_64,standard,netstat,Extended TCP and IP counters,total,7,-12.379184443,-12.472051793,-12.246219542,7
+adapted,base,x86_64,standard,snmp,SNMP and UDP counters,kernel,7,-20.914502259,-21.553452219,-20.226655948,7
+adapted,base,x86_64,standard,snmp,SNMP and UDP counters,total,7,-5.127878344,-5.23683734,-4.945346222,7
+adapted,base,x86_64,standard,interfaces,Network device counters,kernel,7,-7.6193477,-7.960376704,-7.338363195,7
+adapted,base,x86_64,standard,interfaces,Network device counters,total,7,-1.966709687,-2.047793178,-1.845291985,7
+adapted,base,x86_64,standard,sysstat,"CPU, disk and scheduler counters",kernel,7,-7.357836706,-7.909668001,-7.252124597,7
+adapted,base,x86_64,standard,sysstat,"CPU, disk and scheduler counters",total,7,-2.106850262,-2.184377437,-1.933036047,7
+adapted,base,x86_64,standard,free,procps free and vmstat,kernel,7,-6.146268734,-6.769068932,-5.902124401,7
+adapted,base,x86_64,standard,free,procps free and vmstat,total,7,-4.413605575,-4.873678849,-4.246194249,7
+adapted,base,x86_64,standard,ps,procps process listing,kernel,7,-8.262118984,-8.546626315,-8.041740031,7
+adapted,base,x86_64,standard,ps,procps process listing,total,7,-5.430004958,-5.636788497,-5.298576917,7
+adapted,base,x86_64,standard,pidstat,sysstat process sampling,kernel,7,-8.071131897,-8.162719083,-7.897909718,7
+adapted,base,x86_64,standard,pidstat,sysstat process sampling,total,7,-5.038153158,-5.104871551,-4.933941978,7
+adapted,base,x86_64,standard,iostat,sysstat device statistics,kernel,7,-6.465811605,-6.901891317,-5.621089379,7
+adapted,base,x86_64,standard,iostat,sysstat device statistics,total,7,-5.105383198,-5.441684544,-4.419854909,7
+adapted,base,x86_64,standard,nettools,net-tools protocol report,kernel,7,-9.620037366,-10.613361204,-9.156349021,7
+adapted,base,x86_64,standard,nettools,net-tools protocol report,total,7,-7.389532826,-8.129753962,-7.024360106,7
+adapted,base,x86_64,standard,netdev,net-tools interface report,kernel,7,-6.326170758,-6.671707402,-5.619504232,7
+adapted,base,x86_64,standard,netdev,net-tools interface report,total,7,-4.938971719,-5.215872756,-4.387498483,7
+adapted,base,x86_64,standard,collector,Combined metrics scrape,kernel,7,-15.33387388,-15.588703191,-15.250869595,7
+adapted,base,x86_64,standard,collector,Combined metrics scrape,total,7,-6.423254551,-6.521260453,-6.385039256,7
+adapted,base,x86_64,applications,all,all,kernel,7,-6.027257046,-6.433820466,-5.660787165,7
+adapted,base,x86_64,applications,all,all,total,7,-0.658258691,-0.709723225,-0.639176691,7
+adapted,base,x86_64,applications,kbuild,Linux sample module builds,kernel,7,-6.142190663,-6.294480626,-6.094337187,7
+adapted,base,x86_64,applications,kbuild,Linux sample module builds,total,7,-0.779720033,-0.809974723,-0.768619648,7
+adapted,base,x86_64,applications,repack,Git repack and fsck,kernel,7,-6.405084112,-6.594619731,-6.170112058,7
+adapted,base,x86_64,applications,repack,Git repack and fsck,total,7,-0.646127373,-0.692024914,-0.640109831,7
+adapted,base,x86_64,applications,aio,fio · Linux AIO,kernel,7,-5.325033395,-6.987435558,-0.569934823,7
+adapted,base,x86_64,applications,aio,fio · Linux AIO,total,7,-0.637957473,-0.884364437,-0.101205325,7
+adapted,base,x86_64,applications,ring,fio · io_uring,kernel,7,-5.837748271,-10.254597696,-4.88264544,7
+adapted,base,x86_64,applications,ring,fio · io_uring,total,7,-0.686764635,-1.306595736,-0.611727712,7
+adapted,base,x86_64,applications,keepalive,NGINX · keep-alive,kernel,7,-5.243682395,-5.951573002,-4.725636255,7
+adapted,base,x86_64,applications,keepalive,NGINX · keep-alive,total,7,-0.298327215,-0.348302146,-0.211438659,7
+adapted,base,x86_64,applications,connect,NGINX · new connections,kernel,7,-5.207058512,-5.907701496,-4.444327918,7
+adapted,base,x86_64,applications,connect,NGINX · new connections,total,7,-0.236964131,-0.318449068,-0.179800902,7
+adapted,base,x86_64,applications,threads,hackbench · threads,kernel,7,-5.659173419,-6.069930524,-4.890605893,7
+adapted,base,x86_64,applications,threads,hackbench · threads,total,7,-0.298587329,-0.436402171,-0.186746604,7
+adapted,base,x86_64,exporter,all,all,kernel,7,-12.095710266,-13.346804032,-11.572779857,7
+adapted,base,x86_64,exporter,all,all,total,7,-0.718344957,-0.945093284,-0.478003313,7
+adapted,base,x86_64,exporter,netprobe,Network counters,kernel,7,-17.31241716,-22.438368634,-14.200687696,7
+adapted,base,x86_64,exporter,netprobe,Network counters,total,7,-1.121989402,-1.49664857,-0.684663317,7
+adapted,base,x86_64,exporter,hostprobe,Five system collectors,kernel,7,-11.419663593,-14.248502804,-7.786785496,7
+adapted,base,x86_64,exporter,hostprobe,Five system collectors,total,7,-0.668411319,-1.398475213,-0.153420276,7
+adapted,base,x86_64,exporter,fullprobe,All enabled collectors,kernel,7,-8.440130948,-10.528317464,-4.778880696,7
+adapted,base,x86_64,exporter,fullprobe,All enabled collectors,total,7,-0.372405736,-0.741455407,0.074773715,6
+adapted,base,x86_64,postgres,all,all,kernel,7,-5.758156007,-6.089965402,-5.486011734,7
+adapted,base,x86_64,postgres,all,all,total,7,-0.783126817,-0.866397475,-0.742678123,7
+adapted,base,x86_64,postgres,pgread,PostgreSQL indexed reads,kernel,7,-6.194825043,-6.826340385,-5.422707503,7
+adapted,base,x86_64,postgres,pgread,PostgreSQL indexed reads,total,7,-0.744983577,-0.85500055,-0.643661113,7
+adapted,base,x86_64,postgres,pgwrite,PostgreSQL durable updates,kernel,7,-6.249691907,-7.403004335,-5.696719178,7
+adapted,base,x86_64,postgres,pgwrite,PostgreSQL durable updates,total,7,-0.768509599,-0.939356259,-0.693735102,7
+adapted,base,x86_64,postgres,pggroup,Grouped SQL totals,kernel,7,-5.651483578,-6.689371402,-4.675850342,7
+adapted,base,x86_64,postgres,pggroup,Grouped SQL totals,total,7,-0.308827107,-0.37851201,-0.218965418,7
+adapted,base,x86_64,postgres,pgbackup,Logical backup and restore,kernel,7,-5.512176485,-5.691594412,-5.318279843,7
+adapted,base,x86_64,postgres,pgbackup,Logical backup and restore,total,7,-1.007824923,-1.121131424,-0.979785032,7
+plainopt,plainbase,x86_64,standard,all,all,kernel,7,-7.124957239,-7.230419112,-7.01928284,7
+plainopt,plainbase,x86_64,standard,all,all,total,7,-1.612103674,-1.646258344,-1.575735895,7
+plainopt,plainbase,x86_64,standard,non_monitor,non_monitor,kernel,7,-5.773032082,-5.944898293,-5.62050133,7
+plainopt,plainbase,x86_64,standard,non_monitor,non_monitor,total,7,-1.07366713,-1.10968119,-1.031573015,7
+plainopt,plainbase,x86_64,standard,train,train,kernel,7,-7.096354436,-7.218987508,-6.900168009,7
+plainopt,plainbase,x86_64,standard,train,train,total,7,-1.368219836,-1.402567966,-1.311796096,7
+plainopt,plainbase,x86_64,standard,holdout,holdout,kernel,7,-7.264077414,-7.362469377,-7.206204166,7
+plainopt,plainbase,x86_64,standard,holdout,holdout,total,7,-3.268586097,-3.325635721,-3.228932301,7
+plainopt,plainbase,x86_64,standard,copy,Copy Linux sources to ext4,kernel,7,-6.666425017,-7.296545561,-4.3168055,7
+plainopt,plainbase,x86_64,standard,copy,Copy Linux sources to ext4,total,7,-6.103537065,-6.684624671,-3.952941451,7
+plainopt,plainbase,x86_64,standard,archive,Tar and gzip round trip,kernel,7,-5.763478154,-5.94126863,-5.560946754,7
+plainopt,plainbase,x86_64,standard,archive,Tar and gzip round trip,total,7,-1.496732557,-1.546047418,-1.446516212,7
+plainopt,plainbase,x86_64,standard,metadata,Find and stat the source tree,kernel,7,-6.239805864,-6.597458052,-5.524506143,7
+plainopt,plainbase,x86_64,standard,metadata,Find and stat the source tree,total,7,-4.674021524,-4.945833109,-4.138351777,7
+plainopt,plainbase,x86_64,standard,du,Disk usage and allocation,kernel,7,-6.094022307,-6.386355772,-5.828625081,7
+plainopt,plainbase,x86_64,standard,du,Disk usage and allocation,total,7,-5.002684085,-5.23430532,-4.779001882,7
+plainopt,plainbase,x86_64,standard,grep,GNU grep recursive code search,kernel,7,-5.089476869,-5.484992453,-4.333341908,7
+plainopt,plainbase,x86_64,standard,grep,GNU grep recursive code search,total,7,-2.89188496,-3.121660818,-2.454045239,7
+plainopt,plainbase,x86_64,standard,gitindex,"Git add, commit and status",kernel,7,-6.398516328,-7.445401053,-6.251872908,7
+plainopt,plainbase,x86_64,standard,gitindex,"Git add, commit and status",total,7,-2.38149389,-2.795903371,-2.332503767,7
+plainopt,plainbase,x86_64,standard,gitdiff,Git working tree diff,kernel,7,-7.46127375,-7.861110368,-6.964755454,7
+plainopt,plainbase,x86_64,standard,gitdiff,Git working tree diff,total,7,-4.830193519,-5.093413435,-4.507285639,7
+plainopt,plainbase,x86_64,standard,cc,"GNU make, GCC and linker",kernel,7,-6.690975649,-7.336961781,-6.438826428,7
+plainopt,plainbase,x86_64,standard,cc,"GNU make, GCC and linker",total,7,-0.707954486,-0.809055442,-0.679714528,7
+plainopt,plainbase,x86_64,standard,pycompile,Compile Python standard modules,kernel,7,-5.451174774,-6.951468922,-5.308977461,7
+plainopt,plainbase,x86_64,standard,pycompile,Compile Python standard modules,total,7,-0.312506375,-0.476098616,-0.107038456,7
+plainopt,plainbase,x86_64,standard,sqlwal,SQLite WAL transactions,kernel,7,-6.599840171,-9.253023662,-4.372549419,7
+plainopt,plainbase,x86_64,standard,sqlwal,SQLite WAL transactions,total,7,-0.728358468,-1.075839273,-0.46240137,7
+plainopt,plainbase,x86_64,standard,sqlread,SQLite indexed reads,kernel,7,-5.838216556,-7.655408279,-4.838200584,7
+plainopt,plainbase,x86_64,standard,sqlread,SQLite indexed reads,total,7,-0.736318082,-0.88659823,-0.522757204,7
+plainopt,plainbase,x86_64,standard,sqltemp,SQLite temporary database,kernel,7,-5.545255435,-5.700239009,-4.424818044,7
+plainopt,plainbase,x86_64,standard,sqltemp,SQLite temporary database,total,7,-0.572379337,-0.684203903,-0.253657478,7
+plainopt,plainbase,x86_64,standard,disk,ext4 buffered write and sync,kernel,7,-3.877560415,-4.074662765,-3.648505425,7
+plainopt,plainbase,x86_64,standard,disk,ext4 buffered write and sync,total,7,-3.621735337,-3.806964184,-3.408413482,7
+plainopt,plainbase,x86_64,standard,mmap,File-backed mmap and sync,kernel,7,-4.76058722,-5.151727899,-4.394342758,7
+plainopt,plainbase,x86_64,standard,mmap,File-backed mmap and sync,total,7,-1.611277709,-1.782013571,-1.481209116,7
+plainopt,plainbase,x86_64,standard,pipes,Two-process pipe stream,kernel,7,-4.908685578,-5.208025232,-4.821354021,7
+plainopt,plainbase,x86_64,standard,pipes,Two-process pipe stream,total,7,-0.486485949,-0.515939694,-0.476196648,7
+plainopt,plainbase,x86_64,standard,fork,Fork and exec shell commands,kernel,7,-5.387090854,-5.83649823,-4.32675453,7
+plainopt,plainbase,x86_64,standard,fork,Fork and exec shell commands,total,7,-4.035038729,-4.36105327,-3.232991193,7
+plainopt,plainbase,x86_64,standard,unix,Unix socket exchanges,kernel,7,-4.994765349,-5.080688465,-4.90554179,7
+plainopt,plainbase,x86_64,standard,unix,Unix socket exchanges,total,7,-0.478439148,-0.536419267,-0.326245208,7
+plainopt,plainbase,x86_64,standard,redis,Redis pipelined SET and GET,kernel,7,-4.907455949,-5.716020023,-4.522772237,7
+plainopt,plainbase,x86_64,standard,redis,Redis pipelined SET and GET,total,7,-2.119754539,-2.62650033,-1.941597593,7
+plainopt,plainbase,x86_64,standard,redissync,Redis synchronous requests,kernel,7,-5.544334281,-5.748212478,-4.883709732,7
+plainopt,plainbase,x86_64,standard,redissync,Redis synchronous requests,total,7,-2.757602486,-2.869313168,-2.345955441,7
+plainopt,plainbase,x86_64,standard,http,HTTP loopback downloads,kernel,7,-5.308190234,-5.852907103,-4.956247958,7
+plainopt,plainbase,x86_64,standard,http,HTTP loopback downloads,total,7,-0.354916025,-0.516578452,-0.235862934,7
+plainopt,plainbase,x86_64,standard,udp,Local UDP datagrams,kernel,7,-5.162636969,-5.462507334,-4.835253028,7
+plainopt,plainbase,x86_64,standard,udp,Local UDP datagrams,total,7,-0.605526885,-0.752369422,-0.496309764,7
+plainopt,plainbase,x86_64,standard,memstat,Memory and VM counters,kernel,7,-6.921376715,-7.168457925,-6.580745093,7
+plainopt,plainbase,x86_64,standard,memstat,Memory and VM counters,total,7,-1.603057977,-1.722793752,-1.516286111,7
+plainopt,plainbase,x86_64,standard,procstat,Process status and accounting,kernel,7,-6.875015781,-7.272965929,-6.497475106,7
+plainopt,plainbase,x86_64,standard,procstat,Process status and accounting,total,7,-1.526701351,-1.713899351,-1.360377084,7
+plainopt,plainbase,x86_64,standard,smaps,Process mapping reports,kernel,7,-8.247358262,-8.870299441,-7.983810389,7
+plainopt,plainbase,x86_64,standard,smaps,Process mapping reports,total,7,-3.20567188,-3.507755466,-3.15669984,7
+plainopt,plainbase,x86_64,standard,netstat,Extended TCP and IP counters,kernel,7,-41.267399967,-41.541711035,-40.751268835,7
+plainopt,plainbase,x86_64,standard,netstat,Extended TCP and IP counters,total,7,-12.183923737,-12.361509631,-12.032487183,7
+plainopt,plainbase,x86_64,standard,snmp,SNMP and UDP counters,kernel,7,-20.921724719,-21.212282716,-20.472139046,7
+plainopt,plainbase,x86_64,standard,snmp,SNMP and UDP counters,total,7,-5.08643855,-5.123727563,-5.004569685,7
+plainopt,plainbase,x86_64,standard,interfaces,Network device counters,kernel,7,-7.309804657,-8.092620953,-7.206761157,7
+plainopt,plainbase,x86_64,standard,interfaces,Network device counters,total,7,-1.897734467,-2.083511888,-1.764643343,7
+plainopt,plainbase,x86_64,standard,sysstat,"CPU, disk and scheduler counters",kernel,7,-7.188107278,-7.710251859,-6.718787238,7
+plainopt,plainbase,x86_64,standard,sysstat,"CPU, disk and scheduler counters",total,7,-1.902206117,-2.137221634,-1.839200887,7
+plainopt,plainbase,x86_64,standard,free,procps free and vmstat,kernel,7,-6.281535822,-6.56411149,-5.793494705,7
+plainopt,plainbase,x86_64,standard,free,procps free and vmstat,total,7,-4.475486472,-4.70164546,-4.137361984,7
+plainopt,plainbase,x86_64,standard,ps,procps process listing,kernel,7,-7.983340541,-8.117441757,-7.807146552,7
+plainopt,plainbase,x86_64,standard,ps,procps process listing,total,7,-5.230776325,-5.326281419,-5.120304735,7
+plainopt,plainbase,x86_64,standard,pidstat,sysstat process sampling,kernel,7,-7.628428201,-7.829350555,-7.558437825,7
+plainopt,plainbase,x86_64,standard,pidstat,sysstat process sampling,total,7,-4.712106717,-4.851260682,-4.669668515,7
+plainopt,plainbase,x86_64,standard,iostat,sysstat device statistics,kernel,7,-6.085755865,-6.872306933,-5.601207532,7
+plainopt,plainbase,x86_64,standard,iostat,sysstat device statistics,total,7,-4.766133079,-5.42349504,-4.391717556,7
+plainopt,plainbase,x86_64,standard,nettools,net-tools protocol report,kernel,7,-9.502013921,-10.106025253,-9.014501879,7
+plainopt,plainbase,x86_64,standard,nettools,net-tools protocol report,total,7,-7.306415622,-7.767142746,-6.865387157,7
+plainopt,plainbase,x86_64,standard,netdev,net-tools interface report,kernel,7,-6.104133464,-6.611250669,-4.927573489,7
+plainopt,plainbase,x86_64,standard,netdev,net-tools interface report,total,7,-4.751385588,-5.15929372,-3.827054553,7
+plainopt,plainbase,x86_64,standard,collector,Combined metrics scrape,kernel,7,-13.421111936,-13.9216451,-13.01204807,7
+plainopt,plainbase,x86_64,standard,collector,Combined metrics scrape,total,7,-5.49828682,-5.790602094,-5.274795497,7
+plainopt,plainbase,x86_64,applications,all,all,kernel,7,-5.691862871,-5.867552417,-5.244937261,7
+plainopt,plainbase,x86_64,applications,all,all,total,7,-0.612536006,-0.635173617,-0.563427209,7
+plainopt,plainbase,x86_64,applications,kbuild,Linux sample module builds,kernel,7,-5.977060227,-6.047777791,-5.853321489,7
+plainopt,plainbase,x86_64,applications,kbuild,Linux sample module builds,total,7,-0.759479023,-0.76092198,-0.728713504,7
+plainopt,plainbase,x86_64,applications,repack,Git repack and fsck,kernel,7,-5.972104024,-6.518092706,-5.230978074,7
+plainopt,plainbase,x86_64,applications,repack,Git repack and fsck,total,7,-0.588863342,-0.648100489,-0.480020185,7
+plainopt,plainbase,x86_64,applications,aio,fio · Linux AIO,kernel,7,-5.226433529,-6.599933509,-1.71064246,7
+plainopt,plainbase,x86_64,applications,aio,fio · Linux AIO,total,7,-0.610898854,-0.816561893,-0.131316135,7
+plainopt,plainbase,x86_64,applications,ring,fio · io_uring,kernel,7,-4.434618076,-5.618840874,0.650583974,6
+plainopt,plainbase,x86_64,applications,ring,fio · io_uring,total,7,-0.534768775,-0.694268129,0.084404535,6
+plainopt,plainbase,x86_64,applications,keepalive,NGINX · keep-alive,kernel,7,-5.145920147,-5.950762375,-4.286303907,7
+plainopt,plainbase,x86_64,applications,keepalive,NGINX · keep-alive,total,7,-0.245036762,-0.359112088,-0.166298692,7
+plainopt,plainbase,x86_64,applications,connect,NGINX · new connections,kernel,7,-4.925435738,-5.85380323,-4.476881382,7
+plainopt,plainbase,x86_64,applications,connect,NGINX · new connections,total,7,-0.248664871,-0.319041933,-0.192089358,7
+plainopt,plainbase,x86_64,applications,threads,hackbench · threads,kernel,7,-5.479557296,-5.916276319,-5.059924849,7
+plainopt,plainbase,x86_64,applications,threads,hackbench · threads,total,7,-0.280854967,-0.315046397,-0.181712725,7
+plainopt,plainbase,x86_64,exporter,all,all,kernel,7,-13.171701565,-16.083279706,-11.42290709,7
+plainopt,plainbase,x86_64,exporter,all,all,total,7,-0.756485782,-0.962262138,-0.620282489,7
+plainopt,plainbase,x86_64,exporter,netprobe,Network counters,kernel,7,-17.260539889,-23.455269291,-11.623996788,7
+plainopt,plainbase,x86_64,exporter,netprobe,Network counters,total,7,-1.150085727,-1.538591104,-0.66154113,7
+plainopt,plainbase,x86_64,exporter,hostprobe,Five system collectors,kernel,7,-13.601694053,-16.694169809,-12.470022806,7
+plainopt,plainbase,x86_64,exporter,hostprobe,Five system collectors,total,7,-0.723783105,-1.277532873,0.023542182,6
+plainopt,plainbase,x86_64,exporter,fullprobe,All enabled collectors,kernel,7,-8.649778919,-9.799904905,-7.763953182,7
+plainopt,plainbase,x86_64,exporter,fullprobe,All enabled collectors,total,7,-0.471865529,-1.396413737,0.351764909,6
+plainopt,plainbase,x86_64,postgres,all,all,kernel,7,-5.276246879,-5.435970713,-5.040107749,7
+plainopt,plainbase,x86_64,postgres,all,all,total,7,-0.710186982,-0.74201932,-0.691804116,7
+plainopt,plainbase,x86_64,postgres,pgread,PostgreSQL indexed reads,kernel,7,-5.052509077,-5.874395476,-4.498058861,7
+plainopt,plainbase,x86_64,postgres,pgread,PostgreSQL indexed reads,total,7,-0.598779271,-0.768493486,-0.579529592,7
+plainopt,plainbase,x86_64,postgres,pgwrite,PostgreSQL durable updates,kernel,7,-5.348922548,-6.156429084,-4.781965873,7
+plainopt,plainbase,x86_64,postgres,pgwrite,PostgreSQL durable updates,total,7,-0.647866945,-0.779906311,-0.582949132,7
+plainopt,plainbase,x86_64,postgres,pggroup,Grouped SQL totals,kernel,7,-5.278058609,-6.058692241,-4.878956327,7
+plainopt,plainbase,x86_64,postgres,pggroup,Grouped SQL totals,total,7,-0.252082109,-0.325490508,-0.12650115,7
+plainopt,plainbase,x86_64,postgres,pgbackup,Logical backup and restore,kernel,7,-5.201616575,-5.327863085,-5.136934462,7
+plainopt,plainbase,x86_64,postgres,pgbackup,Logical backup and restore,total,7,-0.962547683,-1.065594654,-0.921210256,7
+digits,base,x86_64,formatters,all,all,kernel,7,-0.32524354,-0.471055945,-0.087069203,7
+digits,base,x86_64,formatters,all,all,total,7,-0.065574403,-0.091930505,-0.00838256,7
+digits,base,x86_64,formatters,non_monitor,non_monitor,kernel,7,0.006306613,-0.163120308,0.291120102,3
+digits,base,x86_64,formatters,non_monitor,non_monitor,total,7,0.016322792,-0.012409691,0.067074114,3
+digits,base,x86_64,formatters,train,train,kernel,7,-0.227888044,-0.467098479,0.016014281,6
+digits,base,x86_64,formatters,train,train,total,7,-0.026462481,-0.07378,0.011761976,6
+digits,base,x86_64,formatters,holdout,holdout,kernel,7,-0.601248041,-0.713260868,-0.379059741,7
+digits,base,x86_64,formatters,holdout,holdout,total,7,-0.280270819,-0.328185176,-0.1412337,7
+digits,base,x86_64,formatters,copy,Copy Linux sources to ext4,kernel,7,-0.045788511,-2.436360526,2.521111955,4
+digits,base,x86_64,formatters,copy,Copy Linux sources to ext4,total,7,-0.041844503,-2.238527646,2.311247261,4
+digits,base,x86_64,formatters,archive,Tar and gzip round trip,kernel,7,0.028109068,-0.223480081,0.171413266,3
+digits,base,x86_64,formatters,archive,Tar and gzip round trip,total,7,0.007671672,-0.059133122,0.044570125,3
+digits,base,x86_64,formatters,metadata,Find and stat the source tree,kernel,7,0.161017741,-0.47816365,0.584834261,3
+digits,base,x86_64,formatters,metadata,Find and stat the source tree,total,7,0.11597799,-0.359624216,0.441585831,3
+digits,base,x86_64,formatters,du,Disk usage and allocation,kernel,7,-0.255682995,-0.920885576,0.290460138,4
+digits,base,x86_64,formatters,du,Disk usage and allocation,total,7,-0.209166226,-0.763968454,0.240129087,4
+digits,base,x86_64,formatters,grep,GNU grep recursive code search,kernel,7,-0.103739672,-0.226595659,0.156695958,5
+digits,base,x86_64,formatters,grep,GNU grep recursive code search,total,7,-0.070195341,-0.130705309,0.092117104,4
+digits,base,x86_64,formatters,gitindex,"Git add, commit and status",kernel,7,0.0483144,-0.925077892,0.993069259,2
+digits,base,x86_64,formatters,gitindex,"Git add, commit and status",total,7,0.017968118,-0.348937948,0.375457118,2
+digits,base,x86_64,formatters,gitdiff,Git working tree diff,kernel,7,-0.130833567,-0.319207893,0.544490022,5
+digits,base,x86_64,formatters,gitdiff,Git working tree diff,total,7,-0.081022091,-0.204211132,0.358255512,5
+digits,base,x86_64,formatters,cc,"GNU make, GCC and linker",kernel,7,-0.056861908,-0.641117264,0.33725013,5
+digits,base,x86_64,formatters,cc,"GNU make, GCC and linker",total,7,-0.009992874,-0.047661984,0.056364403,6
+digits,base,x86_64,formatters,pycompile,Compile Python standard modules,kernel,7,0.066810248,-0.58950521,0.910689144,2
+digits,base,x86_64,formatters,pycompile,Compile Python standard modules,total,7,0.033783436,-0.18782627,0.172219947,3
+digits,base,x86_64,formatters,sqlwal,SQLite WAL transactions,kernel,7,0.258183733,-2.270605578,2.895083099,3
+digits,base,x86_64,formatters,sqlwal,SQLite WAL transactions,total,7,0.081405034,-0.32118793,0.352611146,3
+digits,base,x86_64,formatters,sqlread,SQLite indexed reads,kernel,7,0.184105191,-1.00153822,0.843543458,3
+digits,base,x86_64,formatters,sqlread,SQLite indexed reads,total,7,0.0238897,-0.201432428,0.213361238,3
+digits,base,x86_64,formatters,sqltemp,SQLite temporary database,kernel,7,-0.042951328,-0.083984839,1.202907833,4
+digits,base,x86_64,formatters,sqltemp,SQLite temporary database,total,7,0.024216735,-0.019280341,0.093952882,3
+digits,base,x86_64,formatters,disk,ext4 buffered write and sync,kernel,7,-0.125497393,-0.242468806,0.280608673,5
+digits,base,x86_64,formatters,disk,ext4 buffered write and sync,total,7,-0.117428321,-0.228008933,0.26229895,5
+digits,base,x86_64,formatters,mmap,File-backed mmap and sync,kernel,7,0.165291282,-0.398867781,0.839433045,3
+digits,base,x86_64,formatters,mmap,File-backed mmap and sync,total,7,-0.015591871,-0.166304413,0.286094833,4
+digits,base,x86_64,formatters,pipes,Two-process pipe stream,kernel,7,-0.003872116,-0.199725409,0.358375286,4
+digits,base,x86_64,formatters,pipes,Two-process pipe stream,total,7,-0.000312665,-0.020123934,0.036167632,4
+digits,base,x86_64,formatters,fork,Fork and exec shell commands,kernel,7,-0.202038038,-0.492144355,1.326781997,5
+digits,base,x86_64,formatters,fork,Fork and exec shell commands,total,7,-0.148453735,-0.36866358,0.994551838,5
+digits,base,x86_64,formatters,unix,Unix socket exchanges,kernel,7,0.080526151,-0.128803181,0.380345427,2
+digits,base,x86_64,formatters,unix,Unix socket exchanges,total,7,0.027004263,-0.106507794,0.146022828,3
+digits,base,x86_64,formatters,redis,Redis pipelined SET and GET,kernel,7,0.152294638,-0.412043211,0.427924274,2
+digits,base,x86_64,formatters,redis,Redis pipelined SET and GET,total,7,0.101555828,-0.236099585,0.21345886,2
+digits,base,x86_64,formatters,redissync,Redis synchronous requests,kernel,7,-0.389227273,-0.541658134,0.635465537,5
+digits,base,x86_64,formatters,redissync,Redis synchronous requests,total,7,-0.248241103,-0.347537656,0.481358706,4
+digits,base,x86_64,formatters,http,HTTP loopback downloads,kernel,7,-0.060778373,-0.560703901,0.02862334,5
+digits,base,x86_64,formatters,http,HTTP loopback downloads,total,7,0.030834724,0.001410572,0.060376303,0
+digits,base,x86_64,formatters,udp,Local UDP datagrams,kernel,7,-0.052072848,-0.237417699,0.129621125,4
+digits,base,x86_64,formatters,udp,Local UDP datagrams,total,7,0.008758894,-0.099185625,0.056483495,2
+digits,base,x86_64,formatters,memstat,Memory and VM counters,kernel,7,-2.795845536,-3.05167125,-2.607516951,7
+digits,base,x86_64,formatters,memstat,Memory and VM counters,total,7,-0.670325638,-0.756008485,-0.541882738,7
+digits,base,x86_64,formatters,procstat,Process status and accounting,kernel,7,-0.844025291,-1.075457302,-0.576681718,7
+digits,base,x86_64,formatters,procstat,Process status and accounting,total,7,-0.144077365,-0.294542852,-0.053515461,7
+digits,base,x86_64,formatters,smaps,Process mapping reports,kernel,7,-3.12603935,-3.310598147,-2.816054194,7
+digits,base,x86_64,formatters,smaps,Process mapping reports,total,7,-1.195186618,-1.308762507,-1.061621244,7
+digits,base,x86_64,formatters,netstat,Extended TCP and IP counters,kernel,7,-0.045509655,-0.768808532,0.776014234,4
+digits,base,x86_64,formatters,netstat,Extended TCP and IP counters,total,7,0.020438082,-0.321814955,0.20929451,3
+digits,base,x86_64,formatters,snmp,SNMP and UDP counters,kernel,7,0.065071219,-0.136297282,0.817590059,2
+digits,base,x86_64,formatters,snmp,SNMP and UDP counters,total,7,0.044388672,-0.127428015,0.163340584,3
+digits,base,x86_64,formatters,interfaces,Network device counters,kernel,7,0.046124758,-0.141442452,0.461188012,3
+digits,base,x86_64,formatters,interfaces,Network device counters,total,7,0.02509776,-0.052245924,0.121517364,2
+digits,base,x86_64,formatters,sysstat,"CPU, disk and scheduler counters",kernel,7,-0.512547272,-0.987897593,-0.374412357,7
+digits,base,x86_64,formatters,sysstat,"CPU, disk and scheduler counters",total,7,-0.198350717,-0.329677544,-0.08511692,7
+digits,base,x86_64,formatters,free,procps free and vmstat,kernel,7,-0.022997324,-0.613000938,0.547263331,4
+digits,base,x86_64,formatters,free,procps free and vmstat,total,7,-0.016827612,-0.431217541,0.3931557,4
+digits,base,x86_64,formatters,ps,procps process listing,kernel,7,-1.564840009,-1.742159817,-1.502240987,7
+digits,base,x86_64,formatters,ps,procps process listing,total,7,-1.034520783,-1.16756944,-0.991420143,7
+digits,base,x86_64,formatters,pidstat,sysstat process sampling,kernel,7,-1.294734037,-1.419110341,-1.180221125,7
+digits,base,x86_64,formatters,pidstat,sysstat process sampling,total,7,-0.797793047,-0.881147013,-0.727960347,7
+digits,base,x86_64,formatters,iostat,sysstat device statistics,kernel,7,0.144915104,-0.285606463,0.526688474,2
+digits,base,x86_64,formatters,iostat,sysstat device statistics,total,7,0.133779226,-0.175554937,0.375832213,1
+digits,base,x86_64,formatters,nettools,net-tools protocol report,kernel,7,0.014314119,-0.693749762,0.28736741,3
+digits,base,x86_64,formatters,nettools,net-tools protocol report,total,7,-0.030103872,-0.574197023,0.171259397,4
+digits,base,x86_64,formatters,netdev,net-tools interface report,kernel,7,-0.669277116,-0.885697642,0.27378389,4
+digits,base,x86_64,formatters,netdev,net-tools interface report,total,7,-0.520294798,-0.688976327,0.211464555,4
+digits,base,x86_64,formatters,collector,Combined metrics scrape,kernel,7,-2.551361612,-2.952217934,-2.308320861,7
+digits,base,x86_64,formatters,collector,Combined metrics scrape,total,7,-1.081367543,-1.22382533,-0.958405287,7
+pairwrite,base,x86_64,formatters,all,all,kernel,7,-0.176751543,-0.400319347,-0.040595219,7
+pairwrite,base,x86_64,formatters,all,all,total,7,-0.046277639,-0.080046786,0.007803874,6
+pairwrite,base,x86_64,formatters,non_monitor,non_monitor,kernel,7,0.024756986,-0.224631141,0.251164872,2
+pairwrite,base,x86_64,formatters,non_monitor,non_monitor,total,7,0.006551743,-0.029551078,0.068414991,3
+pairwrite,base,x86_64,formatters,train,train,kernel,7,-0.122034718,-0.387562157,0.103733968,6
+pairwrite,base,x86_64,formatters,train,train,total,7,-0.01866331,-0.062379416,0.03823459,5
+pairwrite,base,x86_64,formatters,holdout,holdout,kernel,7,-0.419940831,-0.530029276,-0.309902279,7
+pairwrite,base,x86_64,formatters,holdout,holdout,total,7,-0.192842965,-0.22830547,-0.126009984,7
+pairwrite,base,x86_64,formatters,copy,Copy Linux sources to ext4,kernel,7,0.011405653,-2.413141673,0.060084526,3
+pairwrite,base,x86_64,formatters,copy,Copy Linux sources to ext4,total,7,0.011710445,-2.217720596,0.054645276,3
+pairwrite,base,x86_64,formatters,archive,Tar and gzip round trip,kernel,7,0.118545043,-0.212233453,0.458322365,1
+pairwrite,base,x86_64,formatters,archive,Tar and gzip round trip,total,7,0.031266126,-0.056643367,0.120245051,1
+pairwrite,base,x86_64,formatters,metadata,Find and stat the source tree,kernel,7,0.192239552,-0.294449563,0.365619987,2
+pairwrite,base,x86_64,formatters,metadata,Find and stat the source tree,total,7,0.143678949,-0.222304356,0.279281289,2
+pairwrite,base,x86_64,formatters,du,Disk usage and allocation,kernel,7,-0.201017344,-0.78715074,0.269214808,6
+pairwrite,base,x86_64,formatters,du,Disk usage and allocation,total,7,-0.166588925,-0.652519731,0.223294735,6
+pairwrite,base,x86_64,formatters,grep,GNU grep recursive code search,kernel,7,0.095531135,-0.403775498,0.578895753,2
+pairwrite,base,x86_64,formatters,grep,GNU grep recursive code search,total,7,0.059258007,-0.229881464,0.321802309,2
+pairwrite,base,x86_64,formatters,gitindex,"Git add, commit and status",kernel,7,0.001953821,-0.882255241,0.92661382,3
+pairwrite,base,x86_64,formatters,gitindex,"Git add, commit and status",total,7,0.002823167,-0.332191118,0.342661842,2
+pairwrite,base,x86_64,formatters,gitdiff,Git working tree diff,kernel,7,-0.082093566,-0.534885266,0.434438166,5
+pairwrite,base,x86_64,formatters,gitdiff,Git working tree diff,total,7,-0.057066936,-0.351182971,0.28539558,5
+pairwrite,base,x86_64,formatters,cc,"GNU make, GCC and linker",kernel,7,0.225615818,-0.543919023,0.630819277,2
+pairwrite,base,x86_64,formatters,cc,"GNU make, GCC and linker",total,7,0.020416802,-0.032410659,0.051635385,2
+pairwrite,base,x86_64,formatters,pycompile,Compile Python standard modules,kernel,7,0.111613185,-1.011639784,0.846762373,2
+pairwrite,base,x86_64,formatters,pycompile,Compile Python standard modules,total,7,0.040719306,-0.120624221,0.160779441,2
+pairwrite,base,x86_64,formatters,sqlwal,SQLite WAL transactions,kernel,7,0.630678769,-1.606771175,3.461426371,1
+pairwrite,base,x86_64,formatters,sqlwal,SQLite WAL transactions,total,7,0.092547797,-0.216126401,0.488524633,1
+pairwrite,base,x86_64,formatters,sqlread,SQLite indexed reads,kernel,7,-0.123130656,-1.229869773,0.045375434,5
+pairwrite,base,x86_64,formatters,sqlread,SQLite indexed reads,total,7,-0.003754982,-0.197795354,0.134076087,4
+pairwrite,base,x86_64,formatters,sqltemp,SQLite temporary database,kernel,7,-0.025587032,-0.35862328,1.328736513,4
+pairwrite,base,x86_64,formatters,sqltemp,SQLite temporary database,total,7,0.207844989,-0.08135595,0.221469297,2
+pairwrite,base,x86_64,formatters,disk,ext4 buffered write and sync,kernel,7,0.055860064,-0.254957793,0.463844723,2
+pairwrite,base,x86_64,formatters,disk,ext4 buffered write and sync,total,7,0.051673911,-0.238318223,0.432856196,2
+pairwrite,base,x86_64,formatters,mmap,File-backed mmap and sync,kernel,7,0.097831838,-0.488552338,0.784197349,2
+pairwrite,base,x86_64,formatters,mmap,File-backed mmap and sync,total,7,0.050930192,-0.157649593,0.268953577,2
+pairwrite,base,x86_64,formatters,pipes,Two-process pipe stream,kernel,7,-0.087814523,-0.215224764,0.299690529,5
+pairwrite,base,x86_64,formatters,pipes,Two-process pipe stream,total,7,-0.008900965,-0.021586917,0.030242638,5
+pairwrite,base,x86_64,formatters,fork,Fork and exec shell commands,kernel,7,-0.155241384,-0.51995501,0.456084303,4
+pairwrite,base,x86_64,formatters,fork,Fork and exec shell commands,total,7,-0.116259477,-0.388527837,0.340311241,4
+pairwrite,base,x86_64,formatters,unix,Unix socket exchanges,kernel,7,-0.058636284,-0.203598179,0.298696747,5
+pairwrite,base,x86_64,formatters,unix,Unix socket exchanges,total,7,-0.041106584,-0.153289584,0.096607573,5
+pairwrite,base,x86_64,formatters,redis,Redis pipelined SET and GET,kernel,7,0.079827587,-0.306020516,0.360493025,1
+pairwrite,base,x86_64,formatters,redis,Redis pipelined SET and GET,total,7,0.049358462,-0.178425665,0.162120558,1
+pairwrite,base,x86_64,formatters,redissync,Redis synchronous requests,kernel,7,-0.201902772,-0.509126246,0.460808085,4
+pairwrite,base,x86_64,formatters,redissync,Redis synchronous requests,total,7,-0.044354797,-0.340241154,0.371317827,4
+pairwrite,base,x86_64,formatters,http,HTTP loopback downloads,kernel,7,0.012534201,-0.473190361,0.441634313,2
+pairwrite,base,x86_64,formatters,http,HTTP loopback downloads,total,7,0.041522831,-0.133395328,0.076195955,1
+pairwrite,base,x86_64,formatters,udp,Local UDP datagrams,kernel,7,0.00701856,-0.236559224,0.50251639,2
+pairwrite,base,x86_64,formatters,udp,Local UDP datagrams,total,7,0.014225295,-0.115167549,0.123708421,3
+pairwrite,base,x86_64,formatters,memstat,Memory and VM counters,kernel,7,-3.277828457,-3.709154536,-2.521902839,7
+pairwrite,base,x86_64,formatters,memstat,Memory and VM counters,total,7,-0.815326435,-0.886662375,-0.623453946,7
+pairwrite,base,x86_64,formatters,procstat,Process status and accounting,kernel,7,-0.726690352,-0.879373082,-0.347350888,7
+pairwrite,base,x86_64,formatters,procstat,Process status and accounting,total,7,-0.134025103,-0.163762005,-0.052961645,7
+pairwrite,base,x86_64,formatters,smaps,Process mapping reports,kernel,7,-0.338420427,-0.436702398,0.127724591,5
+pairwrite,base,x86_64,formatters,smaps,Process mapping reports,total,7,-0.102206362,-0.125103496,0.094058874,5
+pairwrite,base,x86_64,formatters,netstat,Extended TCP and IP counters,kernel,7,-0.064794153,-0.793181276,0.351255034,5
+pairwrite,base,x86_64,formatters,netstat,Extended TCP and IP counters,total,7,-0.04210174,-0.305926086,0.119336321,5
+pairwrite,base,x86_64,formatters,snmp,SNMP and UDP counters,kernel,7,0.080693518,-0.111200326,0.747232997,3
+pairwrite,base,x86_64,formatters,snmp,SNMP and UDP counters,total,7,0.053769038,-0.056272781,0.14158984,2
+pairwrite,base,x86_64,formatters,interfaces,Network device counters,kernel,7,-0.038088842,-0.473232719,0.4985962,4
+pairwrite,base,x86_64,formatters,interfaces,Network device counters,total,7,0.002896661,-0.155647918,0.194771446,3
+pairwrite,base,x86_64,formatters,sysstat,"CPU, disk and scheduler counters",kernel,7,-0.816421649,-1.310006978,0.059794185,6
+pairwrite,base,x86_64,formatters,sysstat,"CPU, disk and scheduler counters",total,7,-0.242582566,-0.416234526,0.081117253,6
+pairwrite,base,x86_64,formatters,free,procps free and vmstat,kernel,7,-0.240667155,-0.626356266,-0.117450507,7
+pairwrite,base,x86_64,formatters,free,procps free and vmstat,total,7,-0.184802362,-0.436735361,-0.08557352,7
+pairwrite,base,x86_64,formatters,ps,procps process listing,kernel,7,-1.474262334,-1.636566295,-1.319731782,7
+pairwrite,base,x86_64,formatters,ps,procps process listing,total,7,-0.961591087,-1.079626573,-0.872530164,7
+pairwrite,base,x86_64,formatters,pidstat,sysstat process sampling,kernel,7,-1.201527935,-1.348279429,-0.976275475,7
+pairwrite,base,x86_64,formatters,pidstat,sysstat process sampling,total,7,-0.745715801,-0.828518466,-0.605132824,7
+pairwrite,base,x86_64,formatters,iostat,sysstat device statistics,kernel,7,0.058245234,-0.278434525,0.30028236,2
+pairwrite,base,x86_64,formatters,iostat,sysstat device statistics,total,7,0.043142943,-0.243712588,0.233582946,2
+pairwrite,base,x86_64,formatters,nettools,net-tools protocol report,kernel,7,-0.081654663,-0.420280359,0.411109041,4
+pairwrite,base,x86_64,formatters,nettools,net-tools protocol report,total,7,-0.081226904,-0.361796814,0.34791207,4
+pairwrite,base,x86_64,formatters,netdev,net-tools interface report,kernel,7,-0.439376544,-0.818504547,0.390501492,4
+pairwrite,base,x86_64,formatters,netdev,net-tools interface report,total,7,-0.323343771,-0.635241722,0.302420172,4
+pairwrite,base,x86_64,formatters,collector,Combined metrics scrape,kernel,7,-0.626215833,-0.802610265,-0.24293792,7
+pairwrite,base,x86_64,formatters,collector,Combined metrics scrape,total,7,-0.233194567,-0.326807837,-0.11160002,7
+reportpair,base,x86_64,formatters,all,all,kernel,7,-1.343922481,-1.43956123,-1.280656033,7
+reportpair,base,x86_64,formatters,all,all,total,7,-0.301068721,-0.327221884,-0.285073743,7
+reportpair,base,x86_64,formatters,non_monitor,non_monitor,kernel,7,-0.031472232,-0.124176106,0.071687209,4
+reportpair,base,x86_64,formatters,non_monitor,non_monitor,total,7,-0.006060835,-0.022329443,0.022566813,4
+reportpair,base,x86_64,formatters,train,train,kernel,7,-1.327493451,-1.410290237,-1.188165467,7
+reportpair,base,x86_64,formatters,train,train,total,7,-0.251443498,-0.268985444,-0.22530595,7
+reportpair,base,x86_64,formatters,holdout,holdout,kernel,7,-1.456614616,-1.584251796,-1.303456814,7
+reportpair,base,x86_64,formatters,holdout,holdout,total,7,-0.668296875,-0.711104194,-0.61857081,7
+reportpair,base,x86_64,formatters,copy,Copy Linux sources to ext4,kernel,7,0.023882597,-2.401446559,3.027185966,3
+reportpair,base,x86_64,formatters,copy,Copy Linux sources to ext4,total,7,0.022131288,-2.206749802,2.775437381,3
+reportpair,base,x86_64,formatters,archive,Tar and gzip round trip,kernel,7,0.1079612,-0.229730624,0.328521826,3
+reportpair,base,x86_64,formatters,archive,Tar and gzip round trip,total,7,0.028349514,-0.060897013,0.086234585,3
+reportpair,base,x86_64,formatters,metadata,Find and stat the source tree,kernel,7,-0.010463675,-0.313589681,0.25616192,4
+reportpair,base,x86_64,formatters,metadata,Find and stat the source tree,total,7,-0.014094183,-0.231687748,0.192096422,4
+reportpair,base,x86_64,formatters,du,Disk usage and allocation,kernel,7,-0.201882812,-0.632445862,0.071397502,6
+reportpair,base,x86_64,formatters,du,Disk usage and allocation,total,7,-0.166256441,-0.521416137,0.060394654,6
+reportpair,base,x86_64,formatters,grep,GNU grep recursive code search,kernel,7,0.153842579,-0.20857943,1.219965341,3
+reportpair,base,x86_64,formatters,grep,GNU grep recursive code search,total,7,0.088987145,-0.120996167,0.698587319,3
+reportpair,base,x86_64,formatters,gitindex,"Git add, commit and status",kernel,7,-0.034093067,-0.570528549,0.245630535,4
+reportpair,base,x86_64,formatters,gitindex,"Git add, commit and status",total,7,-0.013510635,-0.218617862,0.093308917,5
+reportpair,base,x86_64,formatters,gitdiff,Git working tree diff,kernel,7,0.102930017,-0.127648558,1.30931728,1
+reportpair,base,x86_64,formatters,gitdiff,Git working tree diff,total,7,0.071406294,-0.091144872,0.854276126,1
+reportpair,base,x86_64,formatters,cc,"GNU make, GCC and linker",kernel,7,0.011489752,-0.917715976,0.596311936,3
+reportpair,base,x86_64,formatters,cc,"GNU make, GCC and linker",total,7,0.002496651,-0.095204489,0.033579876,3
+reportpair,base,x86_64,formatters,pycompile,Compile Python standard modules,kernel,7,-0.033340502,-1.051487334,1.030679195,4
+reportpair,base,x86_64,formatters,pycompile,Compile Python standard modules,total,7,0.064907263,-0.041453443,0.127465078,3
+reportpair,base,x86_64,formatters,sqlwal,SQLite WAL transactions,kernel,7,0.843419552,-2.551491449,2.090871693,2
+reportpair,base,x86_64,formatters,sqlwal,SQLite WAL transactions,total,7,0.08020804,-0.228078765,0.194745736,3
+reportpair,base,x86_64,formatters,sqlread,SQLite indexed reads,kernel,7,-0.225605893,-1.188281406,-0.026706874,7
+reportpair,base,x86_64,formatters,sqlread,SQLite indexed reads,total,7,-0.047458995,-0.238916442,0.119968215,4
+reportpair,base,x86_64,formatters,sqltemp,SQLite temporary database,kernel,7,0.095559134,-0.130080083,1.28717498,2
+reportpair,base,x86_64,formatters,sqltemp,SQLite temporary database,total,7,0.092937964,-0.039558401,0.254641531,1
+reportpair,base,x86_64,formatters,disk,ext4 buffered write and sync,kernel,7,0.025747485,-0.150942116,0.356261298,3
+reportpair,base,x86_64,formatters,disk,ext4 buffered write and sync,total,7,0.023727523,-0.141089374,0.332287222,3
+reportpair,base,x86_64,formatters,mmap,File-backed mmap and sync,kernel,7,0.304724654,-0.686164414,0.714809925,3
+reportpair,base,x86_64,formatters,mmap,File-backed mmap and sync,total,7,0.078365962,-0.232814494,0.192289042,3
+reportpair,base,x86_64,formatters,pipes,Two-process pipe stream,kernel,7,-0.092425431,-0.160760752,0.186766366,4
+reportpair,base,x86_64,formatters,pipes,Two-process pipe stream,total,7,-0.009243495,-0.01618853,0.01872743,4
+reportpair,base,x86_64,formatters,fork,Fork and exec shell commands,kernel,7,-0.171833003,-0.725991503,0.745853679,5
+reportpair,base,x86_64,formatters,fork,Fork and exec shell commands,total,7,-0.131145374,-0.544985369,0.558711505,5
+reportpair,base,x86_64,formatters,unix,Unix socket exchanges,kernel,7,0.055897087,-0.345463625,0.361312563,3
+reportpair,base,x86_64,formatters,unix,Unix socket exchanges,total,7,-0.001620888,-0.201197363,0.055663893,4
+reportpair,base,x86_64,formatters,redis,Redis pipelined SET and GET,kernel,7,-0.107972705,-0.646675338,0.564967783,4
+reportpair,base,x86_64,formatters,redis,Redis pipelined SET and GET,total,7,-0.120554845,-0.371074182,0.318474025,4
+reportpair,base,x86_64,formatters,redissync,Redis synchronous requests,kernel,7,-0.248671104,-0.887582363,0.195591838,5
+reportpair,base,x86_64,formatters,redissync,Redis synchronous requests,total,7,-0.083672299,-0.501485248,0.143637329,5
+reportpair,base,x86_64,formatters,http,HTTP loopback downloads,kernel,7,-0.083409308,-0.287969363,0.4585565,4
+reportpair,base,x86_64,formatters,http,HTTP loopback downloads,total,7,0.032410351,-0.122868304,0.068109761,1
+reportpair,base,x86_64,formatters,udp,Local UDP datagrams,kernel,7,-0.071426741,-0.214246543,0.493607768,5
+reportpair,base,x86_64,formatters,udp,Local UDP datagrams,total,7,-0.010870733,-0.128516125,0.057594243,4
+reportpair,base,x86_64,formatters,memstat,Memory and VM counters,kernel,7,-3.402513801,-3.708810917,-2.914911329,7
+reportpair,base,x86_64,formatters,memstat,Memory and VM counters,total,7,-0.818085409,-0.842564812,-0.751366991,7
+reportpair,base,x86_64,formatters,procstat,Process status and accounting,kernel,7,-0.791932364,-0.881815739,-0.283244547,7
+reportpair,base,x86_64,formatters,procstat,Process status and accounting,total,7,-0.132212149,-0.182780382,-0.023056149,7
+reportpair,base,x86_64,formatters,smaps,Process mapping reports,kernel,7,-2.223192662,-2.419597619,-1.806994503,7
+reportpair,base,x86_64,formatters,smaps,Process mapping reports,total,7,-0.878029511,-0.948603367,-0.730134706,7
+reportpair,base,x86_64,formatters,netstat,Extended TCP and IP counters,kernel,7,-38.636648914,-38.993441123,-38.012992097,7
+reportpair,base,x86_64,formatters,netstat,Extended TCP and IP counters,total,7,-11.514800703,-11.814185168,-11.380705575,7
+reportpair,base,x86_64,formatters,snmp,SNMP and UDP counters,kernel,7,-16.346092278,-16.681367654,-15.933704783,7
+reportpair,base,x86_64,formatters,snmp,SNMP and UDP counters,total,7,-4.052113512,-4.078490059,-3.795227786,7
+reportpair,base,x86_64,formatters,interfaces,Network device counters,kernel,7,0.042352723,-0.49735197,0.907386279,3
+reportpair,base,x86_64,formatters,interfaces,Network device counters,total,7,0.021202035,-0.167478619,0.28133861,2
+reportpair,base,x86_64,formatters,sysstat,"CPU, disk and scheduler counters",kernel,7,-0.642716713,-1.435170399,-0.514322146,7
+reportpair,base,x86_64,formatters,sysstat,"CPU, disk and scheduler counters",total,7,-0.242824712,-0.459572683,-0.100404343,7
+reportpair,base,x86_64,formatters,free,procps free and vmstat,kernel,7,-0.243648461,-0.500690313,0.446320305,5
+reportpair,base,x86_64,formatters,free,procps free and vmstat,total,7,-0.178263246,-0.363725828,0.318141849,5
+reportpair,base,x86_64,formatters,ps,procps process listing,kernel,7,-1.450448732,-1.579662939,-1.222566002,7
+reportpair,base,x86_64,formatters,ps,procps process listing,total,7,-0.971602752,-1.046266887,-0.820623879,7
+reportpair,base,x86_64,formatters,pidstat,sysstat process sampling,kernel,7,-1.181056599,-1.558704663,-1.031382096,7
+reportpair,base,x86_64,formatters,pidstat,sysstat process sampling,total,7,-0.741093539,-0.976197351,-0.64407364,7
+reportpair,base,x86_64,formatters,iostat,sysstat device statistics,kernel,7,0.219673607,-0.903274836,0.722122028,2
+reportpair,base,x86_64,formatters,iostat,sysstat device statistics,total,7,0.166823839,-0.696418556,0.56541512,2
+reportpair,base,x86_64,formatters,nettools,net-tools protocol report,kernel,7,-4.276319604,-4.799198716,-3.808941651,7
+reportpair,base,x86_64,formatters,nettools,net-tools protocol report,total,7,-3.272208602,-3.675703543,-2.939032625,7
+reportpair,base,x86_64,formatters,netdev,net-tools interface report,kernel,7,-0.237844655,-0.47664243,0.907783765,5
+reportpair,base,x86_64,formatters,netdev,net-tools interface report,total,7,-0.186864586,-0.366592846,0.710041638,5
+reportpair,base,x86_64,formatters,collector,Combined metrics scrape,kernel,7,-7.928729803,-8.277044742,-7.592685581,7
+reportpair,base,x86_64,formatters,collector,Combined metrics scrape,total,7,-3.2979332,-3.459251586,-3.141124314,7
+pairwrite,digits,x86_64,substitution,all,all,kernel,7,0.148976533,-0.115659212,0.326167369,2
+pairwrite,digits,x86_64,substitution,all,all,total,7,0.027537258,-0.020168086,0.094748732,2
+pairwrite,digits,x86_64,substitution,non_monitor,non_monitor,kernel,7,0.056144471,-0.292086704,0.302636051,3
+pairwrite,digits,x86_64,substitution,non_monitor,non_monitor,total,7,-0.010203542,-0.045866383,0.078680322,4
+pairwrite,digits,x86_64,substitution,train,train,kernel,7,0.114116267,-0.225746394,0.351203067,2
+pairwrite,digits,x86_64,substitution,train,train,total,7,0.026540661,-0.035926442,0.088860187,2
+pairwrite,digits,x86_64,substitution,holdout,holdout,kernel,7,0.197834878,0.008165383,0.254925724,0
+pairwrite,digits,x86_64,substitution,holdout,holdout,total,7,0.100208577,0.012295786,0.163959975,0
+pairwrite,digits,x86_64,substitution,copy,Copy Linux sources to ext4,kernel,7,-0.234507497,-2.408197379,0.401856558,4
+pairwrite,digits,x86_64,substitution,copy,Copy Linux sources to ext4,total,7,-0.214925971,-2.212620889,0.368867437,4
+pairwrite,digits,x86_64,substitution,archive,Tar and gzip round trip,kernel,7,0.104734447,0.011271818,0.28641814,0
+pairwrite,digits,x86_64,substitution,archive,Tar and gzip round trip,total,7,0.028012381,0.002491229,0.075641213,0
+pairwrite,digits,x86_64,substitution,metadata,Find and stat the source tree,kernel,7,0.020742553,-0.217939688,0.326510652,3
+pairwrite,digits,x86_64,substitution,metadata,Find and stat the source tree,total,7,0.014244632,-0.161590978,0.246113153,3
+pairwrite,digits,x86_64,substitution,du,Disk usage and allocation,kernel,7,0.05480578,-0.471818784,0.2428281,3
+pairwrite,digits,x86_64,substitution,du,Disk usage and allocation,total,7,0.042666545,-0.377260522,0.204736339,3
+pairwrite,digits,x86_64,substitution,grep,GNU grep recursive code search,kernel,7,0.197174277,-0.459880717,0.763942813,2
+pairwrite,digits,x86_64,substitution,grep,GNU grep recursive code search,total,7,0.109040692,-0.265063857,0.435739386,2
+pairwrite,digits,x86_64,substitution,gitindex,"Git add, commit and status",kernel,7,-0.053591086,-1.004048025,0.912879481,4
+pairwrite,digits,x86_64,substitution,gitindex,"Git add, commit and status",total,7,-0.01514223,-0.37022228,0.340552919,4
+pairwrite,digits,x86_64,substitution,gitdiff,Git working tree diff,kernel,7,0.042799918,-0.884120613,0.756059461,3
+pairwrite,digits,x86_64,substitution,gitdiff,Git working tree diff,total,7,0.023974581,-0.579560552,0.490608589,3
+pairwrite,digits,x86_64,substitution,cc,"GNU make, GCC and linker",kernel,7,0.27601511,-0.368630324,0.473303662,1
+pairwrite,digits,x86_64,substitution,cc,"GNU make, GCC and linker",total,7,0.016929607,-0.011118726,0.061634418,2
+pairwrite,digits,x86_64,substitution,pycompile,Compile Python standard modules,kernel,7,-0.106955911,-1.077729998,0.762921813,4
+pairwrite,digits,x86_64,substitution,pycompile,Compile Python standard modules,total,7,0.03629064,-0.088940867,0.107072161,2
+pairwrite,digits,x86_64,substitution,sqlwal,SQLite WAL transactions,kernel,7,-0.364282938,-2.115352903,5.335869274,5
+pairwrite,digits,x86_64,substitution,sqlwal,SQLite WAL transactions,total,7,0.137503829,-0.259149559,0.587516373,3
+pairwrite,digits,x86_64,substitution,sqlread,SQLite indexed reads,kernel,7,-0.410252867,-1.218400738,0.836192055,5
+pairwrite,digits,x86_64,substitution,sqlread,SQLite indexed reads,total,7,-0.024748268,-0.171185522,0.055656696,5
+pairwrite,digits,x86_64,substitution,sqltemp,SQLite temporary database,kernel,7,0.020200576,-1.429795709,1.278682784,3
+pairwrite,digits,x86_64,substitution,sqltemp,SQLite temporary database,total,7,0.15725659,-0.175144279,0.232415895,2
+pairwrite,digits,x86_64,substitution,disk,ext4 buffered write and sync,kernel,7,0.118849714,-0.120532748,0.473756076,2
+pairwrite,digits,x86_64,substitution,disk,ext4 buffered write and sync,total,7,0.111372225,-0.113582076,0.442056927,2
+pairwrite,digits,x86_64,substitution,mmap,File-backed mmap and sync,kernel,7,0.03683495,-0.936486652,0.479162601,3
+pairwrite,digits,x86_64,substitution,mmap,File-backed mmap and sync,total,7,0.038106108,-0.33520849,0.228935399,3
+pairwrite,digits,x86_64,substitution,pipes,Two-process pipe stream,kernel,7,-0.061439302,-0.195102687,-0.015530373,7
+pairwrite,digits,x86_64,substitution,pipes,Two-process pipe stream,total,7,-0.006204125,-0.019490406,-0.001463278,7
+pairwrite,digits,x86_64,substitution,fork,Fork and exec shell commands,kernel,7,-0.082712926,-1.276251956,0.493821592,5
+pairwrite,digits,x86_64,substitution,fork,Fork and exec shell commands,total,7,-0.058279761,-0.959441266,0.370872993,5
+pairwrite,digits,x86_64,substitution,unix,Unix socket exchanges,kernel,7,-0.094834807,-0.377037164,0.058582561,5
+pairwrite,digits,x86_64,substitution,unix,Unix socket exchanges,total,7,-0.041070494,-0.210227424,0.069584519,5
+pairwrite,digits,x86_64,substitution,redis,Redis pipelined SET and GET,kernel,7,-0.029828934,-0.25184265,0.460261526,5
+pairwrite,digits,x86_64,substitution,redis,Redis pipelined SET and GET,total,7,-0.05122895,-0.153110006,0.278345026,6
+pairwrite,digits,x86_64,substitution,redissync,Redis synchronous requests,kernel,7,0.017556876,-0.655098454,0.620426323,3
+pairwrite,digits,x86_64,substitution,redissync,Redis synchronous requests,total,7,0.007321949,-0.461818774,0.422950237,3
+pairwrite,digits,x86_64,substitution,http,HTTP loopback downloads,kernel,7,0.088007,-0.003035195,0.50615828,1
+pairwrite,digits,x86_64,substitution,http,HTTP loopback downloads,total,7,0.000798968,-0.139599033,0.045606178,3
+pairwrite,digits,x86_64,substitution,udp,Local UDP datagrams,kernel,7,0.100271342,-0.13824179,0.388077479,2
+pairwrite,digits,x86_64,substitution,udp,Local UDP datagrams,total,7,-0.015997791,-0.094265355,0.11493946,5
+pairwrite,digits,x86_64,substitution,memstat,Memory and VM counters,kernel,7,-0.326210302,-1.131132044,0.281822005,6
+pairwrite,digits,x86_64,substitution,memstat,Memory and VM counters,total,7,-0.066053584,-0.274933514,0.011116468,6
+pairwrite,digits,x86_64,substitution,procstat,Process status and accounting,kernel,7,0.215774441,-0.304447054,0.475563132,2
+pairwrite,digits,x86_64,substitution,procstat,Process status and accounting,total,7,0.041523856,-0.104175583,0.160991939,2
+pairwrite,digits,x86_64,substitution,smaps,Process mapping reports,kernel,7,2.972296544,2.549427014,3.278490851,0
+pairwrite,digits,x86_64,substitution,smaps,Process mapping reports,total,7,1.136573761,0.946566702,1.339050167,0
+pairwrite,digits,x86_64,substitution,netstat,Extended TCP and IP counters,kernel,7,-0.229002763,-0.626609402,0.066831874,6
+pairwrite,digits,x86_64,substitution,netstat,Extended TCP and IP counters,total,7,-0.073020458,-0.227217658,0.082097218,6
+pairwrite,digits,x86_64,substitution,snmp,SNMP and UDP counters,kernel,7,0.096651841,-0.92125827,0.846890774,3
+pairwrite,digits,x86_64,substitution,snmp,SNMP and UDP counters,total,7,0.060890524,-0.16379678,0.238745998,3
+pairwrite,digits,x86_64,substitution,interfaces,Network device counters,kernel,7,-0.114220277,-0.638561989,0.396476298,4
+pairwrite,digits,x86_64,substitution,interfaces,Network device counters,total,7,0.016240178,-0.196405503,0.162940635,3
+pairwrite,digits,x86_64,substitution,sysstat,"CPU, disk and scheduler counters",kernel,7,-0.292789134,-0.589975571,0.638390523,5
+pairwrite,digits,x86_64,substitution,sysstat,"CPU, disk and scheduler counters",total,7,-0.069029434,-0.152647974,0.180079488,4
+pairwrite,digits,x86_64,substitution,free,procps free and vmstat,kernel,7,-0.251723222,-0.729889074,0.459353265,6
+pairwrite,digits,x86_64,substitution,free,procps free and vmstat,total,7,-0.177479443,-0.517940225,0.333041654,6
+pairwrite,digits,x86_64,substitution,ps,procps process listing,kernel,7,0.092017604,-0.136373973,0.403330136,1
+pairwrite,digits,x86_64,substitution,ps,procps process listing,total,7,0.062018375,-0.089089683,0.278188169,1
+pairwrite,digits,x86_64,substitution,pidstat,sysstat process sampling,kernel,7,0.094981625,0.000424099,0.274149775,0
+pairwrite,digits,x86_64,substitution,pidstat,sysstat process sampling,total,7,0.051289603,0.011191732,0.175132716,0
+pairwrite,digits,x86_64,substitution,iostat,sysstat device statistics,kernel,7,-0.099276397,-0.334768024,0.430877567,6
+pairwrite,digits,x86_64,substitution,iostat,sysstat device statistics,total,7,-0.090515192,-0.259189649,0.329252253,5
+pairwrite,digits,x86_64,substitution,nettools,net-tools protocol report,kernel,7,0.134563342,-0.705620047,0.353370155,3
+pairwrite,digits,x86_64,substitution,nettools,net-tools protocol report,total,7,0.102924921,-0.532144863,0.309471892,3
+pairwrite,digits,x86_64,substitution,netdev,net-tools interface report,kernel,7,0.116398921,-0.082445148,0.318428834,2
+pairwrite,digits,x86_64,substitution,netdev,net-tools interface report,total,7,0.090763684,-0.085601686,0.245299336,2
+pairwrite,digits,x86_64,substitution,collector,Combined metrics scrape,kernel,7,2.178630781,1.748594878,2.39675967,0
+pairwrite,digits,x86_64,substitution,collector,Combined metrics scrape,total,7,0.901086853,0.768735533,0.97360459,0
+reportpair,stack,x86_64,substitution,all,all,kernel,7,0.100702211,-0.106949133,0.278371241,2
+reportpair,stack,x86_64,substitution,all,all,total,7,0.022488767,-0.036247317,0.050941728,2
+reportpair,stack,x86_64,substitution,non_monitor,non_monitor,kernel,7,-0.003134391,-0.281879898,0.211992174,5
+reportpair,stack,x86_64,substitution,non_monitor,non_monitor,total,7,-0.008422875,-0.064028392,0.026171705,5
+reportpair,stack,x86_64,substitution,train,train,kernel,7,0.064451538,-0.19120853,0.31094795,2
+reportpair,stack,x86_64,substitution,train,train,total,7,0.013492605,-0.054085404,0.035855926,2
+reportpair,stack,x86_64,substitution,holdout,holdout,kernel,7,0.203706228,0.080132311,0.320333233,0
+reportpair,stack,x86_64,substitution,holdout,holdout,total,7,0.086488787,0.040008367,0.151011818,0
+reportpair,stack,x86_64,substitution,copy,Copy Linux sources to ext4,kernel,7,0.029047575,-2.775136411,2.944281716,2
+reportpair,stack,x86_64,substitution,copy,Copy Linux sources to ext4,total,7,0.026812348,-2.550864468,2.699280386,2
+reportpair,stack,x86_64,substitution,archive,Tar and gzip round trip,kernel,7,0.084927039,-0.25877449,0.361868301,3
+reportpair,stack,x86_64,substitution,archive,Tar and gzip round trip,total,7,0.022465412,-0.067813195,0.094601913,3
+reportpair,stack,x86_64,substitution,metadata,Find and stat the source tree,kernel,7,-0.121680107,-0.528359275,0.238339072,4
+reportpair,stack,x86_64,substitution,metadata,Find and stat the source tree,total,7,-0.092625357,-0.39593765,0.178423295,4
+reportpair,stack,x86_64,substitution,du,Disk usage and allocation,kernel,7,-0.247800477,-0.990741715,0.23741589,5
+reportpair,stack,x86_64,substitution,du,Disk usage and allocation,total,7,-0.203202311,-0.821814966,0.194138112,5
+reportpair,stack,x86_64,substitution,grep,GNU grep recursive code search,kernel,7,0.172625458,-0.089572966,0.719257907,3
+reportpair,stack,x86_64,substitution,grep,GNU grep recursive code search,total,7,0.091283534,-0.064675226,0.417627431,3
+reportpair,stack,x86_64,substitution,gitindex,"Git add, commit and status",kernel,7,0.022512682,-1.206736224,0.441654157,3
+reportpair,stack,x86_64,substitution,gitindex,"Git add, commit and status",total,7,0.0092114,-0.461583812,0.164420727,3
+reportpair,stack,x86_64,substitution,gitdiff,Git working tree diff,kernel,7,0.230228536,-0.182338928,1.813080902,1
+reportpair,stack,x86_64,substitution,gitdiff,Git working tree diff,total,7,0.150055496,-0.122107946,1.183186163,1
+reportpair,stack,x86_64,substitution,cc,"GNU make, GCC and linker",kernel,7,-0.103875936,-0.916664712,0.390974454,4
+reportpair,stack,x86_64,substitution,cc,"GNU make, GCC and linker",total,7,-0.002220097,-0.08799296,0.040825832,4
+reportpair,stack,x86_64,substitution,pycompile,Compile Python standard modules,kernel,7,0.074112285,-0.963435634,0.887941047,3
+reportpair,stack,x86_64,substitution,pycompile,Compile Python standard modules,total,7,0.038369392,-0.193392041,0.171028249,2
+reportpair,stack,x86_64,substitution,sqlwal,SQLite WAL transactions,kernel,7,0.045270616,-1.97660147,1.523469484,3
+reportpair,stack,x86_64,substitution,sqlwal,SQLite WAL transactions,total,7,-0.039301459,-0.247223381,0.064148977,4
+reportpair,stack,x86_64,substitution,sqlread,SQLite indexed reads,kernel,7,-0.029547483,-0.238136261,0.060953042,5
+reportpair,stack,x86_64,substitution,sqlread,SQLite indexed reads,total,7,0.003298547,-0.138906829,0.089423836,3
+reportpair,stack,x86_64,substitution,sqltemp,SQLite temporary database,kernel,7,-0.012465855,-1.116057694,0.53347232,4
+reportpair,stack,x86_64,substitution,sqltemp,SQLite temporary database,total,7,0.027378692,-0.045929261,0.11987766,3
+reportpair,stack,x86_64,substitution,disk,ext4 buffered write and sync,kernel,7,0.092590182,-0.075247312,0.22582786,2
+reportpair,stack,x86_64,substitution,disk,ext4 buffered write and sync,total,7,0.086404998,-0.070814558,0.210564584,2
+reportpair,stack,x86_64,substitution,mmap,File-backed mmap and sync,kernel,7,0.039631711,-0.546356013,0.203542729,3
+reportpair,stack,x86_64,substitution,mmap,File-backed mmap and sync,total,7,-0.019619833,-0.150102339,0.093992078,4
+reportpair,stack,x86_64,substitution,pipes,Two-process pipe stream,kernel,7,0.130806762,-0.293766307,0.340357925,3
+reportpair,stack,x86_64,substitution,pipes,Two-process pipe stream,total,7,0.013069081,-0.029451832,0.03426709,3
+reportpair,stack,x86_64,substitution,fork,Fork and exec shell commands,kernel,7,0.040146319,-0.420564951,0.773190814,3
+reportpair,stack,x86_64,substitution,fork,Fork and exec shell commands,total,7,0.031699157,-0.313956006,0.578455646,3
+reportpair,stack,x86_64,substitution,unix,Unix socket exchanges,kernel,7,0.013416427,-0.0452607,0.403597475,3
+reportpair,stack,x86_64,substitution,unix,Unix socket exchanges,total,7,-0.005379559,-0.204578427,0.110435163,4
+reportpair,stack,x86_64,substitution,redis,Redis pipelined SET and GET,kernel,7,-0.154879148,-0.60552268,0.538173597,4
+reportpair,stack,x86_64,substitution,redis,Redis pipelined SET and GET,total,7,-0.080565558,-0.364905077,0.173539703,4
+reportpair,stack,x86_64,substitution,redissync,Redis synchronous requests,kernel,7,-0.005106758,-0.532162302,0.119730819,4
+reportpair,stack,x86_64,substitution,redissync,Redis synchronous requests,total,7,-0.001790397,-0.319668717,0.104004709,4
+reportpair,stack,x86_64,substitution,http,HTTP loopback downloads,kernel,7,0.122593505,-0.39387167,0.767963708,3
+reportpair,stack,x86_64,substitution,http,HTTP loopback downloads,total,7,0.004274822,-0.178177169,0.070087328,3
+reportpair,stack,x86_64,substitution,udp,Local UDP datagrams,kernel,7,-0.024489546,-1.12580601,0.388659926,4
+reportpair,stack,x86_64,substitution,udp,Local UDP datagrams,total,7,-0.048642511,-0.230217963,0.060241515,4
+reportpair,stack,x86_64,substitution,memstat,Memory and VM counters,kernel,7,-0.505090344,-0.878094073,-0.207318863,7
+reportpair,stack,x86_64,substitution,memstat,Memory and VM counters,total,7,-0.152496608,-0.200195833,-0.050991857,7
+reportpair,stack,x86_64,substitution,procstat,Process status and accounting,kernel,7,0.078358299,-0.086405886,0.511501207,1
+reportpair,stack,x86_64,substitution,procstat,Process status and accounting,total,7,0.05897929,-0.025236804,0.120557941,2
+reportpair,stack,x86_64,substitution,smaps,Process mapping reports,kernel,7,3.070937117,2.696229119,3.3123592,0
+reportpair,stack,x86_64,substitution,smaps,Process mapping reports,total,7,1.182188614,1.002717173,1.242125516,0
+reportpair,stack,x86_64,substitution,netstat,Extended TCP and IP counters,kernel,7,-1.277780521,-2.35068993,-0.252218075,7
+reportpair,stack,x86_64,substitution,netstat,Extended TCP and IP counters,total,7,-0.241904765,-0.44447206,0.061816032,6
+reportpair,stack,x86_64,substitution,snmp,SNMP and UDP counters,kernel,7,-0.2293097,-0.872964568,0.186523546,6
+reportpair,stack,x86_64,substitution,snmp,SNMP and UDP counters,total,7,-0.098761411,-0.195746355,0.053555576,5
+reportpair,stack,x86_64,substitution,interfaces,Network device counters,kernel,7,-0.007157536,-0.733935834,0.899694165,4
+reportpair,stack,x86_64,substitution,interfaces,Network device counters,total,7,-0.054517263,-0.194552271,0.149335018,4
+reportpair,stack,x86_64,substitution,sysstat,"CPU, disk and scheduler counters",kernel,7,-0.202739401,-0.798267763,0.214929989,6
+reportpair,stack,x86_64,substitution,sysstat,"CPU, disk and scheduler counters",total,7,-0.058718872,-0.197920541,0.032013166,5
+reportpair,stack,x86_64,substitution,free,procps free and vmstat,kernel,7,-0.027671796,-0.68959872,0.590603923,4
+reportpair,stack,x86_64,substitution,free,procps free and vmstat,total,7,-0.016477291,-0.495785785,0.431504049,4
+reportpair,stack,x86_64,substitution,ps,procps process listing,kernel,7,0.173689902,-0.179297576,0.231766485,2
+reportpair,stack,x86_64,substitution,ps,procps process listing,total,7,0.119753525,-0.133839708,0.152558493,2
+reportpair,stack,x86_64,substitution,pidstat,sysstat process sampling,kernel,7,0.070742854,-0.261977327,0.141486314,3
+reportpair,stack,x86_64,substitution,pidstat,sysstat process sampling,total,7,0.039132869,-0.160209864,0.091127236,3
+reportpair,stack,x86_64,substitution,iostat,sysstat device statistics,kernel,7,0.177611528,-0.013665458,0.641960882,1
+reportpair,stack,x86_64,substitution,iostat,sysstat device statistics,total,7,0.159790942,0.023616105,0.52385359,0
+reportpair,stack,x86_64,substitution,nettools,net-tools protocol report,kernel,7,-0.411002698,-0.786576574,0.634004424,5
+reportpair,stack,x86_64,substitution,nettools,net-tools protocol report,total,7,-0.260485867,-0.584614026,0.471097481,5
+reportpair,stack,x86_64,substitution,netdev,net-tools interface report,kernel,7,0.049306803,-0.284877599,1.111977838,3
+reportpair,stack,x86_64,substitution,netdev,net-tools interface report,total,7,0.028840781,-0.228008306,0.851502804,3
+reportpair,stack,x86_64,substitution,collector,Combined metrics scrape,kernel,7,2.145466997,1.79927661,2.353312172,0
+reportpair,stack,x86_64,substitution,collector,Combined metrics scrape,total,7,0.831968101,0.776475335,0.879244557,0
+pairwrite,digits,x86_64,collectors,all,all,kernel,7,-0.880795866,-2.385760604,3.040116888,4
+pairwrite,digits,x86_64,collectors,all,all,total,7,-0.096781104,-0.245715718,0.157928629,6
+pairwrite,digits,x86_64,collectors,netprobe,Network counters,kernel,7,0.41852112,-4.130948993,5.041292612,2
+pairwrite,digits,x86_64,collectors,netprobe,Network counters,total,7,0.052836685,-0.253060207,0.394772219,2
+pairwrite,digits,x86_64,collectors,hostprobe,Five system collectors,kernel,7,-3.947688633,-5.893571927,3.625011272,4
+pairwrite,digits,x86_64,collectors,hostprobe,Five system collectors,total,7,0.053042716,-0.61323687,0.447461029,3
+pairwrite,digits,x86_64,collectors,fullprobe,All enabled collectors,kernel,7,0.587894715,-0.957782849,2.002569306,1
+pairwrite,digits,x86_64,collectors,fullprobe,All enabled collectors,total,7,-0.151665885,-0.776081435,0.422751624,5
+reportpair,stack,x86_64,collectors,all,all,kernel,7,-0.222398436,-2.053861454,1.378207052,4
+reportpair,stack,x86_64,collectors,all,all,total,7,0.050638003,-0.269618259,0.34381027,3
+reportpair,stack,x86_64,collectors,netprobe,Network counters,kernel,7,-1.751592562,-5.647665533,2.801927173,5
+reportpair,stack,x86_64,collectors,netprobe,Network counters,total,7,-0.042381954,-0.307627339,0.120721217,4
+reportpair,stack,x86_64,collectors,hostprobe,Five system collectors,kernel,7,0.274886052,-1.654873717,2.248381598,3
+reportpair,stack,x86_64,collectors,hostprobe,Five system collectors,total,7,0.131190512,-0.689855571,0.591267133,3
+reportpair,stack,x86_64,collectors,fullprobe,All enabled collectors,kernel,7,-0.228874287,-3.578370789,3.353508921,4
+reportpair,stack,x86_64,collectors,fullprobe,All enabled collectors,total,7,0.395372215,-0.614766121,0.74930033,3

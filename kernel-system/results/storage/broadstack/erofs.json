@@ -1,0 +1,549 @@
+{
+  "build": "broadstack",
+  "calls": 54093,
+  "drivers": [
+    {
+      "dependencies": [],
+      "name": "erofs",
+      "path": "fs/erofs/erofs.ko",
+      "sha256": "43a9816a0b371197e9fbf864c274901a55c10d9d0f225e47454e0fc3a6a18a6b"
+    }
+  ],
+  "files": 346,
+  "functions": 75,
+  "image": "47ea66ecb35d11b242feb7e1f8ae67d4c478c9f659ded0ec9ccc37acccdc38c3",
+  "kind": "erofs",
+  "paths": 12,
+  "receipt": "a6e97a7167eff332d5754c3fa346bfa0c9f16de73e2e7a199328f16e563683da",
+  "serial": "e6819d83d8aea3393eefbcbe5470a123d964b6f1046df1f2565506c1f0777775",
+  "traces": {
+    "__erofs_allocpage": {
+      "calls": 110,
+      "line": 180,
+      "module": "fs/erofs/erofs.ko",
+      "name": "__erofs_allocpage",
+      "path": "fs/erofs/zutil.c"
+    },
+    "_erofs_info": {
+      "calls": 2,
+      "line": 39,
+      "module": "fs/erofs/erofs.ko",
+      "name": "_erofs_info",
+      "path": "fs/erofs/super.c"
+    },
+    "erofs_alloc_inode": {
+      "calls": 728,
+      "line": 90,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_alloc_inode",
+      "path": "fs/erofs/super.c"
+    },
+    "erofs_bread": {
+      "calls": 3718,
+      "line": 30,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_bread",
+      "path": "fs/erofs/data.c"
+    },
+    "erofs_fc_fill_super": {
+      "calls": 2,
+      "line": 639,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_fc_fill_super",
+      "path": "fs/erofs/super.c"
+    },
+    "erofs_fc_free": {
+      "calls": 2,
+      "line": 855,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_fc_free",
+      "path": "fs/erofs/super.c"
+    },
+    "erofs_fc_get_tree": {
+      "calls": 2,
+      "line": 770,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_fc_get_tree",
+      "path": "fs/erofs/super.c"
+    },
+    "erofs_fc_parse_param": {
+      "calls": 2,
+      "line": 455,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_fc_parse_param",
+      "path": "fs/erofs/super.c"
+    },
+    "erofs_file_read_iter": {
+      "calls": 976,
+      "line": 406,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_file_read_iter",
+      "path": "fs/erofs/data.c"
+    },
+    "erofs_find_target_block.constp": {
+      "calls": 724,
+      "line": 89,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_find_target_block.constprop.0",
+      "path": "fs/erofs/namei.c"
+    },
+    "erofs_free_inode": {
+      "calls": 728,
+      "line": 103,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_free_inode",
+      "path": "fs/erofs/super.c"
+    },
+    "erofs_fscache_unregister_cooki": {
+      "calls": 4,
+      "line": 613,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_fscache_unregister_cookie",
+      "path": "fs/erofs/fscache.c"
+    },
+    "erofs_fscache_unregister_fs": {
+      "calls": 4,
+      "line": 667,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_fscache_unregister_fs",
+      "path": "fs/erofs/fscache.c"
+    },
+    "erofs_get_acl": {
+      "calls": 726,
+      "line": 515,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_get_acl",
+      "path": "fs/erofs/xattr.c"
+    },
+    "erofs_getattr": {
+      "calls": 1106,
+      "line": 319,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_getattr",
+      "path": "fs/erofs/inode.c"
+    },
+    "erofs_getxattr": {
+      "calls": 726,
+      "line": 386,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_getxattr",
+      "path": "fs/erofs/xattr.c"
+    },
+    "erofs_iget": {
+      "calls": 726,
+      "line": 296,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_iget",
+      "path": "fs/erofs/inode.c"
+    },
+    "erofs_iget5_set": {
+      "calls": 726,
+      "line": 287,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_iget5_set",
+      "path": "fs/erofs/inode.c"
+    },
+    "erofs_init_fs_context": {
+      "calls": 2,
+      "line": 870,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_init_fs_context",
+      "path": "fs/erofs/super.c"
+    },
+    "erofs_init_inode_xattrs": {
+      "calls": 2178,
+      "line": 29,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_init_inode_xattrs",
+      "path": "fs/erofs/xattr.c"
+    },
+    "erofs_inode_init_once": {
+      "calls": 506,
+      "line": 83,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_inode_init_once",
+      "path": "fs/erofs/super.c"
+    },
+    "erofs_iomap_begin": {
+      "calls": 366,
+      "line": 285,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_iomap_begin",
+      "path": "fs/erofs/data.c"
+    },
+    "erofs_iomap_end": {
+      "calls": 366,
+      "line": 344,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_iomap_end",
+      "path": "fs/erofs/data.c"
+    },
+    "erofs_kill_sb": {
+      "calls": 2,
+      "line": 905,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_kill_sb",
+      "path": "fs/erofs/super.c"
+    },
+    "erofs_listxattr": {
+      "calls": 1452,
+      "line": 429,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_listxattr",
+      "path": "fs/erofs/xattr.c"
+    },
+    "erofs_lookup": {
+      "calls": 724,
+      "line": 195,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_lookup",
+      "path": "fs/erofs/namei.c"
+    },
+    "erofs_map_blocks": {
+      "calls": 366,
+      "line": 111,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_map_blocks",
+      "path": "fs/erofs/data.c"
+    },
+    "erofs_map_dev": {
+      "calls": 1044,
+      "line": 199,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_map_dev",
+      "path": "fs/erofs/data.c"
+    },
+    "erofs_namei": {
+      "calls": 724,
+      "line": 163,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_namei",
+      "path": "fs/erofs/namei.c"
+    },
+    "erofs_onlinefolio_end": {
+      "calls": 2746,
+      "line": 265,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_onlinefolio_end",
+      "path": "fs/erofs/data.c"
+    },
+    "erofs_onlinefolio_init": {
+      "calls": 1218,
+      "line": 250,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_onlinefolio_init",
+      "path": "fs/erofs/data.c"
+    },
+    "erofs_onlinefolio_split": {
+      "calls": 1528,
+      "line": 260,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_onlinefolio_split",
+      "path": "fs/erofs/data.c"
+    },
+    "erofs_put_metabuf": {
+      "calls": 7372,
+      "line": 20,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_put_metabuf",
+      "path": "fs/erofs/data.c"
+    },
+    "erofs_put_super": {
+      "calls": 2,
+      "line": 921,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_put_super",
+      "path": "fs/erofs/super.c"
+    },
+    "erofs_read_folio": {
+      "calls": 34,
+      "line": 386,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_read_folio",
+      "path": "fs/erofs/data.c"
+    },
+    "erofs_read_metabuf": {
+      "calls": 2602,
+      "line": 76,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_read_metabuf",
+      "path": "fs/erofs/data.c"
+    },
+    "erofs_readahead": {
+      "calls": 324,
+      "line": 393,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_readahead",
+      "path": "fs/erofs/data.c"
+    },
+    "erofs_readdir": {
+      "calls": 68,
+      "line": 48,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_readdir",
+      "path": "fs/erofs/dir.c"
+    },
+    "erofs_register_sysfs": {
+      "calls": 2,
+      "line": 225,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_register_sysfs",
+      "path": "fs/erofs/sysfs.c"
+    },
+    "erofs_release_pages": {
+      "calls": 504,
+      "line": 198,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_release_pages",
+      "path": "fs/erofs/zutil.c"
+    },
+    "erofs_sb_free": {
+      "calls": 2,
+      "line": 845,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_sb_free",
+      "path": "fs/erofs/super.c"
+    },
+    "erofs_sb_release": {
+      "calls": 2,
+      "line": 190,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_sb_release",
+      "path": "fs/erofs/sysfs.c"
+    },
+    "erofs_show_options": {
+      "calls": 7,
+      "line": 1019,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_show_options",
+      "path": "fs/erofs/super.c"
+    },
+    "erofs_shrinker_register": {
+      "calls": 2,
+      "line": 220,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_shrinker_register",
+      "path": "fs/erofs/zutil.c"
+    },
+    "erofs_shrinker_unregister": {
+      "calls": 2,
+      "line": 231,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_shrinker_unregister",
+      "path": "fs/erofs/zutil.c"
+    },
+    "erofs_try_to_free_all_cached_f": {
+      "calls": 678,
+      "line": 579,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_try_to_free_all_cached_folios",
+      "path": "fs/erofs/zdata.c"
+    },
+    "erofs_unmap_metabuf": {
+      "calls": 678,
+      "line": 12,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_unmap_metabuf",
+      "path": "fs/erofs/data.c"
+    },
+    "erofs_unregister_sysfs": {
+      "calls": 2,
+      "line": 241,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_unregister_sysfs",
+      "path": "fs/erofs/sysfs.c"
+    },
+    "erofs_xattr_prefixes_cleanup": {
+      "calls": 2,
+      "line": 458,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_xattr_prefixes_cleanup",
+      "path": "fs/erofs/xattr.c"
+    },
+    "erofs_xattr_prefixes_init": {
+      "calls": 2,
+      "line": 471,
+      "module": "fs/erofs/erofs.ko",
+      "name": "erofs_xattr_prefixes_init",
+      "path": "fs/erofs/xattr.c"
+    },
+    "z_erofs_decompress_kickoff": {
+      "calls": 736,
+      "line": 1392,
+      "module": "fs/erofs/erofs.ko",
+      "name": "z_erofs_decompress_kickoff",
+      "path": "fs/erofs/zdata.c"
+    },
+    "z_erofs_decompress_queue": {
+      "calls": 736,
+      "line": 1351,
+      "module": "fs/erofs/erofs.ko",
+      "name": "z_erofs_decompress_queue",
+      "path": "fs/erofs/zdata.c"
+    },
+    "z_erofs_decompressqueue_kthrea": {
+      "calls": 136,
+      "line": 1384,
+      "module": "fs/erofs/erofs.ko",
+      "name": "z_erofs_decompressqueue_kthread_work",
+      "path": "fs/erofs/zdata.c"
+    },
+    "z_erofs_do_decompressed_bvec": {
+      "calls": 1528,
+      "line": 1109,
+      "module": "fs/erofs/erofs.ko",
+      "name": "z_erofs_do_decompressed_bvec",
+      "path": "fs/erofs/zdata.c"
+    },
+    "z_erofs_do_map_blocks": {
+      "calls": 678,
+      "line": 389,
+      "module": "fs/erofs/erofs.ko",
+      "name": "z_erofs_do_map_blocks",
+      "path": "fs/erofs/zmap.c"
+    },
+    "z_erofs_endio": {
+      "calls": 368,
+      "line": 1585,
+      "module": "fs/erofs/erofs.ko",
+      "name": "z_erofs_endio",
+      "path": "fs/erofs/zdata.c"
+    },
+    "z_erofs_fill_inode_lazy": {
+      "calls": 678,
+      "line": 514,
+      "module": "fs/erofs/erofs.ko",
+      "name": "z_erofs_fill_inode_lazy",
+      "path": "fs/erofs/zmap.c"
+    },
+    "z_erofs_gbuf_growsize": {
+      "calls": 2,
+      "line": 66,
+      "module": "fs/erofs/erofs.ko",
+      "name": "z_erofs_gbuf_growsize",
+      "path": "fs/erofs/zutil.c"
+    },
+    "z_erofs_get_gbuf": {
+      "calls": 270,
+      "line": 38,
+      "module": "fs/erofs/erofs.ko",
+      "name": "z_erofs_get_gbuf",
+      "path": "fs/erofs/zutil.c"
+    },
+    "z_erofs_init_super": {
+      "calls": 2,
+      "line": 654,
+      "module": "fs/erofs/erofs.ko",
+      "name": "z_erofs_init_super",
+      "path": "fs/erofs/zdata.c"
+    },
+    "z_erofs_load_lcluster_from_dis": {
+      "calls": 1506,
+      "line": 237,
+      "module": "fs/erofs/erofs.ko",
+      "name": "z_erofs_load_lcluster_from_disk",
+      "path": "fs/erofs/zmap.c"
+    },
+    "z_erofs_lz4_decompress": {
+      "calls": 540,
+      "line": 234,
+      "module": "fs/erofs/erofs.ko",
+      "name": "z_erofs_lz4_decompress",
+      "path": "fs/erofs/decompressor.c"
+    },
+    "z_erofs_map_blocks_iter": {
+      "calls": 1046,
+      "line": 615,
+      "module": "fs/erofs/erofs.ko",
+      "name": "z_erofs_map_blocks_iter",
+      "path": "fs/erofs/zmap.c"
+    },
+    "z_erofs_page_is_invalidated.is": {
+      "calls": 3844,
+      "line": 1081,
+      "module": "fs/erofs/erofs.ko",
+      "name": "z_erofs_page_is_invalidated.isra.0",
+      "path": "fs/erofs/zdata.c"
+    },
+    "z_erofs_parse_cfgs": {
+      "calls": 2,
+      "line": 431,
+      "module": "fs/erofs/erofs.ko",
+      "name": "z_erofs_parse_cfgs",
+      "path": "fs/erofs/decompressor.c"
+    },
+    "z_erofs_pcluster_end": {
+      "calls": 1046,
+      "line": 945,
+      "module": "fs/erofs/erofs.ko",
+      "name": "z_erofs_pcluster_end",
+      "path": "fs/erofs/zdata.c"
+    },
+    "z_erofs_pcluster_readmore": {
+      "calls": 736,
+      "line": 1777,
+      "module": "fs/erofs/erofs.ko",
+      "name": "z_erofs_pcluster_readmore",
+      "path": "fs/erofs/zdata.c"
+    },
+    "z_erofs_put_gbuf": {
+      "calls": 270,
+      "line": 56,
+      "module": "fs/erofs/erofs.ko",
+      "name": "z_erofs_put_gbuf",
+      "path": "fs/erofs/zutil.c"
+    },
+    "z_erofs_put_pcluster.part.0": {
+      "calls": 678,
+      "line": 923,
+      "module": "fs/erofs/erofs.ko",
+      "name": "z_erofs_put_pcluster.part.0",
+      "path": "fs/erofs/zdata.c"
+    },
+    "z_erofs_rcu_callback": {
+      "calls": 678,
+      "line": 859,
+      "module": "fs/erofs/erofs.ko",
+      "name": "z_erofs_rcu_callback",
+      "path": "fs/erofs/zdata.c"
+    },
+    "z_erofs_readahead": {
+      "calls": 368,
+      "line": 1851,
+      "module": "fs/erofs/erofs.ko",
+      "name": "z_erofs_readahead",
+      "path": "fs/erofs/zdata.c"
+    },
+    "z_erofs_runqueue": {
+      "calls": 368,
+      "line": 1744,
+      "module": "fs/erofs/erofs.ko",
+      "name": "z_erofs_runqueue",
+      "path": "fs/erofs/zdata.c"
+    },
+    "z_erofs_scan_folio": {
+      "calls": 1218,
+      "line": 990,
+      "module": "fs/erofs/erofs.ko",
+      "name": "z_erofs_scan_folio",
+      "path": "fs/erofs/zdata.c"
+    },
+    "z_erofs_shrink_scan": {
+      "calls": 2,
+      "line": 903,
+      "module": "fs/erofs/erofs.ko",
+      "name": "z_erofs_shrink_scan",
+      "path": "fs/erofs/zdata.c"
+    },
+    "z_erofs_transform_plain": {
+      "calls": 138,
+      "line": 269,
+      "module": "fs/erofs/erofs.ko",
+      "name": "z_erofs_transform_plain",
+      "path": "fs/erofs/decompressor.c"
+    }
+  },
+  "tree": "55fbecfc0dfab11b972dffd79450dd7e199a6edb",
+  "wal": null,
+  "writable": false
+}

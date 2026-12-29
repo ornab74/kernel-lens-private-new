@@ -1,0 +1,134 @@
+{
+  "available_entries": 52669,
+  "by_subsystem": {
+    "arch": {
+      "calls": 1487407,
+      "files": 33,
+      "jobs": 8,
+      "names": 106
+    },
+    "block": {
+      "calls": 218372,
+      "files": 14,
+      "jobs": 8,
+      "names": 115
+    },
+    "crypto": {
+      "calls": 145520,
+      "files": 2,
+      "jobs": 4,
+      "names": 2
+    },
+    "drivers": {
+      "calls": 81567,
+      "files": 36,
+      "jobs": 8,
+      "names": 128
+    },
+    "fs": {
+      "calls": 3263470,
+      "files": 95,
+      "jobs": 8,
+      "names": 1008
+    },
+    "io_uring": {
+      "calls": 22283,
+      "files": 19,
+      "jobs": 1,
+      "names": 108
+    },
+    "ipc": {
+      "calls": 1887,
+      "files": 4,
+      "jobs": 8,
+      "names": 33
+    },
+    "kernel": {
+      "calls": 11993167,
+      "files": 96,
+      "jobs": 8,
+      "names": 728
+    },
+    "lib": {
+      "calls": 3191,
+      "files": 3,
+      "jobs": 8,
+      "names": 5
+    },
+    "mm": {
+      "calls": 9825102,
+      "files": 40,
+      "jobs": 8,
+      "names": 432
+    },
+    "net": {
+      "calls": 326618,
+      "files": 46,
+      "jobs": 7,
+      "names": 389
+    },
+    "security": {
+      "calls": 1127922,
+      "files": 9,
+      "jobs": 8,
+      "names": 201
+    }
+  },
+  "calls": 28512763,
+  "cases": {
+    "aio": {
+      "calls": 2329287,
+      "mapped": 2276,
+      "names": 2278,
+      "unresolved_calls": 1936
+    },
+    "connect": {
+      "calls": 877414,
+      "mapped": 1712,
+      "names": 1714,
+      "unresolved_calls": 27
+    },
+    "kbuild": {
+      "calls": 17963608,
+      "mapped": 2166,
+      "names": 2168,
+      "unresolved_calls": 4281
+    },
+    "keepalive": {
+      "calls": 760621,
+      "mapped": 1723,
+      "names": 1725,
+      "unresolved_calls": 27
+    },
+    "noop": {
+      "calls": 28050,
+      "mapped": 1060,
+      "names": 1062,
+      "unresolved_calls": 16
+    },
+    "repack": {
+      "calls": 3244088,
+      "mapped": 2034,
+      "names": 2036,
+      "unresolved_calls": 514
+    },
+    "ring": {
+      "calls": 2231960,
+      "mapped": 2320,
+      "names": 2322,
+      "unresolved_calls": 1209
+    },
+    "threads": {
+      "calls": 1077735,
+      "mapped": 1437,
+      "names": 1439,
+      "unresolved_calls": 77
+    }
+  },
+  "image": "d62656d4d1f239dbbc4e482d531147e61f7025f80e0b881c83e735274ea243d6",
+  "mapped_files": 397,
+  "mapped_names": 3255,
+  "seen_names": 3257,
+  "unique_available": 52296,
+  "unresolved_calls": 8087
+}

@@ -1,0 +1,5982 @@
+{
+  "build": "broadstack",
+  "calls": 2905115,
+  "drivers": [
+    {
+      "dependencies": [],
+      "name": "xor",
+      "path": "crypto/xor.ko",
+      "sha256": "c451c7de3d961be08f3a789f5412d5f25dfa10f8ff7b40163da40bebe5844ebb"
+    },
+    {
+      "dependencies": [],
+      "name": "raid6_pq",
+      "path": "lib/raid6/raid6_pq.ko",
+      "sha256": "1174cb8bdb06989581f7e0e1bebd0f8c98f338598599942c9d51e7192e8e3145"
+    },
+    {
+      "dependencies": [],
+      "name": "zstd_compress",
+      "path": "lib/zstd/zstd_compress.ko",
+      "sha256": "2d3f90567fc4ac743767136af838eaa28a42bddb43caa112e152c32b4e379742"
+    },
+    {
+      "dependencies": [
+        "xor",
+        "raid6_pq",
+        "zstd_compress"
+      ],
+      "name": "btrfs",
+      "path": "fs/btrfs/btrfs.ko",
+      "sha256": "7b0450c9f181e8fed26ad8a70bc95b912ffc6ae64709e328e63ff356b90f0d22"
+    }
+  ],
+  "files": 346,
+  "functions": 848,
+  "image": "47ea66ecb35d11b242feb7e1f8ae67d4c478c9f659ded0ec9ccc37acccdc38c3",
+  "kind": "btrfs",
+  "paths": 52,
+  "receipt": "1a12283cdea4989d297791e7b43d3e77a669b4d0a50ee88032768e4dbeca27e9",
+  "serial": "64e7e52db35430315ff8d232d87b9b2f2cd07c0e0fb234efa1558b6dba99c633",
+  "traces": {
+    "__add_block_group_free_space": {
+      "calls": 1,
+      "line": 1377,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "__add_block_group_free_space",
+      "path": "fs/btrfs/free-space-tree.c"
+    },
+    "__add_to_discard_list": {
+      "calls": 5,
+      "line": 95,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "__add_to_discard_list",
+      "path": "fs/btrfs/discard.c"
+    },
+    "__add_to_free_space_tree": {
+      "calls": 240,
+      "line": 1000,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "__add_to_free_space_tree",
+      "path": "fs/btrfs/free-space-tree.c"
+    },
+    "__alloc_dummy_extent_buffer": {
+      "calls": 34,
+      "line": 2871,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "__alloc_dummy_extent_buffer",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "__btrfs_add_delayed_item": {
+      "calls": 2013,
+      "line": 371,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "__btrfs_add_delayed_item",
+      "path": "fs/btrfs/delayed-inode.c"
+    },
+    "__btrfs_add_free_space": {
+      "calls": 27,
+      "line": 2638,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "__btrfs_add_free_space",
+      "path": "fs/btrfs/free-space-cache.c"
+    },
+    "__btrfs_check_leaf": {
+      "calls": 332,
+      "line": 2021,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "__btrfs_check_leaf",
+      "path": "fs/btrfs/tree-checker.c"
+    },
+    "__btrfs_check_node": {
+      "calls": 24,
+      "line": 2183,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "__btrfs_check_node",
+      "path": "fs/btrfs/tree-checker.c"
+    },
+    "__btrfs_discard_schedule_work": {
+      "calls": 4,
+      "line": 385,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "__btrfs_discard_schedule_work",
+      "path": "fs/btrfs/discard.c"
+    },
+    "__btrfs_end_transaction": {
+      "calls": 6272,
+      "line": 1073,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "__btrfs_end_transaction",
+      "path": "fs/btrfs/transaction.c"
+    },
+    "__btrfs_free_extent.isra.0": {
+      "calls": 239,
+      "line": 3080,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "__btrfs_free_extent.isra.0",
+      "path": "fs/btrfs/extent-tree.c"
+    },
+    "__btrfs_free_extra_devids": {
+      "calls": 2,
+      "line": 1047,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "__btrfs_free_extra_devids",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "__btrfs_kill_delayed_node": {
+      "calls": 590,
+      "line": 2004,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "__btrfs_kill_delayed_node",
+      "path": "fs/btrfs/delayed-inode.c"
+    },
+    "__btrfs_qgroup_free_meta": {
+      "calls": 2953,
+      "line": 4609,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "__btrfs_qgroup_free_meta",
+      "path": "fs/btrfs/qgroup.c"
+    },
+    "__btrfs_qgroup_release_data": {
+      "calls": 4743,
+      "line": 4430,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "__btrfs_qgroup_release_data",
+      "path": "fs/btrfs/qgroup.c"
+    },
+    "__btrfs_qgroup_reserve_meta": {
+      "calls": 4183,
+      "line": 4575,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "__btrfs_qgroup_reserve_meta",
+      "path": "fs/btrfs/qgroup.c"
+    },
+    "__btrfs_remove_free_space_cach": {
+      "calls": 8,
+      "line": 64,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "__btrfs_remove_free_space_cache",
+      "path": "fs/btrfs/free-space-cache.c"
+    },
+    "__btrfs_return_cluster_to_free": {
+      "calls": 1,
+      "line": 2994,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "__btrfs_return_cluster_to_free_space",
+      "path": "fs/btrfs/free-space-cache.c"
+    },
+    "__btrfs_run_delayed_items": {
+      "calls": 363,
+      "line": 1150,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "__btrfs_run_delayed_items",
+      "path": "fs/btrfs/delayed-inode.c"
+    },
+    "__btrfs_run_delayed_refs": {
+      "calls": 107,
+      "line": 2062,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "__btrfs_run_delayed_refs",
+      "path": "fs/btrfs/extent-tree.c"
+    },
+    "__btrfs_sysfs_remove_fsid": {
+      "calls": 2,
+      "line": 1554,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "__btrfs_sysfs_remove_fsid",
+      "path": "fs/btrfs/sysfs.c"
+    },
+    "__btrfs_unlink_inode": {
+      "calls": 972,
+      "line": 4113,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "__btrfs_unlink_inode",
+      "path": "fs/btrfs/inode.c"
+    },
+    "__btrfs_update_delayed_inode": {
+      "calls": 2694,
+      "line": 1013,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "__btrfs_update_delayed_inode",
+      "path": "fs/btrfs/delayed-inode.c"
+    },
+    "__btrfs_wait_marked_extents.is": {
+      "calls": 210,
+      "line": 1192,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "__btrfs_wait_marked_extents.isra.0",
+      "path": "fs/btrfs/transaction.c"
+    },
+    "__clear_extent_bit": {
+      "calls": 14676,
+      "line": 626,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "__clear_extent_bit",
+      "path": "fs/btrfs/extent-io-tree.c"
+    },
+    "__lock_extent": {
+      "calls": 5742,
+      "line": 1858,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "__lock_extent",
+      "path": "fs/btrfs/extent-io-tree.c"
+    },
+    "__lookup_extent_mapping": {
+      "calls": 5911,
+      "line": 516,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "__lookup_extent_mapping",
+      "path": "fs/btrfs/extent_map.c"
+    },
+    "__process_folios_contig": {
+      "calls": 853,
+      "line": 218,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "__process_folios_contig",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "__push_leaf_left": {
+      "calls": 155,
+      "line": 3349,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "__push_leaf_left",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "__push_leaf_right": {
+      "calls": 111,
+      "line": 3136,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "__push_leaf_right",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "__reserve_bytes": {
+      "calls": 7860,
+      "line": 1691,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "__reserve_bytes",
+      "path": "fs/btrfs/space-info.c"
+    },
+    "__set_extent_bit": {
+      "calls": 9616,
+      "line": 1054,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "__set_extent_bit",
+      "path": "fs/btrfs/extent-io-tree.c"
+    },
+    "__setup_root": {
+      "calls": 24,
+      "line": 620,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "__setup_root",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "__tree_search.constprop.0.isra": {
+      "calls": 8560,
+      "line": 64,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "__tree_search.constprop.0.isra.0",
+      "path": "fs/btrfs/ordered-data.c"
+    },
+    "__write_extent_buffer": {
+      "calls": 27682,
+      "line": 3959,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "__write_extent_buffer",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "_btrfs_printk": {
+      "calls": 11,
+      "line": 212,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "_btrfs_printk",
+      "path": "fs/btrfs/messages.c"
+    },
+    "acls_after_inode_item": {
+      "calls": 388,
+      "line": 3691,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "acls_after_inode_item",
+      "path": "fs/btrfs/inode.c"
+    },
+    "add_block_group_free_space": {
+      "calls": 1,
+      "line": 1398,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "add_block_group_free_space",
+      "path": "fs/btrfs/free-space-tree.c"
+    },
+    "add_delayed_ref": {
+      "calls": 998,
+      "line": 1017,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "add_delayed_ref",
+      "path": "fs/btrfs/delayed-ref.c"
+    },
+    "add_delayed_ref_head": {
+      "calls": 998,
+      "line": 855,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "add_delayed_ref_head",
+      "path": "fs/btrfs/delayed-ref.c"
+    },
+    "add_extent_mapping": {
+      "calls": 1237,
+      "line": 492,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "add_extent_mapping",
+      "path": "fs/btrfs/extent_map.c"
+    },
+    "add_new_free_space_info": {
+      "calls": 1,
+      "line": 72,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "add_new_free_space_info",
+      "path": "fs/btrfs/free-space-tree.c"
+    },
+    "add_root_to_dirty_list": {
+      "calls": 227,
+      "line": 284,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "add_root_to_dirty_list",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "add_to_discard_unused_list": {
+      "calls": 1,
+      "line": 129,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "add_to_discard_unused_list",
+      "path": "fs/btrfs/discard.c"
+    },
+    "add_to_free_space_tree": {
+      "calls": 239,
+      "line": 1028,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "add_to_free_space_tree",
+      "path": "fs/btrfs/free-space-tree.c"
+    },
+    "addrm_unknown_feature_attrs": {
+      "calls": 4,
+      "line": 1513,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "addrm_unknown_feature_attrs",
+      "path": "fs/btrfs/sysfs.c"
+    },
+    "alloc_dummy_extent_buffer": {
+      "calls": 34,
+      "line": 2909,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "alloc_dummy_extent_buffer",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "alloc_eb_folio_array": {
+      "calls": 451,
+      "line": 684,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "alloc_eb_folio_array",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "alloc_extent_buffer": {
+      "calls": 887,
+      "line": 3189,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "alloc_extent_buffer",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "alloc_extent_map": {
+      "calls": 1237,
+      "line": 46,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "alloc_extent_map",
+      "path": "fs/btrfs/extent_map.c"
+    },
+    "alloc_extent_state": {
+      "calls": 24800,
+      "line": 163,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "alloc_extent_state",
+      "path": "fs/btrfs/extent-io-tree.c"
+    },
+    "alloc_fs_devices": {
+      "calls": 2,
+      "line": 380,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "alloc_fs_devices",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "alloc_ordered_extent": {
+      "calls": 523,
+      "line": 152,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "alloc_ordered_extent",
+      "path": "fs/btrfs/ordered-data.c"
+    },
+    "alloc_reserved_extent": {
+      "calls": 511,
+      "line": 4771,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "alloc_reserved_extent",
+      "path": "fs/btrfs/extent-tree.c"
+    },
+    "alloc_reserved_file_extent": {
+      "calls": 402,
+      "line": 4795,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "alloc_reserved_file_extent",
+      "path": "fs/btrfs/extent-tree.c"
+    },
+    "assert_eb_folio_uptodate": {
+      "calls": 16430,
+      "line": 3928,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "assert_eb_folio_uptodate",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "attach_extent_buffer_folio": {
+      "calls": 1804,
+      "line": 859,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "attach_extent_buffer_folio",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "balance_level": {
+      "calls": 4434,
+      "line": 926,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "balance_level",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "block_group_cache_tree_search": {
+      "calls": 3735,
+      "line": 234,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "block_group_cache_tree_search",
+      "path": "fs/btrfs/block-group.c"
+    },
+    "btree_clear_folio_dirty": {
+      "calls": 140,
+      "line": 3483,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btree_clear_folio_dirty",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "btree_csum_one_bio": {
+      "calls": 317,
+      "line": 260,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btree_csum_one_bio",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "btree_invalidate_folio": {
+      "calls": 18,
+      "line": 505,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btree_invalidate_folio",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "btree_release_folio": {
+      "calls": 123,
+      "line": 496,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btree_release_folio",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "btree_writepages": {
+      "calls": 219,
+      "line": 2147,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btree_writepages",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "btrfs_add_bg_to_space_info": {
+      "calls": 8,
+      "line": 349,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_add_bg_to_space_info",
+      "path": "fs/btrfs/space-info.c"
+    },
+    "btrfs_add_block_group_cache": {
+      "calls": 8,
+      "line": 194,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_add_block_group_cache",
+      "path": "fs/btrfs/block-group.c"
+    },
+    "btrfs_add_chunk_map": {
+      "calls": 8,
+      "line": 5620,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_add_chunk_map",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "btrfs_add_delayed_data_ref": {
+      "calls": 795,
+      "line": 1122,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_add_delayed_data_ref",
+      "path": "fs/btrfs/delayed-ref.c"
+    },
+    "btrfs_add_delayed_iput": {
+      "calls": 2427,
+      "line": 3366,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_add_delayed_iput",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_add_delayed_tree_ref": {
+      "calls": 203,
+      "line": 1111,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_add_delayed_tree_ref",
+      "path": "fs/btrfs/delayed-ref.c"
+    },
+    "btrfs_add_extent_mapping": {
+      "calls": 706,
+      "line": 703,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_add_extent_mapping",
+      "path": "fs/btrfs/extent_map.c"
+    },
+    "btrfs_add_free_space": {
+      "calls": 19,
+      "line": 2768,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_add_free_space",
+      "path": "fs/btrfs/free-space-cache.c"
+    },
+    "btrfs_add_free_space_async_tri": {
+      "calls": 8,
+      "line": 2798,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_add_free_space_async_trimmed",
+      "path": "fs/btrfs/free-space-cache.c"
+    },
+    "btrfs_add_inode_defrag": {
+      "calls": 98,
+      "line": 124,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_add_inode_defrag",
+      "path": "fs/btrfs/defrag.c"
+    },
+    "btrfs_add_inode_to_root": {
+      "calls": 1367,
+      "line": 5482,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_add_inode_to_root",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_add_link": {
+      "calls": 1361,
+      "line": 6494,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_add_link",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_add_log_tree": {
+      "calls": 2,
+      "line": 961,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_add_log_tree",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "btrfs_add_new_free_space": {
+      "calls": 7,
+      "line": 534,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_add_new_free_space",
+      "path": "fs/btrfs/block-group.c"
+    },
+    "btrfs_add_ordered_sum": {
+      "calls": 524,
+      "line": 318,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_add_ordered_sum",
+      "path": "fs/btrfs/ordered-data.c"
+    },
+    "btrfs_add_reserved_bytes": {
+      "calls": 875,
+      "line": 3833,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_add_reserved_bytes",
+      "path": "fs/btrfs/block-group.c"
+    },
+    "btrfs_advance_sb_log": {
+      "calls": 108,
+      "line": 947,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_advance_sb_log",
+      "path": "fs/btrfs/zoned.c"
+    },
+    "btrfs_alloc_block_rsv": {
+      "calls": 592,
+      "line": 194,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_alloc_block_rsv",
+      "path": "fs/btrfs/block-rsv.c"
+    },
+    "btrfs_alloc_chunk_map.constpro": {
+      "calls": 8,
+      "line": 5653,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_alloc_chunk_map.constprop.0",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "btrfs_alloc_delayed_item": {
+      "calls": 2013,
+      "line": 322,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_alloc_delayed_item",
+      "path": "fs/btrfs/delayed-inode.c"
+    },
+    "btrfs_alloc_device": {
+      "calls": 2,
+      "line": 6968,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_alloc_device",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "btrfs_alloc_from_cluster": {
+      "calls": 351,
+      "line": 3237,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_alloc_from_cluster",
+      "path": "fs/btrfs/free-space-cache.c"
+    },
+    "btrfs_alloc_inode": {
+      "calls": 1369,
+      "line": 7656,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_alloc_inode",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_alloc_log_tree_node": {
+      "calls": 4,
+      "line": 910,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_alloc_log_tree_node",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "btrfs_alloc_ordered_extent": {
+      "calls": 523,
+      "line": 274,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_alloc_ordered_extent",
+      "path": "fs/btrfs/ordered-data.c"
+    },
+    "btrfs_alloc_ordered_workqueue": {
+      "calls": 2,
+      "line": 126,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_alloc_ordered_workqueue",
+      "path": "fs/btrfs/async-thread.c"
+    },
+    "btrfs_alloc_page_array": {
+      "calls": 451,
+      "line": 658,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_alloc_page_array",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "btrfs_alloc_path": {
+      "calls": 16164,
+      "line": 190,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_alloc_path",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "btrfs_alloc_root": {
+      "calls": 22,
+      "line": 693,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_alloc_root",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "btrfs_alloc_stripe_hash_table": {
+      "calls": 2,
+      "line": 198,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_alloc_stripe_hash_table",
+      "path": "fs/btrfs/raid56.c"
+    },
+    "btrfs_alloc_tree_block": {
+      "calls": 352,
+      "line": 5133,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_alloc_tree_block",
+      "path": "fs/btrfs/extent-tree.c"
+    },
+    "btrfs_alloc_workqueue": {
+      "calls": 14,
+      "line": 87,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_alloc_workqueue",
+      "path": "fs/btrfs/async-thread.c"
+    },
+    "btrfs_assert_delayed_root_empt": {
+      "calls": 2,
+      "line": 1405,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_assert_delayed_root_empty",
+      "path": "fs/btrfs/delayed-inode.c"
+    },
+    "btrfs_attach_transaction_barri": {
+      "calls": 2,
+      "line": 897,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_attach_transaction_barrier",
+      "path": "fs/btrfs/transaction.c"
+    },
+    "btrfs_balance_delayed_items": {
+      "calls": 3684,
+      "line": 1423,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_balance_delayed_items",
+      "path": "fs/btrfs/delayed-inode.c"
+    },
+    "btrfs_bg_flags_to_raid_index": {
+      "calls": 1831,
+      "line": 178,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_bg_flags_to_raid_index",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "btrfs_bg_type_to_factor": {
+      "calls": 7910,
+      "line": 8030,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_bg_type_to_factor",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "btrfs_bg_type_to_raid_name": {
+      "calls": 6,
+      "line": 188,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_bg_type_to_raid_name",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "btrfs_bin_search": {
+      "calls": 38264,
+      "line": 803,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_bin_search",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "btrfs_bio_alloc": {
+      "calls": 1159,
+      "line": 65,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_bio_alloc",
+      "path": "fs/btrfs/bio.c"
+    },
+    "btrfs_bio_counter_inc_blocked": {
+      "calls": 1159,
+      "line": 1315,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_bio_counter_inc_blocked",
+      "path": "fs/btrfs/dev-replace.c"
+    },
+    "btrfs_bio_counter_sub": {
+      "calls": 1159,
+      "line": 1309,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_bio_counter_sub",
+      "path": "fs/btrfs/dev-replace.c"
+    },
+    "btrfs_bio_end_io": {
+      "calls": 1159,
+      "line": 121,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_bio_end_io",
+      "path": "fs/btrfs/bio.c"
+    },
+    "btrfs_block_can_be_shared": {
+      "calls": 292,
+      "line": 383,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_block_can_be_shared",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "btrfs_block_group_should_use_s": {
+      "calls": 883,
+      "line": 4725,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_block_group_should_use_size_class",
+      "path": "fs/btrfs/block-group.c"
+    },
+    "btrfs_block_rsv_add": {
+      "calls": 379,
+      "line": 217,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_block_rsv_add",
+      "path": "fs/btrfs/block-rsv.c"
+    },
+    "btrfs_block_rsv_add_bytes": {
+      "calls": 6502,
+      "line": 316,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_block_rsv_add_bytes",
+      "path": "fs/btrfs/block-rsv.c"
+    },
+    "btrfs_block_rsv_migrate": {
+      "calls": 4828,
+      "line": 165,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_block_rsv_migrate",
+      "path": "fs/btrfs/block-rsv.c"
+    },
+    "btrfs_block_rsv_refill": {
+      "calls": 1180,
+      "line": 248,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_block_rsv_refill",
+      "path": "fs/btrfs/block-rsv.c"
+    },
+    "btrfs_block_rsv_release": {
+      "calls": 15525,
+      "line": 277,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_block_rsv_release",
+      "path": "fs/btrfs/block-rsv.c"
+    },
+    "btrfs_btree_balance_dirty": {
+      "calls": 2907,
+      "line": 4457,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_btree_balance_dirty",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "btrfs_btree_balance_dirty_node": {
+      "calls": 590,
+      "line": 4462,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_btree_balance_dirty_nodelay",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "btrfs_buffer_uptodate": {
+      "calls": 16519,
+      "line": 120,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_buffer_uptodate",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "btrfs_buffered_write": {
+      "calls": 1849,
+      "line": 1173,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_buffered_write",
+      "path": "fs/btrfs/file.c"
+    },
+    "btrfs_build_ref_tree": {
+      "calls": 2,
+      "line": 990,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_build_ref_tree",
+      "path": "fs/btrfs/ref-verify.c"
+    },
+    "btrfs_cache_block_group": {
+      "calls": 3,
+      "line": 932,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_cache_block_group",
+      "path": "fs/btrfs/block-group.c"
+    },
+    "btrfs_calc_block_group_size_cl": {
+      "calls": 875,
+      "line": 4664,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_calc_block_group_size_class",
+      "path": "fs/btrfs/block-group.c"
+    },
+    "btrfs_calc_reclaim_threshold": {
+      "calls": 239,
+      "line": 2010,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_calc_reclaim_threshold",
+      "path": "fs/btrfs/space-info.c"
+    },
+    "btrfs_calc_stripe_length": {
+      "calls": 18,
+      "line": 7031,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_calc_stripe_length",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "btrfs_calculate_inode_block_rs": {
+      "calls": 5338,
+      "line": 242,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_calculate_inode_block_rsv_size",
+      "path": "fs/btrfs/delalloc-space.c"
+    },
+    "btrfs_can_overcommit": {
+      "calls": 5384,
+      "line": 486,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_can_overcommit",
+      "path": "fs/btrfs/space-info.c"
+    },
+    "btrfs_check_active_zone_reserv": {
+      "calls": 2,
+      "line": 2955,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_check_active_zone_reservation",
+      "path": "fs/btrfs/zoned.c"
+    },
+    "btrfs_check_and_init_root_item": {
+      "calls": 2,
+      "line": 471,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_check_and_init_root_item",
+      "path": "fs/btrfs/root-tree.c"
+    },
+    "btrfs_check_chunk_valid": {
+      "calls": 13,
+      "line": 821,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_check_chunk_valid",
+      "path": "fs/btrfs/tree-checker.c"
+    },
+    "btrfs_check_data_free_space": {
+      "calls": 1864,
+      "line": 132,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_check_data_free_space",
+      "path": "fs/btrfs/delalloc-space.c"
+    },
+    "btrfs_check_dir_item_collision": {
+      "calls": 993,
+      "line": 235,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_check_dir_item_collision",
+      "path": "fs/btrfs/dir-item.c"
+    },
+    "btrfs_check_eb_owner": {
+      "calls": 39,
+      "line": 2252,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_check_eb_owner",
+      "path": "fs/btrfs/tree-checker.c"
+    },
+    "btrfs_check_features": {
+      "calls": 2,
+      "line": 3094,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_check_features",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "btrfs_check_leaf": {
+      "calls": 332,
+      "line": 2172,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_check_leaf",
+      "path": "fs/btrfs/tree-checker.c"
+    },
+    "btrfs_check_mountopts_zoned": {
+      "calls": 2,
+      "line": 774,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_check_mountopts_zoned",
+      "path": "fs/btrfs/zoned.c"
+    },
+    "btrfs_check_node": {
+      "calls": 24,
+      "line": 2241,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_check_node",
+      "path": "fs/btrfs/tree-checker.c"
+    },
+    "btrfs_check_options": {
+      "calls": 2,
+      "line": 675,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_check_options",
+      "path": "fs/btrfs/super.c"
+    },
+    "btrfs_check_quota_leak": {
+      "calls": 2,
+      "line": 601,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_check_quota_leak",
+      "path": "fs/btrfs/qgroup.c"
+    },
+    "btrfs_check_read_bio": {
+      "calls": 279,
+      "line": 268,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_check_read_bio",
+      "path": "fs/btrfs/bio.c"
+    },
+    "btrfs_check_sector_csum": {
+      "calls": 1441,
+      "line": 3285,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_check_sector_csum",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_check_space_for_delayed_": {
+      "calls": 207,
+      "line": 31,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_check_space_for_delayed_refs",
+      "path": "fs/btrfs/delayed-ref.c"
+    },
+    "btrfs_check_super_csum": {
+      "calls": 2,
+      "line": 161,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_check_super_csum",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "btrfs_check_zoned_mode": {
+      "calls": 2,
+      "line": 684,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_check_zoned_mode",
+      "path": "fs/btrfs/zoned.c"
+    },
+    "btrfs_chunk_alloc": {
+      "calls": 1,
+      "line": 4164,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_chunk_alloc",
+      "path": "fs/btrfs/block-group.c"
+    },
+    "btrfs_chunk_map_num_copies": {
+      "calls": 1159,
+      "line": 6005,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_chunk_map_num_copies",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "btrfs_chunk_writeable": {
+      "calls": 7,
+      "line": 5951,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_chunk_writeable",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "btrfs_cleanup_defrag_inodes": {
+      "calls": 2,
+      "line": 207,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_cleanup_defrag_inodes",
+      "path": "fs/btrfs/defrag.c"
+    },
+    "btrfs_cleanup_ordered_bioc_lis": {
+      "calls": 523,
+      "line": 182,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_cleanup_ordered_bioc_list",
+      "path": "fs/btrfs/raid-stripe-tree.c"
+    },
+    "btrfs_cleanup_ref_head_account": {
+      "calls": 874,
+      "line": 1858,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_cleanup_ref_head_accounting",
+      "path": "fs/btrfs/extent-tree.c"
+    },
+    "btrfs_clear_buffer_dirty": {
+      "calls": 691,
+      "line": 3511,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_clear_buffer_dirty",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "btrfs_clear_delalloc_extent": {
+      "calls": 7344,
+      "line": 2659,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_clear_delalloc_extent",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_clone_extent_buffer": {
+      "calls": 23,
+      "line": 2831,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_clone_extent_buffer",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "btrfs_clone_write_end_io": {
+      "calls": 317,
+      "line": 412,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_clone_write_end_io",
+      "path": "fs/btrfs/bio.c"
+    },
+    "btrfs_close_bdev": {
+      "calls": 2,
+      "line": 1110,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_close_bdev",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "btrfs_close_devices": {
+      "calls": 2,
+      "line": 1193,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_close_devices",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "btrfs_commit_current_transacti": {
+      "calls": 1,
+      "line": 2036,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_commit_current_transaction",
+      "path": "fs/btrfs/transaction.c"
+    },
+    "btrfs_commit_device_sizes": {
+      "calls": 2,
+      "line": 8003,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_commit_device_sizes",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "btrfs_commit_inode_delayed_ino": {
+      "calls": 590,
+      "line": 1256,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_commit_inode_delayed_inode",
+      "path": "fs/btrfs/delayed-inode.c"
+    },
+    "btrfs_commit_super": {
+      "calls": 1,
+      "line": 4139,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_commit_super",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "btrfs_commit_transaction": {
+      "calls": 2,
+      "line": 2211,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_commit_transaction",
+      "path": "fs/btrfs/transaction.c"
+    },
+    "btrfs_comp_cpu_keys": {
+      "calls": 29416,
+      "line": 771,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_comp_cpu_keys",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "btrfs_cont_expand": {
+      "calls": 9,
+      "line": 4896,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_cont_expand",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_copy_from_user": {
+      "calls": 1855,
+      "line": 46,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_copy_from_user",
+      "path": "fs/btrfs/file.c"
+    },
+    "btrfs_cow_block": {
+      "calls": 560,
+      "line": 719,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_cow_block",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "btrfs_create": {
+      "calls": 757,
+      "line": 6626,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_create",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_create_block_group_cache": {
+      "calls": 8,
+      "line": 2299,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_create_block_group_cache",
+      "path": "fs/btrfs/block-group.c"
+    },
+    "btrfs_create_chunk": {
+      "calls": 1,
+      "line": 5735,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_create_chunk",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "btrfs_create_common": {
+      "calls": 978,
+      "line": 6574,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_create_common",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_create_io_em": {
+      "calls": 523,
+      "line": 7138,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_create_io_em",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_create_new_inode": {
+      "calls": 979,
+      "line": 6213,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_create_new_inode",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_csum_file_blocks": {
+      "calls": 650,
+      "line": 1050,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_csum_file_blocks",
+      "path": "fs/btrfs/file-item.c"
+    },
+    "btrfs_csum_one_bio": {
+      "calls": 524,
+      "line": 741,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_csum_one_bio",
+      "path": "fs/btrfs/file-item.c"
+    },
+    "btrfs_csum_root": {
+      "calls": 1115,
+      "line": 800,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_csum_root",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "btrfs_data_csum_ok": {
+      "calls": 1441,
+      "line": 3317,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_data_csum_ok",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_del_csums": {
+      "calls": 272,
+      "line": 874,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_del_csums",
+      "path": "fs/btrfs/file-item.c"
+    },
+    "btrfs_del_delalloc_inode": {
+      "calls": 871,
+      "line": 2570,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_del_delalloc_inode",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_del_dir_entries_in_log": {
+      "calls": 958,
+      "line": 3566,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_del_dir_entries_in_log",
+      "path": "fs/btrfs/tree-log.c"
+    },
+    "btrfs_del_inode_ref": {
+      "calls": 771,
+      "line": 180,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_del_inode_ref",
+      "path": "fs/btrfs/inode-item.c"
+    },
+    "btrfs_del_inode_ref_in_log": {
+      "calls": 958,
+      "line": 3605,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_del_inode_ref_in_log",
+      "path": "fs/btrfs/tree-log.c"
+    },
+    "btrfs_del_items": {
+      "calls": 3975,
+      "line": 4483,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_del_items",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "btrfs_del_leaf": {
+      "calls": 33,
+      "line": 4453,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_del_leaf",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "btrfs_del_orphan_item": {
+      "calls": 590,
+      "line": 28,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_del_orphan_item",
+      "path": "fs/btrfs/orphan.c"
+    },
+    "btrfs_del_ptr": {
+      "calls": 33,
+      "line": 4394,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_del_ptr",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "btrfs_delalloc_release_extents": {
+      "calls": 1864,
+      "line": 426,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_delalloc_release_extents",
+      "path": "fs/btrfs/delalloc-space.c"
+    },
+    "btrfs_delalloc_release_metadat": {
+      "calls": 1610,
+      "line": 397,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_delalloc_release_metadata",
+      "path": "fs/btrfs/delalloc-space.c"
+    },
+    "btrfs_delalloc_reserve_metadat": {
+      "calls": 1864,
+      "line": 307,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_delalloc_reserve_metadata",
+      "path": "fs/btrfs/delalloc-space.c"
+    },
+    "btrfs_delalloc_reserve_space": {
+      "calls": 8,
+      "line": 469,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_delalloc_reserve_space",
+      "path": "fs/btrfs/delalloc-space.c"
+    },
+    "btrfs_delayed_delete_inode_ref": {
+      "calls": 226,
+      "line": 1960,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_delayed_delete_inode_ref",
+      "path": "fs/btrfs/delayed-inode.c"
+    },
+    "btrfs_delayed_inode_release_me": {
+      "calls": 2694,
+      "line": 625,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_delayed_inode_release_metadata",
+      "path": "fs/btrfs/delayed-inode.c"
+    },
+    "btrfs_delayed_item_release_lea": {
+      "calls": 678,
+      "line": 557,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_delayed_item_release_leaves.isra.0",
+      "path": "fs/btrfs/delayed-inode.c"
+    },
+    "btrfs_delayed_item_reserve_met": {
+      "calls": 1330,
+      "line": 500,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_delayed_item_reserve_metadata",
+      "path": "fs/btrfs/delayed-inode.c"
+    },
+    "btrfs_delayed_ref_lock": {
+      "calls": 871,
+      "line": 435,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_delayed_ref_lock",
+      "path": "fs/btrfs/delayed-ref.c"
+    },
+    "btrfs_delayed_refs_rsv_refill": {
+      "calls": 14,
+      "line": 208,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_delayed_refs_rsv_refill",
+      "path": "fs/btrfs/delayed-ref.c"
+    },
+    "btrfs_delayed_refs_rsv_release": {
+      "calls": 1025,
+      "line": 66,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_delayed_refs_rsv_release",
+      "path": "fs/btrfs/delayed-ref.c"
+    },
+    "btrfs_delayed_update_inode": {
+      "calls": 5306,
+      "line": 1929,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_delayed_update_inode",
+      "path": "fs/btrfs/delayed-inode.c"
+    },
+    "btrfs_delete_delayed_items": {
+      "calls": 2104,
+      "line": 925,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_delete_delayed_items",
+      "path": "fs/btrfs/delayed-inode.c"
+    },
+    "btrfs_delete_one_dir_name": {
+      "calls": 994,
+      "line": 421,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_delete_one_dir_name",
+      "path": "fs/btrfs/dir-item.c"
+    },
+    "btrfs_delete_raid_extent": {
+      "calls": 151,
+      "line": 17,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_delete_raid_extent",
+      "path": "fs/btrfs/raid-stripe-tree.c"
+    },
+    "btrfs_delete_ref_head": {
+      "calls": 874,
+      "line": 600,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_delete_ref_head",
+      "path": "fs/btrfs/delayed-ref.c"
+    },
+    "btrfs_delete_unused_bgs": {
+      "calls": 1,
+      "line": 1517,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_delete_unused_bgs",
+      "path": "fs/btrfs/block-group.c"
+    },
+    "btrfs_dentry_delete": {
+      "calls": 8714,
+      "line": 5739,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_dentry_delete",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_destroy_dev_zone_info": {
+      "calls": 4,
+      "line": 596,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_destroy_dev_zone_info",
+      "path": "fs/btrfs/zoned.c"
+    },
+    "btrfs_destroy_inode": {
+      "calls": 1369,
+      "line": 7738,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_destroy_inode",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_destroy_workqueue": {
+      "calls": 16,
+      "line": 357,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_destroy_workqueue",
+      "path": "fs/btrfs/async-thread.c"
+    },
+    "btrfs_dev_replace_is_ongoing": {
+      "calls": 1159,
+      "line": 1282,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_dev_replace_is_ongoing",
+      "path": "fs/btrfs/dev-replace.c"
+    },
+    "btrfs_dev_replace_suspend_for_": {
+      "calls": 2,
+      "line": 1177,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_dev_replace_suspend_for_unmount",
+      "path": "fs/btrfs/dev-replace.c"
+    },
+    "btrfs_device_init_dev_stats": {
+      "calls": 2,
+      "line": 7741,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_device_init_dev_stats",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "btrfs_dirty_inode": {
+      "calls": 777,
+      "line": 6041,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_dirty_inode",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_dirty_pages": {
+      "calls": 1855,
+      "line": 129,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_dirty_pages",
+      "path": "fs/btrfs/file.c"
+    },
+    "btrfs_discard_calc_delay": {
+      "calls": 2,
+      "line": 585,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_discard_calc_delay",
+      "path": "fs/btrfs/discard.c"
+    },
+    "btrfs_discard_check_filter": {
+      "calls": 19,
+      "line": 295,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_discard_check_filter",
+      "path": "fs/btrfs/discard.c"
+    },
+    "btrfs_discard_cleanup": {
+      "calls": 2,
+      "line": 784,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_discard_cleanup",
+      "path": "fs/btrfs/discard.c"
+    },
+    "btrfs_discard_init": {
+      "calls": 2,
+      "line": 760,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_discard_init",
+      "path": "fs/btrfs/discard.c"
+    },
+    "btrfs_discard_punt_unused_bgs_": {
+      "calls": 1,
+      "line": 692,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_discard_punt_unused_bgs_list",
+      "path": "fs/btrfs/discard.c"
+    },
+    "btrfs_discard_queue_work": {
+      "calls": 20,
+      "line": 370,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_discard_queue_work",
+      "path": "fs/btrfs/discard.c"
+    },
+    "btrfs_discard_resume": {
+      "calls": 1,
+      "line": 743,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_discard_resume",
+      "path": "fs/btrfs/discard.c"
+    },
+    "btrfs_discard_schedule_work": {
+      "calls": 2,
+      "line": 447,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_discard_schedule_work",
+      "path": "fs/btrfs/discard.c"
+    },
+    "btrfs_discard_update_discardab": {
+      "calls": 560,
+      "line": 648,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_discard_update_discardable",
+      "path": "fs/btrfs/discard.c"
+    },
+    "btrfs_do_readpage": {
+      "calls": 2612,
+      "line": 989,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_do_readpage",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "btrfs_do_write_iter": {
+      "calls": 1849,
+      "line": 1462,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_do_write_iter",
+      "path": "fs/btrfs/file.c"
+    },
+    "btrfs_drew_lock_init": {
+      "calls": 4,
+      "line": 330,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_drew_lock_init",
+      "path": "fs/btrfs/locking.c"
+    },
+    "btrfs_drew_write_lock": {
+      "calls": 1,
+      "line": 356,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_drew_write_lock",
+      "path": "fs/btrfs/locking.c"
+    },
+    "btrfs_drew_write_unlock": {
+      "calls": 1,
+      "line": 365,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_drew_write_unlock",
+      "path": "fs/btrfs/locking.c"
+    },
+    "btrfs_drop_and_free_fs_root": {
+      "calls": 4,
+      "line": 4116,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_drop_and_free_fs_root",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "btrfs_drop_extent_map_range": {
+      "calls": 3601,
+      "line": 806,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_drop_extent_map_range",
+      "path": "fs/btrfs/extent_map.c"
+    },
+    "btrfs_drop_extents": {
+      "calls": 957,
+      "line": 197,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_drop_extents",
+      "path": "fs/btrfs/file.c"
+    },
+    "btrfs_drop_inode": {
+      "calls": 1369,
+      "line": 7796,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_drop_inode",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_drop_pages": {
+      "calls": 1855,
+      "line": 99,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_drop_pages",
+      "path": "fs/btrfs/file.c"
+    },
+    "btrfs_dup_fs_context": {
+      "calls": 2,
+      "line": 2132,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_dup_fs_context",
+      "path": "fs/btrfs/super.c"
+    },
+    "btrfs_emit_options": {
+      "calls": 2,
+      "line": 1436,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_emit_options",
+      "path": "fs/btrfs/super.c"
+    },
+    "btrfs_end_bio_work": {
+      "calls": 318,
+      "line": 336,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_end_bio_work",
+      "path": "fs/btrfs/bio.c"
+    },
+    "btrfs_end_empty_barrier": {
+      "calls": 106,
+      "line": 3875,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_end_empty_barrier",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "btrfs_end_log_trans": {
+      "calls": 188,
+      "line": 298,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_end_log_trans",
+      "path": "fs/btrfs/tree-log.c"
+    },
+    "btrfs_end_super_write": {
+      "calls": 108,
+      "line": 3611,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_end_super_write",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "btrfs_end_transaction": {
+      "calls": 6272,
+      "line": 1125,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_end_transaction",
+      "path": "fs/btrfs/transaction.c"
+    },
+    "btrfs_evict_inode": {
+      "calls": 1369,
+      "line": 5236,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_evict_inode",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_extend_item": {
+      "calls": 883,
+      "line": 4115,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_extend_item",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "btrfs_extent_root": {
+      "calls": 1012,
+      "line": 811,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_extent_root",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "btrfs_fdatawrite_range": {
+      "calls": 241,
+      "line": 3843,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_fdatawrite_range",
+      "path": "fs/btrfs/file.c"
+    },
+    "btrfs_feature_visible": {
+      "calls": 32,
+      "line": 262,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_feature_visible",
+      "path": "fs/btrfs/sysfs.c"
+    },
+    "btrfs_file_extent_end": {
+      "calls": 810,
+      "line": 1339,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_file_extent_end",
+      "path": "fs/btrfs/file-item.c"
+    },
+    "btrfs_file_llseek": {
+      "calls": 18,
+      "line": 3776,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_file_llseek",
+      "path": "fs/btrfs/file.c"
+    },
+    "btrfs_file_mmap": {
+      "calls": 1133,
+      "line": 2023,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_file_mmap",
+      "path": "fs/btrfs/file.c"
+    },
+    "btrfs_file_open": {
+      "calls": 3728,
+      "line": 3797,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_file_open",
+      "path": "fs/btrfs/file.c"
+    },
+    "btrfs_file_read_iter": {
+      "calls": 4854,
+      "line": 3809,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_file_read_iter",
+      "path": "fs/btrfs/file.c"
+    },
+    "btrfs_file_write_iter": {
+      "calls": 1849,
+      "line": 1501,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_file_write_iter",
+      "path": "fs/btrfs/file.c"
+    },
+    "btrfs_fill_inode": {
+      "calls": 388,
+      "line": 1870,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_fill_inode",
+      "path": "fs/btrfs/delayed-inode.c"
+    },
+    "btrfs_filldir": {
+      "calls": 596,
+      "line": 5892,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_filldir",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_find_actor": {
+      "calls": 39,
+      "line": 5558,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_find_actor",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_find_chunk_map": {
+      "calls": 9,
+      "line": 3325,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_find_chunk_map",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "btrfs_find_chunk_map_nolock": {
+      "calls": 1221,
+      "line": 3262,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_find_chunk_map_nolock",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "btrfs_find_create_tree_block": {
+      "calls": 354,
+      "line": 583,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_find_create_tree_block",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "btrfs_find_delalloc_range": {
+      "calls": 2504,
+      "line": 989,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_find_delalloc_range",
+      "path": "fs/btrfs/extent-io-tree.c"
+    },
+    "btrfs_find_delayed_ref_head": {
+      "calls": 42,
+      "line": 1183,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_find_delayed_ref_head",
+      "path": "fs/btrfs/delayed-ref.c"
+    },
+    "btrfs_find_device": {
+      "calls": 26,
+      "line": 6898,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_find_device",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "btrfs_find_name_in_backref": {
+      "calls": 1153,
+      "line": 20,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_find_name_in_backref",
+      "path": "fs/btrfs/inode-item.c"
+    },
+    "btrfs_find_new_delalloc_bytes": {
+      "calls": 933,
+      "line": 2763,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_find_new_delalloc_bytes",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_find_next_key": {
+      "calls": 29,
+      "line": 4744,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_find_next_key",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "btrfs_find_orphan_roots": {
+      "calls": 1,
+      "line": 217,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_find_orphan_roots",
+      "path": "fs/btrfs/root-tree.c"
+    },
+    "btrfs_find_root": {
+      "calls": 16,
+      "line": 70,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_find_root",
+      "path": "fs/btrfs/root-tree.c"
+    },
+    "btrfs_find_space_cluster": {
+      "calls": 3,
+      "line": 3573,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_find_space_cluster",
+      "path": "fs/btrfs/free-space-cache.c"
+    },
+    "btrfs_find_space_for_alloc": {
+      "calls": 525,
+      "line": 3100,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_find_space_for_alloc",
+      "path": "fs/btrfs/free-space-cache.c"
+    },
+    "btrfs_find_space_info": {
+      "calls": 9117,
+      "line": 379,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_find_space_info",
+      "path": "fs/btrfs/space-info.c"
+    },
+    "btrfs_finish_extent_commit": {
+      "calls": 2,
+      "line": 2847,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_finish_extent_commit",
+      "path": "fs/btrfs/extent-tree.c"
+    },
+    "btrfs_finish_one_ordered": {
+      "calls": 523,
+      "line": 3026,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_finish_one_ordered",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_finish_ordered_extent": {
+      "calls": 524,
+      "line": 402,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_finish_ordered_extent",
+      "path": "fs/btrfs/ordered-data.c"
+    },
+    "btrfs_finish_ordered_io": {
+      "calls": 523,
+      "line": 3271,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_finish_ordered_io",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_flush_workqueue": {
+      "calls": 9,
+      "line": 372,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_flush_workqueue",
+      "path": "fs/btrfs/async-thread.c"
+    },
+    "btrfs_folio_clamp_clear_checke": {
+      "calls": 6518,
+      "line": 670,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_folio_clamp_clear_checked",
+      "path": "fs/btrfs/subpage.c"
+    },
+    "btrfs_folio_clamp_clear_dirty": {
+      "calls": 330,
+      "line": 664,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_folio_clamp_clear_dirty",
+      "path": "fs/btrfs/subpage.c"
+    },
+    "btrfs_folio_clamp_clear_writeb": {
+      "calls": 330,
+      "line": 666,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_folio_clamp_clear_writeback",
+      "path": "fs/btrfs/subpage.c"
+    },
+    "btrfs_folio_clamp_set_dirty": {
+      "calls": 3259,
+      "line": 664,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_folio_clamp_set_dirty",
+      "path": "fs/btrfs/subpage.c"
+    },
+    "btrfs_folio_clamp_set_ordered": {
+      "calls": 2174,
+      "line": 668,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_folio_clamp_set_ordered",
+      "path": "fs/btrfs/subpage.c"
+    },
+    "btrfs_folio_clamp_set_uptodate": {
+      "calls": 3259,
+      "line": 662,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_folio_clamp_set_uptodate",
+      "path": "fs/btrfs/subpage.c"
+    },
+    "btrfs_folio_clamp_set_writebac": {
+      "calls": 330,
+      "line": 666,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_folio_clamp_set_writeback",
+      "path": "fs/btrfs/subpage.c"
+    },
+    "btrfs_folio_clear_checked": {
+      "calls": 3895,
+      "line": 670,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_folio_clear_checked",
+      "path": "fs/btrfs/subpage.c"
+    },
+    "btrfs_folio_clear_dirty": {
+      "calls": 2174,
+      "line": 664,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_folio_clear_dirty",
+      "path": "fs/btrfs/subpage.c"
+    },
+    "btrfs_folio_clear_ordered": {
+      "calls": 2174,
+      "line": 668,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_folio_clear_ordered",
+      "path": "fs/btrfs/subpage.c"
+    },
+    "btrfs_folio_clear_writeback": {
+      "calls": 3442,
+      "line": 666,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_folio_clear_writeback",
+      "path": "fs/btrfs/subpage.c"
+    },
+    "btrfs_folio_end_lock": {
+      "calls": 1981,
+      "line": 299,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_folio_end_lock",
+      "path": "fs/btrfs/subpage.c"
+    },
+    "btrfs_folio_end_lock_bitmap": {
+      "calls": 2174,
+      "line": 329,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_folio_end_lock_bitmap",
+      "path": "fs/btrfs/subpage.c"
+    },
+    "btrfs_folio_inc_eb_refs": {
+      "calls": 1576,
+      "line": 167,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_folio_inc_eb_refs",
+      "path": "fs/btrfs/subpage.c"
+    },
+    "btrfs_folio_set_dirty": {
+      "calls": 1417,
+      "line": 664,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_folio_set_dirty",
+      "path": "fs/btrfs/subpage.c"
+    },
+    "btrfs_folio_set_lock": {
+      "calls": 4155,
+      "line": 740,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_folio_set_lock",
+      "path": "fs/btrfs/subpage.c"
+    },
+    "btrfs_folio_set_uptodate": {
+      "calls": 2776,
+      "line": 662,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_folio_set_uptodate",
+      "path": "fs/btrfs/subpage.c"
+    },
+    "btrfs_folio_set_writeback": {
+      "calls": 2174,
+      "line": 666,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_folio_set_writeback",
+      "path": "fs/btrfs/subpage.c"
+    },
+    "btrfs_folio_test_dirty": {
+      "calls": 1576,
+      "line": 664,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_folio_test_dirty",
+      "path": "fs/btrfs/subpage.c"
+    },
+    "btrfs_folio_test_ordered": {
+      "calls": 2174,
+      "line": 668,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_folio_test_ordered",
+      "path": "fs/btrfs/subpage.c"
+    },
+    "btrfs_folio_test_uptodate": {
+      "calls": 1893,
+      "line": 662,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_folio_test_uptodate",
+      "path": "fs/btrfs/subpage.c"
+    },
+    "btrfs_force_cow_block": {
+      "calls": 292,
+      "line": 548,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_force_cow_block",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "btrfs_free_block_groups": {
+      "calls": 2,
+      "line": 4502,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_free_block_groups",
+      "path": "fs/btrfs/block-group.c"
+    },
+    "btrfs_free_block_rsv": {
+      "calls": 1371,
+      "line": 207,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_free_block_rsv",
+      "path": "fs/btrfs/block-rsv.c"
+    },
+    "btrfs_free_device": {
+      "calls": 2,
+      "line": 403,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_free_device",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "btrfs_free_extent": {
+      "calls": 272,
+      "line": 3525,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_free_extent",
+      "path": "fs/btrfs/extent-tree.c"
+    },
+    "btrfs_free_extent_map": {
+      "calls": 11023,
+      "line": 62,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_free_extent_map",
+      "path": "fs/btrfs/extent_map.c"
+    },
+    "btrfs_free_extra_devids": {
+      "calls": 2,
+      "line": 1094,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_free_extra_devids",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "btrfs_free_fs_context": {
+      "calls": 4,
+      "line": 2118,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_free_fs_context",
+      "path": "fs/btrfs/super.c"
+    },
+    "btrfs_free_fs_info": {
+      "calls": 2,
+      "line": 1231,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_free_fs_info",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "btrfs_free_fs_roots": {
+      "calls": 2,
+      "line": 1848,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_free_fs_roots",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "btrfs_free_inode": {
+      "calls": 1368,
+      "line": 7732,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_free_inode",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_free_log": {
+      "calls": 2,
+      "line": 3340,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_free_log",
+      "path": "fs/btrfs/tree-log.c"
+    },
+    "btrfs_free_log_root_tree": {
+      "calls": 2,
+      "line": 3351,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_free_log_root_tree",
+      "path": "fs/btrfs/tree-log.c"
+    },
+    "btrfs_free_path": {
+      "calls": 19269,
+      "line": 198,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_free_path",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "btrfs_free_qgroup_config": {
+      "calls": 2,
+      "line": 636,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_free_qgroup_config",
+      "path": "fs/btrfs/qgroup.c"
+    },
+    "btrfs_free_ref_cache": {
+      "calls": 2,
+      "line": 907,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_free_ref_cache",
+      "path": "fs/btrfs/ref-verify.c"
+    },
+    "btrfs_free_reserved_bytes": {
+      "calls": 1,
+      "line": 3886,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_free_reserved_bytes",
+      "path": "fs/btrfs/block-group.c"
+    },
+    "btrfs_free_space_cache_v1_acti": {
+      "calls": 8,
+      "line": 4113,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_free_space_cache_v1_active",
+      "path": "fs/btrfs/free-space-cache.c"
+    },
+    "btrfs_free_stale_devices": {
+      "calls": 2,
+      "line": 524,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_free_stale_devices",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "btrfs_free_stripe_hash_table": {
+      "calls": 2,
+      "line": 522,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_free_stripe_hash_table",
+      "path": "fs/btrfs/raid56.c"
+    },
+    "btrfs_free_tree_block": {
+      "calls": 325,
+      "line": 3439,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_free_tree_block",
+      "path": "fs/btrfs/extent-tree.c"
+    },
+    "btrfs_free_zone_cache": {
+      "calls": 2,
+      "line": 2785,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_free_zone_cache",
+      "path": "fs/btrfs/zoned.c"
+    },
+    "btrfs_full_stripe_len": {
+      "calls": 8,
+      "line": 6047,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_full_stripe_len",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "btrfs_get_16": {
+      "calls": 17554,
+      "line": 94,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_get_16",
+      "path": "fs/btrfs/accessors.c"
+    },
+    "btrfs_get_32": {
+      "calls": 562084,
+      "line": 95,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_get_32",
+      "path": "fs/btrfs/accessors.c"
+    },
+    "btrfs_get_64": {
+      "calls": 118539,
+      "line": 96,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_get_64",
+      "path": "fs/btrfs/accessors.c"
+    },
+    "btrfs_get_8": {
+      "calls": 31752,
+      "line": 93,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_get_8",
+      "path": "fs/btrfs/accessors.c"
+    },
+    "btrfs_get_acl": {
+      "calls": 1,
+      "line": 20,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_get_acl",
+      "path": "fs/btrfs/acl.c"
+    },
+    "btrfs_get_alloc_profile": {
+      "calls": 8033,
+      "line": 135,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_get_alloc_profile",
+      "path": "fs/btrfs/block-group.c"
+    },
+    "btrfs_get_block_group": {
+      "calls": 431,
+      "line": 155,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_get_block_group",
+      "path": "fs/btrfs/block-group.c"
+    },
+    "btrfs_get_chunk_map": {
+      "calls": 1192,
+      "line": 3345,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_get_chunk_map",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "btrfs_get_delayed_node": {
+      "calls": 10079,
+      "line": 69,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_get_delayed_node",
+      "path": "fs/btrfs/delayed-inode.c"
+    },
+    "btrfs_get_dev_zone_info_all_de": {
+      "calls": 2,
+      "line": 327,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_get_dev_zone_info_all_devices",
+      "path": "fs/btrfs/zoned.c"
+    },
+    "btrfs_get_extent": {
+      "calls": 3811,
+      "line": 6824,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_get_extent",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_get_extent_allocation_hi": {
+      "calls": 523,
+      "line": 1312,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_get_extent_allocation_hint",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_get_extent_owner_root": {
+      "calls": 151,
+      "line": 2940,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_get_extent_owner_root",
+      "path": "fs/btrfs/extent-tree.c"
+    },
+    "btrfs_get_free_objectid": {
+      "calls": 979,
+      "line": 4952,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_get_free_objectid",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "btrfs_get_fs_root": {
+      "calls": 1,
+      "line": 1399,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_get_fs_root",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "btrfs_get_global_root": {
+      "calls": 5,
+      "line": 1141,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_get_global_root",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "btrfs_get_next_valid_item": {
+      "calls": 2463,
+      "line": 2553,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_get_next_valid_item",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "btrfs_get_root_ref": {
+      "calls": 5,
+      "line": 1287,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_get_root_ref",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "btrfs_get_subvol_name_from_obj": {
+      "calls": 9,
+      "line": 788,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_get_subvol_name_from_objectid",
+      "path": "fs/btrfs/super.c"
+    },
+    "btrfs_get_tree": {
+      "calls": 4,
+      "line": 2091,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_get_tree",
+      "path": "fs/btrfs/super.c"
+    },
+    "btrfs_getattr": {
+      "calls": 5714,
+      "line": 7841,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_getattr",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_getxattr": {
+      "calls": 1,
+      "line": 29,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_getxattr",
+      "path": "fs/btrfs/xattr.c"
+    },
+    "btrfs_global_root": {
+      "calls": 1635,
+      "line": 765,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_global_root",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "btrfs_global_root_id": {
+      "calls": 2131,
+      "line": 779,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_global_root_id",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "btrfs_global_root_insert": {
+      "calls": 6,
+      "line": 737,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_global_root_insert",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "btrfs_iget": {
+      "calls": 37,
+      "line": 5622,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_iget",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_iget_logging": {
+      "calls": 35,
+      "line": 142,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_iget_logging",
+      "path": "fs/btrfs/tree-log.c"
+    },
+    "btrfs_iget_path": {
+      "calls": 423,
+      "line": 5588,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_iget_path",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_init_async_reclaim_work": {
+      "calls": 2,
+      "line": 1424,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_init_async_reclaim_work",
+      "path": "fs/btrfs/space-info.c"
+    },
+    "btrfs_init_block_rsv": {
+      "calls": 12,
+      "line": 177,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_init_block_rsv",
+      "path": "fs/btrfs/block-rsv.c"
+    },
+    "btrfs_init_data_ref": {
+      "calls": 795,
+      "line": 998,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_init_data_ref",
+      "path": "fs/btrfs/delayed-ref.c"
+    },
+    "btrfs_init_delayed_root": {
+      "calls": 2,
+      "line": 43,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_init_delayed_root",
+      "path": "fs/btrfs/delayed-inode.c"
+    },
+    "btrfs_init_dev_replace": {
+      "calls": 2,
+      "line": 71,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_init_dev_replace",
+      "path": "fs/btrfs/dev-replace.c"
+    },
+    "btrfs_init_dev_stats": {
+      "calls": 2,
+      "line": 7784,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_init_dev_stats",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "btrfs_init_devices_late": {
+      "calls": 2,
+      "line": 7690,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_init_devices_late",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "btrfs_init_extent_map_shrinker": {
+      "calls": 2,
+      "line": 1417,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_init_extent_map_shrinker_work",
+      "path": "fs/btrfs/extent_map.c"
+    },
+    "btrfs_init_file_extent_tree": {
+      "calls": 1367,
+      "line": 3752,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_init_file_extent_tree",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_init_free_cluster": {
+      "calls": 4,
+      "line": 3652,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_init_free_cluster",
+      "path": "fs/btrfs/free-space-cache.c"
+    },
+    "btrfs_init_free_space_ctl": {
+      "calls": 8,
+      "line": 2965,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_init_free_space_ctl",
+      "path": "fs/btrfs/free-space-cache.c"
+    },
+    "btrfs_init_fs_context": {
+      "calls": 2,
+      "line": 2159,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_init_fs_context",
+      "path": "fs/btrfs/super.c"
+    },
+    "btrfs_init_fs_info": {
+      "calls": 2,
+      "line": 2682,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_init_fs_info",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "btrfs_init_global_block_rsv": {
+      "calls": 2,
+      "line": 448,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_init_global_block_rsv",
+      "path": "fs/btrfs/block-rsv.c"
+    },
+    "btrfs_init_locked_inode": {
+      "calls": 388,
+      "line": 5544,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_init_locked_inode",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_init_log_ctx": {
+      "calls": 106,
+      "line": 2900,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_init_log_ctx",
+      "path": "fs/btrfs/tree-log.c"
+    },
+    "btrfs_init_log_ctx_scratch_eb": {
+      "calls": 111,
+      "line": 2917,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_init_log_ctx_scratch_eb",
+      "path": "fs/btrfs/tree-log.c"
+    },
+    "btrfs_init_log_root_tree": {
+      "calls": 2,
+      "line": 938,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_init_log_root_tree",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "btrfs_init_metadata_block_rsv": {
+      "calls": 7643,
+      "line": 186,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_init_metadata_block_rsv",
+      "path": "fs/btrfs/block-rsv.c"
+    },
+    "btrfs_init_reloc_root": {
+      "calls": 2,
+      "line": 794,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_init_reloc_root",
+      "path": "fs/btrfs/relocation.c"
+    },
+    "btrfs_init_root_block_rsv": {
+      "calls": 24,
+      "line": 422,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_init_root_block_rsv",
+      "path": "fs/btrfs/block-rsv.c"
+    },
+    "btrfs_init_root_free_objectid": {
+      "calls": 6,
+      "line": 4910,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_init_root_free_objectid",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "btrfs_init_space_info": {
+      "calls": 2,
+      "line": 311,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_init_space_info",
+      "path": "fs/btrfs/space-info.c"
+    },
+    "btrfs_init_tree_ref": {
+      "calls": 203,
+      "line": 981,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_init_tree_ref",
+      "path": "fs/btrfs/delayed-ref.c"
+    },
+    "btrfs_init_work": {
+      "calls": 935,
+      "line": 333,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_init_work",
+      "path": "fs/btrfs/async-thread.c"
+    },
+    "btrfs_inode_delayed_dir_index_": {
+      "calls": 8,
+      "line": 1666,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_inode_delayed_dir_index_count",
+      "path": "fs/btrfs/delayed-inode.c"
+    },
+    "btrfs_inode_inherit_props": {
+      "calls": 979,
+      "line": 389,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_inode_inherit_props",
+      "path": "fs/btrfs/props.c"
+    },
+    "btrfs_inode_lock": {
+      "calls": 2515,
+      "line": 349,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_inode_lock",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_inode_rsv_release": {
+      "calls": 3474,
+      "line": 217,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_inode_rsv_release",
+      "path": "fs/btrfs/delalloc-space.c"
+    },
+    "btrfs_inode_safe_disk_i_size_w": {
+      "calls": 526,
+      "line": 47,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_inode_safe_disk_i_size_write",
+      "path": "fs/btrfs/file-item.c"
+    },
+    "btrfs_inode_unlock": {
+      "calls": 2515,
+      "line": 379,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_inode_unlock",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_insert_delayed_item": {
+      "calls": 668,
+      "line": 658,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_insert_delayed_item",
+      "path": "fs/btrfs/delayed-inode.c"
+    },
+    "btrfs_insert_dir_item": {
+      "calls": 1361,
+      "line": 112,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_insert_dir_item",
+      "path": "fs/btrfs/dir-item.c"
+    },
+    "btrfs_insert_empty_items": {
+      "calls": 5477,
+      "line": 4304,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_insert_empty_items",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "btrfs_insert_fs_root": {
+      "calls": 4,
+      "line": 1176,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_insert_fs_root",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "btrfs_insert_inode_ref": {
+      "calls": 382,
+      "line": 312,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_insert_inode_ref",
+      "path": "fs/btrfs/inode-item.c"
+    },
+    "btrfs_insert_item": {
+      "calls": 3,
+      "line": 4330,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_insert_item",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "btrfs_insert_orphan_item": {
+      "calls": 590,
+      "line": 11,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_insert_orphan_item",
+      "path": "fs/btrfs/orphan.c"
+    },
+    "btrfs_insert_raid_extent": {
+      "calls": 523,
+      "line": 164,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_insert_raid_extent",
+      "path": "fs/btrfs/raid-stripe-tree.c"
+    },
+    "btrfs_insert_root": {
+      "calls": 1,
+      "line": 208,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_insert_root",
+      "path": "fs/btrfs/root-tree.c"
+    },
+    "btrfs_invalidate_folio": {
+      "calls": 3886,
+      "line": 7283,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_invalidate_folio",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_is_empty_uuid": {
+      "calls": 4,
+      "line": 8,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_is_empty_uuid",
+      "path": "fs/btrfs/fs.c"
+    },
+    "btrfs_join_transaction": {
+      "calls": 3401,
+      "line": 845,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_join_transaction",
+      "path": "fs/btrfs/transaction.c"
+    },
+    "btrfs_join_transaction_nostart": {
+      "calls": 448,
+      "line": 864,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_join_transaction_nostart",
+      "path": "fs/btrfs/transaction.c"
+    },
+    "btrfs_kill_delayed_inode_items": {
+      "calls": 590,
+      "line": 2041,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_kill_delayed_inode_items",
+      "path": "fs/btrfs/delayed-inode.c"
+    },
+    "btrfs_kill_super": {
+      "calls": 2,
+      "line": 2111,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_kill_super",
+      "path": "fs/btrfs/super.c"
+    },
+    "btrfs_leaf_free_space": {
+      "calls": 22833,
+      "line": 3110,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_leaf_free_space",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "btrfs_link": {
+      "calls": 368,
+      "line": 6641,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_link",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_load_inode_props": {
+      "calls": 11,
+      "line": 277,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_load_inode_props",
+      "path": "fs/btrfs/props.c"
+    },
+    "btrfs_lock_and_flush_ordered_r": {
+      "calls": 1456,
+      "line": 1154,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_lock_and_flush_ordered_range",
+      "path": "fs/btrfs/ordered-data.c"
+    },
+    "btrfs_lock_root_node": {
+      "calls": 12489,
+      "line": 251,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_lock_root_node",
+      "path": "fs/btrfs/locking.c"
+    },
+    "btrfs_log_all_xattrs": {
+      "calls": 62,
+      "line": 5189,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_log_all_xattrs",
+      "path": "fs/btrfs/tree-log.c"
+    },
+    "btrfs_log_dentry_safe": {
+      "calls": 105,
+      "line": 7339,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_log_dentry_safe",
+      "path": "fs/btrfs/tree-log.c"
+    },
+    "btrfs_log_get_delayed_items": {
+      "calls": 21,
+      "line": 2107,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_log_get_delayed_items",
+      "path": "fs/btrfs/delayed-inode.c"
+    },
+    "btrfs_log_inode": {
+      "calls": 118,
+      "line": 6558,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_log_inode",
+      "path": "fs/btrfs/tree-log.c"
+    },
+    "btrfs_log_inode_parent": {
+      "calls": 111,
+      "line": 7201,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_log_inode_parent",
+      "path": "fs/btrfs/tree-log.c"
+    },
+    "btrfs_log_new_name": {
+      "calls": 382,
+      "line": 7648,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_log_new_name",
+      "path": "fs/btrfs/tree-log.c"
+    },
+    "btrfs_log_prealloc_extents": {
+      "calls": 84,
+      "line": 4886,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_log_prealloc_extents",
+      "path": "fs/btrfs/tree-log.c"
+    },
+    "btrfs_log_put_delayed_items": {
+      "calls": 21,
+      "line": 2175,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_log_put_delayed_items",
+      "path": "fs/btrfs/delayed-inode.c"
+    },
+    "btrfs_lookup": {
+      "calls": 2161,
+      "line": 5759,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_lookup",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_lookup_bio_sums": {
+      "calls": 279,
+      "line": 342,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_lookup_bio_sums",
+      "path": "fs/btrfs/file-item.c"
+    },
+    "btrfs_lookup_block_group": {
+      "calls": 2108,
+      "line": 283,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_lookup_block_group",
+      "path": "fs/btrfs/block-group.c"
+    },
+    "btrfs_lookup_csum": {
+      "calls": 929,
+      "line": 205,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_lookup_csum",
+      "path": "fs/btrfs/file-item.c"
+    },
+    "btrfs_lookup_csums_list": {
+      "calls": 41,
+      "line": 466,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_lookup_csums_list",
+      "path": "fs/btrfs/file-item.c"
+    },
+    "btrfs_lookup_dentry": {
+      "calls": 2161,
+      "line": 5678,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_lookup_dentry",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_lookup_dir_index_item": {
+      "calls": 24,
+      "line": 312,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_lookup_dir_index_item",
+      "path": "fs/btrfs/dir-item.c"
+    },
+    "btrfs_lookup_dir_item": {
+      "calls": 3200,
+      "line": 217,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_lookup_dir_item",
+      "path": "fs/btrfs/dir-item.c"
+    },
+    "btrfs_lookup_file_extent": {
+      "calls": 1663,
+      "line": 258,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_lookup_file_extent",
+      "path": "fs/btrfs/file-item.c"
+    },
+    "btrfs_lookup_first_ordered_ext": {
+      "calls": 1398,
+      "line": 1042,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_lookup_first_ordered_extent",
+      "path": "fs/btrfs/ordered-data.c"
+    },
+    "btrfs_lookup_first_ordered_ran": {
+      "calls": 3886,
+      "line": 1070,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_lookup_first_ordered_range",
+      "path": "fs/btrfs/ordered-data.c"
+    },
+    "btrfs_lookup_inode": {
+      "calls": 3082,
+      "line": 403,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_lookup_inode",
+      "path": "fs/btrfs/inode-item.c"
+    },
+    "btrfs_lookup_ordered_extent": {
+      "calls": 525,
+      "line": 946,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_lookup_ordered_extent",
+      "path": "fs/btrfs/ordered-data.c"
+    },
+    "btrfs_lookup_ordered_range": {
+      "calls": 3319,
+      "line": 973,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_lookup_ordered_range",
+      "path": "fs/btrfs/ordered-data.c"
+    },
+    "btrfs_lookup_xattr": {
+      "calls": 1,
+      "line": 361,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_lookup_xattr",
+      "path": "fs/btrfs/dir-item.c"
+    },
+    "btrfs_make_block_group": {
+      "calls": 1,
+      "line": 2910,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_make_block_group",
+      "path": "fs/btrfs/block-group.c"
+    },
+    "btrfs_map_block": {
+      "calls": 1159,
+      "line": 6671,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_map_block",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "btrfs_mapping_tree_free": {
+      "calls": 2,
+      "line": 5986,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_mapping_tree_free",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "btrfs_mark_bg_unused": {
+      "calls": 1,
+      "line": 1780,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_mark_bg_unused",
+      "path": "fs/btrfs/block-group.c"
+    },
+    "btrfs_mark_buffer_dirty": {
+      "calls": 21109,
+      "line": 4408,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_mark_buffer_dirty",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "btrfs_match_dir_item_name": {
+      "calls": 1386,
+      "line": 384,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_match_dir_item_name",
+      "path": "fs/btrfs/dir-item.c"
+    },
+    "btrfs_merge_delalloc_extent": {
+      "calls": 1185,
+      "line": 2497,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_merge_delalloc_extent",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_merge_delayed_refs": {
+      "calls": 1621,
+      "line": 519,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_merge_delayed_refs",
+      "path": "fs/btrfs/delayed-ref.c"
+    },
+    "btrfs_mkdir": {
+      "calls": 221,
+      "line": 6725,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_mkdir",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_new_inode_args_destroy": {
+      "calls": 979,
+      "line": 6177,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_new_inode_args_destroy",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_new_inode_prepare": {
+      "calls": 979,
+      "line": 6124,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_new_inode_prepare",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_next_block_group": {
+      "calls": 8,
+      "line": 289,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_next_block_group",
+      "path": "fs/btrfs/block-group.c"
+    },
+    "btrfs_next_delayed_node": {
+      "calls": 2104,
+      "line": 232,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_next_delayed_node",
+      "path": "fs/btrfs/delayed-inode.c"
+    },
+    "btrfs_next_old_item": {
+      "calls": 19,
+      "line": 5009,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_next_old_item",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "btrfs_next_old_leaf": {
+      "calls": 441,
+      "line": 4809,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_next_old_leaf",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "btrfs_node_key": {
+      "calls": 17434,
+      "line": 100,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_node_key",
+      "path": "fs/btrfs/accessors.c"
+    },
+    "btrfs_open_devices": {
+      "calls": 2,
+      "line": 1280,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_open_devices",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "btrfs_opendir": {
+      "calls": 319,
+      "line": 5849,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_opendir",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_orig_write_end_io": {
+      "calls": 317,
+      "line": 383,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_orig_write_end_io",
+      "path": "fs/btrfs/bio.c"
+    },
+    "btrfs_orphan_add": {
+      "calls": 590,
+      "line": 3460,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_orphan_add",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_orphan_cleanup": {
+      "calls": 5,
+      "line": 3487,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_orphan_cleanup",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_page_mkwrite": {
+      "calls": 8,
+      "line": 1876,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_page_mkwrite",
+      "path": "fs/btrfs/file.c"
+    },
+    "btrfs_parse_param": {
+      "calls": 2,
+      "line": 277,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_parse_param",
+      "path": "fs/btrfs/super.c"
+    },
+    "btrfs_pause_balance": {
+      "calls": 2,
+      "line": 4931,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_pause_balance",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "btrfs_permission": {
+      "calls": 38469,
+      "line": 8942,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_permission",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_pin_extent": {
+      "calls": 121,
+      "line": 2620,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_pin_extent",
+      "path": "fs/btrfs/extent-tree.c"
+    },
+    "btrfs_pin_log_trans": {
+      "calls": 28,
+      "line": 289,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_pin_log_trans",
+      "path": "fs/btrfs/tree-log.c"
+    },
+    "btrfs_pin_reserved_extent": {
+      "calls": 6,
+      "line": 4753,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_pin_reserved_extent",
+      "path": "fs/btrfs/extent-tree.c"
+    },
+    "btrfs_previous_item": {
+      "calls": 22,
+      "line": 5025,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_previous_item",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "btrfs_put_bioc": {
+      "calls": 317,
+      "line": 6175,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_put_bioc",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "btrfs_put_block_group": {
+      "calls": 4196,
+      "line": 160,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_put_block_group",
+      "path": "fs/btrfs/block-group.c"
+    },
+    "btrfs_put_block_group_cache": {
+      "calls": 2,
+      "line": 4436,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_put_block_group_cache",
+      "path": "fs/btrfs/block-group.c"
+    },
+    "btrfs_put_caching_control": {
+      "calls": 8,
+      "line": 435,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_put_caching_control",
+      "path": "fs/btrfs/block-group.c"
+    },
+    "btrfs_put_delayed_ref": {
+      "calls": 874,
+      "line": 1170,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_put_delayed_ref",
+      "path": "fs/btrfs/delayed-ref.c"
+    },
+    "btrfs_put_ordered_extent": {
+      "calls": 2185,
+      "line": 608,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_put_ordered_extent",
+      "path": "fs/btrfs/ordered-data.c"
+    },
+    "btrfs_put_root": {
+      "calls": 1425,
+      "line": 1827,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_put_root",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "btrfs_put_super": {
+      "calls": 2,
+      "line": 70,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_put_super",
+      "path": "fs/btrfs/super.c"
+    },
+    "btrfs_put_transaction": {
+      "calls": 6287,
+      "line": 140,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_put_transaction",
+      "path": "fs/btrfs/transaction.c"
+    },
+    "btrfs_qgroup_account_extents": {
+      "calls": 2,
+      "line": 3076,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_qgroup_account_extents",
+      "path": "fs/btrfs/qgroup.c"
+    },
+    "btrfs_qgroup_clean_swapped_blo": {
+      "calls": 13,
+      "line": 4732,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_qgroup_clean_swapped_blocks",
+      "path": "fs/btrfs/qgroup.c"
+    },
+    "btrfs_qgroup_convert_reserved_": {
+      "calls": 5536,
+      "line": 4668,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_qgroup_convert_reserved_meta",
+      "path": "fs/btrfs/qgroup.c"
+    },
+    "btrfs_qgroup_free_data": {
+      "calls": 4220,
+      "line": 4481,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_qgroup_free_data",
+      "path": "fs/btrfs/qgroup.c"
+    },
+    "btrfs_qgroup_free_meta_all_per": {
+      "calls": 2,
+      "line": 4593,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_qgroup_free_meta_all_pertrans",
+      "path": "fs/btrfs/qgroup.c"
+    },
+    "btrfs_qgroup_full_accounting": {
+      "calls": 998,
+      "line": 48,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_qgroup_full_accounting",
+      "path": "fs/btrfs/qgroup.c"
+    },
+    "btrfs_qgroup_init_swapped_bloc": {
+      "calls": 24,
+      "line": 4716,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_qgroup_init_swapped_blocks",
+      "path": "fs/btrfs/qgroup.c"
+    },
+    "btrfs_qgroup_mode": {
+      "calls": 14117,
+      "line": 34,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_qgroup_mode",
+      "path": "fs/btrfs/qgroup.c"
+    },
+    "btrfs_qgroup_release_data": {
+      "calls": 523,
+      "line": 4501,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_qgroup_release_data",
+      "path": "fs/btrfs/qgroup.c"
+    },
+    "btrfs_qgroup_rescan_resume": {
+      "calls": 1,
+      "line": 4160,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_qgroup_rescan_resume",
+      "path": "fs/btrfs/qgroup.c"
+    },
+    "btrfs_qgroup_reserve_data": {
+      "calls": 1864,
+      "line": 4352,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_qgroup_reserve_data",
+      "path": "fs/btrfs/qgroup.c"
+    },
+    "btrfs_qgroup_reserve_meta": {
+      "calls": 4561,
+      "line": 4547,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_qgroup_reserve_meta",
+      "path": "fs/btrfs/qgroup.c"
+    },
+    "btrfs_qgroup_wait_for_completi": {
+      "calls": 2,
+      "line": 4134,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_qgroup_wait_for_completion",
+      "path": "fs/btrfs/qgroup.c"
+    },
+    "btrfs_queue_ordered_fn": {
+      "calls": 523,
+      "line": 390,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_queue_ordered_fn",
+      "path": "fs/btrfs/ordered-data.c"
+    },
+    "btrfs_queue_work": {
+      "calls": 934,
+      "line": 342,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_queue_work",
+      "path": "fs/btrfs/async-thread.c"
+    },
+    "btrfs_read_block_groups": {
+      "calls": 2,
+      "line": 2559,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_read_block_groups",
+      "path": "fs/btrfs/block-group.c"
+    },
+    "btrfs_read_chunk_tree": {
+      "calls": 2,
+      "line": 7565,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_read_chunk_tree",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "btrfs_read_dev_one_super": {
+      "calls": 4,
+      "line": 3639,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_read_dev_one_super",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "btrfs_read_dev_super": {
+      "calls": 4,
+      "line": 3689,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_read_dev_super",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "btrfs_read_disk_super": {
+      "calls": 2,
+      "line": 1312,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_read_disk_super",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "btrfs_read_extent_buffer": {
+      "calls": 535,
+      "line": 217,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_read_extent_buffer",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "btrfs_read_folio": {
+      "calls": 1062,
+      "line": 1142,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_read_folio",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "btrfs_read_lock_root_node": {
+      "calls": 21662,
+      "line": 274,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_read_lock_root_node",
+      "path": "fs/btrfs/locking.c"
+    },
+    "btrfs_read_node_slot": {
+      "calls": 491,
+      "line": 890,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_read_node_slot",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "btrfs_read_qgroup_config": {
+      "calls": 2,
+      "line": 375,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_read_qgroup_config",
+      "path": "fs/btrfs/qgroup.c"
+    },
+    "btrfs_read_sys_array": {
+      "calls": 2,
+      "line": 7393,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_read_sys_array",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "btrfs_read_tree_root": {
+      "calls": 6,
+      "line": 1063,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_read_tree_root",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "btrfs_readahead": {
+      "calls": 386,
+      "line": 2517,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_readahead",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "btrfs_readdir_delayed_dir_inde": {
+      "calls": 596,
+      "line": 1782,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_readdir_delayed_dir_index",
+      "path": "fs/btrfs/delayed-inode.c"
+    },
+    "btrfs_readdir_get_delayed_item": {
+      "calls": 596,
+      "line": 1691,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_readdir_get_delayed_items",
+      "path": "fs/btrfs/delayed-inode.c"
+    },
+    "btrfs_readdir_put_delayed_item": {
+      "calls": 560,
+      "line": 1738,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_readdir_put_delayed_items",
+      "path": "fs/btrfs/delayed-inode.c"
+    },
+    "btrfs_real_readdir": {
+      "calls": 596,
+      "line": 5910,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_real_readdir",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_record_root_in_trans": {
+      "calls": 8378,
+      "line": 500,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_record_root_in_trans",
+      "path": "fs/btrfs/transaction.c"
+    },
+    "btrfs_record_squota_delta": {
+      "calls": 750,
+      "line": 4986,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_record_squota_delta",
+      "path": "fs/btrfs/qgroup.c"
+    },
+    "btrfs_record_unlink_dir": {
+      "calls": 954,
+      "line": 7540,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_record_unlink_dir",
+      "path": "fs/btrfs/tree-log.c"
+    },
+    "btrfs_recover_balance": {
+      "calls": 2,
+      "line": 4859,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_recover_balance",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "btrfs_recover_relocation": {
+      "calls": 1,
+      "line": 4241,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_recover_relocation",
+      "path": "fs/btrfs/relocation.c"
+    },
+    "btrfs_reduce_alloc_profile": {
+      "calls": 8033,
+      "line": 86,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_reduce_alloc_profile",
+      "path": "fs/btrfs/block-group.c"
+    },
+    "btrfs_ref_tree_mod": {
+      "calls": 998,
+      "line": 672,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_ref_tree_mod",
+      "path": "fs/btrfs/ref-verify.c"
+    },
+    "btrfs_release_delayed_inode": {
+      "calls": 2694,
+      "line": 981,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_release_delayed_inode",
+      "path": "fs/btrfs/delayed-inode.c"
+    },
+    "btrfs_release_delayed_iref": {
+      "calls": 3284,
+      "line": 996,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_release_delayed_iref",
+      "path": "fs/btrfs/delayed-inode.c"
+    },
+    "btrfs_release_delayed_item.par": {
+      "calls": 2013,
+      "line": 450,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_release_delayed_item.part.0",
+      "path": "fs/btrfs/delayed-inode.c"
+    },
+    "btrfs_release_devid_kobj": {
+      "calls": 2,
+      "line": 2005,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_release_devid_kobj",
+      "path": "fs/btrfs/sysfs.c"
+    },
+    "btrfs_release_disk_super": {
+      "calls": 6,
+      "line": 1304,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_release_disk_super",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "btrfs_release_file": {
+      "calls": 4047,
+      "line": 1506,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_release_file",
+      "path": "fs/btrfs/file.c"
+    },
+    "btrfs_release_fsid_kobj": {
+      "calls": 2,
+      "line": 1460,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_release_fsid_kobj",
+      "path": "fs/btrfs/sysfs.c"
+    },
+    "btrfs_release_global_block_rsv": {
+      "calls": 2,
+      "line": 465,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_release_global_block_rsv",
+      "path": "fs/btrfs/block-rsv.c"
+    },
+    "btrfs_release_log_ctx_extents": {
+      "calls": 106,
+      "line": 2932,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_release_log_ctx_extents",
+      "path": "fs/btrfs/tree-log.c"
+    },
+    "btrfs_release_path": {
+      "calls": 29474,
+      "line": 212,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_release_path",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "btrfs_reloc_cow_block": {
+      "calls": 41,
+      "line": 4465,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_reloc_cow_block",
+      "path": "fs/btrfs/relocation.c"
+    },
+    "btrfs_remove_delayed_node": {
+      "calls": 1369,
+      "line": 1310,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_remove_delayed_node",
+      "path": "fs/btrfs/delayed-inode.c"
+    },
+    "btrfs_remove_free_space_cache": {
+      "calls": 8,
+      "line": 3047,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_remove_free_space_cache",
+      "path": "fs/btrfs/free-space-cache.c"
+    },
+    "btrfs_remove_ordered_extent": {
+      "calls": 523,
+      "line": 636,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_remove_ordered_extent",
+      "path": "fs/btrfs/ordered-data.c"
+    },
+    "btrfs_rename": {
+      "calls": 14,
+      "line": 8156,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_rename",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_rename2": {
+      "calls": 14,
+      "line": 8419,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_rename2",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_reserve_data_bytes": {
+      "calls": 1864,
+      "line": 1867,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_reserve_data_bytes",
+      "path": "fs/btrfs/space-info.c"
+    },
+    "btrfs_reserve_extent": {
+      "calls": 875,
+      "line": 4679,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_reserve_extent",
+      "path": "fs/btrfs/extent-tree.c"
+    },
+    "btrfs_reserve_metadata_bytes": {
+      "calls": 5996,
+      "line": 1841,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_reserve_metadata_bytes",
+      "path": "fs/btrfs/space-info.c"
+    },
+    "btrfs_reset_extent_delalloc": {
+      "calls": 1864,
+      "line": 2836,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_reset_extent_delalloc",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_resume_balance_async": {
+      "calls": 1,
+      "line": 4826,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_resume_balance_async",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "btrfs_return_cluster_to_free_s": {
+      "calls": 2,
+      "line": 3169,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_return_cluster_to_free_space",
+      "path": "fs/btrfs/free-space-cache.c"
+    },
+    "btrfs_rmap_block": {
+      "calls": 24,
+      "line": 2170,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_rmap_block",
+      "path": "fs/btrfs/block-group.c"
+    },
+    "btrfs_rmdir": {
+      "calls": 193,
+      "line": 4616,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_rmdir",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_root_node": {
+      "calls": 34186,
+      "line": 255,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_root_node",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "btrfs_run_delalloc_range": {
+      "calls": 853,
+      "line": 2422,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_run_delalloc_range",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_run_delayed_iputs": {
+      "calls": 3,
+      "line": 3410,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_run_delayed_iputs",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_run_delayed_items": {
+      "calls": 6,
+      "line": 1209,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_run_delayed_items",
+      "path": "fs/btrfs/delayed-inode.c"
+    },
+    "btrfs_run_delayed_items_nr": {
+      "calls": 357,
+      "line": 1214,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_run_delayed_items_nr",
+      "path": "fs/btrfs/delayed-inode.c"
+    },
+    "btrfs_run_delayed_refs": {
+      "calls": 104,
+      "line": 2200,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_run_delayed_refs",
+      "path": "fs/btrfs/extent-tree.c"
+    },
+    "btrfs_run_dev_replace": {
+      "calls": 2,
+      "line": 345,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_run_dev_replace",
+      "path": "fs/btrfs/dev-replace.c"
+    },
+    "btrfs_run_dev_stats": {
+      "calls": 2,
+      "line": 7883,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_run_dev_stats",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "btrfs_run_ordered_extent_work": {
+      "calls": 1,
+      "line": 727,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_run_ordered_extent_work",
+      "path": "fs/btrfs/ordered-data.c"
+    },
+    "btrfs_run_qgroups": {
+      "calls": 2,
+      "line": 3171,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_run_qgroups",
+      "path": "fs/btrfs/qgroup.c"
+    },
+    "btrfs_sb_fsid_ptr": {
+      "calls": 108,
+      "line": 728,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_sb_fsid_ptr",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "btrfs_sb_log_location": {
+      "calls": 220,
+      "line": 904,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_sb_log_location",
+      "path": "fs/btrfs/zoned.c"
+    },
+    "btrfs_sb_log_location_bdev": {
+      "calls": 6,
+      "line": 864,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_sb_log_location_bdev",
+      "path": "fs/btrfs/zoned.c"
+    },
+    "btrfs_scan_one_device": {
+      "calls": 2,
+      "line": 1417,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_scan_one_device",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "btrfs_scrub_cancel": {
+      "calls": 2,
+      "line": 3142,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_scrub_cancel",
+      "path": "fs/btrfs/scrub.c"
+    },
+    "btrfs_scrub_continue": {
+      "calls": 2,
+      "line": 3136,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_scrub_continue",
+      "path": "fs/btrfs/scrub.c"
+    },
+    "btrfs_scrub_pause": {
+      "calls": 2,
+      "line": 3121,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_scrub_pause",
+      "path": "fs/btrfs/scrub.c"
+    },
+    "btrfs_search_backwards": {
+      "calls": 1,
+      "line": 2527,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_search_backwards",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "btrfs_search_forward": {
+      "calls": 125,
+      "line": 4630,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_search_forward",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "btrfs_search_slot": {
+      "calls": 21540,
+      "line": 2016,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_search_slot",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "btrfs_select_ref_head": {
+      "calls": 909,
+      "line": 562,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_select_ref_head",
+      "path": "fs/btrfs/delayed-ref.c"
+    },
+    "btrfs_set_16": {
+      "calls": 4414,
+      "line": 94,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_set_16",
+      "path": "fs/btrfs/accessors.c"
+    },
+    "btrfs_set_32": {
+      "calls": 296041,
+      "line": 95,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_set_32",
+      "path": "fs/btrfs/accessors.c"
+    },
+    "btrfs_set_64": {
+      "calls": 19736,
+      "line": 96,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_set_64",
+      "path": "fs/btrfs/accessors.c"
+    },
+    "btrfs_set_8": {
+      "calls": 2865,
+      "line": 93,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_set_8",
+      "path": "fs/btrfs/accessors.c"
+    },
+    "btrfs_set_delalloc_extent": {
+      "calls": 9349,
+      "line": 2601,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_set_delalloc_extent",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_set_inode_index_count": {
+      "calls": 8,
+      "line": 5772,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_set_inode_index_count",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_set_item_key_safe": {
+      "calls": 280,
+      "line": 2607,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_set_item_key_safe",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "btrfs_set_range_writeback": {
+      "calls": 2174,
+      "line": 9018,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_set_range_writeback",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_set_root_node": {
+      "calls": 123,
+      "line": 119,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_set_root_node",
+      "path": "fs/btrfs/root-tree.c"
+    },
+    "btrfs_setattr": {
+      "calls": 776,
+      "line": 5079,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_setattr",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_setup_item_for_insert": {
+      "calls": 842,
+      "line": 4281,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_setup_item_for_insert",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "btrfs_setup_space_cache": {
+      "calls": 2,
+      "line": 3383,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_setup_space_cache",
+      "path": "fs/btrfs/block-group.c"
+    },
+    "btrfs_should_delete_dir_index": {
+      "calls": 1846,
+      "line": 1762,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_should_delete_dir_index",
+      "path": "fs/btrfs/delayed-inode.c"
+    },
+    "btrfs_show_devname": {
+      "calls": 7,
+      "line": 2378,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_show_devname",
+      "path": "fs/btrfs/super.c"
+    },
+    "btrfs_show_options": {
+      "calls": 7,
+      "line": 1054,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_show_options",
+      "path": "fs/btrfs/super.c"
+    },
+    "btrfs_simple_end_io": {
+      "calls": 842,
+      "line": 347,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_simple_end_io",
+      "path": "fs/btrfs/bio.c"
+    },
+    "btrfs_space_info_used": {
+      "calls": 1,
+      "line": 168,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_space_info_used",
+      "path": "fs/btrfs/space-info.c"
+    },
+    "btrfs_split_delalloc_extent": {
+      "calls": 659,
+      "line": 2458,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_split_delalloc_extent",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_split_item": {
+      "calls": 41,
+      "line": 4006,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_split_item",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "btrfs_start_delalloc_roots": {
+      "calls": 17,
+      "line": 8572,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_start_delalloc_roots",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_start_ordered_extent": {
+      "calls": 7,
+      "line": 848,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_start_ordered_extent",
+      "path": "fs/btrfs/ordered-data.c"
+    },
+    "btrfs_start_pre_rw_mount": {
+      "calls": 1,
+      "line": 2961,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_start_pre_rw_mount",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "btrfs_start_transaction": {
+      "calls": 1470,
+      "line": 831,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_start_transaction",
+      "path": "fs/btrfs/transaction.c"
+    },
+    "btrfs_start_transaction_fallba": {
+      "calls": 954,
+      "line": 839,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_start_transaction_fallback_global_rsv",
+      "path": "fs/btrfs/transaction.c"
+    },
+    "btrfs_state_to_string": {
+      "calls": 11,
+      "line": 29,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_state_to_string",
+      "path": "fs/btrfs/messages.c"
+    },
+    "btrfs_stop_all_workers": {
+      "calls": 2,
+      "line": 1763,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_stop_all_workers",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "btrfs_submit_bbio": {
+      "calls": 1159,
+      "line": 794,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_submit_bbio",
+      "path": "fs/btrfs/bio.c"
+    },
+    "btrfs_submit_bio": {
+      "calls": 1159,
+      "line": 487,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_submit_bio",
+      "path": "fs/btrfs/bio.c"
+    },
+    "btrfs_submit_chunk": {
+      "calls": 1159,
+      "line": 669,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_submit_chunk",
+      "path": "fs/btrfs/bio.c"
+    },
+    "btrfs_submit_dev_bio": {
+      "calls": 1476,
+      "line": 428,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_submit_dev_bio",
+      "path": "fs/btrfs/bio.c"
+    },
+    "btrfs_super_csum_driver": {
+      "calls": 2,
+      "line": 177,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_super_csum_driver",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "btrfs_super_csum_name": {
+      "calls": 2,
+      "line": 167,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_super_csum_name",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "btrfs_super_csum_size": {
+      "calls": 2,
+      "line": 158,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_super_csum_size",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "btrfs_symlink": {
+      "calls": 1,
+      "line": 8626,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_symlink",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_sync_file": {
+      "calls": 106,
+      "line": 1582,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_sync_file",
+      "path": "fs/btrfs/file.c"
+    },
+    "btrfs_sync_fs": {
+      "calls": 4,
+      "line": 1004,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_sync_fs",
+      "path": "fs/btrfs/super.c"
+    },
+    "btrfs_sync_inode_flags_to_i_fl": {
+      "calls": 1367,
+      "line": 170,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_sync_inode_flags_to_i_flags",
+      "path": "fs/btrfs/ioctl.c"
+    },
+    "btrfs_sync_log": {
+      "calls": 105,
+      "line": 2982,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_sync_log",
+      "path": "fs/btrfs/tree-log.c"
+    },
+    "btrfs_sysfs_add_device": {
+      "calls": 2,
+      "line": 2020,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_sysfs_add_device",
+      "path": "fs/btrfs/sysfs.c"
+    },
+    "btrfs_sysfs_add_fsid": {
+      "calls": 2,
+      "line": 2139,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_sysfs_add_fsid",
+      "path": "fs/btrfs/sysfs.c"
+    },
+    "btrfs_sysfs_add_mounted": {
+      "calls": 2,
+      "line": 2173,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_sysfs_add_mounted",
+      "path": "fs/btrfs/sysfs.c"
+    },
+    "btrfs_sysfs_del_qgroups": {
+      "calls": 2,
+      "line": 2454,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_sysfs_del_qgroups",
+      "path": "fs/btrfs/sysfs.c"
+    },
+    "btrfs_sysfs_remove_device": {
+      "calls": 2,
+      "line": 1845,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_sysfs_remove_device",
+      "path": "fs/btrfs/sysfs.c"
+    },
+    "btrfs_sysfs_remove_fs_devices": {
+      "calls": 2,
+      "line": 1590,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_sysfs_remove_fs_devices",
+      "path": "fs/btrfs/sysfs.c"
+    },
+    "btrfs_sysfs_remove_fsid": {
+      "calls": 2,
+      "line": 1576,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_sysfs_remove_fsid",
+      "path": "fs/btrfs/sysfs.c"
+    },
+    "btrfs_sysfs_remove_mounted": {
+      "calls": 2,
+      "line": 1604,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_sysfs_remove_mounted",
+      "path": "fs/btrfs/sysfs.c"
+    },
+    "btrfs_sysfs_remove_space_info": {
+      "calls": 6,
+      "line": 1779,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_sysfs_remove_space_info",
+      "path": "fs/btrfs/sysfs.c"
+    },
+    "btrfs_trans_release_chunk_meta": {
+      "calls": 6289,
+      "line": 254,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_trans_release_chunk_metadata",
+      "path": "fs/btrfs/transaction.c"
+    },
+    "btrfs_trans_release_metadata": {
+      "calls": 6274,
+      "line": 1039,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_trans_release_metadata",
+      "path": "fs/btrfs/transaction.c"
+    },
+    "btrfs_transaction_blocked": {
+      "calls": 2,
+      "line": 1992,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_transaction_blocked",
+      "path": "fs/btrfs/transaction.c"
+    },
+    "btrfs_tree_lock_nested": {
+      "calls": 24806,
+      "line": 197,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_tree_lock_nested",
+      "path": "fs/btrfs/locking.c"
+    },
+    "btrfs_tree_mod_log_free_eb": {
+      "calls": 68,
+      "line": 677,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_tree_mod_log_free_eb",
+      "path": "fs/btrfs/tree-mod-log.c"
+    },
+    "btrfs_tree_mod_log_insert_key": {
+      "calls": 327,
+      "line": 226,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_tree_mod_log_insert_key",
+      "path": "fs/btrfs/tree-mod-log.c"
+    },
+    "btrfs_tree_mod_log_insert_move": {
+      "calls": 43,
+      "line": 284,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_tree_mod_log_insert_move",
+      "path": "fs/btrfs/tree-mod-log.c"
+    },
+    "btrfs_tree_mod_log_insert_root": {
+      "calls": 227,
+      "line": 392,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_tree_mod_log_insert_root",
+      "path": "fs/btrfs/tree-mod-log.c"
+    },
+    "btrfs_tree_mod_log_lowest_seq": {
+      "calls": 197,
+      "line": 1106,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_tree_mod_log_lowest_seq",
+      "path": "fs/btrfs/tree-mod-log.c"
+    },
+    "btrfs_tree_read_lock_nested": {
+      "calls": 26920,
+      "line": 139,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_tree_read_lock_nested",
+      "path": "fs/btrfs/locking.c"
+    },
+    "btrfs_tree_read_unlock": {
+      "calls": 26885,
+      "line": 182,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_tree_read_unlock",
+      "path": "fs/btrfs/locking.c"
+    },
+    "btrfs_tree_unlock": {
+      "calls": 19878,
+      "line": 212,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_tree_unlock",
+      "path": "fs/btrfs/locking.c"
+    },
+    "btrfs_truncate_block": {
+      "calls": 9,
+      "line": 4702,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_truncate_block",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_truncate_inode_items": {
+      "calls": 596,
+      "line": 461,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_truncate_inode_items",
+      "path": "fs/btrfs/inode-item.c"
+    },
+    "btrfs_truncate_item": {
+      "calls": 616,
+      "line": 4025,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_truncate_item",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "btrfs_try_granting_tickets": {
+      "calls": 15009,
+      "line": 518,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_try_granting_tickets",
+      "path": "fs/btrfs/space-info.c"
+    },
+    "btrfs_try_tree_read_lock": {
+      "calls": 48,
+      "line": 155,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_try_tree_read_lock",
+      "path": "fs/btrfs/locking.c"
+    },
+    "btrfs_unlink": {
+      "calls": 761,
+      "line": 4242,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_unlink",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_unlock_up_safe": {
+      "calls": 10130,
+      "line": 228,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_unlock_up_safe",
+      "path": "fs/btrfs/locking.c"
+    },
+    "btrfs_update_block_group": {
+      "calls": 750,
+      "line": 3711,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_update_block_group",
+      "path": "fs/btrfs/block-group.c"
+    },
+    "btrfs_update_delayed_refs_rsv": {
+      "calls": 998,
+      "line": 88,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_update_delayed_refs_rsv",
+      "path": "fs/btrfs/delayed-ref.c"
+    },
+    "btrfs_update_device": {
+      "calls": 1,
+      "line": 3088,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_update_device",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "btrfs_update_global_block_rsv": {
+      "calls": 3,
+      "line": 327,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_update_global_block_rsv",
+      "path": "fs/btrfs/block-rsv.c"
+    },
+    "btrfs_update_inode": {
+      "calls": 5306,
+      "line": 4066,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_update_inode",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_update_reloc_root": {
+      "calls": 2,
+      "line": 860,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_update_reloc_root",
+      "path": "fs/btrfs/relocation.c"
+    },
+    "btrfs_update_root": {
+      "calls": 112,
+      "line": 131,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_update_root",
+      "path": "fs/btrfs/root-tree.c"
+    },
+    "btrfs_update_root_times": {
+      "calls": 6285,
+      "line": 484,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_update_root_times",
+      "path": "fs/btrfs/root-tree.c"
+    },
+    "btrfs_update_time": {
+      "calls": 1,
+      "line": 6076,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_update_time",
+      "path": "fs/btrfs/inode.c"
+    },
+    "btrfs_use_block_rsv": {
+      "calls": 352,
+      "line": 502,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_use_block_rsv",
+      "path": "fs/btrfs/block-rsv.c"
+    },
+    "btrfs_use_zone_append": {
+      "calls": 1159,
+      "line": 1990,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_use_zone_append",
+      "path": "fs/btrfs/zoned.c"
+    },
+    "btrfs_uuid_rescan_kthread": {
+      "calls": 1,
+      "line": 2869,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_uuid_rescan_kthread",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "btrfs_uuid_scan_kthread": {
+      "calls": 1,
+      "line": 435,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_uuid_scan_kthread",
+      "path": "fs/btrfs/uuid-tree.c"
+    },
+    "btrfs_uuid_tree_add": {
+      "calls": 1,
+      "line": 88,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_uuid_tree_add",
+      "path": "fs/btrfs/uuid-tree.c"
+    },
+    "btrfs_uuid_tree_iterate": {
+      "calls": 1,
+      "line": 333,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_uuid_tree_iterate",
+      "path": "fs/btrfs/uuid-tree.c"
+    },
+    "btrfs_validate_extent_buffer": {
+      "calls": 39,
+      "line": 362,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_validate_extent_buffer",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "btrfs_validate_super": {
+      "calls": 108,
+      "line": 2323,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_validate_super",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "btrfs_verify_dev_extents": {
+      "calls": 2,
+      "line": 8167,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_verify_dev_extents",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "btrfs_verify_level_key": {
+      "calls": 16505,
+      "line": 2308,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_verify_level_key",
+      "path": "fs/btrfs/tree-checker.c"
+    },
+    "btrfs_wait_block_group_cache_p": {
+      "calls": 1,
+      "line": 455,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_wait_block_group_cache_progress",
+      "path": "fs/btrfs/block-group.c"
+    },
+    "btrfs_wait_for_commit": {
+      "calls": 2,
+      "line": 960,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_wait_for_commit",
+      "path": "fs/btrfs/transaction.c"
+    },
+    "btrfs_wait_ordered_extents": {
+      "calls": 1,
+      "line": 741,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_wait_ordered_extents",
+      "path": "fs/btrfs/ordered-data.c"
+    },
+    "btrfs_wait_ordered_range": {
+      "calls": 29,
+      "line": 879,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_wait_ordered_range",
+      "path": "fs/btrfs/ordered-data.c"
+    },
+    "btrfs_wait_ordered_roots": {
+      "calls": 2,
+      "line": 811,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_wait_ordered_roots",
+      "path": "fs/btrfs/ordered-data.c"
+    },
+    "btrfs_wait_tree_log_extents": {
+      "calls": 208,
+      "line": 1243,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_wait_tree_log_extents",
+      "path": "fs/btrfs/transaction.c"
+    },
+    "btrfs_work_helper": {
+      "calls": 934,
+      "line": 295,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_work_helper",
+      "path": "fs/btrfs/async-thread.c"
+    },
+    "btrfs_write_and_wait_transacti": {
+      "calls": 2,
+      "line": 1273,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_write_and_wait_transaction",
+      "path": "fs/btrfs/transaction.c"
+    },
+    "btrfs_write_check": {
+      "calls": 1849,
+      "line": 1129,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_write_check",
+      "path": "fs/btrfs/file.c"
+    },
+    "btrfs_write_marked_extents": {
+      "calls": 210,
+      "line": 1141,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_write_marked_extents",
+      "path": "fs/btrfs/transaction.c"
+    },
+    "btrfs_writepages": {
+      "calls": 1159,
+      "line": 2497,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_writepages",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "btrfs_xattr_handler_get_securi": {
+      "calls": 1874,
+      "line": 399,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_xattr_handler_get_security",
+      "path": "fs/btrfs/xattr.c"
+    },
+    "btrfs_xattr_security_init": {
+      "calls": 979,
+      "line": 549,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_xattr_security_init",
+      "path": "fs/btrfs/xattr.c"
+    },
+    "btrfs_zone_activate": {
+      "calls": 1,
+      "line": 2344,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_zone_activate",
+      "path": "fs/btrfs/zoned.c"
+    },
+    "btrfs_zone_finish_endio": {
+      "calls": 523,
+      "line": 2713,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "btrfs_zone_finish_endio",
+      "path": "fs/btrfs/zoned.c"
+    },
+    "cache_save_setup.isra.0": {
+      "calls": 11,
+      "line": 3218,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "cache_save_setup.isra.0",
+      "path": "fs/btrfs/block-group.c"
+    },
+    "cache_state_if_flags": {
+      "calls": 11005,
+      "line": 849,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "cache_state_if_flags",
+      "path": "fs/btrfs/extent-io-tree.c"
+    },
+    "caching_thread": {
+      "calls": 2,
+      "line": 858,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "caching_thread",
+      "path": "fs/btrfs/block-group.c"
+    },
+    "calc_available_free_space.isra": {
+      "calls": 7152,
+      "line": 414,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "calc_available_free_space.isra.0",
+      "path": "fs/btrfs/space-info.c"
+    },
+    "calc_effective_data_chunk_size": {
+      "calls": 7152,
+      "line": 393,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "calc_effective_data_chunk_size",
+      "path": "fs/btrfs/space-info.c"
+    },
+    "can_cow_file_range_inline": {
+      "calls": 853,
+      "line": 604,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "can_cow_file_range_inline",
+      "path": "fs/btrfs/inode.c"
+    },
+    "check_buffer_tree_ref": {
+      "calls": 38540,
+      "line": 2914,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "check_buffer_tree_ref",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "check_dir_item": {
+      "calls": 3157,
+      "line": 524,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "check_dir_item",
+      "path": "fs/btrfs/tree-checker.c"
+    },
+    "check_inode_key": {
+      "calls": 6354,
+      "line": 413,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "check_inode_key",
+      "path": "fs/btrfs/tree-checker.c"
+    },
+    "check_prev_ino.part.0": {
+      "calls": 9901,
+      "line": 175,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "check_prev_ino.part.0",
+      "path": "fs/btrfs/tree-checker.c"
+    },
+    "check_ref_cleanup": {
+      "calls": 42,
+      "line": 3388,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "check_ref_cleanup",
+      "path": "fs/btrfs/extent-tree.c"
+    },
+    "check_removing_space_info": {
+      "calls": 6,
+      "line": 4460,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "check_removing_space_info",
+      "path": "fs/btrfs/block-group.c"
+    },
+    "check_root_item": {
+      "calls": 132,
+      "line": 1177,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "check_root_item",
+      "path": "fs/btrfs/tree-checker.c"
+    },
+    "check_root_key": {
+      "calls": 136,
+      "line": 465,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "check_root_key",
+      "path": "fs/btrfs/tree-checker.c"
+    },
+    "check_sibling_keys": {
+      "calls": 267,
+      "line": 2673,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "check_sibling_keys",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "check_system_chunk": {
+      "calls": 1,
+      "line": 4391,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "check_system_chunk",
+      "path": "fs/btrfs/block-group.c"
+    },
+    "clean_log_buffer": {
+      "calls": 6,
+      "line": 2626,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "clean_log_buffer",
+      "path": "fs/btrfs/tree-log.c"
+    },
+    "cleaner_kthread": {
+      "calls": 2,
+      "line": 1467,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "cleaner_kthread",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "clear_em_logging": {
+      "calls": 104,
+      "line": 455,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "clear_em_logging",
+      "path": "fs/btrfs/extent_map.c"
+    },
+    "clear_extent_buffer_uptodate": {
+      "calls": 2,
+      "line": 3602,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "clear_extent_buffer_uptodate",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "clear_folio_extent_mapped": {
+      "calls": 4055,
+      "line": 919,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "clear_folio_extent_mapped",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "clear_record_extent_bits": {
+      "calls": 6112,
+      "line": 1826,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "clear_record_extent_bits",
+      "path": "fs/btrfs/extent-io-tree.c"
+    },
+    "clear_state_bit": {
+      "calls": 7826,
+      "line": 574,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "clear_state_bit",
+      "path": "fs/btrfs/extent-io-tree.c"
+    },
+    "clone_leaf": {
+      "calls": 83,
+      "line": 3773,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "clone_leaf",
+      "path": "fs/btrfs/tree-log.c"
+    },
+    "close_ctree": {
+      "calls": 2,
+      "line": 4192,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "close_ctree",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "close_fs_devices.part.0": {
+      "calls": 2,
+      "line": 1173,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "close_fs_devices.part.0",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "commit_cowonly_roots": {
+      "calls": 2,
+      "line": 1342,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "commit_cowonly_roots",
+      "path": "fs/btrfs/transaction.c"
+    },
+    "commit_fs_roots": {
+      "calls": 2,
+      "line": 1478,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "commit_fs_roots",
+      "path": "fs/btrfs/transaction.c"
+    },
+    "comp_refs": {
+      "calls": 124,
+      "line": 284,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "comp_refs",
+      "path": "fs/btrfs/delayed-ref.c"
+    },
+    "convert_extent_bit": {
+      "calls": 216,
+      "line": 1313,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "convert_extent_bit",
+      "path": "fs/btrfs/extent-io-tree.c"
+    },
+    "copy_extent_buffer": {
+      "calls": 660,
+      "line": 4061,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "copy_extent_buffer",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "copy_extent_buffer_full": {
+      "calls": 375,
+      "line": 4039,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "copy_extent_buffer_full",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "copy_for_split": {
+      "calls": 53,
+      "line": 3546,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "copy_for_split",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "copy_inode_items_to_log": {
+      "calls": 62,
+      "line": 6030,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "copy_inode_items_to_log",
+      "path": "fs/btrfs/tree-log.c"
+    },
+    "copy_items": {
+      "calls": 62,
+      "line": 4440,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "copy_items",
+      "path": "fs/btrfs/tree-log.c"
+    },
+    "cow_file_range": {
+      "calls": 853,
+      "line": 1374,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "cow_file_range",
+      "path": "fs/btrfs/inode.c"
+    },
+    "cow_file_range_inline.constpro": {
+      "calls": 853,
+      "line": 732,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "cow_file_range_inline.constprop.0",
+      "path": "fs/btrfs/inode.c"
+    },
+    "create_pending_snapshots": {
+      "calls": 2,
+      "line": 1953,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "create_pending_snapshots",
+      "path": "fs/btrfs/transaction.c"
+    },
+    "create_space_info": {
+      "calls": 6,
+      "line": 275,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "create_space_info",
+      "path": "fs/btrfs/space-info.c"
+    },
+    "csum_tree_block": {
+      "calls": 356,
+      "line": 74,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "csum_tree_block",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "detach_extent_buffer_folio": {
+      "calls": 1804,
+      "line": 2721,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "detach_extent_buffer_folio",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "dev_extent_hole_check.isra.0": {
+      "calls": 2,
+      "line": 1723,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "dev_extent_hole_check.isra.0",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "device_list_add.constprop.0": {
+      "calls": 2,
+      "line": 778,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "device_list_add.constprop.0",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "drop_inode_items.constprop.0.i": {
+      "calls": 25,
+      "line": 4205,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "drop_inode_items.constprop.0.isra.0",
+      "path": "fs/btrfs/tree-log.c"
+    },
+    "end_bbio_data_read": {
+      "calls": 279,
+      "line": 545,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "end_bbio_data_read",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "end_bbio_data_write": {
+      "calls": 524,
+      "line": 482,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "end_bbio_data_write",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "end_bbio_meta_read": {
+      "calls": 39,
+      "line": 3654,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "end_bbio_meta_read",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "end_bbio_meta_write": {
+      "calls": 317,
+      "line": 1838,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "end_bbio_meta_write",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "end_folio_read": {
+      "calls": 2612,
+      "line": 454,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "end_folio_read",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "evict_refill_and_join": {
+      "calls": 1180,
+      "line": 5189,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "evict_refill_and_join",
+      "path": "fs/btrfs/inode.c"
+    },
+    "exclude_super_stripes": {
+      "calls": 8,
+      "line": 2244,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "exclude_super_stripes",
+      "path": "fs/btrfs/block-group.c"
+    },
+    "extent_buffer_bitmap_clear": {
+      "calls": 5,
+      "line": 4200,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "extent_buffer_bitmap_clear",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "extent_buffer_bitmap_set": {
+      "calls": 141,
+      "line": 4163,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "extent_buffer_bitmap_set",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "extent_buffer_get_byte": {
+      "calls": 156,
+      "line": 4145,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "extent_buffer_get_byte",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "extent_buffer_test_bit": {
+      "calls": 292,
+      "line": 4133,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "extent_buffer_test_bit",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "extent_buffer_under_io": {
+      "calls": 845,
+      "line": 2701,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "extent_buffer_under_io",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "extent_clear_unlock_delalloc": {
+      "calls": 853,
+      "line": 435,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "extent_clear_unlock_delalloc",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "extent_cmp": {
+      "calls": 64,
+      "line": 4667,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "extent_cmp",
+      "path": "fs/btrfs/tree-log.c"
+    },
+    "extent_data_ref_count": {
+      "calls": 151,
+      "line": 627,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "extent_data_ref_count",
+      "path": "fs/btrfs/extent-tree.c"
+    },
+    "extent_invalidate_folio": {
+      "calls": 18,
+      "line": 2549,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "extent_invalidate_folio",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "extent_io_tree_init": {
+      "calls": 1427,
+      "line": 118,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "extent_io_tree_init",
+      "path": "fs/btrfs/extent-io-tree.c"
+    },
+    "extent_io_tree_release": {
+      "calls": 27,
+      "line": 133,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "extent_io_tree_release",
+      "path": "fs/btrfs/extent-io-tree.c"
+    },
+    "extent_map_tree_init": {
+      "calls": 1371,
+      "line": 35,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "extent_map_tree_init",
+      "path": "fs/btrfs/extent_map.c"
+    },
+    "extent_write_cache_pages": {
+      "calls": 1159,
+      "line": 2275,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "extent_write_cache_pages",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "extent_writepage_io": {
+      "calls": 2174,
+      "line": 1531,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "extent_writepage_io",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "find_extent_buffer": {
+      "calls": 17416,
+      "line": 2961,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "find_extent_buffer",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "find_extent_buffer_nolock": {
+      "calls": 17416,
+      "line": 1823,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "find_extent_buffer_nolock",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "find_first_extent_bit": {
+      "calls": 882,
+      "line": 898,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "find_first_extent_bit",
+      "path": "fs/btrfs/extent-io-tree.c"
+    },
+    "find_first_extent_bit_state": {
+      "calls": 882,
+      "line": 871,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "find_first_extent_bit_state",
+      "path": "fs/btrfs/extent-io-tree.c"
+    },
+    "find_free_extent": {
+      "calls": 875,
+      "line": 4378,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "find_free_extent",
+      "path": "fs/btrfs/extent-tree.c"
+    },
+    "find_fsid": {
+      "calls": 2,
+      "line": 454,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "find_fsid",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "find_lock_delalloc_range": {
+      "calls": 2504,
+      "line": 334,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "find_lock_delalloc_range",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "find_newest_super_backup.isra.": {
+      "calls": 2,
+      "line": 1614,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "find_newest_super_backup.isra.0",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "find_next_csum_offset.constpro": {
+      "calls": 154,
+      "line": 1016,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "find_next_csum_offset.constprop.0",
+      "path": "fs/btrfs/file-item.c"
+    },
+    "find_ref_head": {
+      "calls": 951,
+      "line": 403,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "find_ref_head",
+      "path": "fs/btrfs/delayed-ref.c"
+    },
+    "finish_one_item": {
+      "calls": 4933,
+      "line": 414,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "finish_one_item",
+      "path": "fs/btrfs/delayed-inode.c"
+    },
+    "finish_ordered_fn": {
+      "calls": 523,
+      "line": 345,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "finish_ordered_fn",
+      "path": "fs/btrfs/ordered-data.c"
+    },
+    "fixup_low_keys": {
+      "calls": 260,
+      "line": 2577,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "fixup_low_keys",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "flush_space": {
+      "calls": 460,
+      "line": 799,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "flush_space",
+      "path": "fs/btrfs/space-info.c"
+    },
+    "free_extent_buffer": {
+      "calls": 52981,
+      "line": 3439,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "free_extent_buffer",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "free_extent_buffer_stale": {
+      "calls": 327,
+      "line": 3469,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "free_extent_buffer_stale",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "free_extent_buffer_stale.part.": {
+      "calls": 327,
+      "line": 3468,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "free_extent_buffer_stale.part.0",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "free_extent_state": {
+      "calls": 27220,
+      "line": 192,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "free_extent_state",
+      "path": "fs/btrfs/extent-io-tree.c"
+    },
+    "free_fs_devices": {
+      "calls": 2,
+      "line": 412,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "free_fs_devices",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "free_head_ref_squota_rsv": {
+      "calls": 526,
+      "line": 1527,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "free_head_ref_squota_rsv",
+      "path": "fs/btrfs/extent-tree.c"
+    },
+    "free_log_tree": {
+      "calls": 4,
+      "line": 3289,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "free_log_tree",
+      "path": "fs/btrfs/tree-log.c"
+    },
+    "free_reloc_roots": {
+      "calls": 1,
+      "line": 1911,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "free_reloc_roots",
+      "path": "fs/btrfs/relocation.c"
+    },
+    "free_root_extent_buffers.part.": {
+      "calls": 18,
+      "line": 1789,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "free_root_extent_buffers.part.0",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "free_root_pointers": {
+      "calls": 2,
+      "line": 1811,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "free_root_pointers",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "free_space_test_bit": {
+      "calls": 292,
+      "line": 516,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "free_space_test_bit",
+      "path": "fs/btrfs/free-space-tree.c"
+    },
+    "hash_extent_data_ref": {
+      "calls": 946,
+      "line": 393,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "hash_extent_data_ref",
+      "path": "fs/btrfs/extent-tree.c"
+    },
+    "init_space_info": {
+      "calls": 6,
+      "line": 230,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "init_space_info",
+      "path": "fs/btrfs/space-info.c"
+    },
+    "inode_logged": {
+      "calls": 2456,
+      "line": 3397,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "inode_logged",
+      "path": "fs/btrfs/tree-log.c"
+    },
+    "insert_delayed_items_batch.par": {
+      "calls": 21,
+      "line": 6176,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "insert_delayed_items_batch.part.0",
+      "path": "fs/btrfs/tree-log.c"
+    },
+    "insert_dir_log_key": {
+      "calls": 22,
+      "line": 3642,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "insert_dir_log_key",
+      "path": "fs/btrfs/tree-log.c"
+    },
+    "insert_inline_extent": {
+      "calls": 330,
+      "line": 498,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "insert_inline_extent",
+      "path": "fs/btrfs/inode.c"
+    },
+    "insert_new_root": {
+      "calls": 3,
+      "line": 2871,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "insert_new_root",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "insert_ptr": {
+      "calls": 53,
+      "line": 2943,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "insert_ptr",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "insert_reserved_file_extent": {
+      "calls": 523,
+      "line": 2878,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "insert_reserved_file_extent",
+      "path": "fs/btrfs/inode.c"
+    },
+    "insert_state": {
+      "calls": 431,
+      "line": 443,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "insert_state",
+      "path": "fs/btrfs/extent-io-tree.c"
+    },
+    "insert_with_overflow": {
+      "calls": 1361,
+      "line": 29,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "insert_with_overflow",
+      "path": "fs/btrfs/dir-item.c"
+    },
+    "join_running_log_trans": {
+      "calls": 49,
+      "line": 260,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "join_running_log_trans",
+      "path": "fs/btrfs/tree-log.c"
+    },
+    "join_transaction": {
+      "calls": 6276,
+      "line": 270,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "join_transaction",
+      "path": "fs/btrfs/transaction.c"
+    },
+    "leaf_data_end": {
+      "calls": 11426,
+      "line": 58,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "leaf_data_end",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "leaf_space_used": {
+      "calls": 27570,
+      "line": 3090,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "leaf_space_used",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "link_free_space": {
+      "calls": 550,
+      "line": 1851,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "link_free_space",
+      "path": "fs/btrfs/free-space-cache.c"
+    },
+    "load_free_space_tree": {
+      "calls": 2,
+      "line": 1649,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "load_free_space_tree",
+      "path": "fs/btrfs/free-space-tree.c"
+    },
+    "load_global_roots_objectid": {
+      "calls": 6,
+      "line": 2103,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "load_global_roots_objectid",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "load_super_root": {
+      "calls": 4,
+      "line": 2563,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "load_super_root",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "lock_and_cleanup_extent": {
+      "calls": 1855,
+      "line": 985,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "lock_and_cleanup_extent",
+      "path": "fs/btrfs/file.c"
+    },
+    "lock_delalloc_folios": {
+      "calls": 853,
+      "line": 261,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "lock_delalloc_folios",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "lock_extent_buffer_for_io": {
+      "calls": 317,
+      "line": 1710,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "lock_extent_buffer_for_io",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "log_csums.isra.0": {
+      "calls": 126,
+      "line": 4388,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "log_csums.isra.0",
+      "path": "fs/btrfs/tree-log.c"
+    },
+    "log_dir_items": {
+      "calls": 21,
+      "line": 3918,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "log_dir_items",
+      "path": "fs/btrfs/tree-log.c"
+    },
+    "log_directory_changes": {
+      "calls": 21,
+      "line": 4174,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "log_directory_changes",
+      "path": "fs/btrfs/tree-log.c"
+    },
+    "log_inode_item": {
+      "calls": 56,
+      "line": 4343,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "log_inode_item",
+      "path": "fs/btrfs/tree-log.c"
+    },
+    "log_one_extent": {
+      "calls": 104,
+      "line": 4796,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "log_one_extent",
+      "path": "fs/btrfs/tree-log.c"
+    },
+    "lookup_extent_backref": {
+      "calls": 239,
+      "line": 1040,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "lookup_extent_backref",
+      "path": "fs/btrfs/extent-tree.c"
+    },
+    "lookup_extent_mapping": {
+      "calls": 3980,
+      "line": 553,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "lookup_extent_mapping",
+      "path": "fs/btrfs/extent_map.c"
+    },
+    "lookup_inline_extent_backref": {
+      "calls": 239,
+      "line": 771,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "lookup_inline_extent_backref",
+      "path": "fs/btrfs/extent-tree.c"
+    },
+    "memcmp_extent_buffer": {
+      "calls": 2475,
+      "line": 3889,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "memcmp_extent_buffer",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "memcpy_extent_buffer": {
+      "calls": 8253,
+      "line": 4234,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "memcpy_extent_buffer",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "memmove_extent_buffer": {
+      "calls": 16984,
+      "line": 4271,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "memmove_extent_buffer",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "memset_extent_buffer": {
+      "calls": 1699,
+      "line": 4008,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "memset_extent_buffer",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "memzero_extent_buffer": {
+      "calls": 1372,
+      "line": 4031,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "memzero_extent_buffer",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "merge_next_state": {
+      "calls": 4602,
+      "line": 376,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "merge_next_state",
+      "path": "fs/btrfs/extent-io-tree.c"
+    },
+    "merge_prev_state": {
+      "calls": 4390,
+      "line": 360,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "merge_prev_state",
+      "path": "fs/btrfs/extent-io-tree.c"
+    },
+    "mergeable_maps": {
+      "calls": 493,
+      "line": 229,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "mergeable_maps",
+      "path": "fs/btrfs/extent_map.c"
+    },
+    "modify_free_space_bitmap": {
+      "calls": 146,
+      "line": 608,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "modify_free_space_bitmap",
+      "path": "fs/btrfs/free-space-tree.c"
+    },
+    "need_log_inode": {
+      "calls": 28,
+      "line": 5504,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "need_log_inode",
+      "path": "fs/btrfs/tree-log.c"
+    },
+    "need_preemptive_reclaim": {
+      "calls": 5660,
+      "line": 919,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "need_preemptive_reclaim",
+      "path": "fs/btrfs/space-info.c"
+    },
+    "open_ctree": {
+      "calls": 2,
+      "line": 3187,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "open_ctree",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "open_fs_devices": {
+      "calls": 2,
+      "line": 1225,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "open_fs_devices",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "pin_down_extent.isra.0": {
+      "calls": 363,
+      "line": 2596,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "pin_down_extent.isra.0",
+      "path": "fs/btrfs/extent-tree.c"
+    },
+    "prepare_pages.constprop.0": {
+      "calls": 1855,
+      "line": 911,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "prepare_pages.constprop.0",
+      "path": "fs/btrfs/file.c"
+    },
+    "prepare_uptodate_page": {
+      "calls": 3710,
+      "line": 852,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "prepare_uptodate_page",
+      "path": "fs/btrfs/file.c"
+    },
+    "process_one_buffer": {
+      "calls": 6,
+      "line": 352,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "process_one_buffer",
+      "path": "fs/btrfs/tree-log.c"
+    },
+    "push_leaf_left": {
+      "calls": 873,
+      "line": 3482,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "push_leaf_left",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "push_leaf_right": {
+      "calls": 936,
+      "line": 3270,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "push_leaf_right",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "qgroup_reserve_data": {
+      "calls": 1864,
+      "line": 4288,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "qgroup_reserve_data",
+      "path": "fs/btrfs/qgroup.c"
+    },
+    "read_block_for_search": {
+      "calls": 16529,
+      "line": 1517,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "read_block_for_search",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "read_extent_buffer": {
+      "calls": 77634,
+      "line": 3809,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "read_extent_buffer",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "read_extent_buffer_pages": {
+      "calls": 535,
+      "line": 3764,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "read_extent_buffer_pages",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "read_one_chunk": {
+      "calls": 9,
+      "line": 7100,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "read_one_chunk",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "read_tree_block": {
+      "calls": 519,
+      "line": 598,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "read_tree_block",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "read_tree_root_path": {
+      "calls": 16,
+      "line": 1001,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "read_tree_root_path",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "reada_for_balance": {
+      "calls": 4434,
+      "line": 1428,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "reada_for_balance",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "record_root_in_trans": {
+      "calls": 2,
+      "line": 410,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "record_root_in_trans",
+      "path": "fs/btrfs/transaction.c"
+    },
+    "release_extent_buffer": {
+      "calls": 50515,
+      "line": 3403,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "release_extent_buffer",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "release_raid_kobj": {
+      "calls": 6,
+      "line": 724,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "release_raid_kobj",
+      "path": "fs/btrfs/sysfs.c"
+    },
+    "remove_extent_mapping": {
+      "calls": 949,
+      "line": 585,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "remove_extent_mapping",
+      "path": "fs/btrfs/extent_map.c"
+    },
+    "remove_from_free_space_tree": {
+      "calls": 511,
+      "line": 835,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "remove_from_free_space_tree",
+      "path": "fs/btrfs/free-space-tree.c"
+    },
+    "replace_extent_mapping": {
+      "calls": 61,
+      "line": 603,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "replace_extent_mapping",
+      "path": "fs/btrfs/extent_map.c"
+    },
+    "reserve_chunk_space": {
+      "calls": 1,
+      "line": 4314,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "reserve_chunk_space",
+      "path": "fs/btrfs/block-group.c"
+    },
+    "run_one_async_done": {
+      "calls": 816,
+      "line": 564,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "run_one_async_done",
+      "path": "fs/btrfs/bio.c"
+    },
+    "run_one_async_start": {
+      "calls": 408,
+      "line": 543,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "run_one_async_start",
+      "path": "fs/btrfs/bio.c"
+    },
+    "search_extent_mapping": {
+      "calls": 546,
+      "line": 571,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "search_extent_mapping",
+      "path": "fs/btrfs/extent_map.c"
+    },
+    "search_free_space_info": {
+      "calls": 880,
+      "line": 105,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "search_free_space_info",
+      "path": "fs/btrfs/free-space-tree.c"
+    },
+    "set_avail_alloc_bits": {
+      "calls": 8,
+      "line": 2140,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "set_avail_alloc_bits",
+      "path": "fs/btrfs/block-group.c"
+    },
+    "set_extent_bit": {
+      "calls": 3874,
+      "line": 1287,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "set_extent_bit",
+      "path": "fs/btrfs/extent-io-tree.c"
+    },
+    "set_extent_buffer_dirty": {
+      "calls": 21109,
+      "line": 3557,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "set_extent_buffer_dirty",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "set_extent_buffer_uptodate": {
+      "calls": 450,
+      "line": 3626,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "set_extent_buffer_uptodate",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "set_folio_extent_mapped": {
+      "calls": 5125,
+      "line": 901,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "set_folio_extent_mapped",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "set_free_space_tree_thresholds": {
+      "calls": 8,
+      "line": 39,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "set_free_space_tree_thresholds",
+      "path": "fs/btrfs/free-space-tree.c"
+    },
+    "set_io_stripe": {
+      "calls": 1476,
+      "line": 6466,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "set_io_stripe",
+      "path": "fs/btrfs/volumes.c"
+    },
+    "set_page_extent_mapped": {
+      "calls": 3259,
+      "line": 896,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "set_page_extent_mapped",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "set_state_bits.isra.0": {
+      "calls": 10335,
+      "line": 409,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "set_state_bits.isra.0",
+      "path": "fs/btrfs/extent-io-tree.c"
+    },
+    "setup_cluster_no_bitmap": {
+      "calls": 1,
+      "line": 3431,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "setup_cluster_no_bitmap",
+      "path": "fs/btrfs/free-space-cache.c"
+    },
+    "setup_items_for_insert.isra.0": {
+      "calls": 5917,
+      "line": 4181,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "setup_items_for_insert.isra.0",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "setup_leaf_for_split": {
+      "calls": 41,
+      "line": 3856,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "setup_leaf_for_split",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "space_info_release": {
+      "calls": 6,
+      "line": 1043,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "space_info_release",
+      "path": "fs/btrfs/sysfs.c"
+    },
+    "split_item": {
+      "calls": 41,
+      "line": 3923,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "split_item",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "split_leaf": {
+      "calls": 230,
+      "line": 3673,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "split_leaf",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "split_state": {
+      "calls": 669,
+      "line": 526,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "split_state",
+      "path": "fs/btrfs/extent-io-tree.c"
+    },
+    "start_delalloc_inodes": {
+      "calls": 17,
+      "line": 8484,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "start_delalloc_inodes",
+      "path": "fs/btrfs/inode.c"
+    },
+    "start_ordered_ops.constprop.0": {
+      "calls": 212,
+      "line": 1528,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "start_ordered_ops.constprop.0",
+      "path": "fs/btrfs/file.c"
+    },
+    "start_transaction": {
+      "calls": 6276,
+      "line": 613,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "start_transaction",
+      "path": "fs/btrfs/transaction.c"
+    },
+    "steal_from_bitmap": {
+      "calls": 29,
+      "line": 2613,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "steal_from_bitmap",
+      "path": "fs/btrfs/free-space-cache.c"
+    },
+    "submit_extent_folio": {
+      "calls": 3615,
+      "line": 786,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "submit_extent_folio",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "submit_one_bio": {
+      "calls": 1974,
+      "line": 133,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "submit_one_bio",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "switch_commit_roots": {
+      "calls": 2,
+      "line": 180,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "switch_commit_roots",
+      "path": "fs/btrfs/transaction.c"
+    },
+    "test_range_bit": {
+      "calls": 853,
+      "line": 1764,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "test_range_bit",
+      "path": "fs/btrfs/extent-io-tree.c"
+    },
+    "test_range_bit_exists": {
+      "calls": 188,
+      "line": 1732,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "test_range_bit_exists",
+      "path": "fs/btrfs/extent-io-tree.c"
+    },
+    "transaction_kthread": {
+      "calls": 2,
+      "line": 1544,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "transaction_kthread",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "tree_insert_offset": {
+      "calls": 556,
+      "line": 1603,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "tree_insert_offset",
+      "path": "fs/btrfs/free-space-cache.c"
+    },
+    "tree_mod_need_log": {
+      "calls": 438,
+      "line": 192,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "tree_mod_need_log",
+      "path": "fs/btrfs/tree-mod-log.c"
+    },
+    "tree_search_offset": {
+      "calls": 160,
+      "line": 1719,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "tree_search_offset",
+      "path": "fs/btrfs/free-space-cache.c"
+    },
+    "truncate_inode_items.isra.0": {
+      "calls": 4,
+      "line": 4258,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "truncate_inode_items.isra.0",
+      "path": "fs/btrfs/tree-log.c"
+    },
+    "truncate_one_csum": {
+      "calls": 231,
+      "line": 826,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "truncate_one_csum",
+      "path": "fs/btrfs/file-item.c"
+    },
+    "try_merge_free_space": {
+      "calls": 29,
+      "line": 2465,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "try_merge_free_space",
+      "path": "fs/btrfs/free-space-cache.c"
+    },
+    "try_merge_map": {
+      "calls": 1290,
+      "line": 340,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "try_merge_map",
+      "path": "fs/btrfs/extent_map.c"
+    },
+    "try_merge_map.part.0": {
+      "calls": 871,
+      "line": 339,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "try_merge_map.part.0",
+      "path": "fs/btrfs/extent_map.c"
+    },
+    "try_release_extent_buffer": {
+      "calls": 141,
+      "line": 4428,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "try_release_extent_buffer",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "try_release_extent_mapping": {
+      "calls": 169,
+      "line": 2619,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "try_release_extent_mapping",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "ulist_free": {
+      "calls": 2,
+      "line": 125,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "ulist_free",
+      "path": "fs/btrfs/ulist.c"
+    },
+    "ulist_init": {
+      "calls": 1369,
+      "line": 49,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "ulist_init",
+      "path": "fs/btrfs/ulist.c"
+    },
+    "ulist_release": {
+      "calls": 1369,
+      "line": 65,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "ulist_release",
+      "path": "fs/btrfs/ulist.c"
+    },
+    "unlock_up": {
+      "calls": 38570,
+      "line": 1463,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "unlock_up",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "unpin_extent_cache": {
+      "calls": 523,
+      "line": 415,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "unpin_extent_cache",
+      "path": "fs/btrfs/extent_map.c"
+    },
+    "unpin_extent_range": {
+      "calls": 18,
+      "line": 2749,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "unpin_extent_range",
+      "path": "fs/btrfs/extent-tree.c"
+    },
+    "update_block_group_item": {
+      "calls": 11,
+      "line": 3151,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "update_block_group_item",
+      "path": "fs/btrfs/block-group.c"
+    },
+    "update_existing_head_ref": {
+      "calls": 124,
+      "line": 675,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "update_existing_head_ref",
+      "path": "fs/btrfs/delayed-ref.c"
+    },
+    "update_ref_for_cow": {
+      "calls": 292,
+      "line": 422,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "update_ref_for_cow",
+      "path": "fs/btrfs/ctree.c"
+    },
+    "use_bitmap": {
+      "calls": 20,
+      "line": 2273,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "use_bitmap",
+      "path": "fs/btrfs/free-space-cache.c"
+    },
+    "wait_current_trans": {
+      "calls": 2424,
+      "line": 536,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "wait_current_trans",
+      "path": "fs/btrfs/transaction.c"
+    },
+    "walk_down_log_tree": {
+      "calls": 4,
+      "line": 2651,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "walk_down_log_tree",
+      "path": "fs/btrfs/tree-log.c"
+    },
+    "walk_log_tree": {
+      "calls": 4,
+      "line": 2784,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "walk_log_tree",
+      "path": "fs/btrfs/tree-log.c"
+    },
+    "walk_up_log_tree": {
+      "calls": 4,
+      "line": 2745,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "walk_up_log_tree",
+      "path": "fs/btrfs/tree-log.c"
+    },
+    "write_all_supers": {
+      "calls": 106,
+      "line": 4002,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "write_all_supers",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "write_dev_supers": {
+      "calls": 106,
+      "line": 3728,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "write_dev_supers",
+      "path": "fs/btrfs/disk-io.c"
+    },
+    "write_extent_buffer": {
+      "calls": 19239,
+      "line": 4002,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "write_extent_buffer",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "write_one_eb": {
+      "calls": 317,
+      "line": 1897,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "write_one_eb",
+      "path": "fs/btrfs/extent_io.c"
+    },
+    "writepage_delalloc": {
+      "calls": 2504,
+      "line": 1225,
+      "module": "fs/btrfs/btrfs.ko",
+      "name": "writepage_delalloc",
+      "path": "fs/btrfs/extent_io.c"
+    }
+  },
+  "tree": "55fbecfc0dfab11b972dffd79450dd7e199a6edb",
+  "wal": "5715811",
+  "writable": true
+}

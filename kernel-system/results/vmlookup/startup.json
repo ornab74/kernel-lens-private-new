@@ -1,0 +1,12 @@
+{
+  "build": "vmlookup",
+  "cpus": 2,
+  "image": "3a8a7222471961936408bba4dce156178aa482d7b38e261b86e2baf80fca9a1c",
+  "mode": "audit",
+  "phase": "before initramfs marker",
+  "repeat": "725bc214870dd39a981bfc3d0fb133a9dca945c8da4926aa1217f3c36b963615",
+  "result": "The initial boot made no further progress on the serial console. It was stopped without collecting any workload counts. An independent run of the same binary and audit inputs finished. The reason for the stall is unknown.",
+  "seconds": 609,
+  "serial": "rejected/vmlookup-startup-01/serial.txt",
+  "sha256": "790e75d6de32be8e632e26dfbd8d639e2d1f1f9b677c32a9dc159bfb37cd1210"
+}

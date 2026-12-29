@@ -1,0 +1,296 @@
+{
+  "available_entries": 65147,
+  "by_subsystem": {
+    "arch": {
+      "calls": 3268061,
+      "files": 30,
+      "jobs": 36,
+      "names": 107
+    },
+    "block": {
+      "calls": 66596,
+      "files": 15,
+      "jobs": 36,
+      "names": 129
+    },
+    "crypto": {
+      "calls": 91453,
+      "files": 1,
+      "jobs": 7,
+      "names": 1
+    },
+    "drivers": {
+      "calls": 94088,
+      "files": 29,
+      "jobs": 36,
+      "names": 121
+    },
+    "fs": {
+      "calls": 5955424,
+      "files": 99,
+      "jobs": 36,
+      "names": 1073
+    },
+    "ipc": {
+      "calls": 1302,
+      "files": 2,
+      "jobs": 36,
+      "names": 3
+    },
+    "kernel": {
+      "calls": 9447546,
+      "files": 92,
+      "jobs": 36,
+      "names": 751
+    },
+    "lib": {
+      "calls": 14363,
+      "files": 4,
+      "jobs": 36,
+      "names": 6
+    },
+    "mm": {
+      "calls": 10698367,
+      "files": 51,
+      "jobs": 36,
+      "names": 562
+    },
+    "net": {
+      "calls": 700502,
+      "files": 53,
+      "jobs": 35,
+      "names": 520
+    },
+    "security": {
+      "calls": 418615,
+      "files": 4,
+      "jobs": 36,
+      "names": 64
+    }
+  },
+  "calls": 30756317,
+  "cases": {
+    "archive": {
+      "calls": 1328791,
+      "mapped": 1763,
+      "names": 1763,
+      "unresolved_calls": 23934
+    },
+    "cc": {
+      "calls": 2059011,
+      "mapped": 1759,
+      "names": 1759,
+      "unresolved_calls": 3032
+    },
+    "collector": {
+      "calls": 766897,
+      "mapped": 1464,
+      "names": 1464,
+      "unresolved_calls": 2120
+    },
+    "copy": {
+      "calls": 1202626,
+      "mapped": 1676,
+      "names": 1676,
+      "unresolved_calls": 18910
+    },
+    "disk": {
+      "calls": 834966,
+      "mapped": 1913,
+      "names": 1913,
+      "unresolved_calls": 4831
+    },
+    "du": {
+      "calls": 605885,
+      "mapped": 1379,
+      "names": 1379,
+      "unresolved_calls": 3864
+    },
+    "fork": {
+      "calls": 865504,
+      "mapped": 1347,
+      "names": 1347,
+      "unresolved_calls": 464
+    },
+    "free": {
+      "calls": 1216392,
+      "mapped": 1438,
+      "names": 1438,
+      "unresolved_calls": 1449
+    },
+    "gitdiff": {
+      "calls": 562068,
+      "mapped": 1399,
+      "names": 1399,
+      "unresolved_calls": 189
+    },
+    "gitindex": {
+      "calls": 3309201,
+      "mapped": 1970,
+      "names": 1970,
+      "unresolved_calls": 57310
+    },
+    "grep": {
+      "calls": 450750,
+      "mapped": 1421,
+      "names": 1421,
+      "unresolved_calls": 434
+    },
+    "http": {
+      "calls": 851468,
+      "mapped": 1823,
+      "names": 1823,
+      "unresolved_calls": 1360
+    },
+    "interfaces": {
+      "calls": 386038,
+      "mapped": 1290,
+      "names": 1290,
+      "unresolved_calls": 230
+    },
+    "iostat": {
+      "calls": 617481,
+      "mapped": 1420,
+      "names": 1420,
+      "unresolved_calls": 1438
+    },
+    "memstat": {
+      "calls": 378127,
+      "mapped": 1342,
+      "names": 1342,
+      "unresolved_calls": 297
+    },
+    "metadata": {
+      "calls": 539429,
+      "mapped": 1403,
+      "names": 1403,
+      "unresolved_calls": 254
+    },
+    "mmap": {
+      "calls": 575799,
+      "mapped": 1927,
+      "names": 1927,
+      "unresolved_calls": 1577
+    },
+    "netdev": {
+      "calls": 602469,
+      "mapped": 1474,
+      "names": 1474,
+      "unresolved_calls": 481
+    },
+    "netstat": {
+      "calls": 299157,
+      "mapped": 1330,
+      "names": 1330,
+      "unresolved_calls": 224
+    },
+    "nettools": {
+      "calls": 587679,
+      "mapped": 1377,
+      "names": 1377,
+      "unresolved_calls": 487
+    },
+    "noop": {
+      "calls": 33930,
+      "mapped": 1074,
+      "names": 1074,
+      "unresolved_calls": 16
+    },
+    "pidstat": {
+      "calls": 1840690,
+      "mapped": 1494,
+      "names": 1494,
+      "unresolved_calls": 30887
+    },
+    "pipes": {
+      "calls": 804652,
+      "mapped": 1380,
+      "names": 1380,
+      "unresolved_calls": 4242
+    },
+    "procstat": {
+      "calls": 384380,
+      "mapped": 1371,
+      "names": 1371,
+      "unresolved_calls": 591
+    },
+    "ps": {
+      "calls": 1426916,
+      "mapped": 1448,
+      "names": 1448,
+      "unresolved_calls": 1981
+    },
+    "pycompile": {
+      "calls": 553331,
+      "mapped": 1411,
+      "names": 1411,
+      "unresolved_calls": 1579
+    },
+    "redis": {
+      "calls": 1421403,
+      "mapped": 2074,
+      "names": 2074,
+      "unresolved_calls": 958
+    },
+    "redissync": {
+      "calls": 2182661,
+      "mapped": 2027,
+      "names": 2027,
+      "unresolved_calls": 1087
+    },
+    "smaps": {
+      "calls": 697957,
+      "mapped": 1318,
+      "names": 1318,
+      "unresolved_calls": 2283
+    },
+    "snmp": {
+      "calls": 284817,
+      "mapped": 1333,
+      "names": 1333,
+      "unresolved_calls": 212
+    },
+    "sqlread": {
+      "calls": 485289,
+      "mapped": 1362,
+      "names": 1362,
+      "unresolved_calls": 471
+    },
+    "sqltemp": {
+      "calls": 433132,
+      "mapped": 1451,
+      "names": 1451,
+      "unresolved_calls": 1987
+    },
+    "sqlwal": {
+      "calls": 546928,
+      "mapped": 2072,
+      "names": 2072,
+      "unresolved_calls": 4242
+    },
+    "sysstat": {
+      "calls": 397221,
+      "mapped": 1346,
+      "names": 1346,
+      "unresolved_calls": 417
+    },
+    "udp": {
+      "calls": 700418,
+      "mapped": 1497,
+      "names": 1497,
+      "unresolved_calls": 603
+    },
+    "unix": {
+      "calls": 522854,
+      "mapped": 1420,
+      "names": 1420,
+      "unresolved_calls": 570
+    }
+  },
+  "image": "a7d9d7762b06dea3fad473394c7c8c801c36c2e7c5b6870e53801eee0cf33760",
+  "mapped_files": 380,
+  "mapped_names": 3337,
+  "seen_names": 3337,
+  "unique_available": 64582,
+  "unresolved_calls": 175011
+}

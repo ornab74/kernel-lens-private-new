@@ -1,0 +1,2726 @@
+{
+  "build": "broadbase",
+  "calls": 1044918,
+  "drivers": [
+    {
+      "dependencies": [],
+      "name": "crc32_generic",
+      "path": "crypto/crc32_generic.ko",
+      "sha256": "714c7f6d7217343b896441fca6102256b8f0b4193ecbaa735834d9f2678273d2"
+    },
+    {
+      "dependencies": [],
+      "name": "lz4hc_compress",
+      "path": "lib/lz4/lz4hc_compress.ko",
+      "sha256": "6db8b7619edc74093f6616c195504f94a23903e2358f1de97d732298cb0960f4"
+    },
+    {
+      "dependencies": [],
+      "name": "zstd_compress",
+      "path": "lib/zstd/zstd_compress.ko",
+      "sha256": "2d3f90567fc4ac743767136af838eaa28a42bddb43caa112e152c32b4e379742"
+    },
+    {
+      "dependencies": [],
+      "name": "lz4_compress",
+      "path": "lib/lz4/lz4_compress.ko",
+      "sha256": "8dfde6fa387f1673903cdbc6b29ec0f4ae95ed1f924996a1bd90af52cd92ac6c"
+    },
+    {
+      "dependencies": [
+        "lz4hc_compress",
+        "zstd_compress",
+        "lz4_compress"
+      ],
+      "name": "f2fs",
+      "path": "fs/f2fs/f2fs.ko",
+      "sha256": "140f53eeff727e1aabefe727ffe29e2fddcb4de9bd0eeaf1e7569f1b327f0335"
+    }
+  ],
+  "files": 346,
+  "functions": 382,
+  "image": "908c2e351c7313d495dc0f4b7c330b1611731ae258293f40222455aa98606453",
+  "kind": "f2fs",
+  "paths": 21,
+  "receipt": "5367a77b58541fd133ba855b3dc4e57096eb16b8ba1e72a36a3b4113cbbe945d",
+  "serial": "ee85d3201c0f21cf8e9065fe7768d8e045888c17d46cecb5abda68d8b0b6d174",
+  "traces": {
+    "__add_ino_entry": {
+      "calls": 948,
+      "line": 519,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__add_ino_entry",
+      "path": "fs/f2fs/checkpoint.c"
+    },
+    "__alloc_nat_entry.isra.0": {
+      "calls": 4175,
+      "line": 172,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__alloc_nat_entry.isra.0",
+      "path": "fs/f2fs/node.c"
+    },
+    "__attach_extent_node": {
+      "calls": 444,
+      "line": 261,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__attach_extent_node",
+      "path": "fs/f2fs/extent_cache.c"
+    },
+    "__bio_alloc": {
+      "calls": 1045,
+      "line": 456,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__bio_alloc",
+      "path": "fs/f2fs/data.c"
+    },
+    "__check_sit_bitmap": {
+      "calls": 96,
+      "line": 1160,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__check_sit_bitmap",
+      "path": "fs/f2fs/segment.c"
+    },
+    "__destroy_extent_node": {
+      "calls": 709,
+      "line": 591,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__destroy_extent_node",
+      "path": "fs/f2fs/extent_cache.c"
+    },
+    "__destroy_extent_tree": {
+      "calls": 2734,
+      "line": 1117,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__destroy_extent_tree",
+      "path": "fs/f2fs/extent_cache.c"
+    },
+    "__detach_extent_node": {
+      "calls": 444,
+      "line": 282,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__detach_extent_node",
+      "path": "fs/f2fs/extent_cache.c"
+    },
+    "__drop_discard_cmd": {
+      "calls": 1,
+      "line": 1725,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__drop_discard_cmd",
+      "path": "fs/f2fs/segment.c"
+    },
+    "__f2fs_build_free_nids": {
+      "calls": 7,
+      "line": 2525,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__f2fs_build_free_nids",
+      "path": "fs/f2fs/node.c"
+    },
+    "__f2fs_find_entry": {
+      "calls": 3134,
+      "line": 334,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__f2fs_find_entry",
+      "path": "fs/f2fs/dir.c"
+    },
+    "__f2fs_get_acl": {
+      "calls": 980,
+      "line": 184,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__f2fs_get_acl",
+      "path": "fs/f2fs/acl.c"
+    },
+    "__f2fs_init_atgc_curseg": {
+      "calls": 2,
+      "line": 3009,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__f2fs_init_atgc_curseg",
+      "path": "fs/f2fs/segment.c"
+    },
+    "__f2fs_is_valid_blkaddr": {
+      "calls": 8309,
+      "line": 176,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__f2fs_is_valid_blkaddr",
+      "path": "fs/f2fs/checkpoint.c"
+    },
+    "__f2fs_quota_off": {
+      "calls": 6,
+      "line": 3123,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__f2fs_quota_off",
+      "path": "fs/f2fs/super.c"
+    },
+    "__f2fs_restore_inmem_curseg": {
+      "calls": 26,
+      "line": 3085,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__f2fs_restore_inmem_curseg",
+      "path": "fs/f2fs/segment.c"
+    },
+    "__f2fs_save_inmem_curseg": {
+      "calls": 26,
+      "line": 3057,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__f2fs_save_inmem_curseg",
+      "path": "fs/f2fs/segment.c"
+    },
+    "__f2fs_write_data_pages": {
+      "calls": 314,
+      "line": 3368,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__f2fs_write_data_pages",
+      "path": "fs/f2fs/data.c"
+    },
+    "__f2fs_write_meta_page": {
+      "calls": 104,
+      "line": 346,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__f2fs_write_meta_page",
+      "path": "fs/f2fs/checkpoint.c"
+    },
+    "__find_rev_next_bit": {
+      "calls": 354,
+      "line": 100,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__find_rev_next_bit",
+      "path": "fs/f2fs/segment.c"
+    },
+    "__find_rev_next_zero_bit": {
+      "calls": 144,
+      "line": 136,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__find_rev_next_zero_bit",
+      "path": "fs/f2fs/segment.c"
+    },
+    "__find_xattr": {
+      "calls": 1726,
+      "line": 233,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__find_xattr",
+      "path": "fs/f2fs/xattr.c"
+    },
+    "__get_meta_page": {
+      "calls": 1764,
+      "line": 59,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__get_meta_page",
+      "path": "fs/f2fs/checkpoint.c"
+    },
+    "__get_node_page.part.0": {
+      "calls": 14001,
+      "line": 1489,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__get_node_page.part.0",
+      "path": "fs/f2fs/node.c"
+    },
+    "__get_segment_type": {
+      "calls": 3180,
+      "line": 3641,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__get_segment_type",
+      "path": "fs/f2fs/segment.c"
+    },
+    "__grab_extent_tree": {
+      "calls": 1115,
+      "line": 315,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__grab_extent_tree",
+      "path": "fs/f2fs/extent_cache.c"
+    },
+    "__has_merged_page": {
+      "calls": 1254,
+      "line": 557,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__has_merged_page",
+      "path": "fs/f2fs/data.c"
+    },
+    "__init_nat_entry": {
+      "calls": 1367,
+      "line": 194,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__init_nat_entry",
+      "path": "fs/f2fs/node.c"
+    },
+    "__insert_discard_cmd.isra.0": {
+      "calls": 99,
+      "line": 1403,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__insert_discard_cmd.isra.0",
+      "path": "fs/f2fs/segment.c"
+    },
+    "__insert_extent_tree": {
+      "calls": 241,
+      "line": 539,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__insert_extent_tree",
+      "path": "fs/f2fs/extent_cache.c"
+    },
+    "__is_extent_mergeable": {
+      "calls": 1499,
+      "line": 118,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__is_extent_mergeable",
+      "path": "fs/f2fs/extent_cache.c"
+    },
+    "__issue_discard_cmd": {
+      "calls": 1,
+      "line": 1653,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__issue_discard_cmd",
+      "path": "fs/f2fs/segment.c"
+    },
+    "__locate_dirty_segment": {
+      "calls": 371,
+      "line": 769,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__locate_dirty_segment",
+      "path": "fs/f2fs/segment.c"
+    },
+    "__lookup_discard_cmd_ret": {
+      "calls": 144,
+      "line": 1048,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__lookup_discard_cmd_ret",
+      "path": "fs/f2fs/segment.c"
+    },
+    "__lookup_extent_node_ret.const": {
+      "calls": 1722,
+      "line": 183,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__lookup_extent_node_ret.constprop.0",
+      "path": "fs/f2fs/extent_cache.c"
+    },
+    "__lookup_extent_tree": {
+      "calls": 3531,
+      "line": 444,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__lookup_extent_tree",
+      "path": "fs/f2fs/extent_cache.c"
+    },
+    "__lookup_nat_cache": {
+      "calls": 14332,
+      "line": 213,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__lookup_nat_cache",
+      "path": "fs/f2fs/node.c"
+    },
+    "__mark_sit_entry_dirty.isra.0": {
+      "calls": 4300,
+      "line": 2387,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__mark_sit_entry_dirty.isra.0",
+      "path": "fs/f2fs/segment.c"
+    },
+    "__may_extent_tree": {
+      "calls": 3880,
+      "line": 78,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__may_extent_tree",
+      "path": "fs/f2fs/extent_cache.c"
+    },
+    "__queue_discard_cmd": {
+      "calls": 144,
+      "line": 1578,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__queue_discard_cmd",
+      "path": "fs/f2fs/segment.c"
+    },
+    "__release_extent_node": {
+      "calls": 444,
+      "line": 302,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__release_extent_node",
+      "path": "fs/f2fs/extent_cache.c"
+    },
+    "__remove_dirty_segment": {
+      "calls": 3,
+      "line": 808,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__remove_dirty_segment",
+      "path": "fs/f2fs/segment.c"
+    },
+    "__remove_discard_cmd": {
+      "calls": 99,
+      "line": 1116,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__remove_discard_cmd",
+      "path": "fs/f2fs/segment.c"
+    },
+    "__remove_free_nid.isra.0": {
+      "calls": 4140,
+      "line": 2285,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__remove_free_nid.isra.0",
+      "path": "fs/f2fs/node.c"
+    },
+    "__remove_ino_entry": {
+      "calls": 2589,
+      "line": 567,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__remove_ino_entry",
+      "path": "fs/f2fs/checkpoint.c"
+    },
+    "__set_nat_cache_dirty": {
+      "calls": 2895,
+      "line": 265,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__set_nat_cache_dirty",
+      "path": "fs/f2fs/node.c"
+    },
+    "__shrink_extent_tree": {
+      "calls": 2,
+      "line": 916,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__shrink_extent_tree",
+      "path": "fs/f2fs/extent_cache.c"
+    },
+    "__submit_discard_cmd": {
+      "calls": 96,
+      "line": 1277,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__submit_discard_cmd",
+      "path": "fs/f2fs/segment.c"
+    },
+    "__submit_flush_wait": {
+      "calls": 83,
+      "line": 546,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__submit_flush_wait",
+      "path": "fs/f2fs/segment.c"
+    },
+    "__submit_merged_bio": {
+      "calls": 464,
+      "line": 539,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__submit_merged_bio",
+      "path": "fs/f2fs/data.c"
+    },
+    "__submit_merged_write_cond": {
+      "calls": 634,
+      "line": 654,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__submit_merged_write_cond",
+      "path": "fs/f2fs/data.c"
+    },
+    "__try_merge_extent_node": {
+      "calls": 1721,
+      "line": 499,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__try_merge_extent_node",
+      "path": "fs/f2fs/extent_cache.c"
+    },
+    "__update_discard_tree_range": {
+      "calls": 144,
+      "line": 1480,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__update_discard_tree_range",
+      "path": "fs/f2fs/segment.c"
+    },
+    "__update_extent_cache": {
+      "calls": 3492,
+      "line": 892,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__update_extent_cache",
+      "path": "fs/f2fs/extent_cache.c"
+    },
+    "__update_extent_tree_range": {
+      "calls": 1833,
+      "line": 613,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__update_extent_tree_range",
+      "path": "fs/f2fs/extent_cache.c"
+    },
+    "__wait_all_discard_cmd": {
+      "calls": 13,
+      "line": 1814,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__wait_all_discard_cmd",
+      "path": "fs/f2fs/segment.c"
+    },
+    "__wait_discard_cmd_range": {
+      "calls": 14,
+      "line": 1774,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__wait_discard_cmd_range",
+      "path": "fs/f2fs/segment.c"
+    },
+    "__wait_one_discard_bio": {
+      "calls": 7,
+      "line": 1753,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__wait_one_discard_bio",
+      "path": "fs/f2fs/segment.c"
+    },
+    "__write_node_page": {
+      "calls": 1239,
+      "line": 1664,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "__write_node_page",
+      "path": "fs/f2fs/node.c"
+    },
+    "add_discard_addrs": {
+      "calls": 119,
+      "line": 2087,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "add_discard_addrs",
+      "path": "fs/f2fs/segment.c"
+    },
+    "add_free_nid.isra.0": {
+      "calls": 5189,
+      "line": 2344,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "add_free_nid.isra.0",
+      "path": "fs/f2fs/node.c"
+    },
+    "add_sit_entry": {
+      "calls": 119,
+      "line": 4490,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "add_sit_entry",
+      "path": "fs/f2fs/segment.c"
+    },
+    "block_operations": {
+      "calls": 26,
+      "line": 1235,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "block_operations",
+      "path": "fs/f2fs/checkpoint.c"
+    },
+    "clear_node_folio_dirty": {
+      "calls": 590,
+      "line": 129,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "clear_node_folio_dirty",
+      "path": "fs/f2fs/node.c"
+    },
+    "commit_checkpoint": {
+      "calls": 26,
+      "line": 1422,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "commit_checkpoint",
+      "path": "fs/f2fs/checkpoint.c"
+    },
+    "default_options": {
+      "calls": 2,
+      "line": 2166,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "default_options",
+      "path": "fs/f2fs/super.c"
+    },
+    "destroy_device_list": {
+      "calls": 2,
+      "line": 1582,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "destroy_device_list",
+      "path": "fs/f2fs/super.c"
+    },
+    "destroy_fsync_dnodes": {
+      "calls": 6,
+      "line": 496,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "destroy_fsync_dnodes",
+      "path": "fs/f2fs/recovery.c"
+    },
+    "do_write_page": {
+      "calls": 2985,
+      "line": 3842,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "do_write_page",
+      "path": "fs/f2fs/segment.c"
+    },
+    "f2fs_abort_atomic_write": {
+      "calls": 2128,
+      "line": 189,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_abort_atomic_write",
+      "path": "fs/f2fs/segment.c"
+    },
+    "f2fs_acquire_orphan_inode": {
+      "calls": 958,
+      "line": 649,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_acquire_orphan_inode",
+      "path": "fs/f2fs/checkpoint.c"
+    },
+    "f2fs_add_dentry": {
+      "calls": 1357,
+      "line": 757,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_add_dentry",
+      "path": "fs/f2fs/dir.c"
+    },
+    "f2fs_add_inline_entry": {
+      "calls": 1314,
+      "line": 644,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_add_inline_entry",
+      "path": "fs/f2fs/inline.c"
+    },
+    "f2fs_add_ino_entry": {
+      "calls": 358,
+      "line": 585,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_add_ino_entry",
+      "path": "fs/f2fs/checkpoint.c"
+    },
+    "f2fs_add_orphan_inode": {
+      "calls": 590,
+      "line": 680,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_add_orphan_inode",
+      "path": "fs/f2fs/checkpoint.c"
+    },
+    "f2fs_add_regular_entry": {
+      "calls": 44,
+      "line": 662,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_add_regular_entry",
+      "path": "fs/f2fs/dir.c"
+    },
+    "f2fs_alloc_inode": {
+      "calls": 1371,
+      "line": 1413,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_alloc_inode",
+      "path": "fs/f2fs/super.c"
+    },
+    "f2fs_alloc_nid": {
+      "calls": 979,
+      "line": 2622,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_alloc_nid",
+      "path": "fs/f2fs/node.c"
+    },
+    "f2fs_alloc_nid_done": {
+      "calls": 979,
+      "line": 2673,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_alloc_nid_done",
+      "path": "fs/f2fs/node.c"
+    },
+    "f2fs_allocate_data_block": {
+      "calls": 2985,
+      "line": 3680,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_allocate_data_block",
+      "path": "fs/f2fs/segment.c"
+    },
+    "f2fs_available_free_memory": {
+      "calls": 82,
+      "line": 51,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_available_free_memory",
+      "path": "fs/f2fs/node.c"
+    },
+    "f2fs_balance_fs": {
+      "calls": 6287,
+      "line": 416,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_balance_fs",
+      "path": "fs/f2fs/segment.c"
+    },
+    "f2fs_balance_fs_bg": {
+      "calls": 4,
+      "line": 487,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_balance_fs_bg",
+      "path": "fs/f2fs/segment.c"
+    },
+    "f2fs_build_free_nids": {
+      "calls": 4,
+      "line": 2606,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_build_free_nids",
+      "path": "fs/f2fs/node.c"
+    },
+    "f2fs_build_gc_manager": {
+      "calls": 2,
+      "line": 2093,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_build_gc_manager",
+      "path": "fs/f2fs/gc.c"
+    },
+    "f2fs_build_node_manager": {
+      "calls": 2,
+      "line": 3388,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_build_node_manager",
+      "path": "fs/f2fs/node.c"
+    },
+    "f2fs_build_segment_manager": {
+      "calls": 2,
+      "line": 5509,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_build_segment_manager",
+      "path": "fs/f2fs/segment.c"
+    },
+    "f2fs_build_stats": {
+      "calls": 2,
+      "line": 664,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_build_stats",
+      "path": "fs/f2fs/debug.c"
+    },
+    "f2fs_check_nid_range": {
+      "calls": 22123,
+      "line": 39,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_check_nid_range",
+      "path": "fs/f2fs/node.c"
+    },
+    "f2fs_checkpoint_chksum": {
+      "calls": 34,
+      "line": 859,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_checkpoint_chksum",
+      "path": "fs/f2fs/checkpoint.c"
+    },
+    "f2fs_clear_page_cache_dirty_ta": {
+      "calls": 1027,
+      "line": 4235,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_clear_page_cache_dirty_tag",
+      "path": "fs/f2fs/data.c"
+    },
+    "f2fs_clear_prefree_segments": {
+      "calls": 26,
+      "line": 2179,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_clear_prefree_segments",
+      "path": "fs/f2fs/segment.c"
+    },
+    "f2fs_convert_inline_inode": {
+      "calls": 2750,
+      "line": 218,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_convert_inline_inode",
+      "path": "fs/f2fs/inline.c"
+    },
+    "f2fs_convert_inline_page": {
+      "calls": 315,
+      "line": 146,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_convert_inline_page",
+      "path": "fs/f2fs/inline.c"
+    },
+    "f2fs_create": {
+      "calls": 757,
+      "line": 354,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_create",
+      "path": "fs/f2fs/namei.c"
+    },
+    "f2fs_create_flush_cmd_control": {
+      "calls": 2,
+      "line": 680,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_create_flush_cmd_control",
+      "path": "fs/f2fs/segment.c"
+    },
+    "f2fs_del_fsync_node_entry": {
+      "calls": 990,
+      "line": 357,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_del_fsync_node_entry",
+      "path": "fs/f2fs/node.c"
+    },
+    "f2fs_delete_entry": {
+      "calls": 968,
+      "line": 865,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_delete_entry",
+      "path": "fs/f2fs/dir.c"
+    },
+    "f2fs_delete_inline_entry": {
+      "calls": 750,
+      "line": 709,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_delete_inline_entry",
+      "path": "fs/f2fs/inline.c"
+    },
+    "f2fs_destroy_compress_inode": {
+      "calls": 2,
+      "line": 2041,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_destroy_compress_inode",
+      "path": "fs/f2fs/compress.c"
+    },
+    "f2fs_destroy_extent_tree": {
+      "calls": 1367,
+      "line": 1152,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_destroy_extent_tree",
+      "path": "fs/f2fs/extent_cache.c"
+    },
+    "f2fs_destroy_iostat": {
+      "calls": 2,
+      "line": 313,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_destroy_iostat",
+      "path": "fs/f2fs/iostat.c"
+    },
+    "f2fs_destroy_node_manager": {
+      "calls": 2,
+      "line": 3411,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_destroy_node_manager",
+      "path": "fs/f2fs/node.c"
+    },
+    "f2fs_destroy_page_array_cache": {
+      "calls": 2,
+      "line": 2067,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_destroy_page_array_cache",
+      "path": "fs/f2fs/compress.c"
+    },
+    "f2fs_destroy_post_read_wq": {
+      "calls": 2,
+      "line": 4285,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_destroy_post_read_wq",
+      "path": "fs/f2fs/data.c"
+    },
+    "f2fs_destroy_segment_manager": {
+      "calls": 2,
+      "line": 5675,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_destroy_segment_manager",
+      "path": "fs/f2fs/segment.c"
+    },
+    "f2fs_destroy_stats": {
+      "calls": 2,
+      "line": 718,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_destroy_stats",
+      "path": "fs/f2fs/debug.c"
+    },
+    "f2fs_dirty_data_folio": {
+      "calls": 3566,
+      "line": 3892,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_dirty_data_folio",
+      "path": "fs/f2fs/data.c"
+    },
+    "f2fs_dirty_inode": {
+      "calls": 3205,
+      "line": 1555,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_dirty_inode",
+      "path": "fs/f2fs/super.c"
+    },
+    "f2fs_dirty_meta_folio": {
+      "calls": 104,
+      "line": 495,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_dirty_meta_folio",
+      "path": "fs/f2fs/checkpoint.c"
+    },
+    "f2fs_dirty_node_folio": {
+      "calls": 11129,
+      "line": 2236,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_dirty_node_folio",
+      "path": "fs/f2fs/node.c"
+    },
+    "f2fs_do_add_link": {
+      "calls": 1357,
+      "line": 782,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_do_add_link",
+      "path": "fs/f2fs/dir.c"
+    },
+    "f2fs_do_make_empty_dir": {
+      "calls": 221,
+      "line": 483,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_do_make_empty_dir",
+      "path": "fs/f2fs/dir.c"
+    },
+    "f2fs_do_read_inline_data": {
+      "calls": 657,
+      "line": 83,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_do_read_inline_data",
+      "path": "fs/f2fs/inline.c"
+    },
+    "f2fs_do_sync_file": {
+      "calls": 106,
+      "line": 336,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_do_sync_file",
+      "path": "fs/f2fs/file.c"
+    },
+    "f2fs_do_truncate_blocks": {
+      "calls": 113,
+      "line": 803,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_do_truncate_blocks",
+      "path": "fs/f2fs/file.c"
+    },
+    "f2fs_do_write_data_page": {
+      "calls": 1922,
+      "line": 2723,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_do_write_data_page",
+      "path": "fs/f2fs/data.c"
+    },
+    "f2fs_do_write_meta_page": {
+      "calls": 104,
+      "line": 3872,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_do_write_meta_page",
+      "path": "fs/f2fs/segment.c"
+    },
+    "f2fs_do_write_node_page": {
+      "calls": 1239,
+      "line": 3897,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_do_write_node_page",
+      "path": "fs/f2fs/segment.c"
+    },
+    "f2fs_dquot_initialize": {
+      "calls": 5287,
+      "line": 2832,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_dquot_initialize",
+      "path": "fs/f2fs/super.c"
+    },
+    "f2fs_drop_inode": {
+      "calls": 1371,
+      "line": 1446,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_drop_inode",
+      "path": "fs/f2fs/super.c"
+    },
+    "f2fs_drop_nlink": {
+      "calls": 954,
+      "line": 837,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_drop_nlink",
+      "path": "fs/f2fs/dir.c"
+    },
+    "f2fs_empty_dir": {
+      "calls": 193,
+      "line": 914,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_empty_dir",
+      "path": "fs/f2fs/dir.c"
+    },
+    "f2fs_empty_inline_dir": {
+      "calls": 193,
+      "line": 737,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_empty_inline_dir",
+      "path": "fs/f2fs/inline.c"
+    },
+    "f2fs_encrypt_one_page": {
+      "calls": 1922,
+      "line": 2581,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_encrypt_one_page",
+      "path": "fs/f2fs/data.c"
+    },
+    "f2fs_evict_inode": {
+      "calls": 1371,
+      "line": 833,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_evict_inode",
+      "path": "fs/f2fs/inode.c"
+    },
+    "f2fs_exist_written_data": {
+      "calls": 85,
+      "line": 598,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_exist_written_data",
+      "path": "fs/f2fs/checkpoint.c"
+    },
+    "f2fs_feature_list_kobj_release": {
+      "calls": 2,
+      "line": 1615,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_feature_list_kobj_release",
+      "path": "fs/f2fs/sysfs.c"
+    },
+    "f2fs_file_flush": {
+      "calls": 3729,
+      "line": 2117,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_file_flush",
+      "path": "fs/f2fs/file.c"
+    },
+    "f2fs_file_mmap": {
+      "calls": 1133,
+      "line": 618,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_file_mmap",
+      "path": "fs/f2fs/file.c"
+    },
+    "f2fs_file_open": {
+      "calls": 3728,
+      "line": 674,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_file_open",
+      "path": "fs/f2fs/file.c"
+    },
+    "f2fs_file_read_iter": {
+      "calls": 4854,
+      "line": 4867,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_file_read_iter",
+      "path": "fs/f2fs/file.c"
+    },
+    "f2fs_file_splice_read": {
+      "calls": 4,
+      "line": 4900,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_file_splice_read",
+      "path": "fs/f2fs/file.c"
+    },
+    "f2fs_file_write_iter": {
+      "calls": 1849,
+      "line": 5197,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_file_write_iter",
+      "path": "fs/f2fs/file.c"
+    },
+    "f2fs_filemap_fault": {
+      "calls": 11,
+      "line": 104,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_filemap_fault",
+      "path": "fs/f2fs/file.c"
+    },
+    "f2fs_fill_dentries": {
+      "calls": 298,
+      "line": 958,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_fill_dentries",
+      "path": "fs/f2fs/dir.c"
+    },
+    "f2fs_fill_super": {
+      "calls": 2,
+      "line": 4582,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_fill_super",
+      "path": "fs/f2fs/super.c"
+    },
+    "f2fs_find_data_page": {
+      "calls": 924,
+      "line": 1339,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_find_data_page",
+      "path": "fs/f2fs/data.c"
+    },
+    "f2fs_find_entry": {
+      "calls": 972,
+      "line": 389,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_find_entry",
+      "path": "fs/f2fs/dir.c"
+    },
+    "f2fs_find_in_inline_dir": {
+      "calls": 2560,
+      "line": 357,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_find_in_inline_dir",
+      "path": "fs/f2fs/inline.c"
+    },
+    "f2fs_find_target_dentry": {
+      "calls": 3134,
+      "line": 214,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_find_target_dentry",
+      "path": "fs/f2fs/dir.c"
+    },
+    "f2fs_finish_read_bio": {
+      "calls": 696,
+      "line": 138,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_finish_read_bio",
+      "path": "fs/f2fs/data.c"
+    },
+    "f2fs_flush_device_cache": {
+      "calls": 26,
+      "line": 732,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_flush_device_cache",
+      "path": "fs/f2fs/segment.c"
+    },
+    "f2fs_flush_inline_data": {
+      "calls": 26,
+      "line": 1989,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_flush_inline_data",
+      "path": "fs/f2fs/node.c"
+    },
+    "f2fs_flush_merged_writes": {
+      "calls": 28,
+      "line": 689,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_flush_merged_writes",
+      "path": "fs/f2fs/data.c"
+    },
+    "f2fs_flush_nat_entries": {
+      "calls": 26,
+      "line": 3158,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_flush_nat_entries",
+      "path": "fs/f2fs/node.c"
+    },
+    "f2fs_flush_sit_entries": {
+      "calls": 26,
+      "line": 4546,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_flush_sit_entries",
+      "path": "fs/f2fs/segment.c"
+    },
+    "f2fs_free_filename": {
+      "calls": 2170,
+      "line": 154,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_free_filename",
+      "path": "fs/f2fs/dir.c"
+    },
+    "f2fs_free_inode": {
+      "calls": 1371,
+      "line": 1569,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_free_inode",
+      "path": "fs/f2fs/super.c"
+    },
+    "f2fs_fsync_node_pages": {
+      "calls": 63,
+      "line": 1828,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_fsync_node_pages",
+      "path": "fs/f2fs/node.c"
+    },
+    "f2fs_get_acl": {
+      "calls": 2,
+      "line": 214,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_get_acl",
+      "path": "fs/f2fs/acl.c"
+    },
+    "f2fs_get_block_locked": {
+      "calls": 8,
+      "line": 1503,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_get_block_locked",
+      "path": "fs/f2fs/data.c"
+    },
+    "f2fs_get_dnode_of_data": {
+      "calls": 4687,
+      "line": 769,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_get_dnode_of_data",
+      "path": "fs/f2fs/node.c"
+    },
+    "f2fs_get_dquots": {
+      "calls": 1367,
+      "line": 2840,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_get_dquots",
+      "path": "fs/f2fs/super.c"
+    },
+    "f2fs_get_dummy_policy": {
+      "calls": 987,
+      "line": 3360,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_get_dummy_policy",
+      "path": "fs/f2fs/super.c"
+    },
+    "f2fs_get_meta_page": {
+      "calls": 1744,
+      "line": 111,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_get_meta_page",
+      "path": "fs/f2fs/checkpoint.c"
+    },
+    "f2fs_get_meta_page_retry": {
+      "calls": 10,
+      "line": 116,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_get_meta_page_retry",
+      "path": "fs/f2fs/checkpoint.c"
+    },
+    "f2fs_get_new_data_page": {
+      "calls": 44,
+      "line": 1398,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_get_new_data_page",
+      "path": "fs/f2fs/data.c"
+    },
+    "f2fs_get_node_info": {
+      "calls": 4942,
+      "line": 555,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_get_node_info",
+      "path": "fs/f2fs/node.c"
+    },
+    "f2fs_get_node_page": {
+      "calls": 10625,
+      "line": 1555,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_get_node_page",
+      "path": "fs/f2fs/node.c"
+    },
+    "f2fs_get_read_data_page": {
+      "calls": 353,
+      "line": 1263,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_get_read_data_page",
+      "path": "fs/f2fs/data.c"
+    },
+    "f2fs_get_reserved_space": {
+      "calls": 1980,
+      "line": 2845,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_get_reserved_space",
+      "path": "fs/f2fs/super.c"
+    },
+    "f2fs_get_sectors_written": {
+      "calls": 28,
+      "line": 1463,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_get_sectors_written",
+      "path": "fs/f2fs/checkpoint.c"
+    },
+    "f2fs_get_tmp_page": {
+      "calls": 2,
+      "line": 133,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_get_tmp_page",
+      "path": "fs/f2fs/checkpoint.c"
+    },
+    "f2fs_get_valid_checkpoint": {
+      "calls": 2,
+      "line": 946,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_get_valid_checkpoint",
+      "path": "fs/f2fs/checkpoint.c"
+    },
+    "f2fs_getattr": {
+      "calls": 5714,
+      "line": 984,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_getattr",
+      "path": "fs/f2fs/file.c"
+    },
+    "f2fs_getxattr": {
+      "calls": 1754,
+      "line": 517,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_getxattr",
+      "path": "fs/f2fs/xattr.c"
+    },
+    "f2fs_grab_meta_page": {
+      "calls": 104,
+      "line": 42,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_grab_meta_page",
+      "path": "fs/f2fs/checkpoint.c"
+    },
+    "f2fs_grab_read_bio": {
+      "calls": 263,
+      "line": 1097,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_grab_read_bio",
+      "path": "fs/f2fs/data.c"
+    },
+    "f2fs_has_enough_room": {
+      "calls": 9,
+      "line": 626,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_has_enough_room",
+      "path": "fs/f2fs/dir.c"
+    },
+    "f2fs_hash_filename": {
+      "calls": 4499,
+      "line": 97,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_hash_filename",
+      "path": "fs/f2fs/hash.c"
+    },
+    "f2fs_iget": {
+      "calls": 392,
+      "line": 555,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_iget",
+      "path": "fs/f2fs/inode.c"
+    },
+    "f2fs_in_warm_node_list": {
+      "calls": 4523,
+      "line": 319,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_in_warm_node_list",
+      "path": "fs/f2fs/node.c"
+    },
+    "f2fs_init_acl": {
+      "calls": 979,
+      "line": 429,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_init_acl",
+      "path": "fs/f2fs/acl.c"
+    },
+    "f2fs_init_age_extent_tree": {
+      "calls": 388,
+      "line": 425,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_init_age_extent_tree",
+      "path": "fs/f2fs/extent_cache.c"
+    },
+    "f2fs_init_casefolded_name": {
+      "calls": 4499,
+      "line": 49,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_init_casefolded_name",
+      "path": "fs/f2fs/dir.c"
+    },
+    "f2fs_init_ckpt_req_control": {
+      "calls": 2,
+      "line": 1960,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_init_ckpt_req_control",
+      "path": "fs/f2fs/checkpoint.c"
+    },
+    "f2fs_init_compress_inode": {
+      "calls": 2,
+      "line": 2021,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_init_compress_inode",
+      "path": "fs/f2fs/compress.c"
+    },
+    "f2fs_init_extent_cache_info": {
+      "calls": 2,
+      "line": 1170,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_init_extent_cache_info",
+      "path": "fs/f2fs/extent_cache.c"
+    },
+    "f2fs_init_extent_tree": {
+      "calls": 979,
+      "line": 432,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_init_extent_tree",
+      "path": "fs/f2fs/extent_cache.c"
+    },
+    "f2fs_init_fsync_node_info": {
+      "calls": 2,
+      "line": 325,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_init_fsync_node_info",
+      "path": "fs/f2fs/node.c"
+    },
+    "f2fs_init_inmem_curseg": {
+      "calls": 2,
+      "line": 3032,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_init_inmem_curseg",
+      "path": "fs/f2fs/segment.c"
+    },
+    "f2fs_init_ino_entry_info": {
+      "calls": 2,
+      "line": 1744,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_init_ino_entry_info",
+      "path": "fs/f2fs/checkpoint.c"
+    },
+    "f2fs_init_inode_metadata": {
+      "calls": 1357,
+      "line": 520,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_init_inode_metadata",
+      "path": "fs/f2fs/dir.c"
+    },
+    "f2fs_init_iostat": {
+      "calls": 2,
+      "line": 298,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_init_iostat",
+      "path": "fs/f2fs/iostat.c"
+    },
+    "f2fs_init_page_array_cache": {
+      "calls": 2,
+      "line": 2049,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_init_page_array_cache",
+      "path": "fs/f2fs/compress.c"
+    },
+    "f2fs_init_post_read_wq": {
+      "calls": 2,
+      "line": 4272,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_init_post_read_wq",
+      "path": "fs/f2fs/data.c"
+    },
+    "f2fs_init_read_extent_tree": {
+      "calls": 388,
+      "line": 378,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_init_read_extent_tree",
+      "path": "fs/f2fs/extent_cache.c"
+    },
+    "f2fs_init_security": {
+      "calls": 979,
+      "line": 157,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_init_security",
+      "path": "fs/f2fs/xattr.c"
+    },
+    "f2fs_init_write_merge_io": {
+      "calls": 2,
+      "line": 593,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_init_write_merge_io",
+      "path": "fs/f2fs/data.c"
+    },
+    "f2fs_inode_chksum_set": {
+      "calls": 17716,
+      "line": 189,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_inode_chksum_set",
+      "path": "fs/f2fs/inode.c"
+    },
+    "f2fs_inode_chksum_verify": {
+      "calls": 14001,
+      "line": 160,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_inode_chksum_verify",
+      "path": "fs/f2fs/inode.c"
+    },
+    "f2fs_inode_dirtied": {
+      "calls": 17857,
+      "line": 1504,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_inode_dirtied",
+      "path": "fs/f2fs/super.c"
+    },
+    "f2fs_inode_synced": {
+      "calls": 4764,
+      "line": 1531,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_inode_synced",
+      "path": "fs/f2fs/super.c"
+    },
+    "f2fs_inplace_write_data": {
+      "calls": 195,
+      "line": 3923,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_inplace_write_data",
+      "path": "fs/f2fs/segment.c"
+    },
+    "f2fs_invalidate_blocks": {
+      "calls": 1095,
+      "line": 2545,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_invalidate_blocks",
+      "path": "fs/f2fs/segment.c"
+    },
+    "f2fs_invalidate_compress_page": {
+      "calls": 1200,
+      "line": 1910,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_invalidate_compress_page",
+      "path": "fs/f2fs/compress.c"
+    },
+    "f2fs_invalidate_folio": {
+      "calls": 3128,
+      "line": 3859,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_invalidate_folio",
+      "path": "fs/f2fs/data.c"
+    },
+    "f2fs_io_type_to_rw_hint": {
+      "calls": 612,
+      "line": 3500,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_io_type_to_rw_hint",
+      "path": "fs/f2fs/segment.c"
+    },
+    "f2fs_is_checkpointed_node": {
+      "calls": 64,
+      "line": 403,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_is_checkpointed_node",
+      "path": "fs/f2fs/node.c"
+    },
+    "f2fs_is_compress_backend_ready": {
+      "calls": 12133,
+      "line": 546,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_is_compress_backend_ready",
+      "path": "fs/f2fs/compress.c"
+    },
+    "f2fs_is_compressed_page": {
+      "calls": 5479,
+      "line": 75,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_is_compressed_page",
+      "path": "fs/f2fs/compress.c"
+    },
+    "f2fs_is_cp_guaranteed": {
+      "calls": 6568,
+      "line": 51,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_is_cp_guaranteed",
+      "path": "fs/f2fs/data.c"
+    },
+    "f2fs_is_valid_blkaddr": {
+      "calls": 7951,
+      "line": 237,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_is_valid_blkaddr",
+      "path": "fs/f2fs/checkpoint.c"
+    },
+    "f2fs_is_valid_blkaddr_raw": {
+      "calls": 326,
+      "line": 243,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_is_valid_blkaddr_raw",
+      "path": "fs/f2fs/checkpoint.c"
+    },
+    "f2fs_issue_checkpoint": {
+      "calls": 25,
+      "line": 1868,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_issue_checkpoint",
+      "path": "fs/f2fs/checkpoint.c"
+    },
+    "f2fs_issue_discard.isra.0": {
+      "calls": 144,
+      "line": 2044,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_issue_discard.isra.0",
+      "path": "fs/f2fs/segment.c"
+    },
+    "f2fs_issue_discard_timeout": {
+      "calls": 4,
+      "line": 1896,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_issue_discard_timeout",
+      "path": "fs/f2fs/segment.c"
+    },
+    "f2fs_issue_flush": {
+      "calls": 83,
+      "line": 609,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_issue_flush",
+      "path": "fs/f2fs/segment.c"
+    },
+    "f2fs_join_shrinker": {
+      "calls": 2,
+      "line": 224,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_join_shrinker",
+      "path": "fs/f2fs/shrinker.c"
+    },
+    "f2fs_leave_shrinker": {
+      "calls": 2,
+      "line": 231,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_leave_shrinker",
+      "path": "fs/f2fs/shrinker.c"
+    },
+    "f2fs_link": {
+      "calls": 368,
+      "line": 400,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_link",
+      "path": "fs/f2fs/namei.c"
+    },
+    "f2fs_llseek": {
+      "calls": 18,
+      "line": 597,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_llseek",
+      "path": "fs/f2fs/file.c"
+    },
+    "f2fs_lookup": {
+      "calls": 2161,
+      "line": 462,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_lookup",
+      "path": "fs/f2fs/namei.c"
+    },
+    "f2fs_lookup_age_extent_cache": {
+      "calls": 1941,
+      "line": 1045,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_lookup_age_extent_cache",
+      "path": "fs/f2fs/extent_cache.c"
+    },
+    "f2fs_lookup_journal_in_cursum": {
+      "calls": 1506,
+      "line": 4410,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_lookup_journal_in_cursum",
+      "path": "fs/f2fs/segment.c"
+    },
+    "f2fs_lookup_read_extent_cache": {
+      "calls": 262,
+      "line": 996,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_lookup_read_extent_cache",
+      "path": "fs/f2fs/extent_cache.c"
+    },
+    "f2fs_lookup_read_extent_cache_": {
+      "calls": 3622,
+      "line": 1005,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_lookup_read_extent_cache_block",
+      "path": "fs/f2fs/extent_cache.c"
+    },
+    "f2fs_make_empty_inline_dir": {
+      "calls": 221,
+      "line": 389,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_make_empty_inline_dir",
+      "path": "fs/f2fs/inline.c"
+    },
+    "f2fs_map_blocks": {
+      "calls": 763,
+      "line": 1599,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_map_blocks",
+      "path": "fs/f2fs/data.c"
+    },
+    "f2fs_mark_inode_dirty_sync": {
+      "calls": 18055,
+      "line": 27,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_mark_inode_dirty_sync",
+      "path": "fs/f2fs/inode.c"
+    },
+    "f2fs_match_ino": {
+      "calls": 201,
+      "line": 1948,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_match_ino",
+      "path": "fs/f2fs/node.c"
+    },
+    "f2fs_may_inline_data": {
+      "calls": 1092,
+      "line": 29,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_may_inline_data",
+      "path": "fs/f2fs/inline.c"
+    },
+    "f2fs_may_inline_dentry": {
+      "calls": 979,
+      "line": 72,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_may_inline_dentry",
+      "path": "fs/f2fs/inline.c"
+    },
+    "f2fs_merge_page_bio": {
+      "calls": 195,
+      "line": 939,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_merge_page_bio",
+      "path": "fs/f2fs/data.c"
+    },
+    "f2fs_mkdir": {
+      "calls": 221,
+      "line": 698,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_mkdir",
+      "path": "fs/f2fs/namei.c"
+    },
+    "f2fs_mount": {
+      "calls": 2,
+      "line": 5111,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_mount",
+      "path": "fs/f2fs/super.c"
+    },
+    "f2fs_move_inline_dirents": {
+      "calls": 1,
+      "line": 412,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_move_inline_dirents",
+      "path": "fs/f2fs/inline.c"
+    },
+    "f2fs_mpage_readpages": {
+      "calls": 252,
+      "line": 2435,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_mpage_readpages",
+      "path": "fs/f2fs/data.c"
+    },
+    "f2fs_need_SSR": {
+      "calls": 3,
+      "line": 172,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_need_SSR",
+      "path": "fs/f2fs/segment.c"
+    },
+    "f2fs_need_dentry_mark": {
+      "calls": 63,
+      "line": 386,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_need_dentry_mark",
+      "path": "fs/f2fs/node.c"
+    },
+    "f2fs_need_inode_block_update": {
+      "calls": 472,
+      "line": 417,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_need_inode_block_update",
+      "path": "fs/f2fs/node.c"
+    },
+    "f2fs_new_inode": {
+      "calls": 979,
+      "line": 222,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_new_inode",
+      "path": "fs/f2fs/namei.c"
+    },
+    "f2fs_new_inode_page": {
+      "calls": 979,
+      "line": 1343,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_new_inode_page",
+      "path": "fs/f2fs/node.c"
+    },
+    "f2fs_new_node_page": {
+      "calls": 979,
+      "line": 1354,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_new_node_page",
+      "path": "fs/f2fs/node.c"
+    },
+    "f2fs_npages_for_summary_flush": {
+      "calls": 28,
+      "line": 2604,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_npages_for_summary_flush",
+      "path": "fs/f2fs/segment.c"
+    },
+    "f2fs_outplace_write_data": {
+      "calls": 1746,
+      "line": 3908,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_outplace_write_data",
+      "path": "fs/f2fs/segment.c"
+    },
+    "f2fs_prepare_lookup": {
+      "calls": 2161,
+      "line": 142,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_prepare_lookup",
+      "path": "fs/f2fs/dir.c"
+    },
+    "f2fs_printk": {
+      "calls": 4,
+      "line": 277,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_printk",
+      "path": "fs/f2fs/super.c"
+    },
+    "f2fs_put_super": {
+      "calls": 2,
+      "line": 1596,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_put_super",
+      "path": "fs/f2fs/super.c"
+    },
+    "f2fs_quota_off_umount": {
+      "calls": 2,
+      "line": 3171,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_quota_off_umount",
+      "path": "fs/f2fs/super.c"
+    },
+    "f2fs_ra_meta_pages": {
+      "calls": 8,
+      "line": 254,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_ra_meta_pages",
+      "path": "fs/f2fs/checkpoint.c"
+    },
+    "f2fs_ra_node_page": {
+      "calls": 2459,
+      "line": 1468,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_ra_node_page",
+      "path": "fs/f2fs/node.c"
+    },
+    "f2fs_read_data_folio": {
+      "calls": 155,
+      "line": 2545,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_read_data_folio",
+      "path": "fs/f2fs/data.c"
+    },
+    "f2fs_read_end_io": {
+      "calls": 696,
+      "line": 287,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_read_end_io",
+      "path": "fs/f2fs/data.c"
+    },
+    "f2fs_read_inline_data": {
+      "calls": 155,
+      "line": 119,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_read_inline_data",
+      "path": "fs/f2fs/inline.c"
+    },
+    "f2fs_read_inline_dir": {
+      "calls": 596,
+      "line": 763,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_read_inline_dir",
+      "path": "fs/f2fs/inline.c"
+    },
+    "f2fs_readahead": {
+      "calls": 407,
+      "line": 2565,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_readahead",
+      "path": "fs/f2fs/data.c"
+    },
+    "f2fs_readdir": {
+      "calls": 596,
+      "line": 1041,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_readdir",
+      "path": "fs/f2fs/dir.c"
+    },
+    "f2fs_recover_fsync_data": {
+      "calls": 2,
+      "line": 864,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_recover_fsync_data",
+      "path": "fs/f2fs/recovery.c"
+    },
+    "f2fs_recover_orphan_inodes": {
+      "calls": 2,
+      "line": 738,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_recover_orphan_inodes",
+      "path": "fs/f2fs/checkpoint.c"
+    },
+    "f2fs_register_sysfs": {
+      "calls": 2,
+      "line": 1836,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_register_sysfs",
+      "path": "fs/f2fs/sysfs.c"
+    },
+    "f2fs_reinit_atgc_curseg": {
+      "calls": 26,
+      "line": 3037,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_reinit_atgc_curseg",
+      "path": "fs/f2fs/segment.c"
+    },
+    "f2fs_release_file": {
+      "calls": 3728,
+      "line": 2097,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_release_file",
+      "path": "fs/f2fs/file.c"
+    },
+    "f2fs_release_folio": {
+      "calls": 980,
+      "line": 3881,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_release_folio",
+      "path": "fs/f2fs/data.c"
+    },
+    "f2fs_release_ino_entry": {
+      "calls": 2,
+      "line": 609,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_release_ino_entry",
+      "path": "fs/f2fs/checkpoint.c"
+    },
+    "f2fs_release_orphan_inode": {
+      "calls": 368,
+      "line": 670,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_release_orphan_inode",
+      "path": "fs/f2fs/checkpoint.c"
+    },
+    "f2fs_remove_dirty_inode": {
+      "calls": 2308,
+      "line": 1079,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_remove_dirty_inode",
+      "path": "fs/f2fs/checkpoint.c"
+    },
+    "f2fs_remove_donate_inode": {
+      "calls": 3725,
+      "line": 817,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_remove_donate_inode",
+      "path": "fs/f2fs/inode.c"
+    },
+    "f2fs_remove_ino_entry": {
+      "calls": 1999,
+      "line": 591,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_remove_ino_entry",
+      "path": "fs/f2fs/checkpoint.c"
+    },
+    "f2fs_remove_inode_page": {
+      "calls": 590,
+      "line": 1300,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_remove_inode_page",
+      "path": "fs/f2fs/node.c"
+    },
+    "f2fs_remove_orphan_inode": {
+      "calls": 590,
+      "line": 687,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_remove_orphan_inode",
+      "path": "fs/f2fs/checkpoint.c"
+    },
+    "f2fs_rename2": {
+      "calls": 14,
+      "line": 1263,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_rename2",
+      "path": "fs/f2fs/namei.c"
+    },
+    "f2fs_reserve_block": {
+      "calls": 679,
+      "line": 1245,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_reserve_block",
+      "path": "fs/f2fs/data.c"
+    },
+    "f2fs_reserve_new_blocks": {
+      "calls": 1130,
+      "line": 1201,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_reserve_new_blocks",
+      "path": "fs/f2fs/data.c"
+    },
+    "f2fs_reset_fsync_node_info": {
+      "calls": 26,
+      "line": 377,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_reset_fsync_node_info",
+      "path": "fs/f2fs/node.c"
+    },
+    "f2fs_restore_inmem_curseg": {
+      "calls": 26,
+      "line": 3102,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_restore_inmem_curseg",
+      "path": "fs/f2fs/segment.c"
+    },
+    "f2fs_rmdir": {
+      "calls": 193,
+      "line": 743,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_rmdir",
+      "path": "fs/f2fs/namei.c"
+    },
+    "f2fs_room_for_filename": {
+      "calls": 1323,
+      "line": 605,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_room_for_filename",
+      "path": "fs/f2fs/dir.c"
+    },
+    "f2fs_sanity_check_ckpt": {
+      "calls": 2,
+      "line": 3790,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_sanity_check_ckpt",
+      "path": "fs/f2fs/super.c"
+    },
+    "f2fs_sanity_check_inline_data": {
+      "calls": 388,
+      "line": 52,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_sanity_check_inline_data",
+      "path": "fs/f2fs/inline.c"
+    },
+    "f2fs_save_inmem_curseg": {
+      "calls": 26,
+      "line": 3077,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_save_inmem_curseg",
+      "path": "fs/f2fs/segment.c"
+    },
+    "f2fs_sb_release": {
+      "calls": 2,
+      "line": 961,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_sb_release",
+      "path": "fs/f2fs/sysfs.c"
+    },
+    "f2fs_set_data_blkaddr": {
+      "calls": 2251,
+      "line": 1186,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_set_data_blkaddr",
+      "path": "fs/f2fs/data.c"
+    },
+    "f2fs_set_inode_flags": {
+      "calls": 1371,
+      "line": 46,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_set_inode_flags",
+      "path": "fs/f2fs/inode.c"
+    },
+    "f2fs_set_link": {
+      "calls": 4,
+      "line": 431,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_set_link",
+      "path": "fs/f2fs/dir.c"
+    },
+    "f2fs_setattr": {
+      "calls": 776,
+      "line": 1072,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_setattr",
+      "path": "fs/f2fs/file.c"
+    },
+    "f2fs_setup_filename": {
+      "calls": 2338,
+      "line": 123,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_setup_filename",
+      "path": "fs/f2fs/dir.c"
+    },
+    "f2fs_should_update_outplace": {
+      "calls": 1946,
+      "line": 2671,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_should_update_outplace",
+      "path": "fs/f2fs/data.c"
+    },
+    "f2fs_should_use_dio": {
+      "calls": 6703,
+      "line": 4744,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_should_use_dio",
+      "path": "fs/f2fs/file.c"
+    },
+    "f2fs_show_options": {
+      "calls": 7,
+      "line": 2004,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_show_options",
+      "path": "fs/f2fs/super.c"
+    },
+    "f2fs_shrink_age_extent_tree": {
+      "calls": 2,
+      "line": 1073,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_shrink_age_extent_tree",
+      "path": "fs/f2fs/extent_cache.c"
+    },
+    "f2fs_shrink_read_extent_tree": {
+      "calls": 2,
+      "line": 1035,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_shrink_read_extent_tree",
+      "path": "fs/f2fs/extent_cache.c"
+    },
+    "f2fs_space_for_roll_forward": {
+      "calls": 68,
+      "line": 50,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_space_for_roll_forward",
+      "path": "fs/f2fs/recovery.c"
+    },
+    "f2fs_start_bidx_of_node": {
+      "calls": 1833,
+      "line": 1119,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_start_bidx_of_node",
+      "path": "fs/f2fs/gc.c"
+    },
+    "f2fs_start_ckpt_thread": {
+      "calls": 1,
+      "line": 1912,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_start_ckpt_thread",
+      "path": "fs/f2fs/checkpoint.c"
+    },
+    "f2fs_start_discard_thread": {
+      "calls": 2,
+      "line": 2288,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_start_discard_thread",
+      "path": "fs/f2fs/segment.c"
+    },
+    "f2fs_start_gc_thread": {
+      "calls": 1,
+      "line": 193,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_start_gc_thread",
+      "path": "fs/f2fs/gc.c"
+    },
+    "f2fs_stat_kobj_release": {
+      "calls": 2,
+      "line": 1587,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_stat_kobj_release",
+      "path": "fs/f2fs/sysfs.c"
+    },
+    "f2fs_stop_ckpt_thread": {
+      "calls": 2,
+      "line": 1934,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_stop_ckpt_thread",
+      "path": "fs/f2fs/checkpoint.c"
+    },
+    "f2fs_stop_discard_thread": {
+      "calls": 2,
+      "line": 1876,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_stop_discard_thread",
+      "path": "fs/f2fs/segment.c"
+    },
+    "f2fs_stop_gc_thread": {
+      "calls": 2,
+      "line": 233,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_stop_gc_thread",
+      "path": "fs/f2fs/gc.c"
+    },
+    "f2fs_submit_discard_endio": {
+      "calls": 96,
+      "line": 1142,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_submit_discard_endio",
+      "path": "fs/f2fs/segment.c"
+    },
+    "f2fs_submit_merged_ipu_write": {
+      "calls": 201,
+      "line": 853,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_submit_merged_ipu_write",
+      "path": "fs/f2fs/data.c"
+    },
+    "f2fs_submit_merged_write": {
+      "calls": 132,
+      "line": 677,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_submit_merged_write",
+      "path": "fs/f2fs/data.c"
+    },
+    "f2fs_submit_merged_write_cond": {
+      "calls": 116,
+      "line": 684,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_submit_merged_write_cond",
+      "path": "fs/f2fs/data.c"
+    },
+    "f2fs_submit_page_bio": {
+      "calls": 433,
+      "line": 700,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_submit_page_bio",
+      "path": "fs/f2fs/data.c"
+    },
+    "f2fs_submit_page_read": {
+      "calls": 3,
+      "line": 1146,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_submit_page_read",
+      "path": "fs/f2fs/data.c"
+    },
+    "f2fs_submit_page_write": {
+      "calls": 3089,
+      "line": 1000,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_submit_page_write",
+      "path": "fs/f2fs/data.c"
+    },
+    "f2fs_submit_read_bio": {
+      "calls": 696,
+      "line": 517,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_submit_read_bio",
+      "path": "fs/f2fs/data.c"
+    },
+    "f2fs_submit_write_bio": {
+      "calls": 612,
+      "line": 527,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_submit_write_bio",
+      "path": "fs/f2fs/data.c"
+    },
+    "f2fs_symlink": {
+      "calls": 1,
+      "line": 617,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_symlink",
+      "path": "fs/f2fs/namei.c"
+    },
+    "f2fs_sync_dirty_inodes": {
+      "calls": 22,
+      "line": 1097,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_sync_dirty_inodes",
+      "path": "fs/f2fs/checkpoint.c"
+    },
+    "f2fs_sync_file": {
+      "calls": 106,
+      "line": 474,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_sync_file",
+      "path": "fs/f2fs/file.c"
+    },
+    "f2fs_sync_fs": {
+      "calls": 28,
+      "line": 1715,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_sync_fs",
+      "path": "fs/f2fs/super.c"
+    },
+    "f2fs_sync_fs_super": {
+      "calls": 6,
+      "line": 1738,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_sync_fs_super",
+      "path": "fs/f2fs/super.c"
+    },
+    "f2fs_sync_meta_pages": {
+      "calls": 54,
+      "line": 424,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_sync_meta_pages",
+      "path": "fs/f2fs/checkpoint.c"
+    },
+    "f2fs_sync_node_pages": {
+      "calls": 24,
+      "line": 2037,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_sync_node_pages",
+      "path": "fs/f2fs/node.c"
+    },
+    "f2fs_target_device": {
+      "calls": 1200,
+      "line": 391,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_target_device",
+      "path": "fs/f2fs/data.c"
+    },
+    "f2fs_truncate": {
+      "calls": 113,
+      "line": 906,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_truncate",
+      "path": "fs/f2fs/file.c"
+    },
+    "f2fs_truncate_blocks": {
+      "calls": 113,
+      "line": 868,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_truncate_blocks",
+      "path": "fs/f2fs/file.c"
+    },
+    "f2fs_truncate_data_blocks_rang": {
+      "calls": 703,
+      "line": 701,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_truncate_data_blocks_range",
+      "path": "fs/f2fs/file.c"
+    },
+    "f2fs_truncate_inline_inode": {
+      "calls": 20,
+      "line": 102,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_truncate_inline_inode",
+      "path": "fs/f2fs/inline.c"
+    },
+    "f2fs_truncate_inode_blocks": {
+      "calls": 113,
+      "line": 1154,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_truncate_inode_blocks",
+      "path": "fs/f2fs/node.c"
+    },
+    "f2fs_truncate_xattr_node": {
+      "calls": 590,
+      "line": 1269,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_truncate_xattr_node",
+      "path": "fs/f2fs/node.c"
+    },
+    "f2fs_try_convert_inline_dir": {
+      "calls": 10,
+      "line": 603,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_try_convert_inline_dir",
+      "path": "fs/f2fs/inline.c"
+    },
+    "f2fs_unlink": {
+      "calls": 954,
+      "line": 535,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_unlink",
+      "path": "fs/f2fs/namei.c"
+    },
+    "f2fs_unregister_sysfs": {
+      "calls": 2,
+      "line": 1896,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_unregister_sysfs",
+      "path": "fs/f2fs/sysfs.c"
+    },
+    "f2fs_update_age_extent_cache": {
+      "calls": 1746,
+      "line": 1053,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_update_age_extent_cache",
+      "path": "fs/f2fs/extent_cache.c"
+    },
+    "f2fs_update_age_extent_cache_r": {
+      "calls": 112,
+      "line": 1059,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_update_age_extent_cache_range",
+      "path": "fs/f2fs/extent_cache.c"
+    },
+    "f2fs_update_data_blkaddr": {
+      "calls": 1746,
+      "line": 1194,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_update_data_blkaddr",
+      "path": "fs/f2fs/data.c"
+    },
+    "f2fs_update_dentry": {
+      "calls": 1799,
+      "line": 641,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_update_dentry",
+      "path": "fs/f2fs/dir.c"
+    },
+    "f2fs_update_dirty_folio": {
+      "calls": 2560,
+      "line": 1061,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_update_dirty_folio",
+      "path": "fs/f2fs/checkpoint.c"
+    },
+    "f2fs_update_inode": {
+      "calls": 2807,
+      "line": 655,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_update_inode",
+      "path": "fs/f2fs/inode.c"
+    },
+    "f2fs_update_inode_page": {
+      "calls": 1828,
+      "line": 753,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_update_inode_page",
+      "path": "fs/f2fs/inode.c"
+    },
+    "f2fs_update_iostat": {
+      "calls": 10839,
+      "line": 170,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_update_iostat",
+      "path": "fs/f2fs/iostat.c"
+    },
+    "f2fs_update_meta_page": {
+      "calls": 33,
+      "line": 2638,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_update_meta_page",
+      "path": "fs/f2fs/segment.c"
+    },
+    "f2fs_update_parent_metadata": {
+      "calls": 1357,
+      "line": 588,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_update_parent_metadata",
+      "path": "fs/f2fs/dir.c"
+    },
+    "f2fs_update_read_extent_cache": {
+      "calls": 1746,
+      "line": 1015,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_update_read_extent_cache",
+      "path": "fs/f2fs/extent_cache.c"
+    },
+    "f2fs_update_read_extent_cache_": {
+      "calls": 112,
+      "line": 1021,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_update_read_extent_cache_range",
+      "path": "fs/f2fs/extent_cache.c"
+    },
+    "f2fs_usable_blks_in_seg": {
+      "calls": 8414,
+      "line": 5464,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_usable_blks_in_seg",
+      "path": "fs/f2fs/segment.c"
+    },
+    "f2fs_vm_page_mkwrite": {
+      "calls": 8,
+      "line": 120,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_vm_page_mkwrite",
+      "path": "fs/f2fs/file.c"
+    },
+    "f2fs_wait_on_all_pages": {
+      "calls": 80,
+      "line": 1331,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_wait_on_all_pages",
+      "path": "fs/f2fs/checkpoint.c"
+    },
+    "f2fs_wait_on_block_writeback": {
+      "calls": 1406,
+      "line": 4115,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_wait_on_block_writeback",
+      "path": "fs/f2fs/segment.c"
+    },
+    "f2fs_wait_on_node_pages_writeb": {
+      "calls": 63,
+      "line": 2157,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_wait_on_node_pages_writeback",
+      "path": "fs/f2fs/node.c"
+    },
+    "f2fs_wait_on_page_writeback": {
+      "calls": 15937,
+      "line": 4096,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_wait_on_page_writeback",
+      "path": "fs/f2fs/segment.c"
+    },
+    "f2fs_write_begin": {
+      "calls": 3260,
+      "line": 3662,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_write_begin",
+      "path": "fs/f2fs/data.c"
+    },
+    "f2fs_write_cache_pages": {
+      "calls": 310,
+      "line": 3049,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_write_cache_pages",
+      "path": "fs/f2fs/data.c"
+    },
+    "f2fs_write_checkpoint": {
+      "calls": 26,
+      "line": 1643,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_write_checkpoint",
+      "path": "fs/f2fs/checkpoint.c"
+    },
+    "f2fs_write_data_pages": {
+      "calls": 314,
+      "line": 3443,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_write_data_pages",
+      "path": "fs/f2fs/data.c"
+    },
+    "f2fs_write_data_summaries": {
+      "calls": 26,
+      "line": 4396,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_write_data_summaries",
+      "path": "fs/f2fs/segment.c"
+    },
+    "f2fs_write_end": {
+      "calls": 3260,
+      "line": 3806,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_write_end",
+      "path": "fs/f2fs/data.c"
+    },
+    "f2fs_write_end_io": {
+      "calls": 612,
+      "line": 325,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_write_end_io",
+      "path": "fs/f2fs/data.c"
+    },
+    "f2fs_write_inline_data": {
+      "calls": 437,
+      "line": 264,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_write_inline_data",
+      "path": "fs/f2fs/inline.c"
+    },
+    "f2fs_write_inode": {
+      "calls": 1239,
+      "line": 780,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_write_inode",
+      "path": "fs/f2fs/inode.c"
+    },
+    "f2fs_write_meta_pages": {
+      "calls": 6,
+      "line": 392,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_write_meta_pages",
+      "path": "fs/f2fs/checkpoint.c"
+    },
+    "f2fs_write_node_pages": {
+      "calls": 4,
+      "line": 2190,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_write_node_pages",
+      "path": "fs/f2fs/node.c"
+    },
+    "f2fs_write_node_summaries": {
+      "calls": 3,
+      "line": 4404,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_write_node_summaries",
+      "path": "fs/f2fs/segment.c"
+    },
+    "f2fs_write_single_data_page": {
+      "calls": 1929,
+      "line": 2851,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_write_single_data_page",
+      "path": "fs/f2fs/data.c"
+    },
+    "f2fs_xattr_generic_get": {
+      "calls": 774,
+      "line": 50,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_xattr_generic_get",
+      "path": "fs/f2fs/xattr.c"
+    },
+    "f2fs_zero_post_eof_page": {
+      "calls": 1858,
+      "line": 74,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "f2fs_zero_post_eof_page",
+      "path": "fs/f2fs/file.c"
+    },
+    "flush_inline_data.isra.0": {
+      "calls": 430,
+      "line": 1567,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "flush_inline_data.isra.0",
+      "path": "fs/f2fs/node.c"
+    },
+    "gc_thread_func": {
+      "calls": 1,
+      "line": 32,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "gc_thread_func",
+      "path": "fs/f2fs/gc.c"
+    },
+    "get_checkpoint_version.constpr": {
+      "calls": 8,
+      "line": 872,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "get_checkpoint_version.constprop.0",
+      "path": "fs/f2fs/checkpoint.c"
+    },
+    "get_node_path": {
+      "calls": 4800,
+      "line": 691,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "get_node_path",
+      "path": "fs/f2fs/node.c"
+    },
+    "iostat_alloc_and_bind_ctx": {
+      "calls": 1308,
+      "line": 260,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "iostat_alloc_and_bind_ctx",
+      "path": "fs/f2fs/iostat.c"
+    },
+    "iostat_update_and_unbind_ctx": {
+      "calls": 1308,
+      "line": 241,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "iostat_update_and_unbind_ctx",
+      "path": "fs/f2fs/iostat.c"
+    },
+    "issue_checkpoint_thread": {
+      "calls": 1,
+      "line": 1829,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "issue_checkpoint_thread",
+      "path": "fs/f2fs/checkpoint.c"
+    },
+    "issue_discard_thread": {
+      "calls": 2,
+      "line": 1917,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "issue_discard_thread",
+      "path": "fs/f2fs/segment.c"
+    },
+    "issue_flush_thread": {
+      "calls": 1,
+      "line": 575,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "issue_flush_thread",
+      "path": "fs/f2fs/segment.c"
+    },
+    "kill_f2fs_super": {
+      "calls": 2,
+      "line": 5116,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "kill_f2fs_super",
+      "path": "fs/f2fs/super.c"
+    },
+    "locate_dirty_segment": {
+      "calls": 6875,
+      "line": 851,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "locate_dirty_segment",
+      "path": "fs/f2fs/segment.c"
+    },
+    "max_file_blocks": {
+      "calls": 131,
+      "line": 3453,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "max_file_blocks",
+      "path": "fs/f2fs/super.c"
+    },
+    "new_curseg": {
+      "calls": 4,
+      "line": 2890,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "new_curseg",
+      "path": "fs/f2fs/segment.c"
+    },
+    "page_is_mergeable": {
+      "calls": 3948,
+      "line": 739,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "page_is_mergeable",
+      "path": "fs/f2fs/data.c"
+    },
+    "read_inline_xattr": {
+      "calls": 1726,
+      "line": 277,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "read_inline_xattr",
+      "path": "fs/f2fs/xattr.c"
+    },
+    "read_node_page": {
+      "calls": 14011,
+      "line": 1422,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "read_node_page",
+      "path": "fs/f2fs/node.c"
+    },
+    "remove_free_nid": {
+      "calls": 2,
+      "line": 2419,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "remove_free_nid",
+      "path": "fs/f2fs/node.c"
+    },
+    "remove_nats_in_journal": {
+      "calls": 8,
+      "line": 2987,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "remove_nats_in_journal",
+      "path": "fs/f2fs/node.c"
+    },
+    "reset_curseg": {
+      "calls": 16,
+      "line": 2811,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "reset_curseg",
+      "path": "fs/f2fs/segment.c"
+    },
+    "sanity_check_extent_cache": {
+      "calls": 388,
+      "line": 23,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "sanity_check_extent_cache",
+      "path": "fs/f2fs/extent_cache.c"
+    },
+    "scan_curseg_cache": {
+      "calls": 3,
+      "line": 2471,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "scan_curseg_cache",
+      "path": "fs/f2fs/node.c"
+    },
+    "set_node_addr.isra.0": {
+      "calls": 2808,
+      "line": 463,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "set_node_addr.isra.0",
+      "path": "fs/f2fs/node.c"
+    },
+    "submit_flush_wait": {
+      "calls": 83,
+      "line": 557,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "submit_flush_wait",
+      "path": "fs/f2fs/segment.c"
+    },
+    "truncate_dnode": {
+      "calls": 226,
+      "line": 974,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "truncate_dnode",
+      "path": "fs/f2fs/node.c"
+    },
+    "truncate_node": {
+      "calls": 590,
+      "line": 927,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "truncate_node",
+      "path": "fs/f2fs/node.c"
+    },
+    "truncate_nodes": {
+      "calls": 339,
+      "line": 1013,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "truncate_nodes",
+      "path": "fs/f2fs/node.c"
+    },
+    "update_free_nid_bitmap.isra.0": {
+      "calls": 468326,
+      "line": 2319,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "update_free_nid_bitmap.isra.0",
+      "path": "fs/f2fs/node.c"
+    },
+    "update_segment_mtime": {
+      "calls": 6875,
+      "line": 2421,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "update_segment_mtime",
+      "path": "fs/f2fs/segment.c"
+    },
+    "update_sit_entry": {
+      "calls": 6875,
+      "line": 2443,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "update_sit_entry",
+      "path": "fs/f2fs/segment.c"
+    },
+    "validate_checkpoint.constprop.": {
+      "calls": 4,
+      "line": 904,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "validate_checkpoint.constprop.0",
+      "path": "fs/f2fs/checkpoint.c"
+    },
+    "write_current_sum_page": {
+      "calls": 9,
+      "line": 2654,
+      "module": "fs/f2fs/f2fs.ko",
+      "name": "write_current_sum_page",
+      "path": "fs/f2fs/segment.c"
+    }
+  },
+  "tree": "55fbecfc0dfab11b972dffd79450dd7e199a6edb",
+  "wal": "5715811",
+  "writable": true
+}

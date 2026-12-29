@@ -1,0 +1,19 @@
+{
+  "changed": {
+    "arch/x86/boot/header.o": {
+      "after": "354cc6cd70937ad613ae6d516be260a21db9cc8e2debe06aed0bf3ffe0aca860",
+      "before": "9d909f351efb4602cfb9420e87f2c77ada1caf8cb149c79c0b435f84c6cce339",
+      "changed_inputs": [
+        "zoffset.h"
+      ]
+    }
+  },
+  "offsets_after": {
+    "voffset.h": "#define VO___bss_start _AC(0xffffffff83814000,UL)\n#define VO___start_rodata _AC(0xffffffff82400000,UL)\n#define VO__end _AC(0xffffffff83a30000,UL)\n#define VO__text _AC(0xffffffff81000000,UL)\n",
+    "zoffset.h": "#define ZO__data 0x0000000000ddd000\n#define ZO__edata 0x0000000000ddd600\n#define ZO__ehead 0x00000000000002c4\n#define ZO__end 0x0000000000e18000\n#define ZO__text 0x0000000000dccc40\n#define ZO_efi32_pe_entry 0x0000000000dd3fd0\n#define ZO_efi32_stub_entry 0x0000000000dd3ec0\n#define ZO_efi64_stub_entry 0x0000000000dd40c0\n#define ZO_efi_pe_entry 0x0000000000dd5b2a\n#define ZO_input_data 0x00000000000002c4\n#define ZO_kernel_info 0x0000000000ddb4c8\n#define ZO_startup_32 0x0000000000000000\n#define ZO_z_input_len 0x0000000000dcc95c\n#define ZO_z_output_len 0x0000000002d25e74\n"
+  },
+  "offsets_before": {
+    "voffset.h": "#define VO___bss_start _AC(0xffffffff83814000,UL)\n#define VO___start_rodata _AC(0xffffffff82400000,UL)\n#define VO__end _AC(0xffffffff83a30000,UL)\n#define VO__text _AC(0xffffffff81000000,UL)\n",
+    "zoffset.h": "#define ZO__data 0x0000000000ddd000\n#define ZO__edata 0x0000000000ddd600\n#define ZO__ehead 0x00000000000002c4\n#define ZO__end 0x0000000000e18000\n#define ZO__text 0x0000000000dcd0c0\n#define ZO_efi32_pe_entry 0x0000000000dd4450\n#define ZO_efi32_stub_entry 0x0000000000dd4340\n#define ZO_efi64_stub_entry 0x0000000000dd4540\n#define ZO_efi_pe_entry 0x0000000000dd5faa\n#define ZO_input_data 0x00000000000002c4\n#define ZO_kernel_info 0x0000000000ddb948\n#define ZO_startup_32 0x0000000000000000\n#define ZO_z_input_len 0x0000000000dccdc4\n#define ZO_z_output_len 0x0000000002d25e7c\n"
+  }
+}

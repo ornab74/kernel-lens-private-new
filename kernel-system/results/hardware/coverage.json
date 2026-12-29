@@ -1,0 +1,110 @@
+{
+  "available_entries": 52669,
+  "by_subsystem": {
+    "arch": {
+      "calls": 277156,
+      "files": 43,
+      "jobs": 5,
+      "names": 149
+    },
+    "block": {
+      "calls": 102426,
+      "files": 17,
+      "jobs": 5,
+      "names": 148
+    },
+    "crypto": {
+      "calls": 5968,
+      "files": 4,
+      "jobs": 2,
+      "names": 15
+    },
+    "drivers": {
+      "calls": 145428,
+      "files": 70,
+      "jobs": 5,
+      "names": 348
+    },
+    "fs": {
+      "calls": 3185089,
+      "files": 116,
+      "jobs": 5,
+      "names": 1227
+    },
+    "ipc": {
+      "calls": 324,
+      "files": 3,
+      "jobs": 5,
+      "names": 5
+    },
+    "kernel": {
+      "calls": 3045688,
+      "files": 111,
+      "jobs": 5,
+      "names": 809
+    },
+    "lib": {
+      "calls": 9688,
+      "files": 3,
+      "jobs": 5,
+      "names": 5
+    },
+    "mm": {
+      "calls": 1723735,
+      "files": 39,
+      "jobs": 5,
+      "names": 430
+    },
+    "net": {
+      "calls": 114944,
+      "files": 164,
+      "jobs": 4,
+      "names": 1170
+    },
+    "security": {
+      "calls": 715535,
+      "files": 12,
+      "jobs": 5,
+      "names": 209
+    }
+  },
+  "calls": 9326640,
+  "cases": {
+    "adapter": {
+      "calls": 1155231,
+      "mapped": 3454,
+      "names": 3456,
+      "unresolved_calls": 5022
+    },
+    "noop": {
+      "calls": 27737,
+      "mapped": 1073,
+      "names": 1075,
+      "unresolved_calls": 16
+    },
+    "sata": {
+      "calls": 2245501,
+      "mapped": 2633,
+      "names": 2635,
+      "unresolved_calls": 5976
+    },
+    "scsi": {
+      "calls": 2222907,
+      "mapped": 2583,
+      "names": 2585,
+      "unresolved_calls": 5938
+    },
+    "usb": {
+      "calls": 3675264,
+      "mapped": 2160,
+      "names": 2162,
+      "unresolved_calls": 6806
+    }
+  },
+  "image": "d62656d4d1f239dbbc4e482d531147e61f7025f80e0b881c83e735274ea243d6",
+  "mapped_files": 582,
+  "mapped_names": 4515,
+  "seen_names": 4517,
+  "unique_available": 52296,
+  "unresolved_calls": 23758
+}

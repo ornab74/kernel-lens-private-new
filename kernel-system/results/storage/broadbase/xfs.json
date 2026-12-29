@@ -1,0 +1,6478 @@
+{
+  "build": "broadbase",
+  "calls": 1653442,
+  "drivers": [
+    {
+      "dependencies": [],
+      "name": "xfs",
+      "path": "fs/xfs/xfs.ko",
+      "sha256": "2740a90cd20ed6da3e44c054d82c21e2752536addf5176df7b75cfc1891bd92e"
+    }
+  ],
+  "files": 346,
+  "functions": 922,
+  "image": "908c2e351c7313d495dc0f4b7c330b1611731ae258293f40222455aa98606453",
+  "kind": "xfs",
+  "paths": 77,
+  "receipt": "e68be144b25cb30220bf85aeb720b5ec9fdf08462df77df2692fba0a110f413e",
+  "serial": "dc250ada86ed05787bc51e461d9a01dae39b7b51b7c7a08d2b8318ff1faa82f5",
+  "traces": {
+    "__xfs_ag_resv_free": {
+      "calls": 32,
+      "line": 133,
+      "module": "fs/xfs/xfs.ko",
+      "name": "__xfs_ag_resv_free",
+      "path": "fs/xfs/libxfs/xfs_ag_resv.c"
+    },
+    "__xfs_ag_resv_init": {
+      "calls": 24,
+      "line": 172,
+      "module": "fs/xfs/xfs.ko",
+      "name": "__xfs_ag_resv_init",
+      "path": "fs/xfs/libxfs/xfs_ag_resv.c"
+    },
+    "__xfs_ail_assign_tail_lsn": {
+      "calls": 80,
+      "line": 749,
+      "module": "fs/xfs/xfs.ko",
+      "name": "__xfs_ail_assign_tail_lsn",
+      "path": "fs/xfs/xfs_trans_ail.c"
+    },
+    "__xfs_btree_check_ptr": {
+      "calls": 12343,
+      "line": 318,
+      "module": "fs/xfs/xfs.ko",
+      "name": "__xfs_btree_check_ptr",
+      "path": "fs/xfs/libxfs/xfs_btree.c"
+    },
+    "__xfs_btree_updkeys.isra.0": {
+      "calls": 901,
+      "line": 2254,
+      "module": "fs/xfs/xfs.ko",
+      "name": "__xfs_btree_updkeys.isra.0",
+      "path": "fs/xfs/libxfs/xfs_btree.c"
+    },
+    "__xfs_buf_submit": {
+      "calls": 158,
+      "line": 1710,
+      "module": "fs/xfs/xfs.ko",
+      "name": "__xfs_buf_submit",
+      "path": "fs/xfs/xfs_buf.c"
+    },
+    "__xfs_bunmapi": {
+      "calls": 1142,
+      "line": 5394,
+      "module": "fs/xfs/xfs.ko",
+      "name": "__xfs_bunmapi",
+      "path": "fs/xfs/libxfs/xfs_bmap.c"
+    },
+    "__xfs_dir3_data_check": {
+      "calls": 24,
+      "line": 102,
+      "module": "fs/xfs/xfs.ko",
+      "name": "__xfs_dir3_data_check",
+      "path": "fs/xfs/libxfs/xfs_dir2_data.c"
+    },
+    "__xfs_free_extent": {
+      "calls": 58,
+      "line": 4004,
+      "module": "fs/xfs/xfs.ko",
+      "name": "__xfs_free_extent",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "__xfs_inode_free": {
+      "calls": 1335,
+      "line": 168,
+      "module": "fs/xfs/xfs.ko",
+      "name": "__xfs_inode_free",
+      "path": "fs/xfs/xfs_icache.c"
+    },
+    "__xfs_printk": {
+      "calls": 6,
+      "line": 22,
+      "module": "fs/xfs/xfs.ko",
+      "name": "__xfs_printk",
+      "path": "fs/xfs/xfs_message.c"
+    },
+    "__xfs_rmap_add": {
+      "calls": 904,
+      "line": 2650,
+      "module": "fs/xfs/xfs.ko",
+      "name": "__xfs_rmap_add",
+      "path": "fs/xfs/libxfs/xfs_rmap.c"
+    },
+    "__xfs_rmap_finish_intent": {
+      "calls": 904,
+      "line": 2536,
+      "module": "fs/xfs/xfs.ko",
+      "name": "__xfs_rmap_finish_intent",
+      "path": "fs/xfs/libxfs/xfs_rmap.c"
+    },
+    "__xfs_sb_from_disk": {
+      "calls": 12,
+      "line": 631,
+      "module": "fs/xfs/xfs.ko",
+      "name": "__xfs_sb_from_disk",
+      "path": "fs/xfs/libxfs/xfs_sb.c"
+    },
+    "__xfs_trans_commit": {
+      "calls": 8169,
+      "line": 828,
+      "module": "fs/xfs/xfs.ko",
+      "name": "__xfs_trans_commit",
+      "path": "fs/xfs/xfs_trans.c"
+    },
+    "_xfs_buf_alloc": {
+      "calls": 156,
+      "line": 225,
+      "module": "fs/xfs/xfs.ko",
+      "name": "_xfs_buf_alloc",
+      "path": "fs/xfs/xfs_buf.c"
+    },
+    "_xfs_buf_ioapply": {
+      "calls": 158,
+      "line": 1605,
+      "module": "fs/xfs/xfs.ko",
+      "name": "_xfs_buf_ioapply",
+      "path": "fs/xfs/xfs_buf.c"
+    },
+    "_xfs_buf_map_pages": {
+      "calls": 1532,
+      "line": 428,
+      "module": "fs/xfs/xfs.ko",
+      "name": "_xfs_buf_map_pages",
+      "path": "fs/xfs/xfs_buf.c"
+    },
+    "_xfs_mru_cache_clear_reap_list": {
+      "calls": 2,
+      "line": 231,
+      "module": "fs/xfs/xfs.ko",
+      "name": "_xfs_mru_cache_clear_reap_list",
+      "path": "fs/xfs/xfs_mru_cache.c"
+    },
+    "_xfs_mru_cache_migrate": {
+      "calls": 2,
+      "line": 129,
+      "module": "fs/xfs/xfs.ko",
+      "name": "_xfs_mru_cache_migrate",
+      "path": "fs/xfs/xfs_mru_cache.c"
+    },
+    "_xfs_trans_bjoin": {
+      "calls": 11966,
+      "line": 65,
+      "module": "fs/xfs/xfs.ko",
+      "name": "_xfs_trans_bjoin",
+      "path": "fs/xfs/xfs_trans_buf.c"
+    },
+    "xchk_mount_stats_alloc": {
+      "calls": 2,
+      "line": 404,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xchk_mount_stats_alloc",
+      "path": "fs/xfs/scrub/stats.c"
+    },
+    "xchk_mount_stats_free": {
+      "calls": 2,
+      "line": 427,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xchk_mount_stats_free",
+      "path": "fs/xfs/scrub/stats.c"
+    },
+    "xchk_stats_init.isra.0": {
+      "calls": 2,
+      "line": 329,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xchk_stats_init.isra.0",
+      "path": "fs/xfs/scrub/stats.c"
+    },
+    "xchk_stats_register": {
+      "calls": 2,
+      "line": 347,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xchk_stats_register",
+      "path": "fs/xfs/scrub/stats.c"
+    },
+    "xchk_stats_register.part.0": {
+      "calls": 2,
+      "line": 344,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xchk_stats_register.part.0",
+      "path": "fs/xfs/scrub/stats.c"
+    },
+    "xchk_stats_unregister": {
+      "calls": 2,
+      "line": 373,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xchk_stats_unregister",
+      "path": "fs/xfs/scrub/stats.c"
+    },
+    "xfs_add_freecounter": {
+      "calls": 3818,
+      "line": 1165,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_add_freecounter",
+      "path": "fs/xfs/xfs_mount.c"
+    },
+    "xfs_ag_block_count": {
+      "calls": 2797,
+      "line": 236,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_ag_block_count",
+      "path": "fs/xfs/libxfs/xfs_ag.c"
+    },
+    "xfs_ag_measure_sickness": {
+      "calls": 979,
+      "line": 281,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_ag_measure_sickness",
+      "path": "fs/xfs/xfs_health.c"
+    },
+    "xfs_ag_resv_alloc_extent": {
+      "calls": 450,
+      "line": 341,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_ag_resv_alloc_extent",
+      "path": "fs/xfs/libxfs/xfs_ag_resv.c"
+    },
+    "xfs_ag_resv_free": {
+      "calls": 16,
+      "line": 161,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_ag_resv_free",
+      "path": "fs/xfs/libxfs/xfs_ag_resv.c"
+    },
+    "xfs_ag_resv_free_extent": {
+      "calls": 58,
+      "line": 384,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_ag_resv_free_extent",
+      "path": "fs/xfs/libxfs/xfs_ag_resv.c"
+    },
+    "xfs_ag_resv_init": {
+      "calls": 12,
+      "line": 240,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_ag_resv_init",
+      "path": "fs/xfs/libxfs/xfs_ag_resv.c"
+    },
+    "xfs_ag_resv_needed": {
+      "calls": 1369,
+      "line": 107,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_ag_resv_needed",
+      "path": "fs/xfs/libxfs/xfs_ag_resv.c"
+    },
+    "xfs_agf_read_verify": {
+      "calls": 12,
+      "line": 3306,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_agf_read_verify",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_agf_verify": {
+      "calls": 16,
+      "line": 3233,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_agf_verify",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_agf_write_verify": {
+      "calls": 4,
+      "line": 3323,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_agf_write_verify",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_agfl_read_verify": {
+      "calls": 4,
+      "line": 819,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_agfl_read_verify",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_agfl_verify": {
+      "calls": 4,
+      "line": 783,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_agfl_verify",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_agi_read_verify": {
+      "calls": 12,
+      "line": 2684,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_agi_read_verify",
+      "path": "fs/xfs/libxfs/xfs_ialloc.c"
+    },
+    "xfs_agi_verify": {
+      "calls": 16,
+      "line": 2635,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_agi_verify",
+      "path": "fs/xfs/libxfs/xfs_ialloc.c"
+    },
+    "xfs_agi_write_verify": {
+      "calls": 4,
+      "line": 2701,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_agi_write_verify",
+      "path": "fs/xfs/libxfs/xfs_ialloc.c"
+    },
+    "xfs_agino_range": {
+      "calls": 6686,
+      "line": 272,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_agino_range",
+      "path": "fs/xfs/libxfs/xfs_ag.c"
+    },
+    "xfs_ail_delete_one": {
+      "calls": 1044,
+      "line": 894,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_ail_delete_one",
+      "path": "fs/xfs/xfs_trans_ail.c"
+    },
+    "xfs_ail_min_lsn": {
+      "calls": 4,
+      "line": 127,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_ail_min_lsn",
+      "path": "fs/xfs/xfs_trans_ail.c"
+    },
+    "xfs_ail_push_all_sync": {
+      "calls": 12,
+      "line": 730,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_ail_push_all_sync",
+      "path": "fs/xfs/xfs_trans_ail.c"
+    },
+    "xfs_ail_update_finish": {
+      "calls": 643,
+      "line": 780,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_ail_update_finish",
+      "path": "fs/xfs/xfs_trans_ail.c"
+    },
+    "xfs_alloc_ag_max_usable": {
+      "calls": 2,
+      "line": 139,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_alloc_ag_max_usable",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_alloc_ag_vextent_exact": {
+      "calls": 13,
+      "line": 1319,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_alloc_ag_vextent_exact",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_alloc_ag_vextent_near": {
+      "calls": 425,
+      "line": 1678,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_alloc_ag_vextent_near",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_alloc_ag_vextent_size": {
+      "calls": 17,
+      "line": 1793,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_alloc_ag_vextent_size",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_alloc_buftarg": {
+      "calls": 2,
+      "line": 2103,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_alloc_buftarg",
+      "path": "fs/xfs/xfs_buf.c"
+    },
+    "xfs_alloc_check_irec": {
+      "calls": 1009,
+      "line": 257,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_alloc_check_irec",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_alloc_compute_aligned": {
+      "calls": 867,
+      "line": 327,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_alloc_compute_aligned",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_alloc_compute_diff": {
+      "calls": 619,
+      "line": 376,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_alloc_compute_diff",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_alloc_compute_maxlevels": {
+      "calls": 2,
+      "line": 2392,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_alloc_compute_maxlevels",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_alloc_cur_check": {
+      "calls": 850,
+      "line": 1015,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_alloc_cur_check",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_alloc_cur_finish": {
+      "calls": 425,
+      "line": 1111,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_alloc_cur_finish",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_alloc_fix_freelist": {
+      "calls": 1441,
+      "line": 2817,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_alloc_fix_freelist",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_alloc_fix_len": {
+      "calls": 644,
+      "line": 441,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_alloc_fix_len",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_alloc_fixup_longest": {
+      "calls": 508,
+      "line": 541,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_alloc_fixup_longest",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_alloc_fixup_trees": {
+      "calls": 450,
+      "line": 576,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_alloc_fixup_trees",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_alloc_get_rec": {
+      "calls": 1009,
+      "line": 295,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_alloc_get_rec",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_alloc_log_agf": {
+      "calls": 1016,
+      "line": 3084,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_alloc_log_agf",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_alloc_longest_free_extent": {
+      "calls": 1369,
+      "line": 2409,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_alloc_longest_free_extent",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_alloc_min_freelist": {
+      "calls": 3291,
+      "line": 2447,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_alloc_min_freelist",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_alloc_read_agf": {
+      "calls": 1477,
+      "line": 3390,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_alloc_read_agf",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_alloc_read_agfl": {
+      "calls": 1416,
+      "line": 881,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_alloc_read_agfl",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_alloc_set_aside": {
+      "calls": 2,
+      "line": 118,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_alloc_set_aside",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_alloc_space_available": {
+      "calls": 2857,
+      "line": 2498,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_alloc_space_available",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_alloc_update": {
+      "calls": 475,
+      "line": 234,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_alloc_update",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_alloc_update_counters": {
+      "calls": 508,
+      "line": 904,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_alloc_update_counters",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_alloc_vextent_check_args": {
+      "calls": 455,
+      "line": 3490,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_alloc_vextent_check_args",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_alloc_vextent_exact_bno": {
+      "calls": 13,
+      "line": 3890,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_alloc_vextent_exact_bno",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_alloc_vextent_finish": {
+      "calls": 455,
+      "line": 3588,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_alloc_vextent_finish",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_alloc_vextent_iterate_ags.": {
+      "calls": 434,
+      "line": 3724,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_alloc_vextent_iterate_ags.constprop.0",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_alloc_vextent_near_bno": {
+      "calls": 8,
+      "line": 3927,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_alloc_vextent_near_bno",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_alloc_vextent_prepare_ag": {
+      "calls": 480,
+      "line": 3549,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_alloc_vextent_prepare_ag",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_alloc_vextent_start_ag": {
+      "calls": 434,
+      "line": 3799,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_alloc_vextent_start_ag",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_alloc_walk_iter": {
+      "calls": 425,
+      "line": 1440,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_alloc_walk_iter",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_allocbt_get_maxrecs": {
+      "calls": 553,
+      "line": 130,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_allocbt_get_maxrecs",
+      "path": "fs/xfs/libxfs/xfs_alloc_btree.c"
+    },
+    "xfs_allocbt_init_key_from_rec": {
+      "calls": 5173,
+      "line": 138,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_allocbt_init_key_from_rec",
+      "path": "fs/xfs/libxfs/xfs_alloc_btree.c"
+    },
+    "xfs_allocbt_init_ptr_from_cur": {
+      "calls": 2495,
+      "line": 178,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_allocbt_init_ptr_from_cur",
+      "path": "fs/xfs/libxfs/xfs_alloc_btree.c"
+    },
+    "xfs_allocbt_init_rec_from_cur": {
+      "calls": 553,
+      "line": 169,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_allocbt_init_rec_from_cur",
+      "path": "fs/xfs/libxfs/xfs_alloc_btree.c"
+    },
+    "xfs_allocbt_maxrecs": {
+      "calls": 4,
+      "line": 577,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_allocbt_maxrecs",
+      "path": "fs/xfs/libxfs/xfs_alloc_btree.c"
+    },
+    "xfs_allocbt_read_verify": {
+      "calls": 8,
+      "line": 310,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_allocbt_read_verify",
+      "path": "fs/xfs/libxfs/xfs_alloc_btree.c"
+    },
+    "xfs_allocbt_verify": {
+      "calls": 16,
+      "line": 253,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_allocbt_verify",
+      "path": "fs/xfs/libxfs/xfs_alloc_btree.c"
+    },
+    "xfs_allocbt_write_verify": {
+      "calls": 8,
+      "line": 328,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_allocbt_write_verify",
+      "path": "fs/xfs/libxfs/xfs_alloc_btree.c"
+    },
+    "xfs_assert_ilocked": {
+      "calls": 62047,
+      "line": 293,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_assert_ilocked",
+      "path": "fs/xfs/xfs_inode.c"
+    },
+    "xfs_attr_fork_remove": {
+      "calls": 589,
+      "line": 868,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_attr_fork_remove",
+      "path": "fs/xfs/libxfs/xfs_attr_leaf.c"
+    },
+    "xfs_attr_get": {
+      "calls": 1364,
+      "line": 269,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_attr_get",
+      "path": "fs/xfs/libxfs/xfs_attr.c"
+    },
+    "xfs_attr_get_ilocked": {
+      "calls": 1364,
+      "line": 227,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_attr_get_ilocked",
+      "path": "fs/xfs/libxfs/xfs_attr.c"
+    },
+    "xfs_attr_inactive": {
+      "calls": 589,
+      "line": 329,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_attr_inactive",
+      "path": "fs/xfs/xfs_attr_inactive.c"
+    },
+    "xfs_bitmap_empty": {
+      "calls": 32,
+      "line": 21,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_bitmap_empty",
+      "path": "fs/xfs/libxfs/xfs_bit.c"
+    },
+    "xfs_blockgc_clear_iflag": {
+      "calls": 729,
+      "line": 1257,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_blockgc_clear_iflag",
+      "path": "fs/xfs/xfs_icache.c"
+    },
+    "xfs_blockgc_set_iflag": {
+      "calls": 14,
+      "line": 1219,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_blockgc_set_iflag",
+      "path": "fs/xfs/xfs_icache.c"
+    },
+    "xfs_blockgc_start": {
+      "calls": 2,
+      "line": 1427,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_blockgc_start",
+      "path": "fs/xfs/xfs_icache.c"
+    },
+    "xfs_blockgc_stop": {
+      "calls": 2,
+      "line": 1411,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_blockgc_stop",
+      "path": "fs/xfs/xfs_icache.c"
+    },
+    "xfs_bmap_add_extent_delay_real": {
+      "calls": 400,
+      "line": 1433,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_bmap_add_extent_delay_real",
+      "path": "fs/xfs/libxfs/xfs_bmap.c"
+    },
+    "xfs_bmap_add_extent_hole_delay": {
+      "calls": 1014,
+      "line": 2555,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_bmap_add_extent_hole_delay.constprop.0",
+      "path": "fs/xfs/libxfs/xfs_bmap.c"
+    },
+    "xfs_bmap_add_extent_hole_real": {
+      "calls": 34,
+      "line": 2704,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_bmap_add_extent_hole_real",
+      "path": "fs/xfs/libxfs/xfs_bmap.c"
+    },
+    "xfs_bmap_add_extent_unwritten_": {
+      "calls": 418,
+      "line": 2005,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_bmap_add_extent_unwritten_real",
+      "path": "fs/xfs/libxfs/xfs_bmap.c"
+    },
+    "xfs_bmap_adjacent": {
+      "calls": 434,
+      "line": 3138,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_bmap_adjacent",
+      "path": "fs/xfs/libxfs/xfs_bmap.c"
+    },
+    "xfs_bmap_alloc_account": {
+      "calls": 434,
+      "line": 3357,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_bmap_alloc_account",
+      "path": "fs/xfs/libxfs/xfs_bmap.c"
+    },
+    "xfs_bmap_btalloc": {
+      "calls": 434,
+      "line": 3741,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_bmap_btalloc",
+      "path": "fs/xfs/libxfs/xfs_bmap.c"
+    },
+    "xfs_bmap_btree_to_extents": {
+      "calls": 1994,
+      "line": 567,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_bmap_btree_to_extents",
+      "path": "fs/xfs/libxfs/xfs_bmap.c"
+    },
+    "xfs_bmap_compute_attr_offset": {
+      "calls": 2,
+      "line": 103,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_bmap_compute_attr_offset",
+      "path": "fs/xfs/libxfs/xfs_bmap.c"
+    },
+    "xfs_bmap_compute_maxlevels": {
+      "calls": 4,
+      "line": 58,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_bmap_compute_maxlevels",
+      "path": "fs/xfs/libxfs/xfs_bmap.c"
+    },
+    "xfs_bmap_del_extent_delay": {
+      "calls": 370,
+      "line": 4926,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_bmap_del_extent_delay",
+      "path": "fs/xfs/libxfs/xfs_bmap.c"
+    },
+    "xfs_bmap_del_extent_real": {
+      "calls": 52,
+      "line": 5139,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_bmap_del_extent_real",
+      "path": "fs/xfs/libxfs/xfs_bmap.c"
+    },
+    "xfs_bmap_first_unused": {
+      "calls": 34,
+      "line": 1250,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_bmap_first_unused",
+      "path": "fs/xfs/libxfs/xfs_bmap.c"
+    },
+    "xfs_bmap_forkoff_reset": {
+      "calls": 33,
+      "line": 221,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_bmap_forkoff_reset",
+      "path": "fs/xfs/libxfs/xfs_bmap.c"
+    },
+    "xfs_bmap_last_before": {
+      "calls": 21,
+      "line": 1297,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_bmap_last_before",
+      "path": "fs/xfs/libxfs/xfs_bmap.c"
+    },
+    "xfs_bmap_last_extent": {
+      "calls": 1587,
+      "line": 1332,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_bmap_last_extent",
+      "path": "fs/xfs/libxfs/xfs_bmap.c"
+    },
+    "xfs_bmap_last_offset": {
+      "calls": 1587,
+      "line": 1398,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_bmap_last_offset",
+      "path": "fs/xfs/libxfs/xfs_bmap.c"
+    },
+    "xfs_bmap_local_to_extents_empt": {
+      "calls": 33,
+      "line": 767,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_bmap_local_to_extents_empty",
+      "path": "fs/xfs/libxfs/xfs_bmap.c"
+    },
+    "xfs_bmap_longest_free_extent": {
+      "calls": 434,
+      "line": 3271,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_bmap_longest_free_extent",
+      "path": "fs/xfs/libxfs/xfs_bmap.c"
+    },
+    "xfs_bmap_validate_extent": {
+      "calls": 378,
+      "line": 6343,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_bmap_validate_extent",
+      "path": "fs/xfs/libxfs/xfs_bmap.c"
+    },
+    "xfs_bmap_validate_extent_raw": {
+      "calls": 378,
+      "line": 6302,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_bmap_validate_extent_raw",
+      "path": "fs/xfs/libxfs/xfs_bmap.c"
+    },
+    "xfs_bmap_worst_indlen.isra.0": {
+      "calls": 1260,
+      "line": 174,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_bmap_worst_indlen.isra.0",
+      "path": "fs/xfs/libxfs/xfs_bmap.c"
+    },
+    "xfs_bmapi_allocate": {
+      "calls": 434,
+      "line": 4149,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_bmapi_allocate",
+      "path": "fs/xfs/libxfs/xfs_bmap.c"
+    },
+    "xfs_bmapi_convert_delalloc": {
+      "calls": 400,
+      "line": 4751,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_bmapi_convert_delalloc",
+      "path": "fs/xfs/libxfs/xfs_bmap.c"
+    },
+    "xfs_bmapi_convert_one_delalloc": {
+      "calls": 400,
+      "line": 4620,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_bmapi_convert_one_delalloc",
+      "path": "fs/xfs/libxfs/xfs_bmap.c"
+    },
+    "xfs_bmapi_convert_unwritten": {
+      "calls": 452,
+      "line": 4254,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_bmapi_convert_unwritten",
+      "path": "fs/xfs/libxfs/xfs_bmap.c"
+    },
+    "xfs_bmapi_finish": {
+      "calls": 852,
+      "line": 4353,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_bmapi_finish",
+      "path": "fs/xfs/libxfs/xfs_bmap.c"
+    },
+    "xfs_bmapi_minleft": {
+      "calls": 852,
+      "line": 4332,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_bmapi_minleft",
+      "path": "fs/xfs/libxfs/xfs_bmap.c"
+    },
+    "xfs_bmapi_read": {
+      "calls": 2190,
+      "line": 3933,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_bmapi_read",
+      "path": "fs/xfs/libxfs/xfs_bmap.c"
+    },
+    "xfs_bmapi_reserve_delalloc": {
+      "calls": 1014,
+      "line": 4031,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_bmapi_reserve_delalloc",
+      "path": "fs/xfs/libxfs/xfs_bmap.c"
+    },
+    "xfs_bmapi_trim_map.isra.0": {
+      "calls": 2642,
+      "line": 3826,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_bmapi_trim_map.isra.0",
+      "path": "fs/xfs/libxfs/xfs_bmap.c"
+    },
+    "xfs_bmapi_update_map.isra.0": {
+      "calls": 2642,
+      "line": 3872,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_bmapi_update_map.isra.0",
+      "path": "fs/xfs/libxfs/xfs_bmap.c"
+    },
+    "xfs_bmapi_write": {
+      "calls": 452,
+      "line": 4396,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_bmapi_write",
+      "path": "fs/xfs/libxfs/xfs_bmap.c"
+    },
+    "xfs_bmbt_disk_get_all": {
+      "calls": 378,
+      "line": 81,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_bmbt_disk_get_all",
+      "path": "fs/xfs/libxfs/xfs_bmap_btree.c"
+    },
+    "xfs_bmbt_disk_set_all": {
+      "calls": 2750,
+      "line": 122,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_bmbt_disk_set_all",
+      "path": "fs/xfs/libxfs/xfs_bmap_btree.c"
+    },
+    "xfs_bmbt_maxrecs": {
+      "calls": 4,
+      "line": 653,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_bmbt_maxrecs",
+      "path": "fs/xfs/libxfs/xfs_bmap_btree.c"
+    },
+    "xfs_bmbt_to_iomap": {
+      "calls": 2958,
+      "line": 101,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_bmbt_to_iomap",
+      "path": "fs/xfs/xfs_iomap.c"
+    },
+    "xfs_bmdr_maxrecs": {
+      "calls": 4,
+      "line": 687,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_bmdr_maxrecs",
+      "path": "fs/xfs/libxfs/xfs_bmap_btree.c"
+    },
+    "xfs_bnobt_init_cursor": {
+      "calls": 938,
+      "line": 490,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_bnobt_init_cursor",
+      "path": "fs/xfs/libxfs/xfs_alloc_btree.c"
+    },
+    "xfs_bnobt_key_diff": {
+      "calls": 946,
+      "line": 193,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_bnobt_key_diff",
+      "path": "fs/xfs/libxfs/xfs_alloc_btree.c"
+    },
+    "xfs_break_layouts": {
+      "calls": 1860,
+      "line": 3004,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_break_layouts",
+      "path": "fs/xfs/xfs_inode.c"
+    },
+    "xfs_break_leased_layouts": {
+      "calls": 1860,
+      "line": 32,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_break_leased_layouts",
+      "path": "fs/xfs/xfs_pnfs.c"
+    },
+    "xfs_btree_agblock_calc_crc": {
+      "calls": 20,
+      "line": 440,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_btree_agblock_calc_crc",
+      "path": "fs/xfs/libxfs/xfs_btree.c"
+    },
+    "xfs_btree_agblock_v5hdr_verify": {
+      "calls": 42,
+      "line": 4754,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_btree_agblock_v5hdr_verify",
+      "path": "fs/xfs/libxfs/xfs_btree.c"
+    },
+    "xfs_btree_agblock_verify": {
+      "calls": 42,
+      "line": 4780,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_btree_agblock_verify",
+      "path": "fs/xfs/libxfs/xfs_btree.c"
+    },
+    "xfs_btree_agblock_verify_crc": {
+      "calls": 22,
+      "line": 454,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_btree_agblock_verify_crc",
+      "path": "fs/xfs/libxfs/xfs_btree.c"
+    },
+    "xfs_btree_calc_size": {
+      "calls": 36,
+      "line": 4830,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_btree_calc_size",
+      "path": "fs/xfs/libxfs/xfs_btree.c"
+    },
+    "xfs_btree_compute_maxlevels": {
+      "calls": 6,
+      "line": 4810,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_btree_compute_maxlevels",
+      "path": "fs/xfs/libxfs/xfs_btree.c"
+    },
+    "xfs_btree_copy_recs": {
+      "calls": 5071,
+      "line": 1444,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_btree_copy_recs",
+      "path": "fs/xfs/libxfs/xfs_btree.c"
+    },
+    "xfs_btree_decrement": {
+      "calls": 479,
+      "line": 1766,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_btree_decrement",
+      "path": "fs/xfs/libxfs/xfs_btree.c"
+    },
+    "xfs_btree_del_cursor": {
+      "calls": 5756,
+      "line": 500,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_btree_del_cursor",
+      "path": "fs/xfs/libxfs/xfs_btree.c"
+    },
+    "xfs_btree_delete": {
+      "calls": 629,
+      "line": 4395,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_btree_delete",
+      "path": "fs/xfs/libxfs/xfs_btree.c"
+    },
+    "xfs_btree_delrec": {
+      "calls": 629,
+      "line": 3876,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_btree_delrec",
+      "path": "fs/xfs/libxfs/xfs_btree.c"
+    },
+    "xfs_btree_dup_cursor": {
+      "calls": 213,
+      "line": 571,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_btree_dup_cursor",
+      "path": "fs/xfs/libxfs/xfs_btree.c"
+    },
+    "xfs_btree_get_block": {
+      "calls": 933,
+      "line": 855,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_btree_get_block",
+      "path": "fs/xfs/libxfs/xfs_btree.c"
+    },
+    "xfs_btree_get_leaf_keys": {
+      "calls": 1993,
+      "line": 2164,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_btree_get_leaf_keys",
+      "path": "fs/xfs/libxfs/xfs_btree.c"
+    },
+    "xfs_btree_get_rec": {
+      "calls": 6437,
+      "line": 4450,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_btree_get_rec",
+      "path": "fs/xfs/libxfs/xfs_btree.c"
+    },
+    "xfs_btree_get_sibling": {
+      "calls": 508,
+      "line": 1201,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_btree_get_sibling",
+      "path": "fs/xfs/libxfs/xfs_btree.c"
+    },
+    "xfs_btree_increment": {
+      "calls": 2196,
+      "line": 1663,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_btree_increment",
+      "path": "fs/xfs/libxfs/xfs_btree.c"
+    },
+    "xfs_btree_insert": {
+      "calls": 1044,
+      "line": 3634,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_btree_insert",
+      "path": "fs/xfs/libxfs/xfs_btree.c"
+    },
+    "xfs_btree_insrec": {
+      "calls": 1044,
+      "line": 3421,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_btree_insrec",
+      "path": "fs/xfs/libxfs/xfs_btree.c"
+    },
+    "xfs_btree_log_block": {
+      "calls": 1673,
+      "line": 1594,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_btree_log_block",
+      "path": "fs/xfs/libxfs/xfs_btree.c"
+    },
+    "xfs_btree_log_recs": {
+      "calls": 5259,
+      "line": 1551,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_btree_log_recs",
+      "path": "fs/xfs/libxfs/xfs_btree.c"
+    },
+    "xfs_btree_lookup": {
+      "calls": 7225,
+      "line": 1988,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_btree_lookup",
+      "path": "fs/xfs/libxfs/xfs_btree.c"
+    },
+    "xfs_btree_lookup_get_block": {
+      "calls": 7225,
+      "line": 1883,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_btree_lookup_get_block",
+      "path": "fs/xfs/libxfs/xfs_btree.c"
+    },
+    "xfs_btree_offsets": {
+      "calls": 2601,
+      "line": 936,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_btree_offsets",
+      "path": "fs/xfs/libxfs/xfs_btree.c"
+    },
+    "xfs_btree_ptr_is_null": {
+      "calls": 508,
+      "line": 1163,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_btree_ptr_is_null",
+      "path": "fs/xfs/libxfs/xfs_btree.c"
+    },
+    "xfs_btree_ptr_to_daddr": {
+      "calls": 12343,
+      "line": 1085,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_btree_ptr_to_daddr",
+      "path": "fs/xfs/libxfs/xfs_btree.c"
+    },
+    "xfs_btree_read_buf_block": {
+      "calls": 5118,
+      "line": 1397,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_btree_read_buf_block",
+      "path": "fs/xfs/libxfs/xfs_btree.c"
+    },
+    "xfs_btree_readahead.isra.0": {
+      "calls": 2675,
+      "line": 1047,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_btree_readahead.isra.0",
+      "path": "fs/xfs/libxfs/xfs_btree.c"
+    },
+    "xfs_btree_rec_offset": {
+      "calls": 41074,
+      "line": 721,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_btree_rec_offset",
+      "path": "fs/xfs/libxfs/xfs_btree.c"
+    },
+    "xfs_btree_setbuf": {
+      "calls": 5118,
+      "line": 1137,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_btree_setbuf",
+      "path": "fs/xfs/libxfs/xfs_btree.c"
+    },
+    "xfs_btree_shift_recs": {
+      "calls": 1232,
+      "line": 1491,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_btree_shift_recs",
+      "path": "fs/xfs/libxfs/xfs_btree.c"
+    },
+    "xfs_btree_space_to_height": {
+      "calls": 2,
+      "line": 4858,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_btree_space_to_height",
+      "path": "fs/xfs/libxfs/xfs_btree.c"
+    },
+    "xfs_btree_update": {
+      "calls": 4027,
+      "line": 2376,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_btree_update",
+      "path": "fs/xfs/libxfs/xfs_btree.c"
+    },
+    "xfs_btree_update_keys.isra.0": {
+      "calls": 2894,
+      "line": 2325,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_btree_update_keys.isra.0",
+      "path": "fs/xfs/libxfs/xfs_btree.c"
+    },
+    "xfs_buf_alloc_pages": {
+      "calls": 128,
+      "line": 369,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_alloc_pages",
+      "path": "fs/xfs/xfs_buf.c"
+    },
+    "xfs_buf_bio_end_io": {
+      "calls": 158,
+      "line": 1498,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_bio_end_io",
+      "path": "fs/xfs/xfs_buf.c"
+    },
+    "xfs_buf_cache_destroy": {
+      "calls": 8,
+      "line": 531,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_cache_destroy",
+      "path": "fs/xfs/xfs_buf.c"
+    },
+    "xfs_buf_cache_init": {
+      "calls": 8,
+      "line": 523,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_cache_init",
+      "path": "fs/xfs/xfs_buf.c"
+    },
+    "xfs_buf_cmp": {
+      "calls": 286,
+      "line": 2253,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_cmp",
+      "path": "fs/xfs/xfs_buf.c"
+    },
+    "xfs_buf_delwri_cancel": {
+      "calls": 2,
+      "line": 2154,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_delwri_cancel",
+      "path": "fs/xfs/xfs_buf.c"
+    },
+    "xfs_buf_delwri_queue": {
+      "calls": 87,
+      "line": 2182,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_delwri_queue",
+      "path": "fs/xfs/xfs_buf.c"
+    },
+    "xfs_buf_delwri_submit_buffers": {
+      "calls": 58,
+      "line": 2277,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_delwri_submit_buffers",
+      "path": "fs/xfs/xfs_buf.c"
+    },
+    "xfs_buf_delwri_submit_nowait": {
+      "calls": 58,
+      "line": 2353,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_delwri_submit_nowait",
+      "path": "fs/xfs/xfs_buf.c"
+    },
+    "xfs_buf_find_lock": {
+      "calls": 13227,
+      "line": 565,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_find_lock",
+      "path": "fs/xfs/xfs_buf.c"
+    },
+    "xfs_buf_free": {
+      "calls": 156,
+      "line": 317,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_free",
+      "path": "fs/xfs/xfs_buf.c"
+    },
+    "xfs_buf_free_callback": {
+      "calls": 156,
+      "line": 307,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_free_callback",
+      "path": "fs/xfs/xfs_buf.c"
+    },
+    "xfs_buf_free_pages": {
+      "calls": 128,
+      "line": 284,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_free_pages",
+      "path": "fs/xfs/xfs_buf.c"
+    },
+    "xfs_buf_get_map": {
+      "calls": 13377,
+      "line": 727,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_get_map",
+      "path": "fs/xfs/xfs_buf.c"
+    },
+    "xfs_buf_get_uncached": {
+      "calls": 6,
+      "line": 1002,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_get_uncached",
+      "path": "fs/xfs/xfs_buf.c"
+    },
+    "xfs_buf_hold": {
+      "calls": 3136,
+      "line": 1045,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_hold",
+      "path": "fs/xfs/xfs_buf.c"
+    },
+    "xfs_buf_inode_iodone": {
+      "calls": 34,
+      "line": 989,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_inode_iodone",
+      "path": "fs/xfs/xfs_inode_item.c"
+    },
+    "xfs_buf_ioend": {
+      "calls": 158,
+      "line": 1368,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_ioend",
+      "path": "fs/xfs/xfs_buf.c"
+    },
+    "xfs_buf_ioend_work": {
+      "calls": 144,
+      "line": 1424,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_ioend_work",
+      "path": "fs/xfs/xfs_buf.c"
+    },
+    "xfs_buf_item_committed": {
+      "calls": 429,
+      "line": 893,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_item_committed",
+      "path": "fs/xfs/xfs_buf_item.c"
+    },
+    "xfs_buf_item_committing": {
+      "calls": 9601,
+      "line": 867,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_item_committing",
+      "path": "fs/xfs/xfs_buf_item.c"
+    },
+    "xfs_buf_item_dirty_format": {
+      "calls": 32,
+      "line": 1154,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_item_dirty_format",
+      "path": "fs/xfs/xfs_buf_item.c"
+    },
+    "xfs_buf_item_done": {
+      "calls": 66,
+      "line": 1169,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_item_done",
+      "path": "fs/xfs/xfs_buf_item.c"
+    },
+    "xfs_buf_item_finish_stale": {
+      "calls": 34,
+      "line": 551,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_item_finish_stale",
+      "path": "fs/xfs/xfs_buf_item.c"
+    },
+    "xfs_buf_item_format": {
+      "calls": 8666,
+      "line": 456,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_item_format",
+      "path": "fs/xfs/xfs_buf_item.c"
+    },
+    "xfs_buf_item_init": {
+      "calls": 11966,
+      "line": 954,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_item_init",
+      "path": "fs/xfs/xfs_buf_item.c"
+    },
+    "xfs_buf_item_log": {
+      "calls": 15961,
+      "line": 1108,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_item_log",
+      "path": "fs/xfs/xfs_buf_item.c"
+    },
+    "xfs_buf_item_pin": {
+      "calls": 429,
+      "line": 527,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_item_pin",
+      "path": "fs/xfs/xfs_buf_item.c"
+    },
+    "xfs_buf_item_push": {
+      "calls": 67,
+      "line": 669,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_item_push",
+      "path": "fs/xfs/xfs_buf_item.c"
+    },
+    "xfs_buf_item_put": {
+      "calls": 2365,
+      "line": 714,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_item_put",
+      "path": "fs/xfs/xfs_buf_item.c"
+    },
+    "xfs_buf_item_release": {
+      "calls": 9601,
+      "line": 779,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_item_release",
+      "path": "fs/xfs/xfs_buf_item.c"
+    },
+    "xfs_buf_item_relse": {
+      "calls": 1578,
+      "line": 77,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_item_relse",
+      "path": "fs/xfs/xfs_buf_item.c"
+    },
+    "xfs_buf_item_size": {
+      "calls": 8698,
+      "line": 248,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_item_size",
+      "path": "fs/xfs/xfs_buf_item.c"
+    },
+    "xfs_buf_item_size_segment.isra": {
+      "calls": 8632,
+      "line": 142,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_item_size_segment.isra.0",
+      "path": "fs/xfs/xfs_buf_item.c"
+    },
+    "xfs_buf_item_unpin": {
+      "calls": 429,
+      "line": 602,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_item_unpin",
+      "path": "fs/xfs/xfs_buf_item.c"
+    },
+    "xfs_buf_lock": {
+      "calls": 12726,
+      "line": 1192,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_lock",
+      "path": "fs/xfs/xfs_buf.c"
+    },
+    "xfs_buf_offset": {
+      "calls": 36768,
+      "line": 1789,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_offset",
+      "path": "fs/xfs/xfs_buf.c"
+    },
+    "xfs_buf_read_map": {
+      "calls": 13299,
+      "line": 857,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_read_map",
+      "path": "fs/xfs/xfs_buf.c"
+    },
+    "xfs_buf_read_uncached": {
+      "calls": 6,
+      "line": 968,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_read_uncached",
+      "path": "fs/xfs/xfs_buf.c"
+    },
+    "xfs_buf_readahead_map": {
+      "calls": 53,
+      "line": 939,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_readahead_map",
+      "path": "fs/xfs/xfs_buf.c"
+    },
+    "xfs_buf_rele": {
+      "calls": 16703,
+      "line": 1147,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_rele",
+      "path": "fs/xfs/xfs_buf.c"
+    },
+    "xfs_buf_reverify": {
+      "calls": 850,
+      "line": 834,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_reverify",
+      "path": "fs/xfs/xfs_buf.c"
+    },
+    "xfs_buf_set_ref": {
+      "calls": 12836,
+      "line": 2395,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_set_ref",
+      "path": "fs/xfs/xfs_buf.c"
+    },
+    "xfs_buf_stale": {
+      "calls": 34,
+      "line": 155,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_stale",
+      "path": "fs/xfs/xfs_buf.c"
+    },
+    "xfs_buf_trylock": {
+      "calls": 668,
+      "line": 1169,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_trylock",
+      "path": "fs/xfs/xfs_buf.c"
+    },
+    "xfs_buf_unlock": {
+      "calls": 13524,
+      "line": 1205,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_unlock",
+      "path": "fs/xfs/xfs_buf.c"
+    },
+    "xfs_buf_wait_unpin": {
+      "calls": 68,
+      "line": 1215,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_wait_unpin",
+      "path": "fs/xfs/xfs_buf.c"
+    },
+    "xfs_buf_zero": {
+      "calls": 32,
+      "line": 1804,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buf_zero",
+      "path": "fs/xfs/xfs_buf.c"
+    },
+    "xfs_buffered_write_iomap_begin": {
+      "calls": 2025,
+      "line": 986,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buffered_write_iomap_begin",
+      "path": "fs/xfs/xfs_iomap.c"
+    },
+    "xfs_buffered_write_iomap_end": {
+      "calls": 2017,
+      "line": 1250,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buffered_write_iomap_end",
+      "path": "fs/xfs/xfs_iomap.c"
+    },
+    "xfs_buftarg_drain": {
+      "calls": 4,
+      "line": 1914,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buftarg_drain",
+      "path": "fs/xfs/xfs_buf.c"
+    },
+    "xfs_buftarg_drain_rele": {
+      "calls": 116,
+      "line": 1864,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buftarg_drain_rele",
+      "path": "fs/xfs/xfs_buf.c"
+    },
+    "xfs_buftarg_wait": {
+      "calls": 7,
+      "line": 1893,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_buftarg_wait",
+      "path": "fs/xfs/xfs_buf.c"
+    },
+    "xfs_bumplink": {
+      "calls": 589,
+      "line": 685,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_bumplink",
+      "path": "fs/xfs/libxfs/xfs_inode_util.c"
+    },
+    "xfs_bunmapi": {
+      "calls": 22,
+      "line": 5692,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_bunmapi",
+      "path": "fs/xfs/libxfs/xfs_bmap.c"
+    },
+    "xfs_bunmapi_range": {
+      "calls": 1118,
+      "line": 6365,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_bunmapi_range",
+      "path": "fs/xfs/libxfs/xfs_bmap.c"
+    },
+    "xfs_calc_addafork_reservation": {
+      "calls": 4,
+      "line": 957,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_calc_addafork_reservation",
+      "path": "fs/xfs/libxfs/xfs_trans_resv.c"
+    },
+    "xfs_calc_attrinval_reservation": {
+      "calls": 4,
+      "line": 982,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_calc_attrinval_reservation",
+      "path": "fs/xfs/libxfs/xfs_trans_resv.c"
+    },
+    "xfs_calc_attrrm_reservation": {
+      "calls": 4,
+      "line": 1045,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_calc_attrrm_reservation",
+      "path": "fs/xfs/libxfs/xfs_trans_resv.c"
+    },
+    "xfs_calc_attrsetm_reservation.": {
+      "calls": 4,
+      "line": 1003,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_calc_attrsetm_reservation.isra.0",
+      "path": "fs/xfs/libxfs/xfs_trans_resv.c"
+    },
+    "xfs_calc_attrsetrt_reservation": {
+      "calls": 4,
+      "line": 1023,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_calc_attrsetrt_reservation.isra.0",
+      "path": "fs/xfs/libxfs/xfs_trans_resv.c"
+    },
+    "xfs_calc_buf_res": {
+      "calls": 454,
+      "line": 54,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_calc_buf_res",
+      "path": "fs/xfs/libxfs/xfs_trans_resv.c"
+    },
+    "xfs_calc_clear_agi_bucket_rese": {
+      "calls": 8,
+      "line": 1062,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_calc_clear_agi_bucket_reservation.isra.0",
+      "path": "fs/xfs/libxfs/xfs_trans_resv.c"
+    },
+    "xfs_calc_create_resv_modify": {
+      "calls": 12,
+      "line": 683,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_calc_create_resv_modify",
+      "path": "fs/xfs/libxfs/xfs_trans_resv.c"
+    },
+    "xfs_calc_create_tmpfile_reserv": {
+      "calls": 4,
+      "line": 749,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_calc_create_tmpfile_reservation",
+      "path": "fs/xfs/libxfs/xfs_trans_resv.c"
+    },
+    "xfs_calc_finobt_res": {
+      "calls": 32,
+      "line": 170,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_calc_finobt_res",
+      "path": "fs/xfs/libxfs/xfs_trans_resv.c"
+    },
+    "xfs_calc_growdata_reservation": {
+      "calls": 4,
+      "line": 864,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_calc_growdata_reservation",
+      "path": "fs/xfs/libxfs/xfs_trans_resv.c"
+    },
+    "xfs_calc_growrtalloc_reservati": {
+      "calls": 4,
+      "line": 883,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_calc_growrtalloc_reservation",
+      "path": "fs/xfs/libxfs/xfs_trans_resv.c"
+    },
+    "xfs_calc_growrtfree_reservatio": {
+      "calls": 4,
+      "line": 917,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_calc_growrtfree_reservation",
+      "path": "fs/xfs/libxfs/xfs_trans_resv.c"
+    },
+    "xfs_calc_growrtzero_reservatio": {
+      "calls": 4,
+      "line": 898,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_calc_growrtzero_reservation.isra.0",
+      "path": "fs/xfs/libxfs/xfs_trans_resv.c"
+    },
+    "xfs_calc_ichange_reservation.i": {
+      "calls": 4,
+      "line": 846,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_calc_ichange_reservation.isra.0",
+      "path": "fs/xfs/libxfs/xfs_trans_resv.c"
+    },
+    "xfs_calc_icreate_reservation": {
+      "calls": 12,
+      "line": 730,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_calc_icreate_reservation",
+      "path": "fs/xfs/libxfs/xfs_trans_resv.c"
+    },
+    "xfs_calc_icreate_resv_alloc": {
+      "calls": 16,
+      "line": 702,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_calc_icreate_resv_alloc",
+      "path": "fs/xfs/libxfs/xfs_trans_resv.c"
+    },
+    "xfs_calc_ifree_reservation": {
+      "calls": 4,
+      "line": 831,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_calc_ifree_reservation",
+      "path": "fs/xfs/libxfs/xfs_trans_resv.c"
+    },
+    "xfs_calc_inobt_res": {
+      "calls": 52,
+      "line": 149,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_calc_inobt_res",
+      "path": "fs/xfs/libxfs/xfs_trans_resv.c"
+    },
+    "xfs_calc_inode_chunk_res": {
+      "calls": 20,
+      "line": 196,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_calc_inode_chunk_res",
+      "path": "fs/xfs/libxfs/xfs_trans_resv.c"
+    },
+    "xfs_calc_inode_res.isra.0": {
+      "calls": 82,
+      "line": 125,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_calc_inode_res.isra.0",
+      "path": "fs/xfs/libxfs/xfs_trans_resv.c"
+    },
+    "xfs_calc_iunlink_add_reservati": {
+      "calls": 8,
+      "line": 605,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_calc_iunlink_add_reservation.isra.0",
+      "path": "fs/xfs/libxfs/xfs_trans_resv.c"
+    },
+    "xfs_calc_iunlink_remove_reserv": {
+      "calls": 8,
+      "line": 540,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_calc_iunlink_remove_reservation.isra.0",
+      "path": "fs/xfs/libxfs/xfs_trans_resv.c"
+    },
+    "xfs_calc_link_reservation": {
+      "calls": 4,
+      "line": 579,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_calc_link_reservation",
+      "path": "fs/xfs/libxfs/xfs_trans_resv.c"
+    },
+    "xfs_calc_mkdir_reservation": {
+      "calls": 4,
+      "line": 779,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_calc_mkdir_reservation",
+      "path": "fs/xfs/libxfs/xfs_trans_resv.c"
+    },
+    "xfs_calc_namespace_reservation": {
+      "calls": 4,
+      "line": 1126,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_calc_namespace_reservations.constprop.0",
+      "path": "fs/xfs/libxfs/xfs_trans_resv.c"
+    },
+    "xfs_calc_qm_setqlim_reservatio": {
+      "calls": 4,
+      "line": 1074,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_calc_qm_setqlim_reservation",
+      "path": "fs/xfs/libxfs/xfs_trans_resv.c"
+    },
+    "xfs_calc_remove_reservation": {
+      "calls": 4,
+      "line": 643,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_calc_remove_reservation",
+      "path": "fs/xfs/libxfs/xfs_trans_resv.c"
+    },
+    "xfs_calc_rename_reservation": {
+      "calls": 4,
+      "line": 468,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_calc_rename_reservation",
+      "path": "fs/xfs/libxfs/xfs_trans_resv.c"
+    },
+    "xfs_calc_swrite_reservation.is": {
+      "calls": 8,
+      "line": 929,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_calc_swrite_reservation.isra.0",
+      "path": "fs/xfs/libxfs/xfs_trans_resv.c"
+    },
+    "xfs_calc_symlink_reservation": {
+      "calls": 4,
+      "line": 808,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_calc_symlink_reservation",
+      "path": "fs/xfs/libxfs/xfs_trans_resv.c"
+    },
+    "xfs_calc_write_reservation": {
+      "calls": 12,
+      "line": 300,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_calc_write_reservation",
+      "path": "fs/xfs/libxfs/xfs_trans_resv.c"
+    },
+    "xfs_calc_write_reservation_min": {
+      "calls": 2,
+      "line": 351,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_calc_write_reservation_minlogsize",
+      "path": "fs/xfs/libxfs/xfs_trans_resv.c"
+    },
+    "xfs_can_free_eofblocks": {
+      "calls": 1145,
+      "line": 497,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_can_free_eofblocks",
+      "path": "fs/xfs/xfs_bmap_util.c"
+    },
+    "xfs_check_sizes": {
+      "calls": 2,
+      "line": 403,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_check_sizes",
+      "path": "fs/xfs/xfs_mount.c"
+    },
+    "xfs_check_summary_counts": {
+      "calls": 2,
+      "line": 485,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_check_summary_counts",
+      "path": "fs/xfs/xfs_mount.c"
+    },
+    "xfs_cil_prepare_item": {
+      "calls": 19285,
+      "line": 381,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_cil_prepare_item",
+      "path": "fs/xfs/xfs_log_cil.c"
+    },
+    "xfs_clear_incompat_log_feature": {
+      "calls": 3,
+      "line": 1390,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_clear_incompat_log_features",
+      "path": "fs/xfs/xfs_mount.c"
+    },
+    "xfs_cntbt_init_cursor": {
+      "calls": 508,
+      "line": 516,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_cntbt_init_cursor",
+      "path": "fs/xfs/libxfs/xfs_alloc_btree.c"
+    },
+    "xfs_cntbt_key_diff": {
+      "calls": 3115,
+      "line": 204,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_cntbt_key_diff",
+      "path": "fs/xfs/libxfs/xfs_alloc_btree.c"
+    },
+    "xfs_contig_bits": {
+      "calls": 18478,
+      "line": 38,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_contig_bits",
+      "path": "fs/xfs/libxfs/xfs_bit.c"
+    },
+    "xfs_create": {
+      "calls": 978,
+      "line": 640,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_create",
+      "path": "fs/xfs/xfs_inode.c"
+    },
+    "xfs_create_space_res": {
+      "calls": 757,
+      "line": 36,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_create_space_res",
+      "path": "fs/xfs/libxfs/xfs_trans_space.c"
+    },
+    "xfs_da_compname": {
+      "calls": 4248,
+      "line": 2331,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_da_compname",
+      "path": "fs/xfs/libxfs/xfs_da_btree.c"
+    },
+    "xfs_da_get_buf": {
+      "calls": 34,
+      "line": 2828,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_da_get_buf",
+      "path": "fs/xfs/libxfs/xfs_da_btree.c"
+    },
+    "xfs_da_grow_inode": {
+      "calls": 1,
+      "line": 2418,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_da_grow_inode",
+      "path": "fs/xfs/libxfs/xfs_da_btree.c"
+    },
+    "xfs_da_grow_inode_int": {
+      "calls": 34,
+      "line": 2341,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_da_grow_inode_int",
+      "path": "fs/xfs/libxfs/xfs_da_btree.c"
+    },
+    "xfs_da_hashname": {
+      "calls": 6993,
+      "line": 2300,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_da_hashname",
+      "path": "fs/xfs/libxfs/xfs_da_btree.c"
+    },
+    "xfs_da_mount": {
+      "calls": 2,
+      "line": 112,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_da_mount",
+      "path": "fs/xfs/libxfs/xfs_dir2.c"
+    },
+    "xfs_da_read_buf": {
+      "calls": 1691,
+      "line": 2865,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_da_read_buf",
+      "path": "fs/xfs/libxfs/xfs_da_btree.c"
+    },
+    "xfs_da_reada_buf": {
+      "calls": 53,
+      "line": 2912,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_da_reada_buf",
+      "path": "fs/xfs/libxfs/xfs_da_btree.c"
+    },
+    "xfs_da_shrink_inode": {
+      "calls": 1,
+      "line": 2700,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_da_shrink_inode",
+      "path": "fs/xfs/libxfs/xfs_da_btree.c"
+    },
+    "xfs_da_unmount": {
+      "calls": 2,
+      "line": 192,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_da_unmount",
+      "path": "fs/xfs/libxfs/xfs_dir2.c"
+    },
+    "xfs_dabuf_map.constprop.0": {
+      "calls": 1778,
+      "line": 2734,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dabuf_map.constprop.0",
+      "path": "fs/xfs/libxfs/xfs_da_btree.c"
+    },
+    "xfs_debugfs_mkdir": {
+      "calls": 2,
+      "line": 1494,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_debugfs_mkdir",
+      "path": "fs/xfs/xfs_super.c"
+    },
+    "xfs_dec_freecounter": {
+      "calls": 3772,
+      "line": 1196,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dec_freecounter",
+      "path": "fs/xfs/xfs_mount.c"
+    },
+    "xfs_default_attroffset": {
+      "calls": 978,
+      "line": 206,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_default_attroffset",
+      "path": "fs/xfs/libxfs/xfs_bmap.c"
+    },
+    "xfs_defer_add": {
+      "calls": 962,
+      "line": 844,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_defer_add",
+      "path": "fs/xfs/libxfs/xfs_defer.c"
+    },
+    "xfs_defer_create_intent": {
+      "calls": 961,
+      "line": 280,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_defer_create_intent",
+      "path": "fs/xfs/libxfs/xfs_defer.c"
+    },
+    "xfs_defer_create_intents": {
+      "calls": 961,
+      "line": 311,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_defer_create_intents",
+      "path": "fs/xfs/libxfs/xfs_defer.c"
+    },
+    "xfs_defer_drain_free": {
+      "calls": 8,
+      "line": 50,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_defer_drain_free",
+      "path": "fs/xfs/xfs_drain.c"
+    },
+    "xfs_defer_drain_init": {
+      "calls": 8,
+      "line": 43,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_defer_drain_init",
+      "path": "fs/xfs/xfs_drain.c"
+    },
+    "xfs_defer_extent_free.constpro": {
+      "calls": 58,
+      "line": 2632,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_defer_extent_free.constprop.0",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_defer_finish": {
+      "calls": 1120,
+      "line": 731,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_defer_finish",
+      "path": "fs/xfs/libxfs/xfs_defer.c"
+    },
+    "xfs_defer_finish_noroll": {
+      "calls": 6551,
+      "line": 656,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_defer_finish_noroll",
+      "path": "fs/xfs/libxfs/xfs_defer.c"
+    },
+    "xfs_defer_finish_one": {
+      "calls": 961,
+      "line": 582,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_defer_finish_one",
+      "path": "fs/xfs/libxfs/xfs_defer.c"
+    },
+    "xfs_defer_move": {
+      "calls": 1373,
+      "line": 934,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_defer_move",
+      "path": "fs/xfs/libxfs/xfs_defer.c"
+    },
+    "xfs_defer_relog": {
+      "calls": 1922,
+      "line": 534,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_defer_relog",
+      "path": "fs/xfs/libxfs/xfs_defer.c"
+    },
+    "xfs_defer_restore_resources": {
+      "calls": 1357,
+      "line": 442,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_defer_restore_resources",
+      "path": "fs/xfs/libxfs/xfs_defer.c"
+    },
+    "xfs_defer_save_resources": {
+      "calls": 1357,
+      "line": 391,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_defer_save_resources",
+      "path": "fs/xfs/libxfs/xfs_defer.c"
+    },
+    "xfs_defer_trans_roll": {
+      "calls": 1357,
+      "line": 462,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_defer_trans_roll",
+      "path": "fs/xfs/libxfs/xfs_defer.c"
+    },
+    "xfs_destroy_mount_workqueues": {
+      "calls": 2,
+      "line": 600,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_destroy_mount_workqueues",
+      "path": "fs/xfs/xfs_super.c"
+    },
+    "xfs_destroy_percpu_counters": {
+      "calls": 2,
+      "line": 1091,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_destroy_percpu_counters",
+      "path": "fs/xfs/xfs_super.c"
+    },
+    "xfs_dialloc": {
+      "calls": 979,
+      "line": 1862,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dialloc",
+      "path": "fs/xfs/libxfs/xfs_ialloc.c"
+    },
+    "xfs_dialloc_ag_finobt_near": {
+      "calls": 812,
+      "line": 1381,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dialloc_ag_finobt_near",
+      "path": "fs/xfs/libxfs/xfs_ialloc.c"
+    },
+    "xfs_dialloc_ag_finobt_newino.i": {
+      "calls": 167,
+      "line": 1469,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dialloc_ag_finobt_newino.isra.0",
+      "path": "fs/xfs/libxfs/xfs_ialloc.c"
+    },
+    "xfs_dialloc_ag_update_inobt": {
+      "calls": 979,
+      "line": 1525,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dialloc_ag_update_inobt",
+      "path": "fs/xfs/libxfs/xfs_ialloc.c"
+    },
+    "xfs_diflags_to_iflags": {
+      "calls": 1371,
+      "line": 1252,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_diflags_to_iflags",
+      "path": "fs/xfs/xfs_iops.c"
+    },
+    "xfs_difree": {
+      "calls": 590,
+      "line": 2310,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_difree",
+      "path": "fs/xfs/libxfs/xfs_ialloc.c"
+    },
+    "xfs_difree_finobt": {
+      "calls": 590,
+      "line": 2198,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_difree_finobt",
+      "path": "fs/xfs/libxfs/xfs_ialloc.c"
+    },
+    "xfs_difree_inobt": {
+      "calls": 590,
+      "line": 2063,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_difree_inobt",
+      "path": "fs/xfs/libxfs/xfs_ialloc.c"
+    },
+    "xfs_dinode_calc_crc": {
+      "calls": 1711,
+      "line": 673,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dinode_calc_crc",
+      "path": "fs/xfs/libxfs/xfs_inode_buf.c"
+    },
+    "xfs_dinode_verify.part.0": {
+      "calls": 392,
+      "line": 487,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dinode_verify.part.0",
+      "path": "fs/xfs/libxfs/xfs_inode_buf.c"
+    },
+    "xfs_dir2_block_addname": {
+      "calls": 420,
+      "line": 359,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_block_addname",
+      "path": "fs/xfs/libxfs/xfs_dir2_block.c"
+    },
+    "xfs_dir2_block_getdents": {
+      "calls": 101,
+      "line": 144,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_block_getdents",
+      "path": "fs/xfs/xfs_dir2_readdir.c"
+    },
+    "xfs_dir2_block_log_leaf": {
+      "calls": 577,
+      "line": 605,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_block_log_leaf",
+      "path": "fs/xfs/libxfs/xfs_dir2_block.c"
+    },
+    "xfs_dir2_block_lookup": {
+      "calls": 797,
+      "line": 639,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_block_lookup",
+      "path": "fs/xfs/libxfs/xfs_dir2_block.c"
+    },
+    "xfs_dir2_block_lookup_int": {
+      "calls": 921,
+      "line": 686,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_block_lookup_int",
+      "path": "fs/xfs/libxfs/xfs_dir2_block.c"
+    },
+    "xfs_dir2_block_removename": {
+      "calls": 124,
+      "line": 787,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_block_removename",
+      "path": "fs/xfs/libxfs/xfs_dir2_block.c"
+    },
+    "xfs_dir2_block_sfsize": {
+      "calls": 125,
+      "line": 171,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_block_sfsize",
+      "path": "fs/xfs/libxfs/xfs_dir2_sf.c"
+    },
+    "xfs_dir2_block_sort": {
+      "calls": 721,
+      "line": 915,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_block_sort",
+      "path": "fs/xfs/libxfs/xfs_dir2_block.c"
+    },
+    "xfs_dir2_block_to_leaf": {
+      "calls": 1,
+      "line": 437,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_block_to_leaf",
+      "path": "fs/xfs/libxfs/xfs_dir2_leaf.c"
+    },
+    "xfs_dir2_block_to_sf": {
+      "calls": 21,
+      "line": 262,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_block_to_sf",
+      "path": "fs/xfs/libxfs/xfs_dir2_sf.c"
+    },
+    "xfs_dir2_compname": {
+      "calls": 3088,
+      "line": 759,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_compname",
+      "path": "fs/xfs/libxfs/xfs_dir2.c"
+    },
+    "xfs_dir2_data_bestfree_p": {
+      "calls": 634,
+      "line": 32,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_data_bestfree_p",
+      "path": "fs/xfs/libxfs/xfs_dir2_data.c"
+    },
+    "xfs_dir2_data_entry_tag_p": {
+      "calls": 720,
+      "line": 45,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_data_entry_tag_p",
+      "path": "fs/xfs/libxfs/xfs_dir2_data.c"
+    },
+    "xfs_dir2_data_freeinsert": {
+      "calls": 2861,
+      "line": 585,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_data_freeinsert",
+      "path": "fs/xfs/libxfs/xfs_dir2_data.c"
+    },
+    "xfs_dir2_data_freeremove.isra.": {
+      "calls": 940,
+      "line": 624,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_data_freeremove.isra.0",
+      "path": "fs/xfs/libxfs/xfs_dir2_data.c"
+    },
+    "xfs_dir2_data_freescan": {
+      "calls": 61,
+      "line": 669,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_data_freescan",
+      "path": "fs/xfs/libxfs/xfs_dir2_data.c"
+    },
+    "xfs_dir2_data_get_ftype": {
+      "calls": 1965,
+      "line": 54,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_data_get_ftype",
+      "path": "fs/xfs/libxfs/xfs_dir2_data.c"
+    },
+    "xfs_dir2_data_log_entry": {
+      "calls": 720,
+      "line": 792,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_data_log_entry",
+      "path": "fs/xfs/libxfs/xfs_dir2_data.c"
+    },
+    "xfs_dir2_data_log_header": {
+      "calls": 523,
+      "line": 813,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_data_log_header",
+      "path": "fs/xfs/libxfs/xfs_dir2_data.c"
+    },
+    "xfs_dir2_data_log_unused": {
+      "calls": 1237,
+      "line": 834,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_data_log_unused",
+      "path": "fs/xfs/libxfs/xfs_dir2_data.c"
+    },
+    "xfs_dir2_data_make_free": {
+      "calls": 212,
+      "line": 869,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_data_make_free",
+      "path": "fs/xfs/libxfs/xfs_dir2_data.c"
+    },
+    "xfs_dir2_data_put_ftype": {
+      "calls": 720,
+      "line": 70,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_data_put_ftype",
+      "path": "fs/xfs/libxfs/xfs_dir2_data.c"
+    },
+    "xfs_dir2_data_use_free": {
+      "calls": 931,
+      "line": 1088,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_data_use_free",
+      "path": "fs/xfs/libxfs/xfs_dir2_data.c"
+    },
+    "xfs_dir2_format": {
+      "calls": 4784,
+      "line": 268,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_format",
+      "path": "fs/xfs/libxfs/xfs_dir2.c"
+    },
+    "xfs_dir2_grow_inode": {
+      "calls": 33,
+      "line": 614,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_grow_inode",
+      "path": "fs/xfs/libxfs/xfs_dir2.c"
+    },
+    "xfs_dir2_hashname": {
+      "calls": 946,
+      "line": 748,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_hashname",
+      "path": "fs/xfs/libxfs/xfs_dir2.c"
+    },
+    "xfs_dir2_leaf_addname": {
+      "calls": 31,
+      "line": 667,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_leaf_addname",
+      "path": "fs/xfs/libxfs/xfs_dir2_leaf.c"
+    },
+    "xfs_dir2_leaf_hdr_from_disk": {
+      "calls": 446,
+      "line": 40,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_leaf_hdr_from_disk",
+      "path": "fs/xfs/libxfs/xfs_dir2_leaf.c"
+    },
+    "xfs_dir2_leaf_hdr_to_disk": {
+      "calls": 119,
+      "line": 71,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_leaf_hdr_to_disk",
+      "path": "fs/xfs/libxfs/xfs_dir2_leaf.c"
+    },
+    "xfs_dir2_leaf_lookup": {
+      "calls": 61,
+      "line": 1213,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_leaf_lookup",
+      "path": "fs/xfs/libxfs/xfs_dir2_leaf.c"
+    },
+    "xfs_dir2_leaf_lookup_int": {
+      "calls": 148,
+      "line": 1272,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_leaf_lookup_int",
+      "path": "fs/xfs/libxfs/xfs_dir2_leaf.c"
+    },
+    "xfs_dir2_leaf_removename": {
+      "calls": 87,
+      "line": 1400,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_leaf_removename",
+      "path": "fs/xfs/libxfs/xfs_dir2_leaf.c"
+    },
+    "xfs_dir2_leaf_search_hash": {
+      "calls": 179,
+      "line": 1603,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_leaf_search_hash",
+      "path": "fs/xfs/libxfs/xfs_dir2_leaf.c"
+    },
+    "xfs_dir2_leaf_to_block": {
+      "calls": 87,
+      "line": 933,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_leaf_to_block",
+      "path": "fs/xfs/libxfs/xfs_dir2_block.c"
+    },
+    "xfs_dir2_namecheck": {
+      "calls": 1969,
+      "line": 732,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_namecheck",
+      "path": "fs/xfs/libxfs/xfs_dir2.c"
+    },
+    "xfs_dir2_sf_addname": {
+      "calls": 940,
+      "line": 366,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_sf_addname",
+      "path": "fs/xfs/libxfs/xfs_dir2_sf.c"
+    },
+    "xfs_dir2_sf_create": {
+      "calls": 221,
+      "line": 795,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_sf_create",
+      "path": "fs/xfs/libxfs/xfs_dir2_sf.c"
+    },
+    "xfs_dir2_sf_get_ftype": {
+      "calls": 651,
+      "line": 137,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_sf_get_ftype",
+      "path": "fs/xfs/libxfs/xfs_dir2_sf.c"
+    },
+    "xfs_dir2_sf_get_ino": {
+      "calls": 651,
+      "line": 76,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_sf_get_ino",
+      "path": "fs/xfs/libxfs/xfs_dir2_sf.c"
+    },
+    "xfs_dir2_sf_get_parent_ino": {
+      "calls": 278,
+      "line": 110,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_sf_get_parent_ino",
+      "path": "fs/xfs/libxfs/xfs_dir2_sf.c"
+    },
+    "xfs_dir2_sf_getdents.isra.0": {
+      "calls": 495,
+      "line": 46,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_sf_getdents.isra.0",
+      "path": "fs/xfs/xfs_dir2_readdir.c"
+    },
+    "xfs_dir2_sf_lookup": {
+      "calls": 1303,
+      "line": 844,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_sf_lookup",
+      "path": "fs/xfs/libxfs/xfs_dir2_sf.c"
+    },
+    "xfs_dir2_sf_nextentry": {
+      "calls": 618,
+      "line": 61,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_sf_nextentry",
+      "path": "fs/xfs/libxfs/xfs_dir2_sf.c"
+    },
+    "xfs_dir2_sf_removename": {
+      "calls": 757,
+      "line": 919,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_sf_removename",
+      "path": "fs/xfs/libxfs/xfs_dir2_sf.c"
+    },
+    "xfs_dir2_sf_replace": {
+      "calls": 197,
+      "line": 1019,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_sf_replace",
+      "path": "fs/xfs/libxfs/xfs_dir2_sf.c"
+    },
+    "xfs_dir2_sf_to_block": {
+      "calls": 33,
+      "line": 1078,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_sf_to_block",
+      "path": "fs/xfs/libxfs/xfs_dir2_block.c"
+    },
+    "xfs_dir2_sf_verify": {
+      "calls": 35,
+      "line": 702,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_sf_verify",
+      "path": "fs/xfs/libxfs/xfs_dir2_sf.c"
+    },
+    "xfs_dir2_shrink_inode": {
+      "calls": 21,
+      "line": 660,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir2_shrink_inode",
+      "path": "fs/xfs/libxfs/xfs_dir2.c"
+    },
+    "xfs_dir3_block_init": {
+      "calls": 34,
+      "line": 172,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir3_block_init",
+      "path": "fs/xfs/libxfs/xfs_dir2_block.c"
+    },
+    "xfs_dir3_block_read": {
+      "calls": 1394,
+      "line": 144,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir3_block_read",
+      "path": "fs/xfs/libxfs/xfs_dir2_block.c"
+    },
+    "xfs_dir3_block_read_verify": {
+      "calls": 12,
+      "line": 71,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir3_block_read_verify",
+      "path": "fs/xfs/libxfs/xfs_dir2_block.c"
+    },
+    "xfs_dir3_block_verify": {
+      "calls": 24,
+      "line": 50,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir3_block_verify",
+      "path": "fs/xfs/libxfs/xfs_dir2_block.c"
+    },
+    "xfs_dir3_block_write_verify": {
+      "calls": 12,
+      "line": 88,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir3_block_write_verify",
+      "path": "fs/xfs/libxfs/xfs_dir2_block.c"
+    },
+    "xfs_dir3_data_end_offset": {
+      "calls": 371,
+      "line": 1237,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir3_data_end_offset",
+      "path": "fs/xfs/libxfs/xfs_dir2_data.c"
+    },
+    "xfs_dir3_data_init": {
+      "calls": 33,
+      "line": 721,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir3_data_init",
+      "path": "fs/xfs/libxfs/xfs_dir2_data.c"
+    },
+    "xfs_dir3_data_read": {
+      "calls": 118,
+      "line": 447,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir3_data_read",
+      "path": "fs/xfs/libxfs/xfs_dir2_data.c"
+    },
+    "xfs_dir3_data_readahead": {
+      "calls": 53,
+      "line": 475,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir3_data_readahead",
+      "path": "fs/xfs/libxfs/xfs_dir2_data.c"
+    },
+    "xfs_dir3_leaf_find_entry": {
+      "calls": 31,
+      "line": 581,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir3_leaf_find_entry",
+      "path": "fs/xfs/libxfs/xfs_dir2_leaf.c"
+    },
+    "xfs_dir3_leaf_get_buf": {
+      "calls": 1,
+      "line": 407,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir3_leaf_get_buf",
+      "path": "fs/xfs/libxfs/xfs_dir2_leaf.c"
+    },
+    "xfs_dir3_leaf_log_bests.isra.0": {
+      "calls": 34,
+      "line": 1115,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir3_leaf_log_bests.isra.0",
+      "path": "fs/xfs/libxfs/xfs_dir2_leaf.c"
+    },
+    "xfs_dir3_leaf_log_tail.isra.0": {
+      "calls": 1,
+      "line": 1188,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir3_leaf_log_tail.isra.0",
+      "path": "fs/xfs/libxfs/xfs_dir2_leaf.c"
+    },
+    "xfs_dir3_leaf_read": {
+      "calls": 179,
+      "line": 300,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir3_leaf_read",
+      "path": "fs/xfs/libxfs/xfs_dir2_leaf.c"
+    },
+    "xfs_dir_add_child": {
+      "calls": 368,
+      "line": 901,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir_add_child",
+      "path": "fs/xfs/libxfs/xfs_dir2.c"
+    },
+    "xfs_dir_cilookup_result": {
+      "calls": 347,
+      "line": 375,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir_cilookup_result",
+      "path": "fs/xfs/libxfs/xfs_dir2.c"
+    },
+    "xfs_dir_create_child": {
+      "calls": 979,
+      "line": 851,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir_create_child",
+      "path": "fs/xfs/libxfs/xfs_dir2.c"
+    },
+    "xfs_dir_createname": {
+      "calls": 1357,
+      "line": 331,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir_createname",
+      "path": "fs/xfs/libxfs/xfs_dir2.c"
+    },
+    "xfs_dir_createname_args": {
+      "calls": 1357,
+      "line": 300,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir_createname_args",
+      "path": "fs/xfs/libxfs/xfs_dir2.c"
+    },
+    "xfs_dir_fsync": {
+      "calls": 21,
+      "line": 69,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir_fsync",
+      "path": "fs/xfs/xfs_file.c"
+    },
+    "xfs_dir_init": {
+      "calls": 221,
+      "line": 242,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir_init",
+      "path": "fs/xfs/libxfs/xfs_dir2.c"
+    },
+    "xfs_dir_ino_validate": {
+      "calls": 1476,
+      "line": 222,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir_ino_validate",
+      "path": "fs/xfs/libxfs/xfs_dir2.c"
+    },
+    "xfs_dir_lookup": {
+      "calls": 2161,
+      "line": 433,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir_lookup",
+      "path": "fs/xfs/libxfs/xfs_dir2.c"
+    },
+    "xfs_dir_lookup_args": {
+      "calls": 2161,
+      "line": 395,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir_lookup_args",
+      "path": "fs/xfs/libxfs/xfs_dir2.c"
+    },
+    "xfs_dir_open": {
+      "calls": 319,
+      "line": 1257,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir_open",
+      "path": "fs/xfs/xfs_file.c"
+    },
+    "xfs_dir_remove_child": {
+      "calls": 954,
+      "line": 965,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir_remove_child",
+      "path": "fs/xfs/libxfs/xfs_dir2.c"
+    },
+    "xfs_dir_removename": {
+      "calls": 968,
+      "line": 500,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir_removename",
+      "path": "fs/xfs/libxfs/xfs_dir2.c"
+    },
+    "xfs_dir_removename_args": {
+      "calls": 968,
+      "line": 473,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir_removename_args",
+      "path": "fs/xfs/libxfs/xfs_dir2.c"
+    },
+    "xfs_dir_rename_children": {
+      "calls": 14,
+      "line": 1195,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir_rename_children",
+      "path": "fs/xfs/libxfs/xfs_dir2.c"
+    },
+    "xfs_dir_replace": {
+      "calls": 197,
+      "line": 557,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir_replace",
+      "path": "fs/xfs/libxfs/xfs_dir2.c"
+    },
+    "xfs_dir_replace_args": {
+      "calls": 197,
+      "line": 530,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_dir_replace_args",
+      "path": "fs/xfs/libxfs/xfs_dir2.c"
+    },
+    "xfs_droplink": {
+      "calls": 1344,
+      "line": 656,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_droplink",
+      "path": "fs/xfs/libxfs/xfs_inode_util.c"
+    },
+    "xfs_efd_item_free": {
+      "calls": 58,
+      "line": 234,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_efd_item_free",
+      "path": "fs/xfs/xfs_extfree_item.c"
+    },
+    "xfs_efd_item_intent": {
+      "calls": 58,
+      "line": 296,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_efd_item_intent",
+      "path": "fs/xfs/xfs_extfree_item.c"
+    },
+    "xfs_efd_item_release": {
+      "calls": 58,
+      "line": 286,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_efd_item_release",
+      "path": "fs/xfs/xfs_extfree_item.c"
+    },
+    "xfs_efd_item_size": {
+      "calls": 58,
+      "line": 247,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_efd_item_size",
+      "path": "fs/xfs/xfs_extfree_item.c"
+    },
+    "xfs_efi_init": {
+      "calls": 58,
+      "line": 145,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_efi_init",
+      "path": "fs/xfs/xfs_extfree_item.c"
+    },
+    "xfs_efi_item_format": {
+      "calls": 58,
+      "line": 92,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_efi_item_format",
+      "path": "fs/xfs/xfs_extfree_item.c"
+    },
+    "xfs_efi_item_free": {
+      "calls": 58,
+      "line": 42,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_efi_item_free",
+      "path": "fs/xfs/xfs_extfree_item.c"
+    },
+    "xfs_efi_item_size": {
+      "calls": 58,
+      "line": 74,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_efi_item_size",
+      "path": "fs/xfs/xfs_extfree_item.c"
+    },
+    "xfs_efi_item_unpin": {
+      "calls": 58,
+      "line": 120,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_efi_item_unpin",
+      "path": "fs/xfs/xfs_extfree_item.c"
+    },
+    "xfs_efi_release": {
+      "calls": 116,
+      "line": 60,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_efi_release",
+      "path": "fs/xfs/xfs_extfree_item.c"
+    },
+    "xfs_end_bio": {
+      "calls": 438,
+      "line": 182,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_end_bio",
+      "path": "fs/xfs/xfs_aops.c"
+    },
+    "xfs_end_io": {
+      "calls": 428,
+      "line": 158,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_end_io",
+      "path": "fs/xfs/xfs_aops.c"
+    },
+    "xfs_end_ioend": {
+      "calls": 437,
+      "line": 86,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_end_ioend",
+      "path": "fs/xfs/xfs_aops.c"
+    },
+    "xfs_eof_alignment": {
+      "calls": 14,
+      "line": 176,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_eof_alignment",
+      "path": "fs/xfs/xfs_iomap.c"
+    },
+    "xfs_error_sysfs_del": {
+      "calls": 2,
+      "line": 739,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_error_sysfs_del",
+      "path": "fs/xfs/xfs_sysfs.c"
+    },
+    "xfs_error_sysfs_init": {
+      "calls": 2,
+      "line": 707,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_error_sysfs_init",
+      "path": "fs/xfs/xfs_sysfs.c"
+    },
+    "xfs_extent_busy_ag_cmp": {
+      "calls": 88,
+      "line": 662,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_extent_busy_ag_cmp",
+      "path": "fs/xfs/xfs_extent_busy.c"
+    },
+    "xfs_extent_busy_clear": {
+      "calls": 8241,
+      "line": 553,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_extent_busy_clear",
+      "path": "fs/xfs/xfs_extent_busy.c"
+    },
+    "xfs_extent_busy_insert": {
+      "calls": 58,
+      "line": 78,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_extent_busy_insert",
+      "path": "fs/xfs/xfs_extent_busy.c"
+    },
+    "xfs_extent_busy_insert_list": {
+      "calls": 58,
+      "line": 29,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_extent_busy_insert_list",
+      "path": "fs/xfs/xfs_extent_busy.c"
+    },
+    "xfs_extent_busy_trim": {
+      "calls": 880,
+      "line": 351,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_extent_busy_trim",
+      "path": "fs/xfs/xfs_extent_busy.c"
+    },
+    "xfs_extent_busy_wait_all": {
+      "calls": 2,
+      "line": 638,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_extent_busy_wait_all",
+      "path": "fs/xfs/xfs_extent_busy.c"
+    },
+    "xfs_extent_free_cancel_item": {
+      "calls": 58,
+      "line": 466,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_extent_free_cancel_item",
+      "path": "fs/xfs/xfs_extfree_item.c"
+    },
+    "xfs_extent_free_create_done": {
+      "calls": 58,
+      "line": 419,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_extent_free_create_done",
+      "path": "fs/xfs/xfs_extfree_item.c"
+    },
+    "xfs_extent_free_create_intent": {
+      "calls": 58,
+      "line": 399,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_extent_free_create_intent",
+      "path": "fs/xfs/xfs_extfree_item.c"
+    },
+    "xfs_extent_free_defer_add": {
+      "calls": 58,
+      "line": 448,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_extent_free_defer_add",
+      "path": "fs/xfs/xfs_extfree_item.c"
+    },
+    "xfs_extent_free_finish_item": {
+      "calls": 58,
+      "line": 480,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_extent_free_finish_item",
+      "path": "fs/xfs/xfs_extfree_item.c"
+    },
+    "xfs_extent_free_log_item.isra.": {
+      "calls": 58,
+      "line": 373,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_extent_free_log_item.isra.0",
+      "path": "fs/xfs/xfs_extfree_item.c"
+    },
+    "xfs_file_buffered_read": {
+      "calls": 4854,
+      "line": 281,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_file_buffered_read",
+      "path": "fs/xfs/xfs_file.c"
+    },
+    "xfs_file_buffered_write": {
+      "calls": 1849,
+      "line": 774,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_file_buffered_write",
+      "path": "fs/xfs/xfs_file.c"
+    },
+    "xfs_file_fsync": {
+      "calls": 85,
+      "line": 130,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_file_fsync",
+      "path": "fs/xfs/xfs_file.c"
+    },
+    "xfs_file_llseek": {
+      "calls": 18,
+      "line": 1384,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_file_llseek",
+      "path": "fs/xfs/xfs_file.c"
+    },
+    "xfs_file_mmap": {
+      "calls": 1133,
+      "line": 1568,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_file_mmap",
+      "path": "fs/xfs/xfs_file.c"
+    },
+    "xfs_file_open": {
+      "calls": 3728,
+      "line": 1246,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_file_open",
+      "path": "fs/xfs/xfs_file.c"
+    },
+    "xfs_file_read_iter": {
+      "calls": 4854,
+      "line": 300,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_file_read_iter",
+      "path": "fs/xfs/xfs_file.c"
+    },
+    "xfs_file_readdir": {
+      "calls": 596,
+      "line": 1357,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_file_readdir",
+      "path": "fs/xfs/xfs_file.c"
+    },
+    "xfs_file_release": {
+      "calls": 3728,
+      "line": 1287,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_file_release",
+      "path": "fs/xfs/xfs_file.c"
+    },
+    "xfs_file_splice_read": {
+      "calls": 4,
+      "line": 329,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_file_splice_read",
+      "path": "fs/xfs/xfs_file.c"
+    },
+    "xfs_file_write_checks": {
+      "calls": 1849,
+      "line": 435,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_file_write_checks",
+      "path": "fs/xfs/xfs_file.c"
+    },
+    "xfs_file_write_iter": {
+      "calls": 1849,
+      "line": 838,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_file_write_iter",
+      "path": "fs/xfs/xfs_file.c"
+    },
+    "xfs_filemap_fault": {
+      "calls": 11,
+      "line": 1516,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_filemap_fault",
+      "path": "fs/xfs/xfs_file.c"
+    },
+    "xfs_filemap_page_mkwrite": {
+      "calls": 8,
+      "line": 1539,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_filemap_page_mkwrite",
+      "path": "fs/xfs/xfs_file.c"
+    },
+    "xfs_filestream_mount": {
+      "calls": 2,
+      "line": 387,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_filestream_mount",
+      "path": "fs/xfs/xfs_filestream.c"
+    },
+    "xfs_filestream_unmount": {
+      "calls": 2,
+      "line": 402,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_filestream_unmount",
+      "path": "fs/xfs/xfs_filestream.c"
+    },
+    "xfs_finish_flags": {
+      "calls": 2,
+      "line": 983,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_finish_flags",
+      "path": "fs/xfs/xfs_super.c"
+    },
+    "xfs_finobt_calc_reserves": {
+      "calls": 12,
+      "line": 792,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_finobt_calc_reserves",
+      "path": "fs/xfs/libxfs/xfs_ialloc_btree.c"
+    },
+    "xfs_finobt_dup_cursor": {
+      "calls": 213,
+      "line": 47,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_finobt_dup_cursor",
+      "path": "fs/xfs/libxfs/xfs_ialloc_btree.c"
+    },
+    "xfs_finobt_init_cursor": {
+      "calls": 1798,
+      "line": 506,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_finobt_init_cursor",
+      "path": "fs/xfs/libxfs/xfs_ialloc_btree.c"
+    },
+    "xfs_finobt_init_ptr_from_cur": {
+      "calls": 1799,
+      "line": 260,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_finobt_init_ptr_from_cur",
+      "path": "fs/xfs/libxfs/xfs_ialloc_btree.c"
+    },
+    "xfs_free_ag_extent": {
+      "calls": 58,
+      "line": 2045,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_free_ag_extent",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_free_buftarg": {
+      "calls": 2,
+      "line": 2032,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_free_buftarg",
+      "path": "fs/xfs/xfs_buf.c"
+    },
+    "xfs_free_eofblocks": {
+      "calls": 727,
+      "line": 570,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_free_eofblocks",
+      "path": "fs/xfs/xfs_bmap_util.c"
+    },
+    "xfs_free_extent_fix_freelist": {
+      "calls": 961,
+      "line": 3965,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_free_extent_fix_freelist",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_free_extent_later": {
+      "calls": 58,
+      "line": 2682,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_free_extent_later",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_free_perag_range": {
+      "calls": 2,
+      "line": 196,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_free_perag_range",
+      "path": "fs/xfs/libxfs/xfs_ag.c"
+    },
+    "xfs_freesb": {
+      "calls": 2,
+      "line": 1270,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_freesb",
+      "path": "fs/xfs/xfs_mount.c"
+    },
+    "xfs_fs_destroy_inode": {
+      "calls": 1371,
+      "line": 660,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_fs_destroy_inode",
+      "path": "fs/xfs/xfs_super.c"
+    },
+    "xfs_fs_drop_inode": {
+      "calls": 1371,
+      "line": 734,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_fs_drop_inode",
+      "path": "fs/xfs/xfs_super.c"
+    },
+    "xfs_fs_fill_super": {
+      "calls": 2,
+      "line": 1509,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_fs_fill_super",
+      "path": "fs/xfs/xfs_super.c"
+    },
+    "xfs_fs_free": {
+      "calls": 2,
+      "line": 2001,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_fs_free",
+      "path": "fs/xfs/xfs_super.c"
+    },
+    "xfs_fs_get_tree": {
+      "calls": 2,
+      "line": 1821,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_fs_get_tree",
+      "path": "fs/xfs/xfs_super.c"
+    },
+    "xfs_fs_inode_init_once": {
+      "calls": 1272,
+      "line": 710,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_fs_inode_init_once",
+      "path": "fs/xfs/xfs_super.c"
+    },
+    "xfs_fs_measure_sickness": {
+      "calls": 5,
+      "line": 146,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_fs_measure_sickness",
+      "path": "fs/xfs/xfs_health.c"
+    },
+    "xfs_fs_parse_param": {
+      "calls": 2,
+      "line": 1266,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_fs_parse_param",
+      "path": "fs/xfs/xfs_super.c"
+    },
+    "xfs_fs_put_super": {
+      "calls": 2,
+      "line": 1139,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_fs_put_super",
+      "path": "fs/xfs/xfs_super.c"
+    },
+    "xfs_fs_reserve_ag_blocks": {
+      "calls": 3,
+      "line": 530,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_fs_reserve_ag_blocks",
+      "path": "fs/xfs/xfs_fsops.c"
+    },
+    "xfs_fs_show_options": {
+      "calls": 7,
+      "line": 165,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_fs_show_options",
+      "path": "fs/xfs/xfs_super.c"
+    },
+    "xfs_fs_sync_fs": {
+      "calls": 4,
+      "line": 771,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_fs_sync_fs",
+      "path": "fs/xfs/xfs_super.c"
+    },
+    "xfs_fs_unreserve_ag_blocks": {
+      "calls": 4,
+      "line": 558,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_fs_unreserve_ag_blocks",
+      "path": "fs/xfs/xfs_fsops.c"
+    },
+    "xfs_fs_validate_params": {
+      "calls": 2,
+      "line": 1418,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_fs_validate_params",
+      "path": "fs/xfs/xfs_super.c"
+    },
+    "xfs_fsb_to_db": {
+      "calls": 1422,
+      "line": 42,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_fsb_to_db",
+      "path": "fs/xfs/xfs_bmap_util.c"
+    },
+    "xfs_generic_create": {
+      "calls": 978,
+      "line": 175,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_generic_create",
+      "path": "fs/xfs/xfs_iops.c"
+    },
+    "xfs_get_acl": {
+      "calls": 590,
+      "line": 130,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_get_acl",
+      "path": "fs/xfs/xfs_acl.c"
+    },
+    "xfs_get_extsz_hint": {
+      "calls": 2425,
+      "line": 6435,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_get_extsz_hint",
+      "path": "fs/xfs/libxfs/xfs_bmap.c"
+    },
+    "xfs_get_initial_prid": {
+      "calls": 979,
+      "line": 138,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_get_initial_prid",
+      "path": "fs/xfs/libxfs/xfs_inode_util.c"
+    },
+    "xfs_health_unmount": {
+      "calls": 2,
+      "line": 30,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_health_unmount",
+      "path": "fs/xfs/xfs_health.c"
+    },
+    "xfs_hooks_init": {
+      "calls": 10,
+      "line": 19,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_hooks_init",
+      "path": "fs/xfs/xfs_hooks.c"
+    },
+    "xfs_ialloc_ag_alloc": {
+      "calls": 16,
+      "line": 699,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_ialloc_ag_alloc",
+      "path": "fs/xfs/libxfs/xfs_ialloc.c"
+    },
+    "xfs_ialloc_inode_init": {
+      "calls": 16,
+      "line": 303,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_ialloc_inode_init",
+      "path": "fs/xfs/libxfs/xfs_ialloc.c"
+    },
+    "xfs_ialloc_read_agi": {
+      "calls": 1583,
+      "line": 2768,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_ialloc_read_agi",
+      "path": "fs/xfs/libxfs/xfs_ialloc.c"
+    },
+    "xfs_ialloc_setup_geometry": {
+      "calls": 2,
+      "line": 2963,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_ialloc_setup_geometry",
+      "path": "fs/xfs/libxfs/xfs_ialloc.c"
+    },
+    "xfs_icreate": {
+      "calls": 979,
+      "line": 579,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_icreate",
+      "path": "fs/xfs/xfs_inode.c"
+    },
+    "xfs_icreate_dqalloc": {
+      "calls": 979,
+      "line": 610,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_icreate_dqalloc",
+      "path": "fs/xfs/xfs_inode.c"
+    },
+    "xfs_icreate_item_format": {
+      "calls": 16,
+      "line": 53,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_icreate_item_format",
+      "path": "fs/xfs/xfs_icreate_item.c"
+    },
+    "xfs_icreate_item_release": {
+      "calls": 16,
+      "line": 65,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_icreate_item_release",
+      "path": "fs/xfs/xfs_icreate_item.c"
+    },
+    "xfs_icreate_item_size": {
+      "calls": 16,
+      "line": 40,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_icreate_item_size",
+      "path": "fs/xfs/xfs_icreate_item.c"
+    },
+    "xfs_icreate_log": {
+      "calls": 16,
+      "line": 98,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_icreate_log",
+      "path": "fs/xfs/xfs_icreate_item.c"
+    },
+    "xfs_icwalk_ag": {
+      "calls": 12,
+      "line": 1698,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_icwalk_ag",
+      "path": "fs/xfs/xfs_icache.c"
+    },
+    "xfs_idata_realloc": {
+      "calls": 1918,
+      "line": 515,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_idata_realloc",
+      "path": "fs/xfs/libxfs/xfs_inode_fork.c"
+    },
+    "xfs_idestroy_fork": {
+      "calls": 781,
+      "line": 537,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_idestroy_fork",
+      "path": "fs/xfs/libxfs/xfs_inode_fork.c"
+    },
+    "xfs_iext_count_extend": {
+      "calls": 818,
+      "line": 779,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_iext_count_extend",
+      "path": "fs/xfs/libxfs/xfs_inode_fork.c"
+    },
+    "xfs_iext_destroy": {
+      "calls": 743,
+      "line": 1061,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_iext_destroy",
+      "path": "fs/xfs/libxfs/xfs_iext_tree.c"
+    },
+    "xfs_iext_first": {
+      "calls": 2420,
+      "line": 200,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_iext_first",
+      "path": "fs/xfs/libxfs/xfs_iext_tree.c"
+    },
+    "xfs_iext_get_extent": {
+      "calls": 12733,
+      "line": 1029,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_iext_get_extent",
+      "path": "fs/xfs/libxfs/xfs_iext_tree.c"
+    },
+    "xfs_iext_insert": {
+      "calls": 1186,
+      "line": 681,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_iext_insert",
+      "path": "fs/xfs/libxfs/xfs_iext_tree.c"
+    },
+    "xfs_iext_insert_raw": {
+      "calls": 1186,
+      "line": 637,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_iext_insert_raw",
+      "path": "fs/xfs/libxfs/xfs_iext_tree.c"
+    },
+    "xfs_iext_last": {
+      "calls": 2852,
+      "line": 209,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_iext_last",
+      "path": "fs/xfs/libxfs/xfs_iext_tree.c"
+    },
+    "xfs_iext_lookup_extent": {
+      "calls": 7146,
+      "line": 942,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_iext_lookup_extent",
+      "path": "fs/xfs/libxfs/xfs_iext_tree.c"
+    },
+    "xfs_iext_lookup_extent_before": {
+      "calls": 1163,
+      "line": 983,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_iext_lookup_extent_before",
+      "path": "fs/xfs/libxfs/xfs_iext_tree.c"
+    },
+    "xfs_iext_next": {
+      "calls": 3951,
+      "line": 229,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_iext_next",
+      "path": "fs/xfs/libxfs/xfs_iext_tree.c"
+    },
+    "xfs_iext_prev": {
+      "calls": 4579,
+      "line": 251,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_iext_prev",
+      "path": "fs/xfs/libxfs/xfs_iext_tree.c"
+    },
+    "xfs_iext_remove": {
+      "calls": 427,
+      "line": 883,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_iext_remove",
+      "path": "fs/xfs/libxfs/xfs_iext_tree.c"
+    },
+    "xfs_iext_state_to_fork": {
+      "calls": 2697,
+      "line": 685,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_iext_state_to_fork",
+      "path": "fs/xfs/libxfs/xfs_inode_fork.c"
+    },
+    "xfs_iext_update_extent": {
+      "calls": 1084,
+      "line": 1000,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_iext_update_extent",
+      "path": "fs/xfs/libxfs/xfs_iext_tree.c"
+    },
+    "xfs_iext_update_node.isra.0": {
+      "calls": 4,
+      "line": 433,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_iext_update_node.isra.0",
+      "path": "fs/xfs/libxfs/xfs_iext_tree.c"
+    },
+    "xfs_iextents_copy": {
+      "calls": 2016,
+      "line": 570,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_iextents_copy",
+      "path": "fs/xfs/libxfs/xfs_inode_fork.c"
+    },
+    "xfs_iflush_abort": {
+      "calls": 335,
+      "line": 1072,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_iflush_abort",
+      "path": "fs/xfs/xfs_inode_item.c"
+    },
+    "xfs_iflush_cluster": {
+      "calls": 21,
+      "line": 2511,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_iflush_cluster",
+      "path": "fs/xfs/xfs_inode.c"
+    },
+    "xfs_iflush_fork": {
+      "calls": 998,
+      "line": 611,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_iflush_fork",
+      "path": "fs/xfs/libxfs/xfs_inode_fork.c"
+    },
+    "xfs_ifork_init_attr": {
+      "calls": 978,
+      "line": 302,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_ifork_init_attr",
+      "path": "fs/xfs/libxfs/xfs_inode_fork.c"
+    },
+    "xfs_ifork_is_realtime": {
+      "calls": 1616,
+      "line": 813,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_ifork_is_realtime",
+      "path": "fs/xfs/libxfs/xfs_inode_fork.c"
+    },
+    "xfs_ifork_verify_local_data": {
+      "calls": 35,
+      "line": 712,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_ifork_verify_local_data",
+      "path": "fs/xfs/libxfs/xfs_inode_fork.c"
+    },
+    "xfs_ifork_zap_attr": {
+      "calls": 1924,
+      "line": 319,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_ifork_zap_attr",
+      "path": "fs/xfs/libxfs/xfs_inode_fork.c"
+    },
+    "xfs_ifork_zapped": {
+      "calls": 1370,
+      "line": 2932,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_ifork_zapped",
+      "path": "fs/xfs/xfs_inode.c"
+    },
+    "xfs_iformat_attr_fork": {
+      "calls": 386,
+      "line": 329,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_iformat_attr_fork",
+      "path": "fs/xfs/libxfs/xfs_inode_fork.c"
+    },
+    "xfs_iformat_data_fork": {
+      "calls": 392,
+      "line": 235,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_iformat_data_fork",
+      "path": "fs/xfs/libxfs/xfs_inode_fork.c"
+    },
+    "xfs_iformat_extents": {
+      "calls": 760,
+      "line": 110,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_iformat_extents",
+      "path": "fs/xfs/libxfs/xfs_inode_fork.c"
+    },
+    "xfs_iformat_local": {
+      "calls": 18,
+      "line": 79,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_iformat_local",
+      "path": "fs/xfs/libxfs/xfs_inode_fork.c"
+    },
+    "xfs_ifree": {
+      "calls": 590,
+      "line": 1772,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_ifree",
+      "path": "fs/xfs/xfs_inode.c"
+    },
+    "xfs_iget": {
+      "calls": 1371,
+      "line": 786,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_iget",
+      "path": "fs/xfs/xfs_icache.c"
+    },
+    "xfs_iget_check_free_state": {
+      "calls": 1371,
+      "line": 450,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_iget_check_free_state",
+      "path": "fs/xfs/xfs_icache.c"
+    },
+    "xfs_ilock": {
+      "calls": 24356,
+      "line": 142,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_ilock",
+      "path": "fs/xfs/xfs_inode.c"
+    },
+    "xfs_ilock_attr_map_shared": {
+      "calls": 1364,
+      "line": 79,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_ilock_attr_map_shared",
+      "path": "fs/xfs/xfs_inode.c"
+    },
+    "xfs_ilock_data_map_shared": {
+      "calls": 2581,
+      "line": 67,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_ilock_data_map_shared",
+      "path": "fs/xfs/xfs_inode.c"
+    },
+    "xfs_ilock_nowait": {
+      "calls": 4820,
+      "line": 185,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_ilock_nowait",
+      "path": "fs/xfs/xfs_inode.c"
+    },
+    "xfs_imap": {
+      "calls": 1335,
+      "line": 2445,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_imap",
+      "path": "fs/xfs/libxfs/xfs_ialloc.c"
+    },
+    "xfs_imap_lookup": {
+      "calls": 2,
+      "line": 2384,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_imap_lookup",
+      "path": "fs/xfs/libxfs/xfs_ialloc.c"
+    },
+    "xfs_imap_to_bp": {
+      "calls": 1414,
+      "line": 135,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_imap_to_bp",
+      "path": "fs/xfs/libxfs/xfs_inode_buf.c"
+    },
+    "xfs_imap_valid": {
+      "calls": 2590,
+      "line": 204,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_imap_valid",
+      "path": "fs/xfs/xfs_aops.c"
+    },
+    "xfs_inactive": {
+      "calls": 590,
+      "line": 1365,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inactive",
+      "path": "fs/xfs/xfs_inode.c"
+    },
+    "xfs_inactive_ifree": {
+      "calls": 590,
+      "line": 1185,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inactive_ifree",
+      "path": "fs/xfs/xfs_inode.c"
+    },
+    "xfs_inactive_symlink": {
+      "calls": 1,
+      "line": 327,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inactive_symlink",
+      "path": "fs/xfs/xfs_symlink.c"
+    },
+    "xfs_inactive_truncate": {
+      "calls": 389,
+      "line": 1136,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inactive_truncate",
+      "path": "fs/xfs/xfs_inode.c"
+    },
+    "xfs_init_buftarg": {
+      "calls": 2,
+      "line": 2065,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_init_buftarg",
+      "path": "fs/xfs/xfs_buf.c"
+    },
+    "xfs_init_fs_context": {
+      "calls": 2,
+      "line": 2028,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_init_fs_context",
+      "path": "fs/xfs/xfs_super.c"
+    },
+    "xfs_init_local_fork": {
+      "calls": 40,
+      "line": 39,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_init_local_fork",
+      "path": "fs/xfs/libxfs/xfs_inode_fork.c"
+    },
+    "xfs_init_mount_workqueues": {
+      "calls": 2,
+      "line": 545,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_init_mount_workqueues",
+      "path": "fs/xfs/xfs_super.c"
+    },
+    "xfs_initialize_perag": {
+      "calls": 2,
+      "line": 300,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_initialize_perag",
+      "path": "fs/xfs/libxfs/xfs_ag.c"
+    },
+    "xfs_inobt_check_irec": {
+      "calls": 3128,
+      "line": 116,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inobt_check_irec",
+      "path": "fs/xfs/libxfs/xfs_ialloc.c"
+    },
+    "xfs_inobt_first_free_inode": {
+      "calls": 979,
+      "line": 1049,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inobt_first_free_inode",
+      "path": "fs/xfs/libxfs/xfs_ialloc.c"
+    },
+    "xfs_inobt_get_maxrecs": {
+      "calls": 44,
+      "line": 198,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inobt_get_maxrecs",
+      "path": "fs/xfs/libxfs/xfs_ialloc_btree.c"
+    },
+    "xfs_inobt_get_rec": {
+      "calls": 3128,
+      "line": 162,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inobt_get_rec",
+      "path": "fs/xfs/libxfs/xfs_ialloc.c"
+    },
+    "xfs_inobt_init_cursor": {
+      "calls": 1587,
+      "line": 480,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inobt_init_cursor",
+      "path": "fs/xfs/libxfs/xfs_ialloc_btree.c"
+    },
+    "xfs_inobt_init_key_from_rec": {
+      "calls": 6983,
+      "line": 206,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inobt_init_key_from_rec",
+      "path": "fs/xfs/libxfs/xfs_ialloc_btree.c"
+    },
+    "xfs_inobt_init_ptr_from_cur": {
+      "calls": 1587,
+      "line": 248,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inobt_init_ptr_from_cur",
+      "path": "fs/xfs/libxfs/xfs_ialloc_btree.c"
+    },
+    "xfs_inobt_init_rec_from_cur": {
+      "calls": 44,
+      "line": 226,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inobt_init_rec_from_cur",
+      "path": "fs/xfs/libxfs/xfs_ialloc_btree.c"
+    },
+    "xfs_inobt_insert": {
+      "calls": 32,
+      "line": 210,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inobt_insert",
+      "path": "fs/xfs/libxfs/xfs_ialloc.c"
+    },
+    "xfs_inobt_irec_to_allocmask": {
+      "calls": 6,
+      "line": 643,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inobt_irec_to_allocmask",
+      "path": "fs/xfs/libxfs/xfs_ialloc_btree.c"
+    },
+    "xfs_inobt_key_diff": {
+      "calls": 5505,
+      "line": 271,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inobt_key_diff",
+      "path": "fs/xfs/libxfs/xfs_ialloc_btree.c"
+    },
+    "xfs_inobt_maxrecs": {
+      "calls": 4,
+      "line": 580,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inobt_maxrecs",
+      "path": "fs/xfs/libxfs/xfs_ialloc_btree.c"
+    },
+    "xfs_inobt_read_verify": {
+      "calls": 10,
+      "line": 329,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inobt_read_verify",
+      "path": "fs/xfs/libxfs/xfs_ialloc_btree.c"
+    },
+    "xfs_inobt_rec_freecount": {
+      "calls": 3128,
+      "line": 103,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inobt_rec_freecount",
+      "path": "fs/xfs/libxfs/xfs_ialloc.c"
+    },
+    "xfs_inobt_update.isra.0": {
+      "calls": 3098,
+      "line": 55,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inobt_update.isra.0",
+      "path": "fs/xfs/libxfs/xfs_ialloc.c"
+    },
+    "xfs_inobt_verify": {
+      "calls": 18,
+      "line": 292,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inobt_verify",
+      "path": "fs/xfs/libxfs/xfs_ialloc_btree.c"
+    },
+    "xfs_inobt_write_verify": {
+      "calls": 8,
+      "line": 347,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inobt_write_verify",
+      "path": "fs/xfs/libxfs/xfs_ialloc_btree.c"
+    },
+    "xfs_inode_alloc": {
+      "calls": 1335,
+      "line": 87,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inode_alloc",
+      "path": "fs/xfs/xfs_icache.c"
+    },
+    "xfs_inode_buf_read_verify": {
+      "calls": 22,
+      "line": 89,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inode_buf_read_verify",
+      "path": "fs/xfs/libxfs/xfs_inode_buf.c"
+    },
+    "xfs_inode_buf_verify": {
+      "calls": 44,
+      "line": 44,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inode_buf_verify",
+      "path": "fs/xfs/libxfs/xfs_inode_buf.c"
+    },
+    "xfs_inode_buf_write_verify": {
+      "calls": 22,
+      "line": 101,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inode_buf_write_verify",
+      "path": "fs/xfs/libxfs/xfs_inode_buf.c"
+    },
+    "xfs_inode_clear_eofblocks_tag": {
+      "calls": 729,
+      "line": 1285,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inode_clear_eofblocks_tag",
+      "path": "fs/xfs/xfs_icache.c"
+    },
+    "xfs_inode_free_callback": {
+      "calls": 1335,
+      "line": 137,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inode_free_callback",
+      "path": "fs/xfs/xfs_icache.c"
+    },
+    "xfs_inode_from_disk": {
+      "calls": 392,
+      "line": 180,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inode_from_disk",
+      "path": "fs/xfs/libxfs/xfs_inode_buf.c"
+    },
+    "xfs_inode_init": {
+      "calls": 979,
+      "line": 268,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inode_init",
+      "path": "fs/xfs/libxfs/xfs_inode_util.c"
+    },
+    "xfs_inode_item_attr_fork_size": {
+      "calls": 8378,
+      "line": 272,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inode_item_attr_fork_size",
+      "path": "fs/xfs/xfs_inode_item.c"
+    },
+    "xfs_inode_item_committed": {
+      "calls": 1992,
+      "line": 830,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inode_item_committed",
+      "path": "fs/xfs/xfs_inode_item.c"
+    },
+    "xfs_inode_item_committing": {
+      "calls": 10538,
+      "line": 845,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inode_item_committing",
+      "path": "fs/xfs/xfs_inode_item.c"
+    },
+    "xfs_inode_item_data_fork_size": {
+      "calls": 9610,
+      "line": 231,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inode_item_data_fork_size",
+      "path": "fs/xfs/xfs_inode_item.c"
+    },
+    "xfs_inode_item_destroy": {
+      "calls": 944,
+      "line": 890,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inode_item_destroy",
+      "path": "fs/xfs/xfs_inode_item.c"
+    },
+    "xfs_inode_item_format": {
+      "calls": 9610,
+      "line": 636,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inode_item_format",
+      "path": "fs/xfs/xfs_inode_item.c"
+    },
+    "xfs_inode_item_format_attr_for": {
+      "calls": 8378,
+      "line": 415,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inode_item_format_attr_fork",
+      "path": "fs/xfs/xfs_inode_item.c"
+    },
+    "xfs_inode_item_format_data_for": {
+      "calls": 9610,
+      "line": 336,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inode_item_format_data_fork",
+      "path": "fs/xfs/xfs_inode_item.c"
+    },
+    "xfs_inode_item_init": {
+      "calls": 944,
+      "line": 871,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inode_item_init",
+      "path": "fs/xfs/xfs_inode_item.c"
+    },
+    "xfs_inode_item_pin": {
+      "calls": 1992,
+      "line": 682,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inode_item_pin",
+      "path": "fs/xfs/xfs_inode_item.c"
+    },
+    "xfs_inode_item_precommit": {
+      "calls": 9610,
+      "line": 104,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inode_item_precommit",
+      "path": "fs/xfs/xfs_inode_item.c"
+    },
+    "xfs_inode_item_push": {
+      "calls": 21,
+      "line": 725,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inode_item_push",
+      "path": "fs/xfs/xfs_inode_item.c"
+    },
+    "xfs_inode_item_release": {
+      "calls": 10538,
+      "line": 790,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inode_item_release",
+      "path": "fs/xfs/xfs_inode_item.c"
+    },
+    "xfs_inode_item_size": {
+      "calls": 9610,
+      "line": 317,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inode_item_size",
+      "path": "fs/xfs/xfs_inode_item.c"
+    },
+    "xfs_inode_item_sort": {
+      "calls": 4917,
+      "line": 36,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inode_item_sort",
+      "path": "fs/xfs/xfs_inode_item.c"
+    },
+    "xfs_inode_item_unpin": {
+      "calls": 1992,
+      "line": 709,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inode_item_unpin",
+      "path": "fs/xfs/xfs_inode_item.c"
+    },
+    "xfs_inode_mark_reclaimable": {
+      "calls": 1371,
+      "line": 2189,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inode_mark_reclaimable",
+      "path": "fs/xfs/xfs_icache.c"
+    },
+    "xfs_inode_measure_sickness": {
+      "calls": 590,
+      "line": 358,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inode_measure_sickness",
+      "path": "fs/xfs/xfs_health.c"
+    },
+    "xfs_inode_near_dquot_enforceme": {
+      "calls": 1671,
+      "line": 1963,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inode_near_dquot_enforcement",
+      "path": "fs/xfs/xfs_qm.c"
+    },
+    "xfs_inode_needs_inactive": {
+      "calls": 1371,
+      "line": 1276,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inode_needs_inactive",
+      "path": "fs/xfs/xfs_inode.c"
+    },
+    "xfs_inode_set_eofblocks_tag": {
+      "calls": 14,
+      "line": 1248,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inode_set_eofblocks_tag",
+      "path": "fs/xfs/xfs_icache.c"
+    },
+    "xfs_inode_to_disk": {
+      "calls": 609,
+      "line": 314,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inode_to_disk",
+      "path": "fs/xfs/libxfs/xfs_inode_buf.c"
+    },
+    "xfs_inode_uninit": {
+      "calls": 590,
+      "line": 707,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inode_uninit",
+      "path": "fs/xfs/libxfs/xfs_inode_util.c"
+    },
+    "xfs_inode_validate_cowextsize": {
+      "calls": 1370,
+      "line": 797,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inode_validate_cowextsize",
+      "path": "fs/xfs/libxfs/xfs_inode_buf.c"
+    },
+    "xfs_inode_validate_extsize": {
+      "calls": 392,
+      "line": 706,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inode_validate_extsize",
+      "path": "fs/xfs/libxfs/xfs_inode_buf.c"
+    },
+    "xfs_inodegc_flush": {
+      "calls": 2,
+      "line": 1968,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inodegc_flush",
+      "path": "fs/xfs/xfs_icache.c"
+    },
+    "xfs_inodegc_push": {
+      "calls": 2,
+      "line": 1954,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inodegc_push",
+      "path": "fs/xfs/xfs_icache.c"
+    },
+    "xfs_inodegc_queue_all": {
+      "calls": 8,
+      "line": 486,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inodegc_queue_all",
+      "path": "fs/xfs/xfs_icache.c"
+    },
+    "xfs_inodegc_register_shrinker": {
+      "calls": 2,
+      "line": 2285,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inodegc_register_shrinker",
+      "path": "fs/xfs/xfs_icache.c"
+    },
+    "xfs_inodegc_set_reclaimable": {
+      "calls": 1371,
+      "line": 1856,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inodegc_set_reclaimable",
+      "path": "fs/xfs/xfs_icache.c"
+    },
+    "xfs_inodegc_start": {
+      "calls": 2,
+      "line": 2015,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inodegc_start",
+      "path": "fs/xfs/xfs_icache.c"
+    },
+    "xfs_inodegc_stop": {
+      "calls": 2,
+      "line": 1982,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inodegc_stop",
+      "path": "fs/xfs/xfs_icache.c"
+    },
+    "xfs_inodegc_worker": {
+      "calls": 42,
+      "line": 1902,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_inodegc_worker",
+      "path": "fs/xfs/xfs_icache.c"
+    },
+    "xfs_iomap_inode_sequence": {
+      "calls": 400,
+      "line": 58,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_iomap_inode_sequence",
+      "path": "fs/xfs/xfs_iomap.c"
+    },
+    "xfs_iomap_prealloc_size.isra.0": {
+      "calls": 1014,
+      "line": 436,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_iomap_prealloc_size.isra.0",
+      "path": "fs/xfs/xfs_iomap.c"
+    },
+    "xfs_iomap_valid": {
+      "calls": 3259,
+      "line": 76,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_iomap_valid",
+      "path": "fs/xfs/xfs_iomap.c"
+    },
+    "xfs_iomap_write_unwritten": {
+      "calls": 418,
+      "line": 576,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_iomap_write_unwritten",
+      "path": "fs/xfs/xfs_iomap.c"
+    },
+    "xfs_ip2xflags": {
+      "calls": 1371,
+      "line": 90,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_ip2xflags",
+      "path": "fs/xfs/libxfs/xfs_inode_util.c"
+    },
+    "xfs_iread_extents": {
+      "calls": 7455,
+      "line": 1196,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_iread_extents",
+      "path": "fs/xfs/libxfs/xfs_bmap.c"
+    },
+    "xfs_irele": {
+      "calls": 6,
+      "line": 2624,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_irele",
+      "path": "fs/xfs/xfs_inode.c"
+    },
+    "xfs_is_always_cow_inode": {
+      "calls": 6457,
+      "line": 3047,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_is_always_cow_inode",
+      "path": "fs/xfs/xfs_inode.c"
+    },
+    "xfs_itruncate_extents_flags": {
+      "calls": 1118,
+      "line": 1019,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_itruncate_extents_flags",
+      "path": "fs/xfs/xfs_inode.c"
+    },
+    "xfs_iunlink": {
+      "calls": 590,
+      "line": 530,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_iunlink",
+      "path": "fs/xfs/libxfs/xfs_inode_util.c"
+    },
+    "xfs_iunlink_item_precommit": {
+      "calls": 78,
+      "line": 112,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_iunlink_item_precommit",
+      "path": "fs/xfs/xfs_iunlink_item.c"
+    },
+    "xfs_iunlink_item_sort": {
+      "calls": 117,
+      "line": 42,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_iunlink_item_sort",
+      "path": "fs/xfs/xfs_iunlink_item.c"
+    },
+    "xfs_iunlink_log_inode": {
+      "calls": 643,
+      "line": 146,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_iunlink_log_inode",
+      "path": "fs/xfs/xfs_iunlink_item.c"
+    },
+    "xfs_iunlink_lookup": {
+      "calls": 78,
+      "line": 1484,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_iunlink_lookup",
+      "path": "fs/xfs/xfs_inode.c"
+    },
+    "xfs_iunlink_remove": {
+      "calls": 590,
+      "line": 633,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_iunlink_remove",
+      "path": "fs/xfs/libxfs/xfs_inode_util.c"
+    },
+    "xfs_iunlink_update_bucket": {
+      "calls": 1166,
+      "line": 437,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_iunlink_update_bucket",
+      "path": "fs/xfs/libxfs/xfs_inode_util.c"
+    },
+    "xfs_iunlock": {
+      "calls": 29176,
+      "line": 245,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_iunlock",
+      "path": "fs/xfs/xfs_inode.c"
+    },
+    "xfs_kill_sb": {
+      "calls": 2,
+      "line": 2067,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_kill_sb",
+      "path": "fs/xfs/xfs_super.c"
+    },
+    "xfs_link": {
+      "calls": 368,
+      "line": 873,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_link",
+      "path": "fs/xfs/xfs_inode.c"
+    },
+    "xfs_link_space_res": {
+      "calls": 368,
+      "line": 58,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_link_space_res",
+      "path": "fs/xfs/libxfs/xfs_trans_space.c"
+    },
+    "xfs_lock_inodes": {
+      "calls": 14,
+      "line": 386,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_lock_inodes",
+      "path": "fs/xfs/xfs_inode.c"
+    },
+    "xfs_lock_two_inodes": {
+      "calls": 1322,
+      "line": 488,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_lock_two_inodes",
+      "path": "fs/xfs/xfs_inode.c"
+    },
+    "xfs_log_calc_max_attrsetm_res": {
+      "calls": 2,
+      "line": 54,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_log_calc_max_attrsetm_res",
+      "path": "fs/xfs/libxfs/xfs_log_rlimit.c"
+    },
+    "xfs_log_calc_minimum_size": {
+      "calls": 2,
+      "line": 196,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_log_calc_minimum_size",
+      "path": "fs/xfs/libxfs/xfs_log_rlimit.c"
+    },
+    "xfs_log_calc_unit_res": {
+      "calls": 2,
+      "line": 3231,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_log_calc_unit_res",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xfs_log_check_lsn": {
+      "calls": 90,
+      "line": 3565,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_log_check_lsn",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xfs_log_clean": {
+      "calls": 1,
+      "line": 1029,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_log_clean",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xfs_log_force": {
+      "calls": 10,
+      "line": 2912,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_log_force",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xfs_log_force_inode": {
+      "calls": 21,
+      "line": 2635,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_log_force_inode",
+      "path": "fs/xfs/xfs_inode.c"
+    },
+    "xfs_log_force_seq": {
+      "calls": 67,
+      "line": 3092,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_log_force_seq",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xfs_log_get_max_trans_res": {
+      "calls": 2,
+      "line": 154,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_log_get_max_trans_res",
+      "path": "fs/xfs/libxfs/xfs_log_rlimit.c"
+    },
+    "xfs_log_item_in_current_chkpt": {
+      "calls": 1025,
+      "line": 88,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_log_item_in_current_chkpt",
+      "path": "fs/xfs/xfs_log_cil.c"
+    },
+    "xfs_log_item_init": {
+      "calls": 4538,
+      "line": 1070,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_log_item_init",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xfs_log_mount": {
+      "calls": 2,
+      "line": 588,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_log_mount",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xfs_log_mount_finish": {
+      "calls": 2,
+      "line": 713,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_log_mount_finish",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xfs_log_need_covered.isra.0": {
+      "calls": 8,
+      "line": 1133,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_log_need_covered.isra.0",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xfs_log_quiesce": {
+      "calls": 3,
+      "line": 993,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_log_quiesce",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xfs_log_regrant": {
+      "calls": 1373,
+      "line": 363,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_log_regrant",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xfs_log_reserve": {
+      "calls": 6799,
+      "line": 421,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_log_reserve",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xfs_log_sb": {
+      "calls": 6,
+      "line": 1045,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_log_sb",
+      "path": "fs/xfs/libxfs/xfs_sb.c"
+    },
+    "xfs_log_space_wake": {
+      "calls": 6947,
+      "line": 1089,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_log_space_wake",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xfs_log_ticket_get": {
+      "calls": 1373,
+      "line": 3128,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_log_ticket_get",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xfs_log_ticket_put": {
+      "calls": 2,
+      "line": 3119,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_log_ticket_put",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xfs_log_ticket_regrant": {
+      "calls": 1373,
+      "line": 2733,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_log_ticket_regrant",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xfs_log_ticket_ungrant": {
+      "calls": 6867,
+      "line": 2774,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_log_ticket_ungrant",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xfs_log_unmount": {
+      "calls": 2,
+      "line": 1044,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_log_unmount",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xfs_log_unmount_write": {
+      "calls": 3,
+      "line": 954,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_log_unmount_write",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xfs_log_writable": {
+      "calls": 6,
+      "line": 338,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_log_writable",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xfs_lookup": {
+      "calls": 2161,
+      "line": 538,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_lookup",
+      "path": "fs/xfs/xfs_inode.c"
+    },
+    "xfs_lookup_get_search_key": {
+      "calls": 16867,
+      "line": 1948,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_lookup_get_search_key",
+      "path": "fs/xfs/libxfs/xfs_btree.c"
+    },
+    "xfs_map_blocks": {
+      "calls": 2060,
+      "line": 243,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_map_blocks",
+      "path": "fs/xfs/xfs_aops.c"
+    },
+    "xfs_mkdir_space_res": {
+      "calls": 221,
+      "line": 50,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_mkdir_space_res",
+      "path": "fs/xfs/libxfs/xfs_trans_space.c"
+    },
+    "xfs_mod_delalloc": {
+      "calls": 2429,
+      "line": 1435,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_mod_delalloc",
+      "path": "fs/xfs/xfs_mount.c"
+    },
+    "xfs_mode_to_ftype": {
+      "calls": 1767,
+      "line": 46,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_mode_to_ftype",
+      "path": "fs/xfs/libxfs/xfs_dir2.c"
+    },
+    "xfs_mount_free": {
+      "calls": 2,
+      "line": 753,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_mount_free",
+      "path": "fs/xfs/xfs_super.c"
+    },
+    "xfs_mount_sb_set_rextsize": {
+      "calls": 2,
+      "line": 980,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_mount_sb_set_rextsize",
+      "path": "fs/xfs/libxfs/xfs_sb.c"
+    },
+    "xfs_mountfs": {
+      "calls": 2,
+      "line": 649,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_mountfs",
+      "path": "fs/xfs/xfs_mount.c"
+    },
+    "xfs_mru_cache_create": {
+      "calls": 2,
+      "line": 321,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_mru_cache_create",
+      "path": "fs/xfs/xfs_mru_cache.c"
+    },
+    "xfs_mru_cache_destroy": {
+      "calls": 2,
+      "line": 403,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_mru_cache_destroy",
+      "path": "fs/xfs/xfs_mru_cache.c"
+    },
+    "xfs_next_bit": {
+      "calls": 35878,
+      "line": 77,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_next_bit",
+      "path": "fs/xfs/libxfs/xfs_bit.c"
+    },
+    "xfs_open_devices": {
+      "calls": 2,
+      "line": 438,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_open_devices",
+      "path": "fs/xfs/xfs_super.c"
+    },
+    "xfs_perag_clear_inode_tag": {
+      "calls": 2100,
+      "line": 278,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_perag_clear_inode_tag",
+      "path": "fs/xfs/xfs_icache.c"
+    },
+    "xfs_perag_get": {
+      "calls": 19039,
+      "line": 45,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_perag_get",
+      "path": "fs/xfs/libxfs/xfs_ag.c"
+    },
+    "xfs_perag_grab": {
+      "calls": 1956,
+      "line": 91,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_perag_grab",
+      "path": "fs/xfs/libxfs/xfs_ag.c"
+    },
+    "xfs_perag_grab_next_tag": {
+      "calls": 17,
+      "line": 312,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_perag_grab_next_tag",
+      "path": "fs/xfs/xfs_icache.c"
+    },
+    "xfs_perag_hold": {
+      "calls": 5834,
+      "line": 63,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_perag_hold",
+      "path": "fs/xfs/libxfs/xfs_ag.c"
+    },
+    "xfs_perag_intent_get": {
+      "calls": 962,
+      "line": 104,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_perag_intent_get",
+      "path": "fs/xfs/xfs_drain.c"
+    },
+    "xfs_perag_intent_hold": {
+      "calls": 962,
+      "line": 134,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_perag_intent_hold",
+      "path": "fs/xfs/xfs_drain.c"
+    },
+    "xfs_perag_intent_put": {
+      "calls": 962,
+      "line": 122,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_perag_intent_put",
+      "path": "fs/xfs/xfs_drain.c"
+    },
+    "xfs_perag_intent_rele": {
+      "calls": 962,
+      "line": 143,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_perag_intent_rele",
+      "path": "fs/xfs/xfs_drain.c"
+    },
+    "xfs_perag_put": {
+      "calls": 24873,
+      "line": 75,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_perag_put",
+      "path": "fs/xfs/libxfs/xfs_ag.c"
+    },
+    "xfs_perag_rele": {
+      "calls": 1976,
+      "line": 108,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_perag_rele",
+      "path": "fs/xfs/libxfs/xfs_ag.c"
+    },
+    "xfs_perag_set_inode_tag": {
+      "calls": 1377,
+      "line": 241,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_perag_set_inode_tag",
+      "path": "fs/xfs/xfs_icache.c"
+    },
+    "xfs_prealloc_blocks": {
+      "calls": 2,
+      "line": 72,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_prealloc_blocks",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_prepare_ioend": {
+      "calls": 542,
+      "line": 402,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_prepare_ioend",
+      "path": "fs/xfs/xfs_aops.c"
+    },
+    "xfs_printk_level": {
+      "calls": 6,
+      "line": 35,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_printk_level",
+      "path": "fs/xfs/xfs_message.c"
+    },
+    "xfs_qm_dqattach": {
+      "calls": 6407,
+      "line": 376,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_qm_dqattach",
+      "path": "fs/xfs/xfs_qm.c"
+    },
+    "xfs_qm_dqattach_locked": {
+      "calls": 3835,
+      "line": 331,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_qm_dqattach_locked",
+      "path": "fs/xfs/xfs_qm.c"
+    },
+    "xfs_qm_dqdetach": {
+      "calls": 1377,
+      "line": 397,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_qm_dqdetach",
+      "path": "fs/xfs/xfs_qm.c"
+    },
+    "xfs_qm_dqrele": {
+      "calls": 6029,
+      "line": 1149,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_qm_dqrele",
+      "path": "fs/xfs/xfs_dquot.c"
+    },
+    "xfs_qm_need_dqattach": {
+      "calls": 10242,
+      "line": 308,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_qm_need_dqattach",
+      "path": "fs/xfs/xfs_qm.c"
+    },
+    "xfs_qm_unmount": {
+      "calls": 2,
+      "line": 216,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_qm_unmount",
+      "path": "fs/xfs/xfs_qm.c"
+    },
+    "xfs_qm_unmount_quotas": {
+      "calls": 2,
+      "line": 229,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_qm_unmount_quotas",
+      "path": "fs/xfs/xfs_qm.c"
+    },
+    "xfs_qm_vop_create_dqattach": {
+      "calls": 979,
+      "line": 1928,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_qm_vop_create_dqattach",
+      "path": "fs/xfs/xfs_qm.c"
+    },
+    "xfs_qm_vop_dqalloc": {
+      "calls": 979,
+      "line": 1706,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_qm_vop_dqalloc",
+      "path": "fs/xfs/xfs_qm.c"
+    },
+    "xfs_qm_vop_rename_dqattach": {
+      "calls": 14,
+      "line": 1896,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_qm_vop_rename_dqattach",
+      "path": "fs/xfs/xfs_qm.c"
+    },
+    "xfs_quota_need_throttle": {
+      "calls": 42,
+      "line": 351,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_quota_need_throttle",
+      "path": "fs/xfs/xfs_iomap.c"
+    },
+    "xfs_read_agf": {
+      "calls": 1477,
+      "line": 3361,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_read_agf",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_read_agi": {
+      "calls": 2767,
+      "line": 2738,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_read_agi",
+      "path": "fs/xfs/libxfs/xfs_ialloc.c"
+    },
+    "xfs_read_iomap_begin": {
+      "calls": 412,
+      "line": 1300,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_read_iomap_begin",
+      "path": "fs/xfs/xfs_iomap.c"
+    },
+    "xfs_readdir": {
+      "calls": 596,
+      "line": 516,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_readdir",
+      "path": "fs/xfs/xfs_dir2_readdir.c"
+    },
+    "xfs_readsb": {
+      "calls": 2,
+      "line": 157,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_readsb",
+      "path": "fs/xfs/xfs_mount.c"
+    },
+    "xfs_reclaim_inodes": {
+      "calls": 2,
+      "line": 1017,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_reclaim_inodes",
+      "path": "fs/xfs/xfs_icache.c"
+    },
+    "xfs_reclaim_work_queue": {
+      "calls": 11,
+      "line": 204,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_reclaim_work_queue",
+      "path": "fs/xfs/xfs_icache.c"
+    },
+    "xfs_reclaim_worker": {
+      "calls": 1,
+      "line": 1164,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_reclaim_worker",
+      "path": "fs/xfs/xfs_icache.c"
+    },
+    "xfs_refc_block": {
+      "calls": 2,
+      "line": 61,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_refc_block",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_refcountbt_calc_reserves": {
+      "calls": 12,
+      "line": 494,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_refcountbt_calc_reserves",
+      "path": "fs/xfs/libxfs/xfs_refcount_btree.c"
+    },
+    "xfs_refcountbt_compute_maxleve": {
+      "calls": 2,
+      "line": 449,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_refcountbt_compute_maxlevels",
+      "path": "fs/xfs/libxfs/xfs_refcount_btree.c"
+    },
+    "xfs_refcountbt_maxrecs": {
+      "calls": 4,
+      "line": 425,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_refcountbt_maxrecs",
+      "path": "fs/xfs/libxfs/xfs_refcount_btree.c"
+    },
+    "xfs_reflink_cancel_cow_blocks": {
+      "calls": 1118,
+      "line": 606,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_reflink_cancel_cow_blocks",
+      "path": "fs/xfs/xfs_reflink.c"
+    },
+    "xfs_reinit_percpu_counters": {
+      "calls": 2,
+      "line": 1081,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_reinit_percpu_counters",
+      "path": "fs/xfs/xfs_super.c"
+    },
+    "xfs_remove": {
+      "calls": 954,
+      "line": 1881,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_remove",
+      "path": "fs/xfs/xfs_inode.c"
+    },
+    "xfs_remove_space_res": {
+      "calls": 954,
+      "line": 89,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_remove_space_res",
+      "path": "fs/xfs/libxfs/xfs_trans_space.c"
+    },
+    "xfs_rename": {
+      "calls": 14,
+      "line": 2106,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rename",
+      "path": "fs/xfs/xfs_inode.c"
+    },
+    "xfs_rename_space_res": {
+      "calls": 14,
+      "line": 105,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rename_space_res",
+      "path": "fs/xfs/libxfs/xfs_trans_space.c"
+    },
+    "xfs_reserve_blocks": {
+      "calls": 3,
+      "line": 358,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_reserve_blocks",
+      "path": "fs/xfs/xfs_fsops.c"
+    },
+    "xfs_rmap_alloc": {
+      "calls": 16,
+      "line": 1143,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rmap_alloc",
+      "path": "fs/xfs/libxfs/xfs_rmap.c"
+    },
+    "xfs_rmap_btrec_to_irec": {
+      "calls": 1792,
+      "line": 202,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rmap_btrec_to_irec",
+      "path": "fs/xfs/libxfs/xfs_rmap.c"
+    },
+    "xfs_rmap_check_irec": {
+      "calls": 1792,
+      "line": 215,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rmap_check_irec",
+      "path": "fs/xfs/libxfs/xfs_rmap.c"
+    },
+    "xfs_rmap_convert": {
+      "calls": 418,
+      "line": 1182,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rmap_convert",
+      "path": "fs/xfs/libxfs/xfs_rmap.c"
+    },
+    "xfs_rmap_convert_extent": {
+      "calls": 418,
+      "line": 2714,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rmap_convert_extent",
+      "path": "fs/xfs/libxfs/xfs_rmap.c"
+    },
+    "xfs_rmap_defer_add": {
+      "calls": 904,
+      "line": 351,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rmap_defer_add",
+      "path": "fs/xfs/xfs_rmap_item.c"
+    },
+    "xfs_rmap_finish_one": {
+      "calls": 904,
+      "line": 2571,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rmap_finish_one",
+      "path": "fs/xfs/libxfs/xfs_rmap.c"
+    },
+    "xfs_rmap_finish_one_cleanup": {
+      "calls": 903,
+      "line": 394,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rmap_finish_one_cleanup",
+      "path": "fs/xfs/xfs_rmap_item.c"
+    },
+    "xfs_rmap_free": {
+      "calls": 6,
+      "line": 899,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rmap_free",
+      "path": "fs/xfs/libxfs/xfs_rmap.c"
+    },
+    "xfs_rmap_get_rec": {
+      "calls": 1792,
+      "line": 308,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rmap_get_rec",
+      "path": "fs/xfs/libxfs/xfs_rmap.c"
+    },
+    "xfs_rmap_lookup_le": {
+      "calls": 926,
+      "line": 44,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rmap_lookup_le",
+      "path": "fs/xfs/libxfs/xfs_rmap.c"
+    },
+    "xfs_rmap_map": {
+      "calls": 450,
+      "line": 955,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rmap_map",
+      "path": "fs/xfs/libxfs/xfs_rmap.c"
+    },
+    "xfs_rmap_map_extent": {
+      "calls": 434,
+      "line": 2670,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rmap_map_extent",
+      "path": "fs/xfs/libxfs/xfs_rmap.c"
+    },
+    "xfs_rmap_unmap": {
+      "calls": 58,
+      "line": 611,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rmap_unmap",
+      "path": "fs/xfs/libxfs/xfs_rmap.c"
+    },
+    "xfs_rmap_unmap_extent": {
+      "calls": 52,
+      "line": 2689,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rmap_unmap_extent",
+      "path": "fs/xfs/libxfs/xfs_rmap.c"
+    },
+    "xfs_rmap_update": {
+      "calls": 454,
+      "line": 100,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rmap_update",
+      "path": "fs/xfs/libxfs/xfs_rmap.c"
+    },
+    "xfs_rmap_update_cancel_item": {
+      "calls": 904,
+      "line": 364,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rmap_update_cancel_item",
+      "path": "fs/xfs/xfs_rmap_item.c"
+    },
+    "xfs_rmap_update_create_done": {
+      "calls": 903,
+      "line": 333,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rmap_update_create_done",
+      "path": "fs/xfs/xfs_rmap_item.c"
+    },
+    "xfs_rmap_update_create_intent": {
+      "calls": 903,
+      "line": 313,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rmap_update_create_intent",
+      "path": "fs/xfs/xfs_rmap_item.c"
+    },
+    "xfs_rmap_update_diff_items": {
+      "calls": 1,
+      "line": 242,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rmap_update_diff_items",
+      "path": "fs/xfs/xfs_rmap_item.c"
+    },
+    "xfs_rmap_update_finish_item": {
+      "calls": 904,
+      "line": 378,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rmap_update_finish_item",
+      "path": "fs/xfs/xfs_rmap_item.c"
+    },
+    "xfs_rmap_update_log_item.isra.": {
+      "calls": 904,
+      "line": 251,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rmap_update_log_item.isra.0",
+      "path": "fs/xfs/xfs_rmap_item.c"
+    },
+    "xfs_rmapbt_calc_reserves": {
+      "calls": 12,
+      "line": 842,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rmapbt_calc_reserves",
+      "path": "fs/xfs/libxfs/xfs_rmap_btree.c"
+    },
+    "xfs_rmapbt_compute_maxlevels": {
+      "calls": 2,
+      "line": 775,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rmapbt_compute_maxlevels",
+      "path": "fs/xfs/libxfs/xfs_rmap_btree.c"
+    },
+    "xfs_rmapbt_get_maxrecs": {
+      "calls": 447,
+      "line": 158,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rmapbt_get_maxrecs",
+      "path": "fs/xfs/libxfs/xfs_rmap_btree.c"
+    },
+    "xfs_rmapbt_init_cursor": {
+      "calls": 925,
+      "line": 536,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rmapbt_init_cursor",
+      "path": "fs/xfs/libxfs/xfs_rmap_btree.c"
+    },
+    "xfs_rmapbt_init_key_from_rec": {
+      "calls": 7748,
+      "line": 176,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rmapbt_init_key_from_rec",
+      "path": "fs/xfs/libxfs/xfs_rmap_btree.c"
+    },
+    "xfs_rmapbt_init_ptr_from_cur": {
+      "calls": 1344,
+      "line": 227,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rmapbt_init_ptr_from_cur",
+      "path": "fs/xfs/libxfs/xfs_rmap_btree.c"
+    },
+    "xfs_rmapbt_init_rec_from_cur": {
+      "calls": 447,
+      "line": 215,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rmapbt_init_rec_from_cur",
+      "path": "fs/xfs/libxfs/xfs_rmap_btree.c"
+    },
+    "xfs_rmapbt_key_diff": {
+      "calls": 7301,
+      "line": 249,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rmapbt_key_diff",
+      "path": "fs/xfs/libxfs/xfs_rmap_btree.c"
+    },
+    "xfs_rmapbt_maxrecs": {
+      "calls": 4,
+      "line": 739,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rmapbt_maxrecs",
+      "path": "fs/xfs/libxfs/xfs_rmap_btree.c"
+    },
+    "xfs_rmapbt_read_verify": {
+      "calls": 4,
+      "line": 374,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rmapbt_read_verify",
+      "path": "fs/xfs/libxfs/xfs_rmap_btree.c"
+    },
+    "xfs_rmapbt_verify": {
+      "calls": 8,
+      "line": 322,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rmapbt_verify",
+      "path": "fs/xfs/libxfs/xfs_rmap_btree.c"
+    },
+    "xfs_rmapbt_write_verify": {
+      "calls": 4,
+      "line": 392,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rmapbt_write_verify",
+      "path": "fs/xfs/libxfs/xfs_rmap_btree.c"
+    },
+    "xfs_rtmount_init": {
+      "calls": 2,
+      "line": 1020,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rtmount_init",
+      "path": "fs/xfs/xfs_rtalloc.c"
+    },
+    "xfs_rtmount_inodes": {
+      "calls": 2,
+      "line": 1139,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rtmount_inodes",
+      "path": "fs/xfs/xfs_rtalloc.c"
+    },
+    "xfs_rtunmount_inodes": {
+      "calls": 2,
+      "line": 1181,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rtunmount_inodes",
+      "path": "fs/xfs/xfs_rtalloc.c"
+    },
+    "xfs_rud_item_intent": {
+      "calls": 903,
+      "line": 218,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rud_item_intent",
+      "path": "fs/xfs/xfs_rmap_item.c"
+    },
+    "xfs_rud_item_release": {
+      "calls": 903,
+      "line": 207,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rud_item_release",
+      "path": "fs/xfs/xfs_rmap_item.c"
+    },
+    "xfs_rud_item_size": {
+      "calls": 903,
+      "line": 172,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rud_item_size",
+      "path": "fs/xfs/xfs_rmap_item.c"
+    },
+    "xfs_rui_init": {
+      "calls": 903,
+      "line": 142,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rui_init",
+      "path": "fs/xfs/xfs_rmap_item.c"
+    },
+    "xfs_rui_item_format": {
+      "calls": 903,
+      "line": 90,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rui_item_format",
+      "path": "fs/xfs/xfs_rmap_item.c"
+    },
+    "xfs_rui_item_free": {
+      "calls": 903,
+      "line": 40,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rui_item_free",
+      "path": "fs/xfs/xfs_rmap_item.c"
+    },
+    "xfs_rui_item_size": {
+      "calls": 903,
+      "line": 72,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rui_item_size",
+      "path": "fs/xfs/xfs_rmap_item.c"
+    },
+    "xfs_rui_item_unpin": {
+      "calls": 903,
+      "line": 116,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rui_item_unpin",
+      "path": "fs/xfs/xfs_rmap_item.c"
+    },
+    "xfs_rui_release": {
+      "calls": 1806,
+      "line": 58,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rui_release",
+      "path": "fs/xfs/xfs_rmap_item.c"
+    },
+    "xfs_rw_bdev": {
+      "calls": 50,
+      "line": 20,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_rw_bdev",
+      "path": "fs/xfs/xfs_bio_io.c"
+    },
+    "xfs_sb_from_disk": {
+      "calls": 4,
+      "line": 706,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_sb_from_disk",
+      "path": "fs/xfs/libxfs/xfs_sb.c"
+    },
+    "xfs_sb_good_version": {
+      "calls": 8,
+      "line": 83,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_sb_good_version",
+      "path": "fs/xfs/libxfs/xfs_sb.c"
+    },
+    "xfs_sb_mount_common": {
+      "calls": 2,
+      "line": 998,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_sb_mount_common",
+      "path": "fs/xfs/libxfs/xfs_sb.c"
+    },
+    "xfs_sb_quiet_read_verify": {
+      "calls": 2,
+      "line": 915,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_sb_quiet_read_verify",
+      "path": "fs/xfs/libxfs/xfs_sb.c"
+    },
+    "xfs_sb_quota_from_disk": {
+      "calls": 4,
+      "line": 576,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_sb_quota_from_disk",
+      "path": "fs/xfs/libxfs/xfs_sb.c"
+    },
+    "xfs_sb_read_verify": {
+      "calls": 2,
+      "line": 864,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_sb_read_verify",
+      "path": "fs/xfs/libxfs/xfs_sb.c"
+    },
+    "xfs_sb_to_disk": {
+      "calls": 6,
+      "line": 778,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_sb_to_disk",
+      "path": "fs/xfs/libxfs/xfs_sb.c"
+    },
+    "xfs_sb_validate_fsb_count": {
+      "calls": 4,
+      "line": 134,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_sb_validate_fsb_count",
+      "path": "fs/xfs/xfs_mount.c"
+    },
+    "xfs_sb_version_to_features": {
+      "calls": 2,
+      "line": 115,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_sb_version_to_features",
+      "path": "fs/xfs/libxfs/xfs_sb.c"
+    },
+    "xfs_sb_write_verify": {
+      "calls": 6,
+      "line": 930,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_sb_write_verify",
+      "path": "fs/xfs/libxfs/xfs_sb.c"
+    },
+    "xfs_set_inode_alloc": {
+      "calls": 2,
+      "line": 280,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_set_inode_alloc",
+      "path": "fs/xfs/xfs_super.c"
+    },
+    "xfs_setattr_nonsize": {
+      "calls": 773,
+      "line": 685,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_setattr_nonsize",
+      "path": "fs/xfs/xfs_iops.c"
+    },
+    "xfs_setattr_size": {
+      "calls": 3,
+      "line": 814,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_setattr_size",
+      "path": "fs/xfs/xfs_iops.c"
+    },
+    "xfs_setfilesize": {
+      "calls": 19,
+      "line": 53,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_setfilesize",
+      "path": "fs/xfs/xfs_aops.c"
+    },
+    "xfs_setsize_buftarg": {
+      "calls": 2,
+      "line": 2045,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_setsize_buftarg",
+      "path": "fs/xfs/xfs_buf.c"
+    },
+    "xfs_setup_devices": {
+      "calls": 2,
+      "line": 515,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_setup_devices",
+      "path": "fs/xfs/xfs_super.c"
+    },
+    "xfs_setup_inode": {
+      "calls": 1371,
+      "line": 1289,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_setup_inode",
+      "path": "fs/xfs/xfs_iops.c"
+    },
+    "xfs_setup_iops": {
+      "calls": 1371,
+      "line": 1345,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_setup_iops",
+      "path": "fs/xfs/xfs_iops.c"
+    },
+    "xfs_shutdown_devices": {
+      "calls": 2,
+      "line": 386,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_shutdown_devices",
+      "path": "fs/xfs/xfs_super.c"
+    },
+    "xfs_sort_for_rename.constprop.": {
+      "calls": 14,
+      "line": 1987,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_sort_for_rename.constprop.0",
+      "path": "fs/xfs/xfs_inode.c"
+    },
+    "xfs_sort_inodes": {
+      "calls": 14,
+      "line": 2025,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_sort_inodes",
+      "path": "fs/xfs/xfs_inode.c"
+    },
+    "xfs_symlink": {
+      "calls": 1,
+      "line": 91,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_symlink",
+      "path": "fs/xfs/xfs_symlink.c"
+    },
+    "xfs_symlink_space_res": {
+      "calls": 1,
+      "line": 73,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_symlink_space_res",
+      "path": "fs/xfs/libxfs/xfs_trans_space.c"
+    },
+    "xfs_symlink_write_target": {
+      "calls": 1,
+      "line": 325,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_symlink_write_target",
+      "path": "fs/xfs/libxfs/xfs_symlink_remote.c"
+    },
+    "xfs_sync_sb": {
+      "calls": 5,
+      "line": 1091,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_sync_sb",
+      "path": "fs/xfs/libxfs/xfs_sb.c"
+    },
+    "xfs_trans_add_item": {
+      "calls": 24520,
+      "line": 686,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_add_item",
+      "path": "fs/xfs/xfs_trans.c"
+    },
+    "xfs_trans_ail_cursor_clear.con": {
+      "calls": 2066,
+      "line": 192,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_ail_cursor_clear.constprop.0",
+      "path": "fs/xfs/xfs_trans_ail.c"
+    },
+    "xfs_trans_ail_cursor_done": {
+      "calls": 68,
+      "line": 178,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_ail_cursor_done",
+      "path": "fs/xfs/xfs_trans_ail.c"
+    },
+    "xfs_trans_ail_cursor_first": {
+      "calls": 54,
+      "line": 216,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_ail_cursor_first",
+      "path": "fs/xfs/xfs_trans_ail.c"
+    },
+    "xfs_trans_ail_cursor_init": {
+      "calls": 122,
+      "line": 148,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_ail_cursor_init",
+      "path": "fs/xfs/xfs_trans_ail.c"
+    },
+    "xfs_trans_ail_cursor_last": {
+      "calls": 68,
+      "line": 263,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_ail_cursor_last",
+      "path": "fs/xfs/xfs_trans_ail.c"
+    },
+    "xfs_trans_ail_delete": {
+      "calls": 1396,
+      "line": 912,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_ail_delete",
+      "path": "fs/xfs/xfs_trans_ail.c"
+    },
+    "xfs_trans_ail_destroy": {
+      "calls": 2,
+      "line": 969,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_ail_destroy",
+      "path": "fs/xfs/xfs_trans_ail.c"
+    },
+    "xfs_trans_ail_init": {
+      "calls": 2,
+      "line": 938,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_ail_init",
+      "path": "fs/xfs/xfs_trans_ail.c"
+    },
+    "xfs_trans_ail_update_bulk": {
+      "calls": 119,
+      "line": 825,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_ail_update_bulk",
+      "path": "fs/xfs/xfs_trans_ail.c"
+    },
+    "xfs_trans_alloc": {
+      "calls": 6800,
+      "line": 251,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_alloc",
+      "path": "fs/xfs/xfs_trans.c"
+    },
+    "xfs_trans_alloc_dir": {
+      "calls": 1322,
+      "line": 1313,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_alloc_dir",
+      "path": "fs/xfs/xfs_trans.c"
+    },
+    "xfs_trans_alloc_empty": {
+      "calls": 4,
+      "line": 331,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_alloc_empty",
+      "path": "fs/xfs/xfs_trans.c"
+    },
+    "xfs_trans_alloc_ichange": {
+      "calls": 773,
+      "line": 1226,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_alloc_ichange",
+      "path": "fs/xfs/xfs_trans.c"
+    },
+    "xfs_trans_alloc_icreate": {
+      "calls": 979,
+      "line": 1183,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_alloc_icreate",
+      "path": "fs/xfs/xfs_trans.c"
+    },
+    "xfs_trans_alloc_inode": {
+      "calls": 418,
+      "line": 1065,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_alloc_inode",
+      "path": "fs/xfs/xfs_trans.c"
+    },
+    "xfs_trans_apply_dquot_deltas": {
+      "calls": 8169,
+      "line": 474,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_apply_dquot_deltas",
+      "path": "fs/xfs/xfs_trans_dquot.c"
+    },
+    "xfs_trans_bhold": {
+      "calls": 16,
+      "line": 447,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_bhold",
+      "path": "fs/xfs/xfs_trans_buf.c"
+    },
+    "xfs_trans_binval": {
+      "calls": 34,
+      "line": 584,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_binval",
+      "path": "fs/xfs/xfs_trans_buf.c"
+    },
+    "xfs_trans_bjoin": {
+      "calls": 16,
+      "line": 101,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_bjoin",
+      "path": "fs/xfs/xfs_trans_buf.c"
+    },
+    "xfs_trans_brelse": {
+      "calls": 9044,
+      "line": 348,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_brelse",
+      "path": "fs/xfs/xfs_trans_buf.c"
+    },
+    "xfs_trans_buf_item_match": {
+      "calls": 12819,
+      "line": 28,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_buf_item_match",
+      "path": "fs/xfs/xfs_trans_buf.c"
+    },
+    "xfs_trans_buf_set_type": {
+      "calls": 12406,
+      "line": 742,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_buf_set_type",
+      "path": "fs/xfs/xfs_trans_buf.c"
+    },
+    "xfs_trans_cancel": {
+      "calls": 4,
+      "line": 952,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_cancel",
+      "path": "fs/xfs/xfs_trans.c"
+    },
+    "xfs_trans_commit": {
+      "calls": 6796,
+      "line": 915,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_commit",
+      "path": "fs/xfs/xfs_trans.c"
+    },
+    "xfs_trans_del_item": {
+      "calls": 24442,
+      "line": 704,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_del_item",
+      "path": "fs/xfs/xfs_trans.c"
+    },
+    "xfs_trans_dirty_buf": {
+      "calls": 15993,
+      "line": 489,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_dirty_buf",
+      "path": "fs/xfs/xfs_trans_buf.c"
+    },
+    "xfs_trans_dup": {
+      "calls": 1373,
+      "line": 91,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_dup",
+      "path": "fs/xfs/xfs_trans.c"
+    },
+    "xfs_trans_dup_dqinfo": {
+      "calls": 1373,
+      "line": 78,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_dup_dqinfo",
+      "path": "fs/xfs/xfs_trans_dquot.c"
+    },
+    "xfs_trans_free": {
+      "calls": 8173,
+      "line": 68,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_free",
+      "path": "fs/xfs/xfs_trans.c"
+    },
+    "xfs_trans_free_dqinfo": {
+      "calls": 8173,
+      "line": 1039,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_free_dqinfo",
+      "path": "fs/xfs/xfs_trans_dquot.c"
+    },
+    "xfs_trans_free_items": {
+      "calls": 4,
+      "line": 714,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_free_items",
+      "path": "fs/xfs/xfs_trans.c"
+    },
+    "xfs_trans_get_buf_map": {
+      "calls": 78,
+      "line": 123,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_get_buf_map",
+      "path": "fs/xfs/xfs_trans_buf.c"
+    },
+    "xfs_trans_getsb": {
+      "calls": 6,
+      "line": 174,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_getsb",
+      "path": "fs/xfs/xfs_trans_buf.c"
+    },
+    "xfs_trans_ichgtime": {
+      "calls": 5255,
+      "line": 58,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_ichgtime",
+      "path": "fs/xfs/libxfs/xfs_trans_inode.c"
+    },
+    "xfs_trans_ijoin": {
+      "calls": 10538,
+      "line": 31,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_ijoin",
+      "path": "fs/xfs/libxfs/xfs_trans_inode.c"
+    },
+    "xfs_trans_init": {
+      "calls": 2,
+      "line": 56,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_init",
+      "path": "fs/xfs/xfs_trans.c"
+    },
+    "xfs_trans_inode_alloc_buf": {
+      "calls": 32,
+      "line": 689,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_inode_alloc_buf",
+      "path": "fs/xfs/xfs_trans_buf.c"
+    },
+    "xfs_trans_inode_buf": {
+      "calls": 78,
+      "line": 639,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_inode_buf",
+      "path": "fs/xfs/xfs_trans_buf.c"
+    },
+    "xfs_trans_log_buf": {
+      "calls": 15961,
+      "line": 538,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_log_buf",
+      "path": "fs/xfs/xfs_trans_buf.c"
+    },
+    "xfs_trans_log_inode": {
+      "calls": 14693,
+      "line": 90,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_log_inode",
+      "path": "fs/xfs/libxfs/xfs_trans_inode.c"
+    },
+    "xfs_trans_mod_dquot_byino": {
+      "calls": 1076,
+      "line": 243,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_mod_dquot_byino",
+      "path": "fs/xfs/xfs_trans_dquot.c"
+    },
+    "xfs_trans_mod_sb": {
+      "calls": 2115,
+      "line": 358,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_mod_sb",
+      "path": "fs/xfs/xfs_trans.c"
+    },
+    "xfs_trans_ordered_buf": {
+      "calls": 32,
+      "line": 712,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_ordered_buf",
+      "path": "fs/xfs/xfs_trans_buf.c"
+    },
+    "xfs_trans_precommit_sort": {
+      "calls": 21812,
+      "line": 744,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_precommit_sort",
+      "path": "fs/xfs/xfs_trans.c"
+    },
+    "xfs_trans_read_buf_map": {
+      "calls": 14096,
+      "line": 220,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_read_buf_map",
+      "path": "fs/xfs/xfs_trans_buf.c"
+    },
+    "xfs_trans_reserve": {
+      "calls": 8173,
+      "line": 155,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_reserve",
+      "path": "fs/xfs/xfs_trans.c"
+    },
+    "xfs_trans_reserve_quota_icreat": {
+      "calls": 979,
+      "line": 1018,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_reserve_quota_icreate",
+      "path": "fs/xfs/xfs_trans_dquot.c"
+    },
+    "xfs_trans_reserve_quota_nblks": {
+      "calls": 3138,
+      "line": 975,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_reserve_quota_nblks",
+      "path": "fs/xfs/xfs_trans_dquot.c"
+    },
+    "xfs_trans_resv_calc": {
+      "calls": 4,
+      "line": 1161,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_resv_calc",
+      "path": "fs/xfs/libxfs/xfs_trans_resv.c"
+    },
+    "xfs_trans_roll": {
+      "calls": 1373,
+      "line": 1012,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_roll",
+      "path": "fs/xfs/xfs_trans.c"
+    },
+    "xfs_trans_stale_inode_buf": {
+      "calls": 12,
+      "line": 664,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_stale_inode_buf",
+      "path": "fs/xfs/xfs_trans_buf.c"
+    },
+    "xfs_trans_unreserve_and_mod_dq": {
+      "calls": 4,
+      "line": 657,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_unreserve_and_mod_dquots",
+      "path": "fs/xfs/xfs_trans_dquot.c"
+    },
+    "xfs_trans_unreserve_and_mod_sb": {
+      "calls": 8173,
+      "line": 594,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_trans_unreserve_and_mod_sb",
+      "path": "fs/xfs/xfs_trans.c"
+    },
+    "xfs_truncate_page": {
+      "calls": 2,
+      "line": 1495,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_truncate_page",
+      "path": "fs/xfs/xfs_iomap.c"
+    },
+    "xfs_unmount_flush_inodes": {
+      "calls": 2,
+      "line": 598,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_unmount_flush_inodes",
+      "path": "fs/xfs/xfs_mount.c"
+    },
+    "xfs_unmountfs": {
+      "calls": 2,
+      "line": 1077,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_unmountfs",
+      "path": "fs/xfs/xfs_mount.c"
+    },
+    "xfs_update_alignment.isra.0": {
+      "calls": 2,
+      "line": 349,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_update_alignment.isra.0",
+      "path": "fs/xfs/xfs_mount.c"
+    },
+    "xfs_uuid_mount": {
+      "calls": 2,
+      "line": 61,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_uuid_mount",
+      "path": "fs/xfs/xfs_mount.c"
+    },
+    "xfs_uuid_unmount": {
+      "calls": 2,
+      "line": 106,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_uuid_unmount",
+      "path": "fs/xfs/xfs_mount.c"
+    },
+    "xfs_validate_ag_length": {
+      "calls": 32,
+      "line": 3185,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_validate_ag_length",
+      "path": "fs/xfs/libxfs/xfs_alloc.c"
+    },
+    "xfs_validate_new_dalign": {
+      "calls": 2,
+      "line": 302,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_validate_new_dalign",
+      "path": "fs/xfs/xfs_mount.c"
+    },
+    "xfs_validate_rt_geometry": {
+      "calls": 8,
+      "line": 246,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_validate_rt_geometry",
+      "path": "fs/xfs/libxfs/xfs_sb.c"
+    },
+    "xfs_validate_sb_common": {
+      "calls": 8,
+      "line": 341,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_validate_sb_common",
+      "path": "fs/xfs/libxfs/xfs_sb.c"
+    },
+    "xfs_validate_sb_read": {
+      "calls": 2,
+      "line": 192,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_validate_sb_read",
+      "path": "fs/xfs/libxfs/xfs_sb.c"
+    },
+    "xfs_validate_sb_write.isra.0": {
+      "calls": 6,
+      "line": 269,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_validate_sb_write.isra.0",
+      "path": "fs/xfs/libxfs/xfs_sb.c"
+    },
+    "xfs_validate_stripe_geometry": {
+      "calls": 8,
+      "line": 1369,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_validate_stripe_geometry",
+      "path": "fs/xfs/libxfs/xfs_sb.c"
+    },
+    "xfs_verify_dir_ino": {
+      "calls": 3615,
+      "line": 131,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_verify_dir_ino",
+      "path": "fs/xfs/libxfs/xfs_types.c"
+    },
+    "xfs_verify_fileext": {
+      "calls": 2078,
+      "line": 222,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_verify_fileext",
+      "path": "fs/xfs/libxfs/xfs_types.c"
+    },
+    "xfs_verify_fileoff": {
+      "calls": 1120,
+      "line": 212,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_verify_fileoff",
+      "path": "fs/xfs/libxfs/xfs_types.c"
+    },
+    "xfs_verify_fsbext": {
+      "calls": 436,
+      "line": 62,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_verify_fsbext",
+      "path": "fs/xfs/libxfs/xfs_types.c"
+    },
+    "xfs_verify_icount": {
+      "calls": 8,
+      "line": 189,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_verify_icount",
+      "path": "fs/xfs/libxfs/xfs_types.c"
+    },
+    "xfs_verify_magic": {
+      "calls": 110,
+      "line": 2416,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_verify_magic",
+      "path": "fs/xfs/xfs_buf.c"
+    },
+    "xfs_verify_magic16": {
+      "calls": 1408,
+      "line": 2434,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_verify_magic16",
+      "path": "fs/xfs/xfs_buf.c"
+    },
+    "xfs_vm_readahead": {
+      "calls": 407,
+      "line": 527,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_vm_readahead",
+      "path": "fs/xfs/xfs_aops.c"
+    },
+    "xfs_vm_writepages": {
+      "calls": 446,
+      "line": 474,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_vm_writepages",
+      "path": "fs/xfs/xfs_aops.c"
+    },
+    "xfs_vn_change_ok": {
+      "calls": 776,
+      "line": 661,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_vn_change_ok",
+      "path": "fs/xfs/xfs_iops.c"
+    },
+    "xfs_vn_create": {
+      "calls": 757,
+      "line": 295,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_vn_create",
+      "path": "fs/xfs/xfs_iops.c"
+    },
+    "xfs_vn_getattr": {
+      "calls": 5714,
+      "line": 580,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_vn_getattr",
+      "path": "fs/xfs/xfs_iops.c"
+    },
+    "xfs_vn_link": {
+      "calls": 368,
+      "line": 379,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_vn_link",
+      "path": "fs/xfs/xfs_iops.c"
+    },
+    "xfs_vn_lookup": {
+      "calls": 2161,
+      "line": 314,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_vn_lookup",
+      "path": "fs/xfs/xfs_iops.c"
+    },
+    "xfs_vn_mkdir": {
+      "calls": 221,
+      "line": 305,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_vn_mkdir",
+      "path": "fs/xfs/xfs_iops.c"
+    },
+    "xfs_vn_rename": {
+      "calls": 14,
+      "line": 475,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_vn_rename",
+      "path": "fs/xfs/xfs_iops.c"
+    },
+    "xfs_vn_setattr": {
+      "calls": 776,
+      "line": 1028,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_vn_setattr",
+      "path": "fs/xfs/xfs_iops.c"
+    },
+    "xfs_vn_setattr_size": {
+      "calls": 3,
+      "line": 1011,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_vn_setattr_size",
+      "path": "fs/xfs/xfs_iops.c"
+    },
+    "xfs_vn_symlink": {
+      "calls": 1,
+      "line": 430,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_vn_symlink",
+      "path": "fs/xfs/xfs_iops.c"
+    },
+    "xfs_vn_unlink": {
+      "calls": 954,
+      "line": 404,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_vn_unlink",
+      "path": "fs/xfs/xfs_iops.c"
+    },
+    "xfs_vn_update_time": {
+      "calls": 568,
+      "line": 1062,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_vn_update_time",
+      "path": "fs/xfs/xfs_iops.c"
+    },
+    "xfs_write_fault.constprop.0": {
+      "calls": 8,
+      "line": 1444,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_write_fault.constprop.0",
+      "path": "fs/xfs/xfs_file.c"
+    },
+    "xfs_xattr_get": {
+      "calls": 774,
+      "line": 137,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_xattr_get",
+      "path": "fs/xfs/xfs_xattr.c"
+    },
+    "xfs_zero_range": {
+      "calls": 9,
+      "line": 1478,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfs_zero_range",
+      "path": "fs/xfs/xfs_iomap.c"
+    },
+    "xfsaild": {
+      "calls": 2,
+      "line": 650,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xfsaild",
+      "path": "fs/xfs/xfs_trans_ail.c"
+    },
+    "xlog_add_record": {
+      "calls": 8192,
+      "line": 1490,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_add_record",
+      "path": "fs/xfs/xfs_log_recover.c"
+    },
+    "xlog_alloc_buffer": {
+      "calls": 10,
+      "line": 76,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_alloc_buffer",
+      "path": "fs/xfs/xfs_log_recover.c"
+    },
+    "xlog_alloc_log": {
+      "calls": 2,
+      "line": 1367,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_alloc_log",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xlog_bio_end_io": {
+      "calls": 87,
+      "line": 1604,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_bio_end_io",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xlog_bread": {
+      "calls": 48,
+      "line": 168,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_bread",
+      "path": "fs/xfs/xfs_log_recover.c"
+    },
+    "xlog_bwrite": {
+      "calls": 2,
+      "line": 183,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_bwrite",
+      "path": "fs/xfs/xfs_log_recover.c"
+    },
+    "xlog_calc_unit_res": {
+      "calls": 6871,
+      "line": 3143,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_calc_unit_res",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xlog_check_unmount_rec": {
+      "calls": 2,
+      "line": 1142,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_check_unmount_rec",
+      "path": "fs/xfs/xfs_log_recover.c"
+    },
+    "xlog_cil_ail_insert": {
+      "calls": 68,
+      "line": 758,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_cil_ail_insert",
+      "path": "fs/xfs/xfs_log_cil.c"
+    },
+    "xlog_cil_cleanup_whiteouts": {
+      "calls": 68,
+      "line": 1266,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_cil_cleanup_whiteouts",
+      "path": "fs/xfs/xfs_log_cil.c"
+    },
+    "xlog_cil_commit": {
+      "calls": 8169,
+      "line": 1745,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_cil_commit",
+      "path": "fs/xfs/xfs_log_cil.c"
+    },
+    "xlog_cil_committed": {
+      "calls": 68,
+      "line": 889,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_cil_committed",
+      "path": "fs/xfs/xfs_log_cil.c"
+    },
+    "xlog_cil_ctx_alloc": {
+      "calls": 70,
+      "line": 100,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_cil_ctx_alloc",
+      "path": "fs/xfs/xfs_log_cil.c"
+    },
+    "xlog_cil_ctx_switch": {
+      "calls": 70,
+      "line": 187,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_cil_ctx_switch",
+      "path": "fs/xfs/xfs_log_cil.c"
+    },
+    "xlog_cil_destroy": {
+      "calls": 2,
+      "line": 1977,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_cil_destroy",
+      "path": "fs/xfs/xfs_log_cil.c"
+    },
+    "xlog_cil_empty": {
+      "calls": 8,
+      "line": 1678,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_cil_empty",
+      "path": "fs/xfs/xfs_log_cil.c"
+    },
+    "xlog_cil_force_seq": {
+      "calls": 77,
+      "line": 1832,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_cil_force_seq",
+      "path": "fs/xfs/xfs_log_cil.c"
+    },
+    "xlog_cil_init": {
+      "calls": 2,
+      "line": 1925,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_cil_init",
+      "path": "fs/xfs/xfs_log_cil.c"
+    },
+    "xlog_cil_init_post_recovery": {
+      "calls": 2,
+      "line": 209,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_cil_init_post_recovery",
+      "path": "fs/xfs/xfs_log_cil.c"
+    },
+    "xlog_cil_order_cmp": {
+      "calls": 16174,
+      "line": 1212,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_cil_order_cmp",
+      "path": "fs/xfs/xfs_log_cil.c"
+    },
+    "xlog_cil_order_write": {
+      "calls": 136,
+      "line": 1028,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_cil_order_write",
+      "path": "fs/xfs/xfs_log_cil.c"
+    },
+    "xlog_cil_process_committed": {
+      "calls": 68,
+      "line": 932,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_cil_process_committed",
+      "path": "fs/xfs/xfs_log_cil.c"
+    },
+    "xlog_cil_push_now.isra.0": {
+      "calls": 145,
+      "line": 1633,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_cil_push_now.isra.0",
+      "path": "fs/xfs/xfs_log_cil.c"
+    },
+    "xlog_cil_push_work": {
+      "calls": 68,
+      "line": 1299,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_cil_push_work",
+      "path": "fs/xfs/xfs_log_cil.c"
+    },
+    "xlog_cil_set_ctx_write_state": {
+      "calls": 136,
+      "line": 952,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_cil_set_ctx_write_state",
+      "path": "fs/xfs/xfs_log_cil.c"
+    },
+    "xlog_cil_write_commit_record": {
+      "calls": 68,
+      "line": 1100,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_cil_write_commit_record",
+      "path": "fs/xfs/xfs_log_cil.c"
+    },
+    "xlog_cksum": {
+      "calls": 87,
+      "line": 1574,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_cksum",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xlog_clear_stale_blocks": {
+      "calls": 2,
+      "line": 1607,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_clear_stale_blocks",
+      "path": "fs/xfs/xfs_log_recover.c"
+    },
+    "xlog_dealloc_log": {
+      "calls": 2,
+      "line": 1869,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_dealloc_log",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xlog_do_io": {
+      "calls": 50,
+      "line": 126,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_do_io",
+      "path": "fs/xfs/xfs_log_recover.c"
+    },
+    "xlog_find_cycle_start.constpro": {
+      "calls": 2,
+      "line": 269,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_find_cycle_start.constprop.0",
+      "path": "fs/xfs/xfs_log_recover.c"
+    },
+    "xlog_find_head": {
+      "calls": 2,
+      "line": 501,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_find_head",
+      "path": "fs/xfs/xfs_log_recover.c"
+    },
+    "xlog_find_tail": {
+      "calls": 2,
+      "line": 1240,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_find_tail",
+      "path": "fs/xfs/xfs_log_recover.c"
+    },
+    "xlog_find_verify_cycle": {
+      "calls": 2,
+      "line": 318,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_find_verify_cycle",
+      "path": "fs/xfs/xfs_log_recover.c"
+    },
+    "xlog_find_verify_log_record": {
+      "calls": 2,
+      "line": 399,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_find_verify_log_record",
+      "path": "fs/xfs/xfs_log_recover.c"
+    },
+    "xlog_find_zeroed": {
+      "calls": 2,
+      "line": 1392,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_find_zeroed",
+      "path": "fs/xfs/xfs_log_recover.c"
+    },
+    "xlog_force_lsn": {
+      "calls": 67,
+      "line": 3000,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_force_lsn",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xlog_get_iclog_buffer_size": {
+      "calls": 2,
+      "line": 1271,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_get_iclog_buffer_size",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xlog_get_lowest_lsn.isra.0": {
+      "calls": 87,
+      "line": 2425,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_get_lowest_lsn.isra.0",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xlog_grant_head_check": {
+      "calls": 6833,
+      "line": 304,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_grant_head_check",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xlog_grant_return_space": {
+      "calls": 68,
+      "line": 162,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_grant_return_space",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xlog_header_check_mount": {
+      "calls": 2,
+      "line": 243,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_header_check_mount",
+      "path": "fs/xfs/xfs_log_recover.c"
+    },
+    "xlog_iclogs_empty.isra.0": {
+      "calls": 4,
+      "line": 3540,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_iclogs_empty.isra.0",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xlog_ioend_work": {
+      "calls": 87,
+      "line": 1226,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_ioend_work",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xlog_pack_data": {
+      "calls": 87,
+      "line": 1528,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_pack_data",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xlog_prepare_iovec": {
+      "calls": 42070,
+      "line": 98,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_prepare_iovec",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xlog_recover": {
+      "calls": 2,
+      "line": 3437,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_recover",
+      "path": "fs/xfs/xfs_log_recover.c"
+    },
+    "xlog_rseek_logrec_hdr": {
+      "calls": 2,
+      "line": 772,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_rseek_logrec_hdr",
+      "path": "fs/xfs/xfs_log_recover.c"
+    },
+    "xlog_state_clean_iclog": {
+      "calls": 87,
+      "line": 2408,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_state_clean_iclog",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xlog_state_do_callback": {
+      "calls": 87,
+      "line": 2547,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_state_do_callback",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xlog_state_done_syncing": {
+      "calls": 87,
+      "line": 2581,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_state_done_syncing",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xlog_state_get_iclog_space": {
+      "calls": 155,
+      "line": 2633,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_state_get_iclog_space",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xlog_state_release_iclog": {
+      "calls": 294,
+      "line": 522,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_state_release_iclog",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xlog_state_switch_iclogs": {
+      "calls": 87,
+      "line": 2812,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_state_switch_iclogs",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xlog_sync": {
+      "calls": 87,
+      "line": 1799,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_sync",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xlog_ticket_alloc": {
+      "calls": 6869,
+      "line": 3244,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_ticket_alloc",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xlog_wait_on_iclog": {
+      "calls": 83,
+      "line": 832,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_wait_on_iclog",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xlog_write": {
+      "calls": 139,
+      "line": 2245,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_write",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xlog_write_get_more_iclog_spac": {
+      "calls": 16,
+      "line": 2037,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_write_get_more_iclog_space",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xlog_write_iclog": {
+      "calls": 87,
+      "line": 1638,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_write_iclog",
+      "path": "fs/xfs/xfs_log.c"
+    },
+    "xlog_write_log_records": {
+      "calls": 2,
+      "line": 1512,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_write_log_records",
+      "path": "fs/xfs/xfs_log_recover.c"
+    },
+    "xlog_write_unmount_record": {
+      "calls": 3,
+      "line": 859,
+      "module": "fs/xfs/xfs.ko",
+      "name": "xlog_write_unmount_record",
+      "path": "fs/xfs/xfs_log.c"
+    }
+  },
+  "tree": "55fbecfc0dfab11b972dffd79450dd7e199a6edb",
+  "wal": "5715811",
+  "writable": true
+}

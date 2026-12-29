@@ -32,6 +32,11 @@ print(len(rows), rows[-1]["build"], rows[-1]["hash"])
 PY
 ```
 
-The pinned source archive for the systems experiment is `linux-6.12.123.tar.gz` with SHA-256 `392e4f76ff9c70efabf4dc6d35ed340934b8b8c58e1c02fe8e19c53d842d37d5`. Use the exact archive for verification. Repacking the same files can change the digest.
+The two [Linux source archives](https://github.com/ornab74/kernel-lens-private-new/tree/artifacts) contain the same upstream TAR. Their compressed hashes differ. Use the exact files for verification.
+
+| Path | SHA-256 |
+|---|---|
+| `kernel-system/linux-6.12.123.tar.gz` | `3cff9c72a80503f9a7ba546794b72705d31a0e81578b13a237983b9f38432d30` |
+| `kernel-lab/linux-6.12.123.tar.xz` | `392e4f76ff9c70efabf4dc6d35ed340934b8b8c58e1c02fe8e19c53d842d37d5` |
 
 The machines ran under software emulation without changing the host kernel. A Linux source inventory does not imply every path ran. The wide instrumented run measured 54,162 of 1,069,903 measurable lines. The model rates compiler locations and predicts workload behavior. It cannot certify software safety or production performance.

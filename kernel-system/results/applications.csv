@@ -1,0 +1,29 @@
+build,job,title,pairs,predicted_kernel_pct,measured_kernel_pct,combined_pct,lowest_pct,highest_pct,fewer,error_pp,flags,check
+stack,aio,fio · Linux AIO,7,-0.002635713,-0.045978631,-0.071576737,-0.770590383,2.576502744,4,0.043342918,,libaio direct=1 writes=512 reads=512 verified=8388608
+stack,connect,NGINX · new connections,7,-0.0,0.431481885,0.002791925,-0.662810905,0.688012391,2,0.431481885,no exposure,nginx replies=64 bytes=4194304
+stack,kbuild,Linux sample module builds,7,-0.0,0.027170371,0.002322744,-0.026984739,0.050587804,2,0.027170371,no exposure,kobject-example=cf150aa0b6bcd53500cf0bc17a07a033a23060e6589e8a543b574eabbd2b3aa9 kset-example=7cd8b39339465a91852fe3304d41c7a6c08c7df6062992ccfb5b54cd47afa911
+stack,keepalive,NGINX · keep-alive,7,-0.0,-0.203587374,-0.003458748,-1.075398246,0.54192273,5,0.203587374,no exposure,nginx replies=96 bytes=6291456
+stack,repack,Git repack and fsck,7,-0.0,0.044867586,-0.013825608,-1.038212491,0.171272576,3,0.044867586,no exposure,tree=55fbecfc0dfab11b972dffd79450dd7e199a6edb packed=364
+stack,ring,fio · io_uring,7,-0.002680101,0.516382468,0.081517142,-0.446249164,0.964431883,2,0.519062569,,io_uring direct=1 writes=512 reads=512 verified=8388608
+stack,threads,hackbench · threads,7,-0.0,-0.04083521,0.040494603,-0.454251107,0.65635434,4,0.04083521,no exposure,hackbench threads=32 groups=2 loops=32 message_bytes=64
+locality,aio,fio · Linux AIO,7,-6.248312268,-4.997405247,-0.601887157,-12.003097827,-4.215263399,7,1.250907021,,libaio direct=1 writes=512 reads=512 verified=8388608
+locality,connect,NGINX · new connections,7,-5.869644477,-5.666293761,-0.23778818,-5.883468445,-5.162711821,7,0.203350716,,nginx replies=64 bytes=4194304
+locality,kbuild,Linux sample module builds,7,-5.86735619,-6.189005701,-0.792834072,-6.232058197,-6.134943811,7,0.321649511,,kobject-example=cf150aa0b6bcd53500cf0bc17a07a033a23060e6589e8a543b574eabbd2b3aa9 kset-example=7cd8b39339465a91852fe3304d41c7a6c08c7df6062992ccfb5b54cd47afa911
+locality,keepalive,NGINX · keep-alive,7,-5.668417391,-5.103899119,-0.262517151,-5.27112054,-4.41651075,7,0.564518272,,nginx replies=96 bytes=6291456
+locality,repack,Git repack and fsck,7,-7.282570953,-6.423068164,-0.632704713,-6.5507811,-5.096459757,7,0.859502789,,tree=55fbecfc0dfab11b972dffd79450dd7e199a6edb packed=364
+locality,ring,fio · io_uring,7,-6.339568596,-4.56547383,-0.558787522,-11.031658831,-2.726660279,7,1.774094766,exposure above training range,io_uring direct=1 writes=512 reads=512 verified=8388608
+locality,threads,hackbench · threads,7,-6.071464892,-5.898844488,-0.351147665,-6.126777964,-5.335415054,7,0.172620404,,hackbench threads=32 groups=2 loops=32 message_bytes=64
+tuned,aio,fio · Linux AIO,7,-6.26491605,-5.327415539,-0.598731336,-6.735027351,-1.374154444,7,0.937500511,,libaio direct=1 writes=512 reads=512 verified=8388608
+tuned,connect,NGINX · new connections,7,-6.04612912,-5.249025093,-0.230187982,-5.518419981,-4.637423373,7,0.797104027,,nginx replies=64 bytes=4194304
+tuned,kbuild,Linux sample module builds,7,-5.912436378,-6.176994478,-0.795473621,-6.24355246,-6.124381066,7,0.2645581,,kobject-example=cf150aa0b6bcd53500cf0bc17a07a033a23060e6589e8a543b574eabbd2b3aa9 kset-example=7cd8b39339465a91852fe3304d41c7a6c08c7df6062992ccfb5b54cd47afa911
+tuned,keepalive,NGINX · keep-alive,7,-5.725462684,-5.87326188,-0.271641092,-6.219520859,-5.150585058,7,0.147799196,,nginx replies=96 bytes=6291456
+tuned,repack,Git repack and fsck,7,-6.994524272,-6.390532579,-0.634198635,-7.301575907,-6.180630032,7,0.603991693,,tree=55fbecfc0dfab11b972dffd79450dd7e199a6edb packed=364
+tuned,ring,fio · io_uring,7,-6.235857427,-4.361886118,-0.571534682,-6.16258871,-2.760747308,7,1.873971309,exposure above training range,io_uring direct=1 writes=512 reads=512 verified=8388608
+tuned,threads,hackbench · threads,7,-6.115094374,-5.743714193,-0.315861923,-5.922843147,-5.443353055,7,0.371380181,,hackbench threads=32 groups=2 loops=32 message_bytes=64
+adapted,aio,fio · Linux AIO,7,-6.481081157,-5.325033395,-0.637957473,-6.987435558,-0.569934823,7,1.156047762,,libaio direct=1 writes=512 reads=512 verified=8388608
+adapted,connect,NGINX · new connections,7,-6.142765606,-5.207058512,-0.236964131,-5.907701496,-4.444327918,7,0.935707094,,nginx replies=64 bytes=4194304
+adapted,kbuild,Linux sample module builds,7,-5.91778116,-6.142190663,-0.779720033,-6.294480626,-6.094337187,7,0.224409503,,kobject-example=cf150aa0b6bcd53500cf0bc17a07a033a23060e6589e8a543b574eabbd2b3aa9 kset-example=7cd8b39339465a91852fe3304d41c7a6c08c7df6062992ccfb5b54cd47afa911
+adapted,keepalive,NGINX · keep-alive,7,-5.868709484,-5.243682395,-0.298327215,-5.951573002,-4.725636255,7,0.625027089,,nginx replies=96 bytes=6291456
+adapted,repack,Git repack and fsck,7,-6.899487619,-6.405084112,-0.646127373,-6.594619731,-6.170112058,7,0.494403507,,tree=55fbecfc0dfab11b972dffd79450dd7e199a6edb packed=364
+adapted,ring,fio · io_uring,7,-6.441679424,-5.837748271,-0.686764635,-10.254597696,-4.88264544,7,0.603931153,exposure above training range,io_uring direct=1 writes=512 reads=512 verified=8388608
+adapted,threads,hackbench · threads,7,-5.983014881,-5.659173419,-0.298587329,-6.069930524,-4.890605893,7,0.323841462,,hackbench threads=32 groups=2 loops=32 message_bytes=64

@@ -1,0 +1,7 @@
+case,reference,build,probe,different_job,wrapper_per_100,other_per_100,zero_cost_pct,early_cost_pct,prior_cost_pct,one_cost_pct,guarded_cost_pct,guard_skipped,actual_cost_pct,total_cost_pct,lower_groups
+isolated/netprobe,digits,pairwrite,False,True,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,0.41852112,0.052836685,2
+isolated/hostprobe,digits,pairwrite,False,False,0.007407838,0.001302886,0.0,-0.034073987,-0.028012665,-0.027913409,-0.027913528,False,-3.947688633,0.053042716,4
+isolated/fullprobe,digits,pairwrite,False,True,0.002665839,0.000371731,0.0,-0.01784257,-0.015091032,-0.015054813,-0.015054813,False,0.587894715,-0.151665885,1
+combined/netprobe,stack,reportpair,False,True,0.013471467,0.0,0.0,-0.198085353,-0.173152445,-0.172959727,-0.172960506,False,-1.751592562,-0.042381954,5
+combined/hostprobe,stack,reportpair,True,False,0.016090239,0.001414971,0.0,-0.155301262,-0.13382864,-0.133605754,-0.133605754,False,0.274886052,0.131190512,3
+combined/fullprobe,stack,reportpair,False,True,0.004987097,0.000387885,0.0,-0.051046449,-0.044093578,-0.044024233,-0.044024233,False,-0.228874287,0.395372215,4

@@ -1,0 +1,1926 @@
+{
+  "broadbase": {
+    "functions": {
+      "FSE_buildCTable_wksp": {
+        "hits": {
+          "packed": 26
+        },
+        "line": 70,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "FSE_buildCTable_wksp",
+        "path": "lib/zstd/compress/fse_compress.c"
+      },
+      "FSE_compress_usingCTable": {
+        "hits": {
+          "packed": 5
+        },
+        "line": 655,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "FSE_compress_usingCTable",
+        "path": "lib/zstd/compress/fse_compress.c"
+      },
+      "FSE_compress_usingCTable_gener": {
+        "hits": {
+          "packed": 5
+        },
+        "line": 596,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "FSE_compress_usingCTable_generic",
+        "path": "lib/zstd/compress/fse_compress.c"
+      },
+      "FSE_normalizeCount": {
+        "hits": {
+          "packed": 8
+        },
+        "line": 476,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "FSE_normalizeCount",
+        "path": "lib/zstd/compress/fse_compress.c"
+      },
+      "FSE_optimalTableLog": {
+        "hits": {
+          "packed": 8
+        },
+        "line": 380,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "FSE_optimalTableLog",
+        "path": "lib/zstd/compress/fse_compress.c"
+      },
+      "FSE_optimalTableLog_internal": {
+        "hits": {
+          "packed": 5
+        },
+        "line": 366,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "FSE_optimalTableLog_internal",
+        "path": "lib/zstd/compress/fse_compress.c"
+      },
+      "FSE_writeNCount": {
+        "hits": {
+          "packed": 8
+        },
+        "line": 330,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "FSE_writeNCount",
+        "path": "lib/zstd/compress/fse_compress.c"
+      },
+      "FSE_writeNCount_generic": {
+        "hits": {
+          "packed": 8
+        },
+        "line": 236,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "FSE_writeNCount_generic",
+        "path": "lib/zstd/compress/fse_compress.c"
+      },
+      "HIST_countFast_wksp": {
+        "hits": {
+          "packed": 21
+        },
+        "line": 143,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "HIST_countFast_wksp",
+        "path": "lib/zstd/compress/hist.c"
+      },
+      "HIST_count_parallel_wksp": {
+        "hits": {
+          "packed": 114
+        },
+        "line": 71,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "HIST_count_parallel_wksp",
+        "path": "lib/zstd/compress/hist.c"
+      },
+      "HIST_count_simple": {
+        "hits": {
+          "packed": 27
+        },
+        "line": 31,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "HIST_count_simple",
+        "path": "lib/zstd/compress/hist.c"
+      },
+      "HIST_count_wksp": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 157,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "HIST_count_wksp",
+        "path": "lib/zstd/compress/hist.c"
+      },
+      "HUF_buildCTable_wksp": {
+        "hits": {
+          "packed": 5
+        },
+        "line": 678,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "HUF_buildCTable_wksp",
+        "path": "lib/zstd/compress/huf_compress.c"
+      },
+      "HUF_compress1X_repeat": {
+        "hits": {
+          "packed": 1
+        },
+        "line": 1299,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "HUF_compress1X_repeat",
+        "path": "lib/zstd/compress/huf_compress.c"
+      },
+      "HUF_compress4X_repeat": {
+        "hits": {
+          "packed": 114
+        },
+        "line": 1329,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "HUF_compress4X_repeat",
+        "path": "lib/zstd/compress/huf_compress.c"
+      },
+      "HUF_compress4X_usingCTable_int": {
+        "hits": {
+          "packed": 5
+        },
+        "line": 1083,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "HUF_compress4X_usingCTable_internal",
+        "path": "lib/zstd/compress/huf_compress.c"
+      },
+      "HUF_compressCTable_internal": {
+        "hits": {
+          "packed": 5
+        },
+        "line": 1145,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "HUF_compressCTable_internal",
+        "path": "lib/zstd/compress/huf_compress.c"
+      },
+      "HUF_compress_internal": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 1182,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "HUF_compress_internal",
+        "path": "lib/zstd/compress/huf_compress.c"
+      },
+      "HUF_writeCTable_wksp": {
+        "hits": {
+          "packed": 5
+        },
+        "line": 172,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "HUF_writeCTable_wksp",
+        "path": "lib/zstd/compress/huf_compress.c"
+      },
+      "LZ4HC_compress_generic": {
+        "hits": {
+          "tree": 312
+        },
+        "line": 347,
+        "module": "lib/lz4/lz4hc_compress.ko",
+        "name": "LZ4HC_compress_generic",
+        "path": "lib/lz4/lz4hc_compress.c"
+      },
+      "LZ4_compress_HC": {
+        "hits": {
+          "tree": 312
+        },
+        "line": 610,
+        "module": "lib/lz4/lz4hc_compress.ko",
+        "name": "LZ4_compress_HC",
+        "path": "lib/lz4/lz4hc_compress.c"
+      },
+      "LZ4_compress_fast": {
+        "hits": {
+          "volume": 375
+        },
+        "line": 505,
+        "module": "lib/lz4/lz4_compress.ko",
+        "name": "LZ4_compress_fast",
+        "path": "lib/lz4/lz4_compress.c"
+      },
+      "LZ4_compress_fast_extState": {
+        "hits": {
+          "volume": 375
+        },
+        "line": 465,
+        "module": "lib/lz4/lz4_compress.ko",
+        "name": "LZ4_compress_fast_extState",
+        "path": "lib/lz4/lz4_compress.c"
+      },
+      "ZSTD_CCtxParams_setParameter": {
+        "hits": {
+          "packed": 1150
+        },
+        "line": 680,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_CCtxParams_setParameter",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_CCtx_init_compressStream2": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 5428,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_CCtx_init_compressStream2",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_CCtx_reset": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 1143,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_CCtx_reset",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_CCtx_setParameter": {
+        "hits": {
+          "packed": 1150
+        },
+        "line": 622,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_CCtx_setParameter",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_CCtx_setPledgedSrcSize": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 1010,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_CCtx_setPledgedSrcSize",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_adjustCParams_internal": {
+        "hits": {
+          "packed": 230
+        },
+        "line": 1251,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_adjustCParams_internal",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_buildCTable": {
+        "hits": {
+          "packed": 21
+        },
+        "line": 250,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_buildCTable",
+        "path": "lib/zstd/compress/zstd_compress_sequences.c"
+      },
+      "ZSTD_buildSeqStore": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 2724,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_buildSeqStore",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_buildSequencesStatistics": {
+        "hits": {
+          "packed": 7
+        },
+        "line": 2364,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_buildSequencesStatistics",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_cParam_getBounds": {
+        "hits": {
+          "packed": 805
+        },
+        "line": 377,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_cParam_getBounds",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_clearAllDicts": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 146,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_clearAllDicts",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_compress2": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 5527,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_compress2",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_compressBegin_internal": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 4405,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_compressBegin_internal",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_compressBlock_doubleFast": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 493,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_compressBlock_doubleFast",
+        "path": "lib/zstd/compress/zstd_double_fast.c"
+      },
+      "ZSTD_compressBlock_internal": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 3675,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_compressBlock_internal",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_compressContinue_internal": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 4024,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_compressContinue_internal",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_compressEnd": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 4543,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_compressEnd",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_compressLiterals": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 78,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_compressLiterals",
+        "path": "lib/zstd/compress/zstd_compress_literals.c"
+      },
+      "ZSTD_compressStream2": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 5486,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_compressStream2",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_compress_insertDictionary": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 4365,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_compress_insertDictionary",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_encodeSequences": {
+        "hits": {
+          "packed": 7
+        },
+        "line": 425,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_encodeSequences",
+        "path": "lib/zstd/compress/zstd_compress_sequences.c"
+      },
+      "ZSTD_encodeSequences_bmi2": {
+        "hits": {
+          "packed": 7
+        },
+        "line": 409,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_encodeSequences_bmi2",
+        "path": "lib/zstd/compress/zstd_compress_sequences.c"
+      },
+      "ZSTD_freeCDict": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 4850,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_freeCDict",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_getCParamsFromCCtxParams": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 1334,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_getCParamsFromCCtxParams",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_getCParams_internal": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 6075,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_getCParams_internal",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_ldm_getMaxNbSeq": {
+        "hits": {
+          "packed": 230
+        },
+        "line": 166,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_ldm_getMaxNbSeq",
+        "path": "lib/zstd/compress/zstd_ldm.c"
+      },
+      "ZSTD_ldm_getTableSize": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 156,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_ldm_getTableSize",
+        "path": "lib/zstd/compress/zstd_ldm.c"
+      },
+      "ZSTD_noCompressLiterals": {
+        "hits": {
+          "packed": 114
+        },
+        "line": 17,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_noCompressLiterals",
+        "path": "lib/zstd/compress/zstd_compress_literals.c"
+      },
+      "ZSTD_overflowCorrectIfNeeded": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 3815,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_overflowCorrectIfNeeded",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_resetCCtx_internal": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 1754,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_resetCCtx_internal",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_reset_matchState": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 1649,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_reset_matchState",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_selectEncodingType": {
+        "hits": {
+          "packed": 21
+        },
+        "line": 164,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_selectEncodingType",
+        "path": "lib/zstd/compress/zstd_compress_sequences.c"
+      },
+      "ZSTD_seqToCodes": {
+        "hits": {
+          "packed": 7
+        },
+        "line": 2298,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_seqToCodes",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_sizeof_matchState": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 1352,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_sizeof_matchState",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_writeFrameHeader": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 3923,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_writeFrameHeader",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "__do_index": {
+        "hits": {
+          "erofs": 124901
+        },
+        "line": 164,
+        "module": "lib/842/842_decompress.ko",
+        "name": "__do_index",
+        "path": "lib/842/842_decompress.c"
+      },
+      "__free_zspage": {
+        "hits": {
+          "pruned": 389
+        },
+        "line": 847,
+        "module": "mm/zsmalloc.ko",
+        "name": "__free_zspage",
+        "path": "mm/zsmalloc.c"
+      },
+      "__split_next_bits": {
+        "hits": {
+          "erofs": 19155
+        },
+        "line": 68,
+        "module": "lib/842/842_decompress.ko",
+        "name": "__split_next_bits",
+        "path": "lib/842/842_decompress.c"
+      },
+      "add_bits": {
+        "hits": {
+          "erofs": 706646
+        },
+        "line": 168,
+        "module": "lib/842/842_compress.ko",
+        "name": "add_bits",
+        "path": "lib/842/842_compress.c"
+      },
+      "add_repeat_template": {
+        "hits": {
+          "erofs": 814
+        },
+        "line": 306,
+        "module": "lib/842/842_compress.ko",
+        "name": "add_repeat_template",
+        "path": "lib/842/842_compress.c"
+      },
+      "compress_842": {
+        "hits": {
+          "erofs": 420
+        },
+        "line": 34,
+        "module": "drivers/block/zram/zram.ko",
+        "name": "compress_842",
+        "path": "drivers/block/zram/backend_842.c"
+      },
+      "create_page_chain": {
+        "hits": {
+          "catalog": 517,
+          "erofs": 254,
+          "offsets": 3,
+          "packed": 115,
+          "pruned": 39,
+          "tree": 71,
+          "volume": 114
+        },
+        "line": 939,
+        "module": "mm/zsmalloc.ko",
+        "name": "create_page_chain",
+        "path": "mm/zsmalloc.c"
+      },
+      "decompress_842": {
+        "hits": {
+          "erofs": 244
+        },
+        "line": 47,
+        "module": "drivers/block/zram/zram.ko",
+        "name": "decompress_842",
+        "path": "drivers/block/zram/backend_842.c"
+      },
+      "deflate_compress": {
+        "hits": {
+          "offsets": 512
+        },
+        "line": 89,
+        "module": "drivers/block/zram/zram.ko",
+        "name": "deflate_compress",
+        "path": "drivers/block/zram/backend_deflate.c"
+      },
+      "deflate_decompress": {
+        "hits": {
+          "offsets": 512
+        },
+        "line": 115,
+        "module": "drivers/block/zram/zram.ko",
+        "name": "deflate_decompress",
+        "path": "drivers/block/zram/backend_deflate.c"
+      },
+      "fix_fullness_group": {
+        "hits": {
+          "catalog": 2203,
+          "erofs": 166,
+          "offsets": 509,
+          "pruned": 3460,
+          "tree": 241,
+          "volume": 261
+        },
+        "line": 726,
+        "module": "mm/zsmalloc.ko",
+        "name": "fix_fullness_group",
+        "path": "mm/zsmalloc.c"
+      },
+      "free_zspage": {
+        "hits": {
+          "pruned": 389
+        },
+        "line": 874,
+        "module": "mm/zsmalloc.ko",
+        "name": "free_zspage",
+        "path": "mm/zsmalloc.c"
+      },
+      "lz4_compress": {
+        "hits": {
+          "volume": 375
+        },
+        "line": 72,
+        "module": "drivers/block/zram/zram.ko",
+        "name": "lz4_compress",
+        "path": "drivers/block/zram/backend_lz4.c"
+      },
+      "lz4_decompress": {
+        "hits": {
+          "volume": 374
+        },
+        "line": 97,
+        "module": "drivers/block/zram/zram.ko",
+        "name": "lz4_decompress",
+        "path": "drivers/block/zram/backend_lz4.c"
+      },
+      "lz4hc_compress": {
+        "hits": {
+          "tree": 312
+        },
+        "line": 72,
+        "module": "drivers/block/zram/zram.ko",
+        "name": "lz4hc_compress",
+        "path": "drivers/block/zram/backend_lz4hc.c"
+      },
+      "lz4hc_decompress": {
+        "hits": {
+          "tree": 311
+        },
+        "line": 98,
+        "module": "drivers/block/zram/zram.ko",
+        "name": "lz4hc_decompress",
+        "path": "drivers/block/zram/backend_lz4hc.c"
+      },
+      "next_bits": {
+        "hits": {
+          "erofs": 354898
+        },
+        "line": 88,
+        "module": "lib/842/842_decompress.ko",
+        "name": "next_bits",
+        "path": "lib/842/842_decompress.c"
+      },
+      "obj_free": {
+        "hits": {
+          "pruned": 2720
+        },
+        "line": 1416,
+        "module": "mm/zsmalloc.ko",
+        "name": "obj_free",
+        "path": "mm/zsmalloc.c"
+      },
+      "obj_malloc": {
+        "hits": {
+          "catalog": 2720,
+          "erofs": 420,
+          "offsets": 512,
+          "packed": 115,
+          "pruned": 779,
+          "tree": 312,
+          "volume": 375
+        },
+        "line": 1308,
+        "module": "mm/zsmalloc.ko",
+        "name": "obj_malloc",
+        "path": "mm/zsmalloc.c"
+      },
+      "sw842_compress": {
+        "hits": {
+          "erofs": 420
+        },
+        "line": 479,
+        "module": "lib/842/842_compress.ko",
+        "name": "sw842_compress",
+        "path": "lib/842/842_compress.c"
+      },
+      "sw842_decompress": {
+        "hits": {
+          "erofs": 244
+        },
+        "line": 282,
+        "module": "lib/842/842_decompress.ko",
+        "name": "sw842_decompress",
+        "path": "lib/842/842_decompress.c"
+      },
+      "zcomp_compress": {
+        "hits": {
+          "catalog": 2720,
+          "erofs": 420,
+          "offsets": 512,
+          "packed": 115,
+          "pruned": 779,
+          "tree": 312,
+          "volume": 375
+        },
+        "line": 123,
+        "module": "drivers/block/zram/zram.ko",
+        "name": "zcomp_compress",
+        "path": "drivers/block/zram/zcomp.c"
+      },
+      "zcomp_decompress": {
+        "hits": {
+          "catalog": 2642,
+          "erofs": 244,
+          "offsets": 512,
+          "packed": 2,
+          "pruned": 777,
+          "tree": 311,
+          "volume": 374
+        },
+        "line": 140,
+        "module": "drivers/block/zram/zram.ko",
+        "name": "zcomp_decompress",
+        "path": "drivers/block/zram/zcomp.c"
+      },
+      "zcomp_stream_get": {
+        "hits": {
+          "catalog": 5362,
+          "erofs": 664,
+          "offsets": 1024,
+          "packed": 117,
+          "pruned": 1556,
+          "tree": 623,
+          "volume": 749
+        },
+        "line": 111,
+        "module": "drivers/block/zram/zram.ko",
+        "name": "zcomp_stream_get",
+        "path": "drivers/block/zram/zcomp.c"
+      },
+      "zcomp_stream_put": {
+        "hits": {
+          "catalog": 5362,
+          "erofs": 664,
+          "offsets": 1024,
+          "packed": 117,
+          "pruned": 1556,
+          "tree": 623,
+          "volume": 749
+        },
+        "line": 117,
+        "module": "drivers/block/zram/zram.ko",
+        "name": "zcomp_stream_put",
+        "path": "drivers/block/zram/zcomp.c"
+      },
+      "zram_free_page": {
+        "hits": {
+          "catalog": 2720,
+          "erofs": 420,
+          "nonzero": 1024,
+          "offsets": 512,
+          "packed": 115,
+          "pruned": 2720,
+          "tree": 312,
+          "volume": 4096
+        },
+        "line": 1367,
+        "module": "drivers/block/zram/zram.ko",
+        "name": "zram_free_page",
+        "path": "drivers/block/zram/zram_drv.c"
+      },
+      "zram_open": {
+        "hits": {
+          "catalog": 1,
+          "erofs": 1,
+          "nonzero": 1,
+          "offsets": 1,
+          "packed": 1,
+          "pruned": 1,
+          "tree": 1,
+          "volume": 1
+        },
+        "line": 2285,
+        "module": "drivers/block/zram/zram.ko",
+        "name": "zram_open",
+        "path": "drivers/block/zram/zram_drv.c"
+      },
+      "zram_read_from_zspool": {
+        "hits": {
+          "catalog": 2720,
+          "erofs": 420,
+          "nonzero": 1024,
+          "offsets": 512,
+          "packed": 115,
+          "pruned": 2720,
+          "tree": 312,
+          "volume": 4096
+        },
+        "line": 1424,
+        "module": "drivers/block/zram/zram.ko",
+        "name": "zram_read_from_zspool",
+        "path": "drivers/block/zram/zram_drv.c"
+      },
+      "zram_submit_bio": {
+        "hits": {
+          "catalog": 340,
+          "erofs": 54,
+          "nonzero": 128,
+          "offsets": 64,
+          "packed": 16,
+          "pruned": 340,
+          "tree": 40,
+          "volume": 512
+        },
+        "line": 2099,
+        "module": "drivers/block/zram/zram.ko",
+        "name": "zram_submit_bio",
+        "path": "drivers/block/zram/zram_drv.c"
+      },
+      "zs_free": {
+        "hits": {
+          "pruned": 2720
+        },
+        "line": 1443,
+        "module": "mm/zsmalloc.ko",
+        "name": "zs_free",
+        "path": "mm/zsmalloc.c"
+      },
+      "zs_get_total_pages": {
+        "hits": {
+          "catalog": 2720,
+          "erofs": 420,
+          "offsets": 512,
+          "packed": 115,
+          "pruned": 779,
+          "tree": 312,
+          "volume": 375
+        },
+        "line": 1171,
+        "module": "mm/zsmalloc.ko",
+        "name": "zs_get_total_pages",
+        "path": "mm/zsmalloc.c"
+      },
+      "zs_malloc": {
+        "hits": {
+          "catalog": 2720,
+          "erofs": 420,
+          "offsets": 512,
+          "packed": 115,
+          "pruned": 779,
+          "tree": 312,
+          "volume": 375
+        },
+        "line": 1360,
+        "module": "mm/zsmalloc.ko",
+        "name": "zs_malloc",
+        "path": "mm/zsmalloc.c"
+      },
+      "zs_map_object": {
+        "hits": {
+          "catalog": 5440,
+          "erofs": 840,
+          "offsets": 1024,
+          "packed": 230,
+          "pruned": 1558,
+          "tree": 624,
+          "volume": 750
+        },
+        "line": 1193,
+        "module": "mm/zsmalloc.ko",
+        "name": "zs_map_object",
+        "path": "mm/zsmalloc.c"
+      },
+      "zs_unmap_object": {
+        "hits": {
+          "catalog": 5440,
+          "erofs": 840,
+          "offsets": 1024,
+          "packed": 230,
+          "pruned": 1558,
+          "tree": 624,
+          "volume": 750
+        },
+        "line": 1254,
+        "module": "mm/zsmalloc.ko",
+        "name": "zs_unmap_object",
+        "path": "mm/zsmalloc.c"
+      },
+      "zstd_cctx_init.part.0": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 27,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "zstd_cctx_init.part.0",
+        "path": "lib/zstd/zstd_compress_module.c"
+      },
+      "zstd_compress": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 180,
+        "module": "drivers/block/zram/zram.ko",
+        "name": "zstd_compress",
+        "path": "drivers/block/zram/backend_zstd.c"
+      },
+      "zstd_compress_cctx": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 138,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "zstd_compress_cctx",
+        "path": "lib/zstd/zstd_compress_module.c"
+      },
+      "zstd_decompress": {
+        "hits": {
+          "packed": 2
+        },
+        "line": 201,
+        "module": "drivers/block/zram/zram.ko",
+        "name": "zstd_decompress",
+        "path": "drivers/block/zram/backend_zstd.c"
+      }
+    },
+    "trial": "dd696e354be7c1577baa6a09837dd05490db8b2ed5f4a82da93fe9e8b7ba8dfc"
+  },
+  "zpages": {
+    "functions": {
+      "FSE_buildCTable_wksp": {
+        "hits": {
+          "packed": 26
+        },
+        "line": 70,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "FSE_buildCTable_wksp",
+        "path": "lib/zstd/compress/fse_compress.c"
+      },
+      "FSE_compress_usingCTable": {
+        "hits": {
+          "packed": 5
+        },
+        "line": 655,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "FSE_compress_usingCTable",
+        "path": "lib/zstd/compress/fse_compress.c"
+      },
+      "FSE_compress_usingCTable_gener": {
+        "hits": {
+          "packed": 5
+        },
+        "line": 596,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "FSE_compress_usingCTable_generic",
+        "path": "lib/zstd/compress/fse_compress.c"
+      },
+      "FSE_normalizeCount": {
+        "hits": {
+          "packed": 8
+        },
+        "line": 476,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "FSE_normalizeCount",
+        "path": "lib/zstd/compress/fse_compress.c"
+      },
+      "FSE_optimalTableLog": {
+        "hits": {
+          "packed": 8
+        },
+        "line": 380,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "FSE_optimalTableLog",
+        "path": "lib/zstd/compress/fse_compress.c"
+      },
+      "FSE_optimalTableLog_internal": {
+        "hits": {
+          "packed": 5
+        },
+        "line": 366,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "FSE_optimalTableLog_internal",
+        "path": "lib/zstd/compress/fse_compress.c"
+      },
+      "FSE_writeNCount": {
+        "hits": {
+          "packed": 8
+        },
+        "line": 330,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "FSE_writeNCount",
+        "path": "lib/zstd/compress/fse_compress.c"
+      },
+      "FSE_writeNCount_generic": {
+        "hits": {
+          "packed": 8
+        },
+        "line": 236,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "FSE_writeNCount_generic",
+        "path": "lib/zstd/compress/fse_compress.c"
+      },
+      "HIST_countFast_wksp": {
+        "hits": {
+          "packed": 21
+        },
+        "line": 143,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "HIST_countFast_wksp",
+        "path": "lib/zstd/compress/hist.c"
+      },
+      "HIST_count_parallel_wksp": {
+        "hits": {
+          "packed": 114
+        },
+        "line": 71,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "HIST_count_parallel_wksp",
+        "path": "lib/zstd/compress/hist.c"
+      },
+      "HIST_count_simple": {
+        "hits": {
+          "packed": 27
+        },
+        "line": 31,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "HIST_count_simple",
+        "path": "lib/zstd/compress/hist.c"
+      },
+      "HIST_count_wksp": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 157,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "HIST_count_wksp",
+        "path": "lib/zstd/compress/hist.c"
+      },
+      "HUF_buildCTable_wksp": {
+        "hits": {
+          "packed": 5
+        },
+        "line": 678,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "HUF_buildCTable_wksp",
+        "path": "lib/zstd/compress/huf_compress.c"
+      },
+      "HUF_compress1X_repeat": {
+        "hits": {
+          "packed": 1
+        },
+        "line": 1299,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "HUF_compress1X_repeat",
+        "path": "lib/zstd/compress/huf_compress.c"
+      },
+      "HUF_compress4X_repeat": {
+        "hits": {
+          "packed": 114
+        },
+        "line": 1329,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "HUF_compress4X_repeat",
+        "path": "lib/zstd/compress/huf_compress.c"
+      },
+      "HUF_compress4X_usingCTable_int": {
+        "hits": {
+          "packed": 5
+        },
+        "line": 1083,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "HUF_compress4X_usingCTable_internal",
+        "path": "lib/zstd/compress/huf_compress.c"
+      },
+      "HUF_compressCTable_internal": {
+        "hits": {
+          "packed": 5
+        },
+        "line": 1145,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "HUF_compressCTable_internal",
+        "path": "lib/zstd/compress/huf_compress.c"
+      },
+      "HUF_compress_internal": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 1182,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "HUF_compress_internal",
+        "path": "lib/zstd/compress/huf_compress.c"
+      },
+      "HUF_writeCTable_wksp": {
+        "hits": {
+          "packed": 5
+        },
+        "line": 172,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "HUF_writeCTable_wksp",
+        "path": "lib/zstd/compress/huf_compress.c"
+      },
+      "LZ4HC_compress_generic": {
+        "hits": {
+          "tree": 312
+        },
+        "line": 347,
+        "module": "lib/lz4/lz4hc_compress.ko",
+        "name": "LZ4HC_compress_generic",
+        "path": "lib/lz4/lz4hc_compress.c"
+      },
+      "LZ4_compress_HC": {
+        "hits": {
+          "tree": 312
+        },
+        "line": 610,
+        "module": "lib/lz4/lz4hc_compress.ko",
+        "name": "LZ4_compress_HC",
+        "path": "lib/lz4/lz4hc_compress.c"
+      },
+      "LZ4_compress_fast": {
+        "hits": {
+          "volume": 375
+        },
+        "line": 505,
+        "module": "lib/lz4/lz4_compress.ko",
+        "name": "LZ4_compress_fast",
+        "path": "lib/lz4/lz4_compress.c"
+      },
+      "LZ4_compress_fast_extState": {
+        "hits": {
+          "volume": 375
+        },
+        "line": 465,
+        "module": "lib/lz4/lz4_compress.ko",
+        "name": "LZ4_compress_fast_extState",
+        "path": "lib/lz4/lz4_compress.c"
+      },
+      "ZSTD_CCtxParams_setParameter": {
+        "hits": {
+          "packed": 1150
+        },
+        "line": 680,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_CCtxParams_setParameter",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_CCtx_init_compressStream2": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 5428,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_CCtx_init_compressStream2",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_CCtx_reset": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 1143,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_CCtx_reset",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_CCtx_setParameter": {
+        "hits": {
+          "packed": 1150
+        },
+        "line": 622,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_CCtx_setParameter",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_CCtx_setPledgedSrcSize": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 1010,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_CCtx_setPledgedSrcSize",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_adjustCParams_internal": {
+        "hits": {
+          "packed": 230
+        },
+        "line": 1251,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_adjustCParams_internal",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_buildCTable": {
+        "hits": {
+          "packed": 21
+        },
+        "line": 250,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_buildCTable",
+        "path": "lib/zstd/compress/zstd_compress_sequences.c"
+      },
+      "ZSTD_buildSeqStore": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 2724,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_buildSeqStore",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_buildSequencesStatistics": {
+        "hits": {
+          "packed": 7
+        },
+        "line": 2364,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_buildSequencesStatistics",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_cParam_getBounds": {
+        "hits": {
+          "packed": 805
+        },
+        "line": 377,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_cParam_getBounds",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_clearAllDicts": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 146,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_clearAllDicts",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_compress2": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 5527,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_compress2",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_compressBegin_internal": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 4405,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_compressBegin_internal",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_compressBlock_doubleFast": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 493,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_compressBlock_doubleFast",
+        "path": "lib/zstd/compress/zstd_double_fast.c"
+      },
+      "ZSTD_compressBlock_internal": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 3675,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_compressBlock_internal",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_compressContinue_internal": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 4024,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_compressContinue_internal",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_compressEnd": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 4543,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_compressEnd",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_compressLiterals": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 78,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_compressLiterals",
+        "path": "lib/zstd/compress/zstd_compress_literals.c"
+      },
+      "ZSTD_compressStream2": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 5486,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_compressStream2",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_compress_insertDictionary": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 4365,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_compress_insertDictionary",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_encodeSequences": {
+        "hits": {
+          "packed": 7
+        },
+        "line": 425,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_encodeSequences",
+        "path": "lib/zstd/compress/zstd_compress_sequences.c"
+      },
+      "ZSTD_encodeSequences_bmi2": {
+        "hits": {
+          "packed": 7
+        },
+        "line": 409,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_encodeSequences_bmi2",
+        "path": "lib/zstd/compress/zstd_compress_sequences.c"
+      },
+      "ZSTD_freeCDict": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 4850,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_freeCDict",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_getCParamsFromCCtxParams": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 1334,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_getCParamsFromCCtxParams",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_getCParams_internal": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 6075,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_getCParams_internal",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_ldm_getMaxNbSeq": {
+        "hits": {
+          "packed": 230
+        },
+        "line": 166,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_ldm_getMaxNbSeq",
+        "path": "lib/zstd/compress/zstd_ldm.c"
+      },
+      "ZSTD_ldm_getTableSize": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 156,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_ldm_getTableSize",
+        "path": "lib/zstd/compress/zstd_ldm.c"
+      },
+      "ZSTD_noCompressLiterals": {
+        "hits": {
+          "packed": 114
+        },
+        "line": 17,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_noCompressLiterals",
+        "path": "lib/zstd/compress/zstd_compress_literals.c"
+      },
+      "ZSTD_overflowCorrectIfNeeded": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 3815,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_overflowCorrectIfNeeded",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_resetCCtx_internal": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 1754,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_resetCCtx_internal",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_reset_matchState": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 1649,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_reset_matchState",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_selectEncodingType": {
+        "hits": {
+          "packed": 21
+        },
+        "line": 164,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_selectEncodingType",
+        "path": "lib/zstd/compress/zstd_compress_sequences.c"
+      },
+      "ZSTD_seqToCodes": {
+        "hits": {
+          "packed": 7
+        },
+        "line": 2298,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_seqToCodes",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_sizeof_matchState": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 1352,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_sizeof_matchState",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "ZSTD_writeFrameHeader": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 3923,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "ZSTD_writeFrameHeader",
+        "path": "lib/zstd/compress/zstd_compress.c"
+      },
+      "__do_index": {
+        "hits": {
+          "erofs": 124901
+        },
+        "line": 164,
+        "module": "lib/842/842_decompress.ko",
+        "name": "__do_index",
+        "path": "lib/842/842_decompress.c"
+      },
+      "__free_zspage": {
+        "hits": {
+          "pruned": 389
+        },
+        "line": 847,
+        "module": "mm/zsmalloc.ko",
+        "name": "__free_zspage",
+        "path": "mm/zsmalloc.c"
+      },
+      "__split_next_bits": {
+        "hits": {
+          "erofs": 19155
+        },
+        "line": 68,
+        "module": "lib/842/842_decompress.ko",
+        "name": "__split_next_bits",
+        "path": "lib/842/842_decompress.c"
+      },
+      "add_bits": {
+        "hits": {
+          "erofs": 706646
+        },
+        "line": 168,
+        "module": "lib/842/842_compress.ko",
+        "name": "add_bits",
+        "path": "lib/842/842_compress.c"
+      },
+      "add_repeat_template": {
+        "hits": {
+          "erofs": 814
+        },
+        "line": 306,
+        "module": "lib/842/842_compress.ko",
+        "name": "add_repeat_template",
+        "path": "lib/842/842_compress.c"
+      },
+      "compress_842": {
+        "hits": {
+          "erofs": 420
+        },
+        "line": 34,
+        "module": "drivers/block/zram/zram.ko",
+        "name": "compress_842",
+        "path": "drivers/block/zram/backend_842.c"
+      },
+      "create_page_chain": {
+        "hits": {
+          "catalog": 517,
+          "erofs": 254,
+          "offsets": 3,
+          "packed": 115,
+          "pruned": 39,
+          "tree": 71,
+          "volume": 114
+        },
+        "line": 939,
+        "module": "mm/zsmalloc.ko",
+        "name": "create_page_chain",
+        "path": "mm/zsmalloc.c"
+      },
+      "decompress_842": {
+        "hits": {
+          "erofs": 244
+        },
+        "line": 47,
+        "module": "drivers/block/zram/zram.ko",
+        "name": "decompress_842",
+        "path": "drivers/block/zram/backend_842.c"
+      },
+      "deflate_compress": {
+        "hits": {
+          "offsets": 512
+        },
+        "line": 89,
+        "module": "drivers/block/zram/zram.ko",
+        "name": "deflate_compress",
+        "path": "drivers/block/zram/backend_deflate.c"
+      },
+      "deflate_decompress": {
+        "hits": {
+          "offsets": 512
+        },
+        "line": 115,
+        "module": "drivers/block/zram/zram.ko",
+        "name": "deflate_decompress",
+        "path": "drivers/block/zram/backend_deflate.c"
+      },
+      "fix_fullness_group": {
+        "hits": {
+          "catalog": 2203,
+          "erofs": 166,
+          "offsets": 509,
+          "pruned": 3460,
+          "tree": 241,
+          "volume": 261
+        },
+        "line": 726,
+        "module": "mm/zsmalloc.ko",
+        "name": "fix_fullness_group",
+        "path": "mm/zsmalloc.c"
+      },
+      "free_zspage": {
+        "hits": {
+          "pruned": 389
+        },
+        "line": 874,
+        "module": "mm/zsmalloc.ko",
+        "name": "free_zspage",
+        "path": "mm/zsmalloc.c"
+      },
+      "lz4_compress": {
+        "hits": {
+          "volume": 375
+        },
+        "line": 72,
+        "module": "drivers/block/zram/zram.ko",
+        "name": "lz4_compress",
+        "path": "drivers/block/zram/backend_lz4.c"
+      },
+      "lz4_decompress": {
+        "hits": {
+          "volume": 374
+        },
+        "line": 97,
+        "module": "drivers/block/zram/zram.ko",
+        "name": "lz4_decompress",
+        "path": "drivers/block/zram/backend_lz4.c"
+      },
+      "lz4hc_compress": {
+        "hits": {
+          "tree": 312
+        },
+        "line": 72,
+        "module": "drivers/block/zram/zram.ko",
+        "name": "lz4hc_compress",
+        "path": "drivers/block/zram/backend_lz4hc.c"
+      },
+      "lz4hc_decompress": {
+        "hits": {
+          "tree": 311
+        },
+        "line": 98,
+        "module": "drivers/block/zram/zram.ko",
+        "name": "lz4hc_decompress",
+        "path": "drivers/block/zram/backend_lz4hc.c"
+      },
+      "next_bits": {
+        "hits": {
+          "erofs": 354898
+        },
+        "line": 88,
+        "module": "lib/842/842_decompress.ko",
+        "name": "next_bits",
+        "path": "lib/842/842_decompress.c"
+      },
+      "obj_free": {
+        "hits": {
+          "pruned": 2720
+        },
+        "line": 1416,
+        "module": "mm/zsmalloc.ko",
+        "name": "obj_free",
+        "path": "mm/zsmalloc.c"
+      },
+      "obj_malloc": {
+        "hits": {
+          "catalog": 2720,
+          "erofs": 420,
+          "offsets": 512,
+          "packed": 115,
+          "pruned": 779,
+          "tree": 312,
+          "volume": 375
+        },
+        "line": 1308,
+        "module": "mm/zsmalloc.ko",
+        "name": "obj_malloc",
+        "path": "mm/zsmalloc.c"
+      },
+      "sw842_compress": {
+        "hits": {
+          "erofs": 420
+        },
+        "line": 479,
+        "module": "lib/842/842_compress.ko",
+        "name": "sw842_compress",
+        "path": "lib/842/842_compress.c"
+      },
+      "sw842_decompress": {
+        "hits": {
+          "erofs": 244
+        },
+        "line": 282,
+        "module": "lib/842/842_decompress.ko",
+        "name": "sw842_decompress",
+        "path": "lib/842/842_decompress.c"
+      },
+      "zcomp_compress": {
+        "hits": {
+          "catalog": 2720,
+          "erofs": 420,
+          "offsets": 512,
+          "packed": 115,
+          "pruned": 779,
+          "tree": 312,
+          "volume": 375
+        },
+        "line": 123,
+        "module": "drivers/block/zram/zram.ko",
+        "name": "zcomp_compress",
+        "path": "drivers/block/zram/zcomp.c"
+      },
+      "zcomp_decompress": {
+        "hits": {
+          "catalog": 2642,
+          "erofs": 244,
+          "offsets": 512,
+          "packed": 2,
+          "pruned": 777,
+          "tree": 311,
+          "volume": 374
+        },
+        "line": 140,
+        "module": "drivers/block/zram/zram.ko",
+        "name": "zcomp_decompress",
+        "path": "drivers/block/zram/zcomp.c"
+      },
+      "zcomp_stream_get": {
+        "hits": {
+          "catalog": 5362,
+          "erofs": 664,
+          "offsets": 1024,
+          "packed": 117,
+          "pruned": 1556,
+          "tree": 623,
+          "volume": 749
+        },
+        "line": 111,
+        "module": "drivers/block/zram/zram.ko",
+        "name": "zcomp_stream_get",
+        "path": "drivers/block/zram/zcomp.c"
+      },
+      "zcomp_stream_put": {
+        "hits": {
+          "catalog": 5362,
+          "erofs": 664,
+          "offsets": 1024,
+          "packed": 117,
+          "pruned": 1556,
+          "tree": 623,
+          "volume": 749
+        },
+        "line": 117,
+        "module": "drivers/block/zram/zram.ko",
+        "name": "zcomp_stream_put",
+        "path": "drivers/block/zram/zcomp.c"
+      },
+      "zram_free_page": {
+        "hits": {
+          "catalog": 2720,
+          "erofs": 420,
+          "nonzero": 1024,
+          "offsets": 512,
+          "packed": 115,
+          "pruned": 2720,
+          "tree": 312,
+          "volume": 4096
+        },
+        "line": 1374,
+        "module": "drivers/block/zram/zram.ko",
+        "name": "zram_free_page",
+        "path": "drivers/block/zram/zram_drv.c"
+      },
+      "zram_open": {
+        "hits": {
+          "catalog": 1,
+          "erofs": 1,
+          "nonzero": 1,
+          "offsets": 1,
+          "packed": 1,
+          "pruned": 1,
+          "tree": 1,
+          "volume": 1
+        },
+        "line": 2292,
+        "module": "drivers/block/zram/zram.ko",
+        "name": "zram_open",
+        "path": "drivers/block/zram/zram_drv.c"
+      },
+      "zram_read_from_zspool": {
+        "hits": {
+          "catalog": 2720,
+          "erofs": 420,
+          "nonzero": 1024,
+          "offsets": 512,
+          "packed": 115,
+          "pruned": 2720,
+          "tree": 312,
+          "volume": 4096
+        },
+        "line": 1431,
+        "module": "drivers/block/zram/zram.ko",
+        "name": "zram_read_from_zspool",
+        "path": "drivers/block/zram/zram_drv.c"
+      },
+      "zram_submit_bio": {
+        "hits": {
+          "catalog": 340,
+          "erofs": 54,
+          "nonzero": 128,
+          "offsets": 64,
+          "packed": 16,
+          "pruned": 340,
+          "tree": 40,
+          "volume": 512
+        },
+        "line": 2106,
+        "module": "drivers/block/zram/zram.ko",
+        "name": "zram_submit_bio",
+        "path": "drivers/block/zram/zram_drv.c"
+      },
+      "zs_free": {
+        "hits": {
+          "pruned": 2720
+        },
+        "line": 1443,
+        "module": "mm/zsmalloc.ko",
+        "name": "zs_free",
+        "path": "mm/zsmalloc.c"
+      },
+      "zs_get_total_pages": {
+        "hits": {
+          "catalog": 2720,
+          "erofs": 420,
+          "offsets": 512,
+          "packed": 115,
+          "pruned": 779,
+          "tree": 312,
+          "volume": 375
+        },
+        "line": 1171,
+        "module": "mm/zsmalloc.ko",
+        "name": "zs_get_total_pages",
+        "path": "mm/zsmalloc.c"
+      },
+      "zs_malloc": {
+        "hits": {
+          "catalog": 2720,
+          "erofs": 420,
+          "offsets": 512,
+          "packed": 115,
+          "pruned": 779,
+          "tree": 312,
+          "volume": 375
+        },
+        "line": 1360,
+        "module": "mm/zsmalloc.ko",
+        "name": "zs_malloc",
+        "path": "mm/zsmalloc.c"
+      },
+      "zs_map_object": {
+        "hits": {
+          "catalog": 5440,
+          "erofs": 840,
+          "offsets": 1024,
+          "packed": 230,
+          "pruned": 1558,
+          "tree": 624,
+          "volume": 750
+        },
+        "line": 1193,
+        "module": "mm/zsmalloc.ko",
+        "name": "zs_map_object",
+        "path": "mm/zsmalloc.c"
+      },
+      "zs_unmap_object": {
+        "hits": {
+          "catalog": 5440,
+          "erofs": 840,
+          "offsets": 1024,
+          "packed": 230,
+          "pruned": 1558,
+          "tree": 624,
+          "volume": 750
+        },
+        "line": 1254,
+        "module": "mm/zsmalloc.ko",
+        "name": "zs_unmap_object",
+        "path": "mm/zsmalloc.c"
+      },
+      "zstd_cctx_init.part.0": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 27,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "zstd_cctx_init.part.0",
+        "path": "lib/zstd/zstd_compress_module.c"
+      },
+      "zstd_compress": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 180,
+        "module": "drivers/block/zram/zram.ko",
+        "name": "zstd_compress",
+        "path": "drivers/block/zram/backend_zstd.c"
+      },
+      "zstd_compress_cctx": {
+        "hits": {
+          "packed": 115
+        },
+        "line": 138,
+        "module": "lib/zstd/zstd_compress.ko",
+        "name": "zstd_compress_cctx",
+        "path": "lib/zstd/zstd_compress_module.c"
+      },
+      "zstd_decompress": {
+        "hits": {
+          "packed": 2
+        },
+        "line": 201,
+        "module": "drivers/block/zram/zram.ko",
+        "name": "zstd_decompress",
+        "path": "drivers/block/zram/backend_zstd.c"
+      }
+    },
+    "trial": "e76aff6157f843574e93189de61eed0a07ec3482b75e3eb5d01a9550d0865835"
+  }
+}

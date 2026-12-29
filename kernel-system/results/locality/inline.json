@@ -1,0 +1,487 @@
+{
+  "accepted": 48,
+  "masked": [],
+  "plan": "352303a5df02803c83489e7c1e238aae9ab6649f37ca4762f0f03c7901dec78d",
+  "units": [
+    {
+      "object": "fs/buffer.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "fs/dcache.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "fs/ext4/balloc.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "fs/ext4/dir.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "fs/ext4/ext4_jbd2.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "fs/ext4/extents_status.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "fs/ext4/inode.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "fs/file.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "fs/file_table.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "fs/inode.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "fs/jbd2/transaction.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "fs/mnt_idmapping.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "fs/namei.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "fs/namespace.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "fs/open.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "fs/proc/task_mmu.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "fs/read_write.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "fs/seq_file.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "fs/stat.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "kernel/locking/mutex.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "kernel/locking/rwsem.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "kernel/locking/spinlock.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "kernel/rcu/rcu_segcblist.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "kernel/rcu/tree.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "kernel/sched/core.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "kernel/sched/fair.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "kernel/softirq.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "kernel/time/hrtimer.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "kernel/time/ntp.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "kernel/time/timekeeping.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "mm/backing-dev.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "mm/filemap.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "mm/interval_tree.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "mm/memory.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "mm/mempolicy.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "mm/mmap.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "mm/mmu_gather.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "mm/page-writeback.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "mm/page_alloc.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "mm/pgtable-generic.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "mm/rmap.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "mm/shmem.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "mm/slub.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "mm/swap.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "mm/swap_state.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "mm/util.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "mm/vma.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    },
+    {
+      "object": "mm/vmstat.o",
+      "options": [
+        "--param=max-inline-insns-auto=72",
+        "--param=max-inline-insns-single=156",
+        "--param=inline-min-speedup=15",
+        "--param=inline-unit-growth=35"
+      ],
+      "status": "applied"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "build": "base",
+  "cases": [
+    "noop",
+    "sata",
+    "usb",
+    "scsi",
+    "adapter"
+  ],
+  "checks": {
+    "adapter": "http=2 payload=4194304",
+    "sata": "fs=ext4 roundtrip=346 payload=2097152",
+    "scsi": "fs=ext4 roundtrip=346 payload=2097152",
+    "usb": "fs=vfat roundtrip=346 payload=2097152"
+  },
+  "image": "d62656d4d1f239dbbc4e482d531147e61f7025f80e0b881c83e735274ea243d6",
+  "trace": "510667246e92db531d3bdfc50c6a66e09db0394743648bb12992bf01cbf0c73b"
+}

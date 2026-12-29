@@ -1,0 +1,492 @@
+{
+  "build": "broadopt",
+  "calls": {
+    "bfs": 6133,
+    "brd": 14827,
+    "cramfs": 6843,
+    "dummy": 956,
+    "minix": 10004,
+    "mtd": 1
+  },
+  "devices": 32,
+  "files": 96,
+  "functions": {
+    "V2_minix_blocks": {
+      "calls": 100,
+      "driver": "minix",
+      "line": 73,
+      "name": "V2_minix_blocks",
+      "path": "fs/minix/itree_v2.c"
+    },
+    "V2_minix_get_block": {
+      "calls": 2554,
+      "driver": "minix",
+      "line": 63,
+      "name": "V2_minix_get_block",
+      "path": "fs/minix/itree_v2.c"
+    },
+    "bfs_add_entry.isra.0": {
+      "calls": 1,
+      "driver": "bfs",
+      "line": 267,
+      "name": "bfs_add_entry.isra.0",
+      "path": "fs/bfs/dir.c"
+    },
+    "bfs_alloc_inode": {
+      "calls": 4,
+      "driver": "bfs",
+      "line": 254,
+      "name": "bfs_alloc_inode",
+      "path": "fs/bfs/inode.c"
+    },
+    "bfs_create": {
+      "calls": 1,
+      "driver": "bfs",
+      "line": 80,
+      "name": "bfs_create",
+      "path": "fs/bfs/dir.c"
+    },
+    "bfs_dump_imap": {
+      "calls": 1,
+      "driver": "bfs",
+      "line": 306,
+      "name": "bfs_dump_imap",
+      "path": "fs/bfs/inode.c"
+    },
+    "bfs_evict_inode": {
+      "calls": 4,
+      "driver": "bfs",
+      "line": 178,
+      "name": "bfs_evict_inode",
+      "path": "fs/bfs/inode.c"
+    },
+    "bfs_fill_super": {
+      "calls": 2,
+      "driver": "bfs",
+      "line": 326,
+      "name": "bfs_fill_super",
+      "path": "fs/bfs/inode.c"
+    },
+    "bfs_find_entry.isra.0": {
+      "calls": 2,
+      "driver": "bfs",
+      "line": 317,
+      "name": "bfs_find_entry.isra.0",
+      "path": "fs/bfs/dir.c"
+    },
+    "bfs_free_inode": {
+      "calls": 4,
+      "driver": "bfs",
+      "line": 263,
+      "name": "bfs_free_inode",
+      "path": "fs/bfs/inode.c"
+    },
+    "bfs_get_block": {
+      "calls": 5188,
+      "driver": "bfs",
+      "line": 67,
+      "name": "bfs_get_block",
+      "path": "fs/bfs/file.c"
+    },
+    "bfs_iget": {
+      "calls": 3,
+      "driver": "bfs",
+      "line": 35,
+      "name": "bfs_iget",
+      "path": "fs/bfs/inode.c"
+    },
+    "bfs_lookup": {
+      "calls": 2,
+      "driver": "bfs",
+      "line": 127,
+      "name": "bfs_lookup",
+      "path": "fs/bfs/dir.c"
+    },
+    "bfs_mount": {
+      "calls": 2,
+      "driver": "bfs",
+      "line": 469,
+      "name": "bfs_mount",
+      "path": "fs/bfs/inode.c"
+    },
+    "bfs_put_super": {
+      "calls": 2,
+      "driver": "bfs",
+      "line": 224,
+      "name": "bfs_put_super",
+      "path": "fs/bfs/inode.c"
+    },
+    "bfs_read_folio": {
+      "calls": 325,
+      "driver": "bfs",
+      "line": 161,
+      "name": "bfs_read_folio",
+      "path": "fs/bfs/file.c"
+    },
+    "bfs_write_begin": {
+      "calls": 587,
+      "driver": "bfs",
+      "line": 176,
+      "name": "bfs_write_begin",
+      "path": "fs/bfs/file.c"
+    },
+    "bfs_write_inode": {
+      "calls": 2,
+      "driver": "bfs",
+      "line": 132,
+      "name": "bfs_write_inode",
+      "path": "fs/bfs/inode.c"
+    },
+    "bfs_writepages": {
+      "calls": 1,
+      "driver": "bfs",
+      "line": 156,
+      "name": "bfs_writepages",
+      "path": "fs/bfs/file.c"
+    },
+    "brd_insert_page": {
+      "calls": 5852,
+      "driver": "brd",
+      "line": 58,
+      "name": "brd_insert_page",
+      "path": "drivers/block/brd.c"
+    },
+    "brd_submit_bio": {
+      "calls": 8975,
+      "driver": "brd",
+      "line": 248,
+      "name": "brd_submit_bio",
+      "path": "drivers/block/brd.c"
+    },
+    "cramfs_blkdev_fill_super": {
+      "calls": 1,
+      "driver": "cramfs",
+      "line": 617,
+      "name": "cramfs_blkdev_fill_super",
+      "path": "fs/cramfs/inode.c"
+    },
+    "cramfs_get_tree": {
+      "calls": 1,
+      "driver": "cramfs",
+      "line": 953,
+      "name": "cramfs_get_tree",
+      "path": "fs/cramfs/inode.c"
+    },
+    "cramfs_init_fs_context": {
+      "calls": 1,
+      "driver": "cramfs",
+      "line": 975,
+      "name": "cramfs_init_fs_context",
+      "path": "fs/cramfs/inode.c"
+    },
+    "cramfs_kill_sb": {
+      "calls": 1,
+      "driver": "cramfs",
+      "line": 495,
+      "name": "cramfs_kill_sb",
+      "path": "fs/cramfs/inode.c"
+    },
+    "cramfs_lookup": {
+      "calls": 98,
+      "driver": "cramfs",
+      "line": 767,
+      "name": "cramfs_lookup",
+      "path": "fs/cramfs/inode.c"
+    },
+    "cramfs_read": {
+      "calls": 5730,
+      "driver": "cramfs",
+      "line": 281,
+      "name": "cramfs_read",
+      "path": "fs/cramfs/inode.c"
+    },
+    "cramfs_read_folio": {
+      "calls": 357,
+      "driver": "cramfs",
+      "line": 822,
+      "name": "cramfs_read_folio",
+      "path": "fs/cramfs/inode.c"
+    },
+    "cramfs_read_super": {
+      "calls": 1,
+      "driver": "cramfs",
+      "line": 521,
+      "name": "cramfs_read_super",
+      "path": "fs/cramfs/inode.c"
+    },
+    "cramfs_readdir": {
+      "calls": 2,
+      "driver": "cramfs",
+      "line": 704,
+      "name": "cramfs_readdir",
+      "path": "fs/cramfs/inode.c"
+    },
+    "cramfs_uncompress_block": {
+      "calls": 357,
+      "driver": "cramfs",
+      "line": 32,
+      "name": "cramfs_uncompress_block",
+      "path": "fs/cramfs/uncompress.c"
+    },
+    "cramino": {
+      "calls": 195,
+      "driver": "cramfs",
+      "line": 68,
+      "name": "cramino",
+      "path": "fs/cramfs/inode.c"
+    },
+    "dir_commit_chunk": {
+      "calls": 98,
+      "driver": "minix",
+      "line": 44,
+      "name": "dir_commit_chunk",
+      "path": "fs/minix/dir.c"
+    },
+    "dummy_get_stats64": {
+      "calls": 832,
+      "driver": "dummy",
+      "line": 55,
+      "name": "dummy_get_stats64",
+      "path": "drivers/net/dummy.c"
+    },
+    "dummy_xmit": {
+      "calls": 60,
+      "driver": "dummy",
+      "line": 60,
+      "name": "dummy_xmit",
+      "path": "drivers/net/dummy.c"
+    },
+    "find_inode": {
+      "calls": 2,
+      "driver": "bfs",
+      "line": 114,
+      "name": "find_inode",
+      "path": "fs/bfs/inode.c"
+    },
+    "get_cramfs_inode": {
+      "calls": 99,
+      "driver": "cramfs",
+      "line": 92,
+      "name": "get_cramfs_inode",
+      "path": "fs/cramfs/inode.c"
+    },
+    "get_tree_mtd": {
+      "calls": 1,
+      "driver": "mtd",
+      "line": 101,
+      "name": "get_tree_mtd",
+      "path": "drivers/mtd/mtdsuper.c"
+    },
+    "minix_V2_raw_inode": {
+      "calls": 294,
+      "driver": "minix",
+      "line": 132,
+      "name": "minix_V2_raw_inode",
+      "path": "fs/minix/bitmap.c"
+    },
+    "minix_add_link": {
+      "calls": 97,
+      "driver": "minix",
+      "line": 200,
+      "name": "minix_add_link",
+      "path": "fs/minix/dir.c"
+    },
+    "minix_alloc_inode": {
+      "calls": 196,
+      "driver": "minix",
+      "line": 81,
+      "name": "minix_alloc_inode",
+      "path": "fs/minix/inode.c"
+    },
+    "minix_create": {
+      "calls": 96,
+      "driver": "minix",
+      "line": 68,
+      "name": "minix_create",
+      "path": "fs/minix/namei.c"
+    },
+    "minix_evict_inode": {
+      "calls": 196,
+      "driver": "minix",
+      "line": 46,
+      "name": "minix_evict_inode",
+      "path": "fs/minix/inode.c"
+    },
+    "minix_fill_super": {
+      "calls": 2,
+      "driver": "minix",
+      "line": 218,
+      "name": "minix_fill_super",
+      "path": "fs/minix/inode.c"
+    },
+    "minix_find_entry": {
+      "calls": 194,
+      "driver": "minix",
+      "line": 155,
+      "name": "minix_find_entry",
+      "path": "fs/minix/dir.c"
+    },
+    "minix_free_in_core_inode": {
+      "calls": 196,
+      "driver": "minix",
+      "line": 90,
+      "name": "minix_free_in_core_inode",
+      "path": "fs/minix/inode.c"
+    },
+    "minix_get_block": {
+      "calls": 2554,
+      "driver": "minix",
+      "line": 437,
+      "name": "minix_get_block",
+      "path": "fs/minix/inode.c"
+    },
+    "minix_get_tree": {
+      "calls": 2,
+      "driver": "minix",
+      "line": 401,
+      "name": "minix_get_tree",
+      "path": "fs/minix/inode.c"
+    },
+    "minix_getattr": {
+      "calls": 100,
+      "driver": "minix",
+      "line": 706,
+      "name": "minix_getattr",
+      "path": "fs/minix/inode.c"
+    },
+    "minix_iget": {
+      "calls": 99,
+      "driver": "minix",
+      "line": 610,
+      "name": "minix_iget",
+      "path": "fs/minix/inode.c"
+    },
+    "minix_init_fs_context": {
+      "calls": 2,
+      "driver": "minix",
+      "line": 411,
+      "name": "minix_init_fs_context",
+      "path": "fs/minix/inode.c"
+    },
+    "minix_inode_by_name": {
+      "calls": 194,
+      "driver": "minix",
+      "line": 442,
+      "name": "minix_inode_by_name",
+      "path": "fs/minix/dir.c"
+    },
+    "minix_lookup": {
+      "calls": 194,
+      "driver": "minix",
+      "line": 23,
+      "name": "minix_lookup",
+      "path": "fs/minix/namei.c"
+    },
+    "minix_make_empty": {
+      "calls": 1,
+      "driver": "minix",
+      "line": 311,
+      "name": "minix_make_empty",
+      "path": "fs/minix/dir.c"
+    },
+    "minix_mkdir": {
+      "calls": 1,
+      "driver": "minix",
+      "line": 109,
+      "name": "minix_mkdir",
+      "path": "fs/minix/namei.c"
+    },
+    "minix_new_block": {
+      "calls": 1333,
+      "driver": "minix",
+      "line": 72,
+      "name": "minix_new_block",
+      "path": "fs/minix/bitmap.c"
+    },
+    "minix_new_inode": {
+      "calls": 97,
+      "driver": "minix",
+      "line": 214,
+      "name": "minix_new_inode",
+      "path": "fs/minix/bitmap.c"
+    },
+    "minix_prepare_chunk": {
+      "calls": 98,
+      "driver": "minix",
+      "line": 456,
+      "name": "minix_prepare_chunk",
+      "path": "fs/minix/inode.c"
+    },
+    "minix_put_super": {
+      "calls": 2,
+      "driver": "minix",
+      "line": 59,
+      "name": "minix_put_super",
+      "path": "fs/minix/inode.c"
+    },
+    "minix_read_folio": {
+      "calls": 361,
+      "driver": "minix",
+      "line": 451,
+      "name": "minix_read_folio",
+      "path": "fs/minix/inode.c"
+    },
+    "minix_readdir": {
+      "calls": 2,
+      "driver": "minix",
+      "line": 84,
+      "name": "minix_readdir",
+      "path": "fs/minix/dir.c"
+    },
+    "minix_set_inode": {
+      "calls": 196,
+      "driver": "minix",
+      "line": 506,
+      "name": "minix_set_inode",
+      "path": "fs/minix/inode.c"
+    },
+    "minix_write_begin": {
+      "calls": 355,
+      "driver": "minix",
+      "line": 473,
+      "name": "minix_write_begin",
+      "path": "fs/minix/inode.c"
+    },
+    "minix_write_inode": {
+      "calls": 195,
+      "driver": "minix",
+      "line": 682,
+      "name": "minix_write_inode",
+      "path": "fs/minix/inode.c"
+    },
+    "minix_writepages": {
+      "calls": 195,
+      "driver": "minix",
+      "line": 446,
+      "name": "minix_writepages",
+      "path": "fs/minix/inode.c"
+    },
+    "set_multicast_list": {
+      "calls": 64,
+      "driver": "dummy",
+      "line": 50,
+      "name": "set_multicast_list",
+      "path": "drivers/net/dummy.c"
+    }
+  },
+  "image": "a8d1532ea0dd4a00b92d2f124abba8059704dbb7335ccf090a139ba4816152a1",
+  "loaded": {
+    "bfs": "fs/bfs/bfs.ko",
+    "brd": "drivers/block/brd.ko",
+    "cramfs": "fs/cramfs/cramfs.ko",
+    "dummy": "drivers/net/dummy.ko",
+    "minix": "fs/minix/minix.ko",
+    "mtd": "drivers/mtd/mtd.ko"
+  },
+  "observed": 66,
+  "paths": 13,
+  "serial": "6202bb1d8d51d2cf1f148d431bae2e9746e24e71618f27ba618e2d6bfc0723c9",
+  "snapshots": 24,
+  "source_bytes": 1255910,
+  "trial": "744576286d704d2af6c046c93a95a235405e54c790e2accf7364e8b78875c286"
+}

@@ -1,0 +1,32 @@
+{
+  "after": "2ee3b4bddb053178923a3c15edbbb88ee59e9dee0b3072e76c521ad9596ea371",
+  "before": "a77cd6118db7f209b5a102cb6934f22f893a074dda19d3c7f2c986d99451a168",
+  "control": "locality",
+  "counts": {
+    "boot": 1,
+    "debug_only": 2853,
+    "edited": 3,
+    "identical": 123,
+    "other": 0
+  },
+  "differences": {
+    "arch/x86/boot/header.o": {
+      "group": "boot",
+      "source": "arch/x86/boot/header.S"
+    },
+    "fs/proc/task_mmu.o": {
+      "group": "edited",
+      "source": "fs/proc/task_mmu.c"
+    },
+    "fs/seq_file.o": {
+      "group": "edited",
+      "source": "fs/seq_file.c"
+    },
+    "net/ipv4/proc.o": {
+      "group": "edited",
+      "source": "net/ipv4/proc.c"
+    }
+  },
+  "objects": 2980,
+  "test": "tuned"
+}

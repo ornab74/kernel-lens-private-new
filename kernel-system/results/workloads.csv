@@ -1,0 +1,596 @@
+architecture,build,id,title,group,split,paired,base_median,subject_median,cost_change_pct,min_cost_change_pct,max_cost_change_pct,fewer_comparisons,comparisons,original_noise_estimate_pp,holdout_forecast_pct,absolute_error_pp
+x86_64,mib,archive,Tar and gzip round trip,filesystem,train,False,87195350.0,87229715.0,0.039411505,-0.028907505,0.054018936,1,3,0.2,,
+x86_64,mib,cc,"GNU make, GCC and linker",development,train,False,127745657.5,127377625.0,-0.288097856,-0.346310402,0.206589018,2,3,0.2,,
+x86_64,mib,collector,Combined metrics scrape,utilities,holdout,False,51788521.5,49029010.0,-5.328423017,-5.429918481,-4.88675758,3,3,0.2,-5.286985052,0.041437965
+x86_64,mib,copy,Copy Linux sources to ext4,filesystem,train,False,75150977.0,75128104.0,-0.030436065,-0.03071018,-0.002490986,3,3,0.2,,
+x86_64,mib,disk,ext4 buffered write and sync,storage,train,False,67651724.0,67672913.0,0.03132071,0.015622662,0.086136755,0,3,0.2,,
+x86_64,mib,du,Disk usage and allocation,filesystem,holdout,False,35708626.5,35748079.0,0.110484507,-0.110450902,0.50625442,1,3,0.2,-0.0,0.110484507
+x86_64,mib,fork,Fork and exec shell commands,ipc,train,False,42448397.0,42467989.0,0.046154864,-0.546878131,0.366296518,1,3,0.2,,
+x86_64,mib,free,procps free and vmstat,utilities,holdout,False,63630679.0,63731323.0,0.158168986,0.118134839,0.258276358,0,3,0.2,-0.0,0.158168986
+x86_64,mib,gitdiff,Git working tree diff,development,holdout,False,25494378.5,25517427.0,0.090406205,-0.140507446,0.48357131,1,3,0.214954618,-0.0,0.090406205
+x86_64,mib,gitindex,"Git add, commit and status",development,train,False,203275888.0,203421254.0,0.071511679,-0.147617114,0.120023089,1,3,0.2,,
+x86_64,mib,grep,GNU grep recursive code search,search,train,False,32492680.5,32462855.0,-0.091791442,-0.242800836,0.59038681,2,3,0.2,,
+x86_64,mib,http,HTTP loopback downloads,network,train,False,56825118.5,57072204.0,0.434817395,0.138891923,0.536513619,0,3,0.2,,
+x86_64,mib,interfaces,Network device counters,monitor,train,False,25145923.5,25180455.0,0.137324445,-0.074196917,1.059835802,1,3,0.2,,
+x86_64,mib,iostat,sysstat device statistics,utilities,holdout,False,30450206.0,30475384.0,0.082685812,-0.770329764,0.087789225,1,3,0.2,-0.0,0.082685812
+x86_64,mib,memstat,Memory and VM counters,monitor,train,False,21206543.5,21213419.0,0.032421597,-0.030049687,0.134757935,1,3,0.214428271,,
+x86_64,mib,metadata,Find and stat the source tree,filesystem,train,False,33735335.5,33750270.0,0.044269606,-0.044809099,0.213279337,1,3,0.276977777,,
+x86_64,mib,mmap,File-backed mmap and sync,storage,holdout,False,34968831.0,35096240.0,0.364350184,0.269414211,0.382692232,0,3,0.2,-0.0,0.364350184
+x86_64,mib,netdev,net-tools interface report,utilities,train,False,29887691.5,29832958.0,-0.183130571,-0.426899816,0.026939183,2,3,0.2,,
+x86_64,mib,netstat,Extended TCP and IP counters,monitor,train,False,28591723.0,18424622.0,-35.559595342,-35.644791326,-35.555625661,3,3,0.244344616,,
+x86_64,mib,nettools,net-tools protocol report,utilities,holdout,False,30747866.5,29574806.0,-3.815095594,-3.819876413,-3.681996928,3,3,0.363201931,-3.618055256,0.197040338
+x86_64,mib,pidstat,sysstat process sampling,utilities,train,False,94650347.5,94742377.0,0.097231022,0.092801033,0.113964188,0,3,0.2,,
+x86_64,mib,pipes,Two-process pipe stream,ipc,train,False,66421934.0,66387363.0,-0.052047566,-0.240176686,-0.006695078,3,3,0.2,,
+x86_64,mib,procstat,Process status and accounting,monitor,train,False,21181439.5,21184104.0,0.012579409,-0.126783168,0.076347502,1,3,0.2,,
+x86_64,mib,ps,procps process listing,utilities,holdout,False,78492051.0,78474688.0,-0.022120711,-0.19640715,0.011901842,2,3,0.2,-0.0,0.022120711
+x86_64,mib,pycompile,Compile Python standard modules,development,train,False,44897637.5,44875513.0,-0.049277649,-0.139558568,-0.022077999,3,3,0.2,,
+x86_64,mib,redis,Redis pipelined SET and GET,network,train,False,77644832.0,77899353.0,0.327801598,0.174431442,0.517833563,0,3,0.453192151,,
+x86_64,mib,redissync,Redis synchronous requests,network,holdout,False,99405946.0,99239300.0,-0.167641883,-0.286091538,-0.010228764,3,3,0.374313973,-0.0,0.167641883
+x86_64,mib,smaps,Process mapping reports,monitor,train,False,43633247.5,43653509.0,0.04643592,0.021947713,0.245144485,0,3,0.283055966,,
+x86_64,mib,snmp,SNMP and UDP counters,monitor,train,False,21686412.0,18351875.0,-15.376158122,-15.377380085,-15.308479798,3,3,0.2,,
+x86_64,mib,sqlread,SQLite indexed reads,database,holdout,False,30030134.0,30294002.0,0.878677398,-0.008341621,0.995296924,1,3,0.258710818,-0.0,0.878677398
+x86_64,mib,sqltemp,SQLite temporary database,database,train,False,27019132.0,27001444.0,-0.065464723,-0.227087236,0.955996662,2,3,0.2,,
+x86_64,mib,sqlwal,SQLite WAL transactions,database,train,False,31448644.5,31837571.0,1.236703541,0.065972637,1.365895118,0,3,0.688806992,,
+x86_64,mib,sysstat,"CPU, disk and scheduler counters",monitor,train,False,27674341.5,27582414.0,-0.332175925,-0.33733594,-0.307514092,3,3,0.55897359,,
+x86_64,mib,udp,Local UDP datagrams,network,train,False,41452156.5,41409738.0,-0.102331226,-0.110591351,0.320587664,2,3,0.2,,
+x86_64,mib,unix,Unix socket exchanges,ipc,train,False,33043815.0,33044120.0,0.000923017,-0.088007393,0.14056791,1,3,0.2,,
+x86_64,digits,archive,Tar and gzip round trip,filesystem,train,False,87195350.0,87204873.0,0.010921454,-0.097227662,0.03756393,1,3,0.2,,
+x86_64,digits,cc,"GNU make, GCC and linker",development,train,False,127745657.5,127655949.0,-0.070224305,-0.110837036,0.736299392,2,3,0.2,,
+x86_64,digits,collector,Combined metrics scrape,utilities,holdout,False,51788521.5,50498620.0,-2.490709259,-2.71609511,-2.46238638,3,3,0.2,-2.268235656,0.222473603
+x86_64,digits,copy,Copy Linux sources to ext4,filesystem,train,False,75150977.0,75110111.0,-0.054378535,-0.104842283,0.319770959,2,3,0.2,,
+x86_64,digits,disk,ext4 buffered write and sync,storage,train,False,67651724.0,67736947.0,0.125973139,0.107410419,0.206278557,0,3,0.2,,
+x86_64,digits,du,Disk usage and allocation,filesystem,holdout,False,35708626.5,35680296.0,-0.079337972,-0.119392719,-0.014779342,3,3,0.2,-0.0,0.079337972
+x86_64,digits,fork,Fork and exec shell commands,ipc,train,False,42448397.0,42397722.0,-0.119380244,-0.42816929,0.908722183,2,3,0.2,,
+x86_64,digits,free,procps free and vmstat,utilities,holdout,False,63630679.0,63435014.0,-0.30750104,-0.545156842,0.019306725,2,3,0.2,-0.201822345,0.105678695
+x86_64,digits,gitdiff,Git working tree diff,development,holdout,False,25494378.5,25530055.0,0.139938693,0.063521847,0.208004678,0,3,0.214954618,-0.0,0.139938693
+x86_64,digits,gitindex,"Git add, commit and status",development,train,False,203275888.0,203235890.0,-0.019676707,-0.052703742,0.123810552,2,3,0.2,,
+x86_64,digits,grep,GNU grep recursive code search,search,train,False,32492680.5,32512143.0,0.059898105,-0.227942105,0.505395361,1,3,0.2,,
+x86_64,digits,http,HTTP loopback downloads,network,train,False,56825118.5,56924383.0,0.174684194,0.019171979,0.674818654,0,3,0.2,,
+x86_64,digits,interfaces,Network device counters,monitor,train,False,25145923.5,25168284.0,0.088922962,-0.035057372,0.121620111,1,3,0.2,,
+x86_64,digits,iostat,sysstat device statistics,utilities,holdout,False,30450206.0,30354913.0,-0.31294698,-0.536091611,0.128938372,2,3,0.2,-0.07638832,0.23655866
+x86_64,digits,memstat,Memory and VM counters,monitor,train,False,21206543.5,20579961.0,-2.954665856,-2.956943455,-2.423056355,3,3,0.214428271,,
+x86_64,digits,metadata,Find and stat the source tree,filesystem,train,False,33735335.5,33812468.0,0.228640086,-0.260897064,0.551037947,1,3,0.276977777,,
+x86_64,digits,mmap,File-backed mmap and sync,storage,holdout,False,34968831.0,35060656.0,0.262590991,0.065198062,0.280278171,0,3,0.2,-0.0,0.262590991
+x86_64,digits,netdev,net-tools interface report,utilities,train,False,29887691.5,29925165.0,0.125381045,-0.136767003,0.277808341,1,3,0.2,,
+x86_64,digits,netstat,Extended TCP and IP counters,monitor,train,False,28591723.0,28620536.0,0.10077392,-0.110119282,0.103309619,1,3,0.244344616,,
+x86_64,digits,nettools,net-tools protocol report,utilities,holdout,False,30747866.5,30688632.0,-0.192645887,-0.827519204,0.089471248,2,3,0.363201931,-0.019566625,0.173079262
+x86_64,digits,pidstat,sysstat process sampling,utilities,train,False,94650347.5,93578799.0,-1.132112589,-1.203116027,-1.126931415,3,3,0.2,,
+x86_64,digits,pipes,Two-process pipe stream,ipc,train,False,66421934.0,66358080.0,-0.096133907,-0.203160299,-0.04362866,3,3,0.2,,
+x86_64,digits,procstat,Process status and accounting,monitor,train,False,21181439.5,20986319.0,-0.921186211,-1.025168757,-0.816774044,3,3,0.2,,
+x86_64,digits,ps,procps process listing,utilities,holdout,False,78492051.0,77224046.0,-1.615456577,-1.6326494,-1.466762539,3,3,0.2,-1.203454259,0.412002318
+x86_64,digits,pycompile,Compile Python standard modules,development,train,False,44897637.5,44855476.0,-0.093905832,-1.148582707,0.668982861,2,3,0.2,,
+x86_64,digits,redis,Redis pipelined SET and GET,network,train,False,77644832.0,77892131.0,0.318500271,0.250433925,0.740297822,0,3,0.453192151,,
+x86_64,digits,redissync,Redis synchronous requests,network,holdout,False,99405946.0,98899611.0,-0.509360879,-0.639539208,-0.451580633,3,3,0.374313973,-0.011147514,0.498213365
+x86_64,digits,smaps,Process mapping reports,monitor,train,False,43633247.5,42119268.0,-3.469784137,-3.545694141,-3.175481037,3,3,0.283055966,,
+x86_64,digits,snmp,SNMP and UDP counters,monitor,train,False,21686412.0,21675436.0,-0.050612337,-0.090236227,0.074106311,2,3,0.2,,
+x86_64,digits,sqlread,SQLite indexed reads,database,holdout,False,30030134.0,30320921.0,0.968317357,-0.019417163,1.074813719,1,3,0.258710818,-0.0,0.968317357
+x86_64,digits,sqltemp,SQLite temporary database,database,train,False,27019132.0,27028348.0,0.034109164,0.023679517,0.076949178,0,3,0.2,,
+x86_64,digits,sqlwal,SQLite WAL transactions,database,train,False,31448644.5,31346476.0,-0.324874098,-0.65086589,1.461714828,2,3,0.688806992,,
+x86_64,digits,sysstat,"CPU, disk and scheduler counters",monitor,train,False,27674341.5,27433049.0,-0.871899698,-0.909555517,-0.583390575,3,3,0.55897359,,
+x86_64,digits,udp,Local UDP datagrams,network,train,False,41452156.5,41517209.0,0.156933934,0.021476567,0.791016747,0,3,0.2,,
+x86_64,digits,unix,Unix socket exchanges,ipc,train,False,33043815.0,33110592.0,0.20208623,0.015800234,0.205596721,0,3,0.2,,
+x86_64,smaps,archive,Tar and gzip round trip,filesystem,train,False,87195350.0,87365083.0,0.194658316,0.01606393,0.296687839,0,3,0.2,,
+x86_64,smaps,cc,"GNU make, GCC and linker",development,train,False,127745657.5,127620828.0,-0.097717216,-0.230877124,0.050568842,2,3,0.2,,
+x86_64,smaps,collector,Combined metrics scrape,utilities,holdout,False,51788521.5,51099096.0,-1.33123225,-1.365720587,-1.147670338,3,3,0.2,-1.363573049,0.032340799
+x86_64,smaps,copy,Copy Linux sources to ext4,filesystem,train,False,75150977.0,75492343.0,0.454240269,-0.124055606,2.439447993,1,3,0.2,,
+x86_64,smaps,disk,ext4 buffered write and sync,storage,train,False,67651724.0,67675121.0,0.034584484,0.001560936,0.215577655,0,3,0.2,,
+x86_64,smaps,du,Disk usage and allocation,filesystem,holdout,False,35708626.5,35771218.0,0.175283975,0.033668335,1.196919461,0,3,0.2,-0.0,0.175283975
+x86_64,smaps,fork,Fork and exec shell commands,ipc,train,False,42448397.0,42276581.0,-0.404764401,-0.595610242,-0.368598136,3,3,0.2,,
+x86_64,smaps,free,procps free and vmstat,utilities,holdout,False,63630679.0,63482103.0,-0.23349743,-0.397221912,-0.134576593,3,3,0.2,-0.0,0.23349743
+x86_64,smaps,gitdiff,Git working tree diff,development,holdout,False,25494378.5,25502698.0,0.032632684,-0.032942556,0.329188256,1,3,0.214954618,-0.0,0.032632684
+x86_64,smaps,gitindex,"Git add, commit and status",development,train,False,203275888.0,203367904.0,0.045266559,-0.07012145,0.801559898,1,3,0.2,,
+x86_64,smaps,grep,GNU grep recursive code search,search,train,False,32492680.5,32503102.0,0.032073377,-0.122376792,0.181494722,1,3,0.2,,
+x86_64,smaps,http,HTTP loopback downloads,network,train,False,56825118.5,57293394.0,0.824064274,0.47515695,1.040820531,0,3,0.2,,
+x86_64,smaps,interfaces,Network device counters,monitor,train,False,25145923.5,25198845.0,0.210457572,0.135534891,0.304552346,0,3,0.2,,
+x86_64,smaps,iostat,sysstat device statistics,utilities,holdout,False,30450206.0,30423881.0,-0.086452617,-0.27319027,-0.042354393,3,3,0.2,-0.0,0.086452617
+x86_64,smaps,memstat,Memory and VM counters,monitor,train,False,21206543.5,21193445.0,-0.061766313,-0.072560151,-0.02393365,3,3,0.214428271,,
+x86_64,smaps,metadata,Find and stat the source tree,filesystem,train,False,33735335.5,33716817.0,-0.054893481,-0.087832238,0.379046178,2,3,0.276977777,,
+x86_64,smaps,mmap,File-backed mmap and sync,storage,holdout,False,34968831.0,35053228.0,0.241349218,0.06613032,0.557585125,0,3,0.2,-0.0,0.241349218
+x86_64,smaps,netdev,net-tools interface report,utilities,train,False,29887691.5,29840781.0,-0.156955916,-0.442782608,0.227282525,2,3,0.2,,
+x86_64,smaps,netstat,Extended TCP and IP counters,monitor,train,False,28591723.0,28555212.0,-0.127697796,-0.219077388,-0.025804671,3,3,0.244344616,,
+x86_64,smaps,nettools,net-tools protocol report,utilities,holdout,False,30747866.5,30687632.0,-0.195898145,-0.220986064,0.279744613,2,3,0.363201931,-0.0,0.195898145
+x86_64,smaps,pidstat,sysstat process sampling,utilities,train,False,94650347.5,94619176.0,-0.032933318,-0.088244261,0.193018309,2,3,0.2,,
+x86_64,smaps,pipes,Two-process pipe stream,ipc,train,False,66421934.0,66303388.0,-0.178474177,-0.223079924,0.058099784,2,3,0.2,,
+x86_64,smaps,procstat,Process status and accounting,monitor,train,False,21181439.5,21192101.0,0.050334162,0.033918847,0.093466263,0,3,0.2,,
+x86_64,smaps,ps,procps process listing,utilities,holdout,False,78492051.0,78480312.0,-0.014955655,-0.168810725,0.065000213,2,3,0.2,-0.0,0.014955655
+x86_64,smaps,pycompile,Compile Python standard modules,development,train,False,44897637.5,44836995.0,-0.135068354,-0.192211673,0.0311052,2,3,0.2,,
+x86_64,smaps,redis,Redis pipelined SET and GET,network,train,False,77644832.0,77970573.0,0.419526956,0.07668379,0.463176995,0,3,0.453192151,,
+x86_64,smaps,redissync,Redis synchronous requests,network,holdout,False,99405946.0,98992735.0,-0.415680366,-0.733423934,0.317798897,2,3,0.374313973,-0.0,0.415680366
+x86_64,smaps,smaps,Process mapping reports,monitor,train,False,43633247.5,42746565.0,-2.032125846,-2.100367386,-1.964124949,3,3,0.283055966,,
+x86_64,smaps,snmp,SNMP and UDP counters,monitor,train,False,21686412.0,21671344.0,-0.069481295,-0.133249336,-0.015954691,3,3,0.2,,
+x86_64,smaps,sqlread,SQLite indexed reads,database,holdout,False,30030134.0,30007633.0,-0.074928071,-0.224248084,1.097883879,2,3,0.258710818,-0.0,0.074928071
+x86_64,smaps,sqltemp,SQLite temporary database,database,train,False,27019132.0,27040665.0,0.07969538,0.075561273,1.982669169,0,3,0.2,,
+x86_64,smaps,sqlwal,SQLite WAL transactions,database,train,False,31448644.5,31720285.0,0.863759009,0.463147148,0.878579997,0,3,0.688806992,,
+x86_64,smaps,sysstat,"CPU, disk and scheduler counters",monitor,train,False,27674341.5,27580740.0,-0.33822485,-0.403765705,-0.312966796,3,3,0.55897359,,
+x86_64,smaps,udp,Local UDP datagrams,network,train,False,41452156.5,41590784.0,0.334427715,0.291858157,0.356672638,0,3,0.2,,
+x86_64,smaps,unix,Unix socket exchanges,ipc,train,False,33043815.0,33043751.0,-0.000193682,-0.180539081,0.127848434,2,3,0.2,,
+x86_64,filemap,archive,Tar and gzip round trip,filesystem,train,False,87195350.0,87114132.0,-0.093144875,-0.114955671,-0.026228463,3,3,0.2,,
+x86_64,filemap,cc,"GNU make, GCC and linker",development,train,False,127745657.5,127259271.0,-0.380746015,-0.401266477,-0.006510202,3,3,0.2,,
+x86_64,filemap,collector,Combined metrics scrape,utilities,holdout,False,51788521.5,51774679.0,-0.026728896,-0.08137421,0.062387377,2,3,0.2,-0.188399419,0.161670523
+x86_64,filemap,copy,Copy Linux sources to ext4,filesystem,train,False,75150977.0,75021954.0,-0.17168506,-0.174283829,2.349739246,2,3,0.2,,
+x86_64,filemap,disk,ext4 buffered write and sync,storage,train,False,67651724.0,67638579.0,-0.019430399,-0.120752281,0.101539171,2,3,0.2,,
+x86_64,filemap,du,Disk usage and allocation,filesystem,holdout,False,35708626.5,35549595.0,-0.445358771,-0.66276002,0.377265981,2,3,0.2,-0.564253427,0.118894656
+x86_64,filemap,fork,Fork and exec shell commands,ipc,train,False,42448397.0,42031065.0,-0.983151378,-1.682843289,-0.892759272,3,3,0.2,,
+x86_64,filemap,free,procps free and vmstat,utilities,holdout,False,63630679.0,63070520.0,-0.880328497,-0.972516732,-0.596875605,3,3,0.2,-1.221695777,0.34136728
+x86_64,filemap,gitdiff,Git working tree diff,development,holdout,False,25494378.5,25279087.0,-0.844466556,-0.933709759,-0.48250833,3,3,0.214954618,-0.94747221,0.103005654
+x86_64,filemap,gitindex,"Git add, commit and status",development,train,False,203275888.0,202844570.0,-0.212183552,-0.310964574,0.676473247,2,3,0.2,,
+x86_64,filemap,grep,GNU grep recursive code search,search,train,False,32492680.5,32378501.0,-0.351400679,-0.373654922,-0.312665802,3,3,0.2,,
+x86_64,filemap,http,HTTP loopback downloads,network,train,False,56825118.5,56960719.0,0.238627747,-0.106529474,0.29905349,1,3,0.2,,
+x86_64,filemap,interfaces,Network device counters,monitor,train,False,25145923.5,25172688.0,0.106436735,0.079354811,0.164052436,0,3,0.2,,
+x86_64,filemap,iostat,sysstat device statistics,utilities,holdout,False,30450206.0,30102375.0,-1.142294407,-1.255781324,-0.484958952,3,3,0.2,-1.200782966,0.058488559
+x86_64,filemap,memstat,Memory and VM counters,monitor,train,False,21206543.5,21152413.0,-0.255253762,-0.415845703,-0.173618581,3,3,0.214428271,,
+x86_64,filemap,metadata,Find and stat the source tree,filesystem,train,False,33735335.5,33601408.0,-0.396994718,-0.493608549,-0.259711364,3,3,0.276977777,,
+x86_64,filemap,mmap,File-backed mmap and sync,storage,holdout,False,34968831.0,35076293.0,0.307307957,0.248432669,0.589539296,0,3,0.2,-0.234261542,0.541569499
+x86_64,filemap,netdev,net-tools interface report,utilities,train,False,29887691.5,29651952.0,-0.788751115,-1.332272518,-0.785003753,3,3,0.2,,
+x86_64,filemap,netstat,Extended TCP and IP counters,monitor,train,False,28591723.0,28522234.0,-0.243038868,-0.306637694,0.158371008,2,3,0.244344616,,
+x86_64,filemap,nettools,net-tools protocol report,utilities,holdout,False,30747866.5,30470562.0,-0.901865825,-1.037514261,-0.621921199,3,3,0.363201931,-1.280596862,0.378731037
+x86_64,filemap,pidstat,sysstat process sampling,utilities,train,False,94650347.5,94446997.0,-0.214843902,-0.252315503,-0.150066538,3,3,0.2,,
+x86_64,filemap,pipes,Two-process pipe stream,ipc,train,False,66421934.0,66308642.0,-0.170564139,-0.186751563,-0.062730784,3,3,0.2,,
+x86_64,filemap,procstat,Process status and accounting,monitor,train,False,21181439.5,21155423.0,-0.122826874,-0.196301578,-0.052543643,3,3,0.2,,
+x86_64,filemap,ps,procps process listing,utilities,holdout,False,78492051.0,78227025.0,-0.337646929,-0.354869055,-0.21647415,3,3,0.2,-0.557275605,0.219628676
+x86_64,filemap,pycompile,Compile Python standard modules,development,train,False,44897637.5,44801897.0,-0.213241732,-0.230759358,-0.161771318,3,3,0.2,,
+x86_64,filemap,redis,Redis pipelined SET and GET,network,train,False,77644832.0,77296650.0,-0.448429073,-0.792064306,-0.053323575,3,3,0.453192151,,
+x86_64,filemap,redissync,Redis synchronous requests,network,holdout,False,99405946.0,98461790.0,-0.949798315,-1.020039586,-0.404974769,3,3,0.374313973,-0.780828723,0.168969592
+x86_64,filemap,smaps,Process mapping reports,monitor,train,False,43633247.5,43536919.0,-0.220768578,-0.248845791,-0.036459583,3,3,0.283055966,,
+x86_64,filemap,snmp,SNMP and UDP counters,monitor,train,False,21686412.0,21610542.0,-0.349850404,-0.362245262,-0.252886462,3,3,0.2,,
+x86_64,filemap,sqlread,SQLite indexed reads,database,holdout,False,30030134.0,30045929.0,0.052597168,-0.304544096,0.920671882,1,3,0.258710818,-0.281138005,0.333735173
+x86_64,filemap,sqltemp,SQLite temporary database,database,train,False,27019132.0,26994567.0,-0.090917058,-0.118364276,1.16090702,2,3,0.2,,
+x86_64,filemap,sqlwal,SQLite WAL transactions,database,train,False,31448644.5,31644710.0,0.623446584,-1.494097782,1.05867679,1,3,0.688806992,,
+x86_64,filemap,sysstat,"CPU, disk and scheduler counters",monitor,train,False,27674341.5,27528307.0,-0.527689159,-0.602700881,-0.426125767,3,3,0.55897359,,
+x86_64,filemap,udp,Local UDP datagrams,network,train,False,41452156.5,41524395.0,0.174269582,0.024205013,0.243631474,0,3,0.2,,
+x86_64,filemap,unix,Unix socket exchanges,ipc,train,False,33043815.0,33018622.0,-0.076241197,-0.116430261,0.079567084,2,3,0.2,,
+x86_64,batch,archive,Tar and gzip round trip,filesystem,train,False,87195350.0,87301263.0,0.12146634,0.088370538,0.196304046,0,3,0.2,,
+x86_64,batch,cc,"GNU make, GCC and linker",development,train,False,127745657.5,127355629.0,-0.305316445,-0.38043211,-0.277056384,3,3,0.2,,
+x86_64,batch,collector,Combined metrics scrape,utilities,holdout,False,51788521.5,51675255.0,-0.218709661,-0.223513815,-0.101301405,3,3,0.2,0.019036081,0.237745742
+x86_64,batch,copy,Copy Linux sources to ext4,filesystem,train,False,75150977.0,75086677.0,-0.085561097,-0.098247558,-0.083491929,3,3,0.2,,
+x86_64,batch,disk,ext4 buffered write and sync,storage,train,False,67651724.0,67815824.0,0.242565881,0.105488812,0.377440492,0,3,0.2,,
+x86_64,batch,du,Disk usage and allocation,filesystem,holdout,False,35708626.5,35649886.0,-0.164499466,-0.323343436,0.071776774,2,3,0.2,0.571648936,0.736148402
+x86_64,batch,fork,Fork and exec shell commands,ipc,train,False,42448397.0,42412144.0,-0.085404874,-0.752589079,-0.082754597,3,3,0.2,,
+x86_64,batch,free,procps free and vmstat,utilities,holdout,False,63630679.0,63521826.0,-0.171069996,-0.472236042,0.089043526,2,3,0.2,0.023481573,0.194551569
+x86_64,batch,gitdiff,Git working tree diff,development,holdout,False,25494378.5,25478851.0,-0.060905584,-0.192209039,-0.005265867,3,3,0.214954618,0.554494779,0.615400363
+x86_64,batch,gitindex,"Git add, commit and status",development,train,False,203275888.0,203354830.0,0.038834906,-0.168870004,0.711560045,1,3,0.2,,
+x86_64,batch,grep,GNU grep recursive code search,search,train,False,32492680.5,32497978.0,0.016303672,-0.232755497,0.092209998,1,3,0.2,,
+x86_64,batch,http,HTTP loopback downloads,network,train,False,56825118.5,56834963.0,0.017324205,-0.19257065,0.189147868,1,3,0.2,,
+x86_64,batch,interfaces,Network device counters,monitor,train,False,25145923.5,25189938.0,0.175036323,-0.018756519,1.012909707,1,3,0.2,,
+x86_64,batch,iostat,sysstat device statistics,utilities,holdout,False,30450206.0,30402120.0,-0.15791683,-0.793406784,0.056984836,2,3,0.2,0.118512198,0.276429028
+x86_64,batch,memstat,Memory and VM counters,monitor,train,False,21206543.5,21197157.0,-0.044262282,-0.09650559,0.080477519,2,3,0.214428271,,
+x86_64,batch,metadata,Find and stat the source tree,filesystem,train,False,33735335.5,33801067.0,0.194844661,0.015222911,0.595146001,0,3,0.276977777,,
+x86_64,batch,mmap,File-backed mmap and sync,storage,holdout,False,34968831.0,35120138.0,0.432691044,-0.073800008,0.722983848,1,3,0.2,0.110711027,0.321980017
+x86_64,batch,netdev,net-tools interface report,utilities,train,False,29887691.5,29744657.0,-0.478573262,-0.54730055,0.602383426,2,3,0.2,,
+x86_64,batch,netstat,Extended TCP and IP counters,monitor,train,False,28591723.0,28554813.0,-0.129093304,-0.220549842,0.108482444,2,3,0.244344616,,
+x86_64,batch,nettools,net-tools protocol report,utilities,holdout,False,30747866.5,30713425.0,-0.11201265,-0.55040079,0.227184868,2,3,0.363201931,-0.046744696,0.065267954
+x86_64,batch,pidstat,sysstat process sampling,utilities,train,False,94650347.5,94725648.0,0.079556496,0.022954485,0.125690505,0,3,0.2,,
+x86_64,batch,pipes,Two-process pipe stream,ipc,train,False,66421934.0,66402502.0,-0.029255396,-0.122474603,-0.016208501,3,3,0.2,,
+x86_64,batch,procstat,Process status and accounting,monitor,train,False,21181439.5,21170197.0,-0.053077129,-0.134846831,0.024216957,2,3,0.2,,
+x86_64,batch,ps,procps process listing,utilities,holdout,False,78492051.0,78338455.0,-0.195683509,-0.260551224,0.014587464,2,3,0.2,0.124327596,0.320011105
+x86_64,batch,pycompile,Compile Python standard modules,development,train,False,44897637.5,44817991.0,-0.177395748,-0.757248085,-0.159356937,3,3,0.2,,
+x86_64,batch,redis,Redis pipelined SET and GET,network,train,False,77644832.0,77447651.0,-0.25395251,-0.54407871,0.041065193,2,3,0.453192151,,
+x86_64,batch,redissync,Redis synchronous requests,network,holdout,False,99405946.0,98943208.0,-0.465503341,-0.646254098,-0.034276622,3,3,0.374313973,0.132185309,0.59768865
+x86_64,batch,smaps,Process mapping reports,monitor,train,False,43633247.5,43631001.0,-0.005148597,-0.239041341,0.155625593,2,3,0.283055966,,
+x86_64,batch,snmp,SNMP and UDP counters,monitor,train,False,21686412.0,21634496.0,-0.239394142,-0.334472111,0.400070791,2,3,0.2,,
+x86_64,batch,sqlread,SQLite indexed reads,database,holdout,False,30030134.0,30016825.0,-0.044318817,-0.143635723,0.535502106,2,3,0.258710818,0.239958967,0.284277784
+x86_64,batch,sqltemp,SQLite temporary database,database,train,False,27019132.0,26982702.0,-0.134830386,-0.51979464,0.887156553,2,3,0.2,,
+x86_64,batch,sqlwal,SQLite WAL transactions,database,train,False,31448644.5,31444391.0,-0.013525225,-0.469583037,2.109402521,2,3,0.688806992,,
+x86_64,batch,sysstat,"CPU, disk and scheduler counters",monitor,train,False,27674341.5,27591224.0,-0.300341383,-0.365304085,-0.175800028,3,3,0.55897359,,
+x86_64,batch,udp,Local UDP datagrams,network,train,False,41452156.5,41432595.0,-0.047190548,-0.058649542,-0.038821864,3,3,0.2,,
+x86_64,batch,unix,Unix socket exchanges,ipc,train,False,33043815.0,33062353.0,0.05610127,-0.048550689,0.15747879,1,3,0.2,,
+x86_64,stack,archive,Tar and gzip round trip,filesystem,train,True,87268628.0,87272650.0,0.003076707,-0.215068044,0.150055061,4,9,0.2,,
+x86_64,stack,cc,"GNU make, GCC and linker",development,train,True,127831310.0,127739933.0,0.030494605,-0.458999286,0.590442868,3,9,0.2,,
+x86_64,stack,collector,Combined metrics scrape,utilities,holdout,True,51849884.0,46749727.0,-9.833409829,-10.476951462,-9.41704729,9,9,0.2,-9.837259256,0.003849427
+x86_64,stack,copy,Copy Linux sources to ext4,filesystem,train,True,75176446.0,75163222.0,0.010305739,-2.447587017,0.66139943,3,9,0.2,,
+x86_64,stack,disk,ext4 buffered write and sync,storage,train,True,67663919.0,67748807.0,0.160662147,-0.154897932,0.2498818,1,9,0.2,,
+x86_64,stack,du,Disk usage and allocation,filesystem,holdout,True,35707877.0,35693316.0,-0.149885132,-0.581709405,0.775935038,6,9,0.2,-0.0,0.149885132
+x86_64,stack,fork,Fork and exec shell commands,ipc,train,True,42508709.0,42519353.0,0.036834805,-0.930759975,0.82094961,4,9,0.2,,
+x86_64,stack,free,procps free and vmstat,utilities,holdout,True,63641355.0,63381801.0,-0.443949116,-0.618122659,-0.054130505,9,9,0.2,-0.262535186,0.18141393
+x86_64,stack,gitdiff,Git working tree diff,development,holdout,True,25576333.0,25550977.0,-0.074010116,-1.400376983,0.71094927,5,9,0.214954618,-0.0,0.074010116
+x86_64,stack,gitindex,"Git add, commit and status",development,train,True,203061016.0,203481967.0,0.173553595,-0.930815867,0.969786833,3,9,0.2,,
+x86_64,stack,grep,GNU grep recursive code search,search,train,True,32455509.0,32482592.0,0.087331019,-0.101899973,0.287275992,3,9,0.2,,
+x86_64,stack,http,HTTP loopback downloads,network,train,True,56938763.0,57055011.0,-0.117194766,-0.376067297,0.455115953,5,9,0.2,,
+x86_64,stack,interfaces,Network device counters,monitor,train,True,25221447.0,25195682.0,-0.229664113,-0.902246951,0.18128481,6,9,0.2,,
+x86_64,stack,iostat,sysstat device statistics,utilities,holdout,True,30457979.0,30410865.0,-0.154685247,-0.747778676,0.660838192,5,9,0.2,-0.062995701,0.091689546
+x86_64,stack,memstat,Memory and VM counters,monitor,train,True,21249560.0,20588399.0,-3.103003029,-3.708896442,-2.864409863,9,9,0.214428271,,
+x86_64,stack,metadata,Find and stat the source tree,filesystem,train,True,33713892.0,33727138.0,0.014697477,-0.324924842,0.306467168,4,9,0.276977777,,
+x86_64,stack,mmap,File-backed mmap and sync,storage,holdout,True,35079678.0,35129148.0,0.261607436,-0.682706129,0.824266751,3,9,0.2,-0.0,0.261607436
+x86_64,stack,netdev,net-tools interface report,utilities,train,True,29809635.0,29882412.0,0.055019122,-0.541256289,0.879995698,4,9,0.2,,
+x86_64,stack,netstat,Extended TCP and IP counters,monitor,train,True,28577233.0,17754641.0,-37.786280787,-38.195009065,-37.1780151,9,9,0.244344616,,
+x86_64,stack,nettools,net-tools protocol report,utilities,holdout,True,30702476.0,29485886.0,-4.143470383,-4.623687153,-2.774915821,9,9,0.363201931,-3.788184546,0.355285837
+x86_64,stack,pidstat,sysstat process sampling,utilities,train,True,94691466.0,93540229.0,-1.189325762,-1.390516121,-0.893056347,9,9,0.2,,
+x86_64,stack,pipes,Two-process pipe stream,ipc,train,True,66444143.0,66388540.0,-0.03993881,-0.251687111,0.201634648,6,9,0.2,,
+x86_64,stack,procstat,Process status and accounting,monitor,train,True,21207590.0,21008602.0,-0.969480088,-1.05171309,-0.731638299,9,9,0.2,,
+x86_64,stack,ps,procps process listing,utilities,holdout,True,78506280.0,77317644.0,-1.507509676,-1.806118788,-1.437596232,9,9,0.2,-0.998267282,0.509242394
+x86_64,stack,pycompile,Compile Python standard modules,development,train,True,44861546.0,44878352.0,-0.126692737,-0.873814729,0.788069141,6,9,0.2,,
+x86_64,stack,redis,Redis pipelined SET and GET,network,train,True,77838164.0,77952539.0,0.216612677,-0.838070982,0.579947551,3,9,0.453192151,,
+x86_64,stack,redissync,Redis synchronous requests,network,holdout,True,99498733.0,99419686.0,-0.038262091,-0.725530749,0.84610677,5,9,0.374313973,-0.012153704,0.026108387
+x86_64,stack,smaps,Process mapping reports,monitor,train,True,43573470.0,41329641.0,-5.198988449,-5.548845136,-4.939052226,9,9,0.283055966,,
+x86_64,stack,snmp,SNMP and UDP counters,monitor,train,True,21670106.0,18162446.0,-16.095924958,-16.435772975,-15.153819569,9,9,0.2,,
+x86_64,stack,sqlread,SQLite indexed reads,database,holdout,True,30023870.0,30010479.0,-0.082768962,-1.564330393,1.87090624,6,9,0.258710818,-0.0,0.082768962
+x86_64,stack,sqltemp,SQLite temporary database,database,train,True,27012344.0,27212853.0,0.918061757,-1.060493689,1.570238672,3,9,0.2,,
+x86_64,stack,sqlwal,SQLite WAL transactions,database,train,True,31742972.0,31717165.0,0.056221473,-5.477813508,2.331043642,4,9,0.688806992,,
+x86_64,stack,sysstat,"CPU, disk and scheduler counters",monitor,train,True,27593764.0,27444266.0,-0.563863391,-1.376495084,-0.421163164,9,9,0.55897359,,
+x86_64,stack,udp,Local UDP datagrams,network,train,True,41424480.0,41471896.0,-0.007498492,-0.162897751,0.539949683,5,9,0.2,,
+x86_64,stack,unix,Unix socket exchanges,ipc,train,True,33076316.0,33058660.0,-0.044704858,-0.36248922,0.349597536,5,9,0.2,,
+x86_64,guided,archive,Tar and gzip round trip,filesystem,train,False,87195350.0,84284201.0,-3.33865166,-3.49685161,-3.183947309,3,3,0.2,,
+x86_64,guided,cc,"GNU make, GCC and linker",development,train,False,127745657.5,122448324.0,-4.146781663,-4.367078779,-4.033981742,3,3,0.2,,
+x86_64,guided,collector,Combined metrics scrape,utilities,holdout,False,51788521.5,49603070.0,-4.21995345,-4.350167633,-4.187258947,3,3,0.2,-3.477945474,0.742007976
+x86_64,guided,copy,Copy Linux sources to ext4,filesystem,train,False,75150977.0,72054965.0,-4.119722888,-4.121094793,-4.053702456,3,3,0.2,,
+x86_64,guided,disk,ext4 buffered write and sync,storage,train,False,67651724.0,65965501.0,-2.492505586,-2.527999139,-2.411044248,3,3,0.2,,
+x86_64,guided,du,Disk usage and allocation,filesystem,holdout,False,35708626.5,34133173.0,-4.411968912,-4.670819529,-4.217545304,3,3,0.2,-4.532495972,0.12052706
+x86_64,guided,fork,Fork and exec shell commands,ipc,train,False,42448397.0,40261138.0,-5.152748171,-5.245189824,-4.549300177,3,3,0.2,,
+x86_64,guided,free,procps free and vmstat,utilities,holdout,False,63630679.0,60716874.0,-4.579245493,-4.634327413,-4.509558982,3,3,0.2,-4.512381963,0.06686353
+x86_64,guided,gitdiff,Git working tree diff,development,holdout,False,25494378.5,24268928.0,-4.806747888,-5.163391216,-3.331548169,3,3,0.214954618,-4.768503072,0.038244816
+x86_64,guided,gitindex,"Git add, commit and status",development,train,False,203275888.0,195198975.0,-3.973374845,-4.047368865,-3.947656596,3,3,0.2,,
+x86_64,guided,grep,GNU grep recursive code search,search,train,False,32492680.5,31330121.0,-3.577911955,-3.661453847,-3.553238706,3,3,0.2,,
+x86_64,guided,http,HTTP loopback downloads,network,train,False,56825118.5,54657531.0,-3.814488306,-3.87261401,-3.575168083,3,3,0.2,,
+x86_64,guided,interfaces,Network device counters,monitor,train,False,25145923.5,23787829.0,-5.400853542,-5.441591755,-5.207764591,3,3,0.2,,
+x86_64,guided,iostat,sysstat device statistics,utilities,holdout,False,30450206.0,28904257.0,-5.076973863,-5.182969862,-4.706647962,3,3,0.2,-4.796835133,0.28013873
+x86_64,guided,memstat,Memory and VM counters,monitor,train,False,21206543.5,20432350.0,-3.650729314,-3.746171553,-3.56735882,3,3,0.214428271,,
+x86_64,guided,metadata,Find and stat the source tree,filesystem,train,False,33735335.5,32245623.0,-4.41588168,-4.502811303,-4.401940808,3,3,0.276977777,,
+x86_64,guided,mmap,File-backed mmap and sync,storage,holdout,False,34968831.0,34019990.0,-2.713390676,-2.720597094,-2.713153322,3,3,0.2,-3.691424925,0.978034249
+x86_64,guided,netdev,net-tools interface report,utilities,train,False,29887691.5,28603243.0,-4.297583505,-5.287890836,-4.204076785,3,3,0.2,,
+x86_64,guided,netstat,Extended TCP and IP counters,monitor,train,False,28591723.0,27184229.0,-4.922732359,-4.953405571,-4.821272926,3,3,0.244344616,,
+x86_64,guided,nettools,net-tools protocol report,utilities,holdout,False,30747866.5,29422299.0,-4.31108773,-4.925679965,-4.219182167,3,3,0.363201931,-4.481608686,0.170520956
+x86_64,guided,pidstat,sysstat process sampling,utilities,train,False,94650347.5,89865399.0,-5.05539454,-5.13303715,-4.997839548,3,3,0.2,,
+x86_64,guided,pipes,Two-process pipe stream,ipc,train,False,66421934.0,64519705.0,-2.863856689,-3.128141376,-2.837231448,3,3,0.2,,
+x86_64,guided,procstat,Process status and accounting,monitor,train,False,21181439.5,20219823.0,-4.539901549,-4.648180309,-4.412591977,3,3,0.2,,
+x86_64,guided,ps,procps process listing,utilities,holdout,False,78492051.0,74497547.0,-5.089055451,-5.19456932,-5.059800259,3,3,0.2,-4.74993104,0.339124411
+x86_64,guided,pycompile,Compile Python standard modules,development,train,False,44897637.5,43421314.0,-3.288198627,-3.290494962,-2.542473421,3,3,0.2,,
+x86_64,guided,redis,Redis pipelined SET and GET,network,train,False,77644832.0,75162384.0,-3.197183813,-3.59251212,-2.877600405,3,3,0.453192151,,
+x86_64,guided,redissync,Redis synchronous requests,network,holdout,False,99405946.0,94847601.0,-4.585585856,-4.701621169,-4.035782729,3,3,0.374313973,-4.157314979,0.428270877
+x86_64,guided,smaps,Process mapping reports,monitor,train,False,43633247.5,41996299.0,-3.75160822,-3.760085701,-3.730663183,3,3,0.283055966,,
+x86_64,guided,snmp,SNMP and UDP counters,monitor,train,False,21686412.0,20704929.0,-4.525797075,-4.626251682,-4.435182731,3,3,0.2,,
+x86_64,guided,sqlread,SQLite indexed reads,database,holdout,False,30030134.0,28811216.0,-4.058982887,-4.059718814,-4.047511077,3,3,0.258710818,-4.093748192,0.034765305
+x86_64,guided,sqltemp,SQLite temporary database,database,train,False,27019132.0,26016873.0,-3.709441887,-3.72451269,-3.601277791,3,3,0.2,,
+x86_64,guided,sqlwal,SQLite WAL transactions,database,train,False,31448644.5,30221072.0,-3.90341943,-5.099445542,-2.469017385,3,3,0.688806992,,
+x86_64,guided,sysstat,"CPU, disk and scheduler counters",monitor,train,False,27674341.5,26074342.0,-5.781526906,-5.808736226,-5.561366293,3,3,0.55897359,,
+x86_64,guided,udp,Local UDP datagrams,network,train,False,41452156.5,39801426.0,-3.982254819,-3.992927364,-3.87037403,3,3,0.2,,
+x86_64,guided,unix,Unix socket exchanges,ipc,train,False,33043815.0,31865534.0,-3.565814056,-3.648622291,-3.448960116,3,3,0.2,,
+x86_64,locality,archive,Tar and gzip round trip,filesystem,train,False,87195350.0,82115772.0,-5.825514778,-5.944905319,-5.707633492,3,3,0.2,,
+x86_64,locality,cc,"GNU make, GCC and linker",development,train,False,127745657.5,118983406.0,-6.859138441,-7.233425136,-6.817926081,3,3,0.2,,
+x86_64,locality,collector,Combined metrics scrape,utilities,holdout,False,51788521.5,47933097.0,-7.444554099,-7.599912849,-7.15473312,3,3,0.2,-5.003687735,2.440866364
+x86_64,locality,copy,Copy Linux sources to ext4,filesystem,train,False,75150977.0,69888732.0,-7.002230989,-7.03796439,-6.989994288,3,3,0.2,,
+x86_64,locality,disk,ext4 buffered write and sync,storage,train,False,67651724.0,65074395.0,-3.809701878,-3.813237635,-3.794175297,3,3,0.2,,
+x86_64,locality,du,Disk usage and allocation,filesystem,holdout,False,35708626.5,33362605.0,-6.569901253,-6.807023227,-6.314455976,3,3,0.2,-6.208219829,0.361681424
+x86_64,locality,fork,Fork and exec shell commands,ipc,train,False,42448397.0,40061684.0,-5.622622216,-6.211165053,-5.241792758,3,3,0.2,,
+x86_64,locality,free,procps free and vmstat,utilities,holdout,False,63630679.0,59621089.0,-6.301347185,-6.394124759,-5.682802788,3,3,0.2,-5.492917459,0.808429726
+x86_64,locality,gitdiff,Git working tree diff,development,holdout,False,25494378.5,23530266.0,-7.704100337,-7.806534684,-6.434000735,3,3,0.214954618,-6.372470754,1.331629583
+x86_64,locality,gitindex,"Git add, commit and status",development,train,False,203275888.0,189606694.0,-6.724454206,-6.747328045,-5.846678677,3,3,0.2,,
+x86_64,locality,grep,GNU grep recursive code search,search,train,False,32492680.5,30806505.0,-5.189401041,-5.22772044,-4.800547311,3,3,0.2,,
+x86_64,locality,http,HTTP loopback downloads,network,train,False,56825118.5,53673505.0,-5.546162653,-5.835429098,-5.345374687,3,3,0.2,,
+x86_64,locality,interfaces,Network device counters,monitor,train,False,25145923.5,23269940.0,-7.460388162,-7.702610326,-7.32991771,3,3,0.2,,
+x86_64,locality,iostat,sysstat device statistics,utilities,holdout,False,30450206.0,28536050.0,-6.286184074,-6.826370895,-6.260923161,3,3,0.2,-5.6451748,0.641009274
+x86_64,locality,memstat,Memory and VM counters,monitor,train,False,21206543.5,20058882.0,-5.41182725,-5.680810265,-5.393464993,3,3,0.214428271,,
+x86_64,locality,metadata,Find and stat the source tree,filesystem,train,False,33735335.5,31628492.0,-6.245212827,-6.308235767,-6.212374855,3,3,0.276977777,,
+x86_64,locality,mmap,File-backed mmap and sync,storage,holdout,False,34968831.0,33553844.0,-4.046423514,-4.559935103,-3.935301698,3,3,0.2,-4.348963323,0.302539809
+x86_64,locality,netdev,net-tools interface report,utilities,train,False,29887691.5,28010647.0,-6.280326134,-6.998143366,-6.189690161,3,3,0.2,,
+x86_64,locality,netstat,Extended TCP and IP counters,monitor,train,False,28591723.0,26926226.0,-5.825101901,-5.835531493,-5.682903405,3,3,0.244344616,,
+x86_64,locality,nettools,net-tools protocol report,utilities,holdout,False,30747866.5,28724188.0,-6.581524933,-6.669901796,-6.395879532,3,3,0.363201931,-5.366839999,1.214684934
+x86_64,locality,pidstat,sysstat process sampling,utilities,train,False,94650347.5,87748960.0,-7.291455005,-7.339130477,-7.259964365,3,3,0.2,,
+x86_64,locality,pipes,Two-process pipe stream,ipc,train,False,66421934.0,62956086.0,-5.217926958,-5.428489932,-5.18356632,3,3,0.2,,
+x86_64,locality,procstat,Process status and accounting,monitor,train,False,21181439.5,19761872.0,-6.701940631,-6.730611959,-6.684099539,3,3,0.2,,
+x86_64,locality,ps,procps process listing,utilities,holdout,False,78492051.0,72572310.0,-7.541835032,-7.542014668,-7.46728863,3,3,0.2,-5.54999658,1.991838452
+x86_64,locality,pycompile,Compile Python standard modules,development,train,False,44897637.5,42358237.0,-5.655978001,-5.70627018,-5.55535578,3,3,0.2,,
+x86_64,locality,redis,Redis pipelined SET and GET,network,train,False,77644832.0,73795075.0,-4.958162573,-5.784504756,-4.647049787,3,3,0.453192151,,
+x86_64,locality,redissync,Redis synchronous requests,network,holdout,False,99405946.0,93358006.0,-6.084082737,-6.286101839,-5.464368298,3,3,0.374313973,-3.854294839,2.229787898
+x86_64,locality,smaps,Process mapping reports,monitor,train,False,43633247.5,40146547.0,-7.990925956,-8.054281314,-7.989821294,3,3,0.283055966,,
+x86_64,locality,snmp,SNMP and UDP counters,monitor,train,False,21686412.0,20389757.0,-5.979112635,-6.055423092,-5.948914002,3,3,0.2,,
+x86_64,locality,sqlread,SQLite indexed reads,database,holdout,False,30030134.0,28234699.0,-5.97877785,-6.196156168,-5.401927277,3,3,0.258710818,-5.060161712,0.918616138
+x86_64,locality,sqltemp,SQLite temporary database,database,train,False,27019132.0,25464406.0,-5.754167084,-5.920127264,-5.04778984,3,3,0.2,,
+x86_64,locality,sqlwal,SQLite WAL transactions,database,train,False,31448644.5,29603359.0,-5.867615375,-6.199244931,-3.698443982,3,3,0.688806992,,
+x86_64,locality,sysstat,"CPU, disk and scheduler counters",monitor,train,False,27674341.5,25636568.0,-7.363403751,-7.403213189,-6.573054322,3,3,0.55897359,,
+x86_64,locality,udp,Local UDP datagrams,network,train,False,41452156.5,39253617.0,-5.303800057,-5.421784268,-5.267126452,3,3,0.2,,
+x86_64,locality,unix,Unix socket exchanges,ipc,train,False,33043815.0,31427857.0,-4.890349374,-4.908567609,-4.882756425,3,3,0.2,,
+x86_64,vmlookup,archive,Tar and gzip round trip,filesystem,train,False,87195350.0,87227239.0,0.036571904,-0.077908971,0.082174107,1,3,0.2,,
+x86_64,vmlookup,cc,"GNU make, GCC and linker",development,train,False,127745657.5,127461673.0,-0.222304621,-0.333231288,-0.072647871,3,3,0.2,,
+x86_64,vmlookup,collector,Combined metrics scrape,utilities,holdout,False,51788521.5,51848555.0,0.115920475,-0.090295105,0.341441491,1,3,0.2,-0.115228143,0.231148618
+x86_64,vmlookup,copy,Copy Linux sources to ext4,filesystem,train,False,75150977.0,75057615.0,-0.124232583,-0.241038783,-0.072612496,3,3,0.2,,
+x86_64,vmlookup,disk,ext4 buffered write and sync,storage,train,False,67651724.0,67614543.0,-0.054959427,-0.125804628,0.015205821,2,3,0.2,,
+x86_64,vmlookup,du,Disk usage and allocation,filesystem,holdout,False,35708626.5,35596520.0,-0.313947948,-0.396521832,-0.26865357,3,3,0.2,-0.708009355,0.394061407
+x86_64,vmlookup,fork,Fork and exec shell commands,ipc,train,False,42448397.0,41969753.0,-1.127590283,-1.2605423,-0.686751493,3,3,0.2,,
+x86_64,vmlookup,free,procps free and vmstat,utilities,holdout,False,63630679.0,63158255.0,-0.742446894,-0.830561623,-0.719357403,3,3,0.2,-1.201569208,0.459122314
+x86_64,vmlookup,gitdiff,Git working tree diff,development,holdout,False,25494378.5,25431881.0,-0.245142277,-0.628332634,0.075167551,2,3,0.214954618,-0.919364597,0.67422232
+x86_64,vmlookup,gitindex,"Git add, commit and status",development,train,False,203275888.0,202804859.0,-0.231719071,-0.282862865,0.615196427,2,3,0.2,,
+x86_64,vmlookup,grep,GNU grep recursive code search,search,train,False,32492680.5,32454146.0,-0.118594402,-0.432689756,-0.027635455,3,3,0.2,,
+x86_64,vmlookup,http,HTTP loopback downloads,network,train,False,56825118.5,56710522.0,-0.20166522,-0.270164857,0.059196533,2,3,0.2,,
+x86_64,vmlookup,interfaces,Network device counters,monitor,train,False,25145923.5,25141672.0,-0.016907313,-0.116219633,0.116195772,2,3,0.2,,
+x86_64,vmlookup,iostat,sysstat device statistics,utilities,holdout,False,30450206.0,30228031.0,-0.729633816,-0.790730283,-0.585844969,3,3,0.2,-1.124436741,0.394802925
+x86_64,vmlookup,memstat,Memory and VM counters,monitor,train,False,21206543.5,21154915.0,-0.243455516,-0.332088537,-0.0592718,3,3,0.214428271,,
+x86_64,vmlookup,metadata,Find and stat the source tree,filesystem,train,False,33735335.5,33685092.0,-0.148934342,-0.411967149,-0.078109494,3,3,0.276977777,,
+x86_64,vmlookup,mmap,File-backed mmap and sync,storage,holdout,False,34968831.0,34948431.0,-0.058337666,-0.116992758,0.00580517,2,3,0.2,-0.092404817,0.034067151
+x86_64,vmlookup,netdev,net-tools interface report,utilities,train,False,29887691.5,29654846.0,-0.779068199,-1.113048494,-0.602550719,3,3,0.2,,
+x86_64,vmlookup,netstat,Extended TCP and IP counters,monitor,train,False,28591723.0,28529533.0,-0.217510501,-0.246375498,-0.207091402,3,3,0.244344616,,
+x86_64,vmlookup,nettools,net-tools protocol report,utilities,holdout,False,30747866.5,30521782.0,-0.735285162,-1.065922736,-0.033181164,3,3,0.363201931,-1.2391981,0.503912938
+x86_64,vmlookup,pidstat,sysstat process sampling,utilities,train,False,94650347.5,94490640.0,-0.168734193,-0.22153907,-0.127325998,3,3,0.2,,
+x86_64,vmlookup,pipes,Two-process pipe stream,ipc,train,False,66421934.0,66336593.0,-0.12848316,-0.216183106,0.135202326,2,3,0.2,,
+x86_64,vmlookup,procstat,Process status and accounting,monitor,train,False,21181439.5,21157974.0,-0.110783311,-0.325329636,-0.085525349,3,3,0.2,,
+x86_64,vmlookup,ps,procps process listing,utilities,holdout,False,78492051.0,78254746.0,-0.302329977,-0.368171039,-0.036843221,3,3,0.2,-0.583627508,0.281297531
+x86_64,vmlookup,pycompile,Compile Python standard modules,development,train,False,44897637.5,44812222.0,-0.190244977,-0.259384472,0.358209271,2,3,0.2,,
+x86_64,vmlookup,redis,Redis pipelined SET and GET,network,train,False,77644832.0,77740909.0,0.123739079,-0.002222943,0.269730766,1,3,0.453192151,,
+x86_64,vmlookup,redissync,Redis synchronous requests,network,holdout,False,99405946.0,98903451.0,-0.505497931,-0.697687641,0.377520677,2,3,0.374313973,-0.402204342,0.103293589
+x86_64,vmlookup,smaps,Process mapping reports,monitor,train,False,43633247.5,43653840.0,0.047194516,-0.093952438,0.221492796,1,3,0.283055966,,
+x86_64,vmlookup,snmp,SNMP and UDP counters,monitor,train,False,21686412.0,21646012.0,-0.186291766,-0.306385399,-0.183419,3,3,0.2,,
+x86_64,vmlookup,sqlread,SQLite indexed reads,database,holdout,False,30030134.0,29969786.0,-0.200958144,-0.244870702,0.613004258,2,3,0.258710818,-0.217400499,0.016442355
+x86_64,vmlookup,sqltemp,SQLite temporary database,database,train,False,27019132.0,27001210.0,-0.066330776,-0.13313159,1.154726214,2,3,0.2,,
+x86_64,vmlookup,sqlwal,SQLite WAL transactions,database,train,False,31448644.5,31394591.0,-0.171878632,-0.272553877,0.795355425,2,3,0.688806992,,
+x86_64,vmlookup,sysstat,"CPU, disk and scheduler counters",monitor,train,False,27674341.5,27566862.0,-0.388372385,-0.474004052,-0.378334205,3,3,0.55897359,,
+x86_64,vmlookup,udp,Local UDP datagrams,network,train,False,41452156.5,41518658.0,0.16042953,-0.166344784,0.744835796,1,3,0.2,,
+x86_64,vmlookup,unix,Unix socket exchanges,ipc,train,False,33043815.0,32960933.0,-0.250824549,-0.27164539,-0.025145402,3,3,0.2,,
+arm64,armstack,archive,Tar and gzip round trip,filesystem,train,True,68351981.0,68367064.0,-0.005198519,-0.083982935,0.395718582,4,7,0.2,,
+arm64,armstack,cc,"GNU make, GCC and linker",development,train,True,98882830.0,99222440.0,0.119973375,-0.311235477,0.818101585,2,7,0.2,,
+arm64,armstack,collector,Combined metrics scrape,utilities,holdout,True,48878867.0,42067044.0,-13.897944893,-14.178391287,-13.695636788,7,7,0.2,-15.416902265,1.518957372
+arm64,armstack,copy,Copy Linux sources to ext4,filesystem,train,True,59384112.0,59322297.0,-0.047159079,-1.646662462,0.094024869,5,7,0.2,,
+arm64,armstack,disk,ext4 buffered write and sync,storage,train,True,54276548.0,53891714.0,-1.225750979,-6.826359584,1.112140142,5,7,0.604569863,,
+arm64,armstack,du,Disk usage and allocation,filesystem,holdout,True,28396764.0,28380993.0,-0.020847694,-0.171654975,0.853236852,4,7,0.2,-0.0,0.020847694
+arm64,armstack,fork,Fork and exec shell commands,ipc,train,True,40183741.0,40171607.0,0.036016008,-0.520178455,0.80338021,3,7,0.2,,
+arm64,armstack,free,procps free and vmstat,utilities,holdout,True,58350854.0,58196267.0,-0.232216748,-0.535906334,-0.093329479,7,7,0.2,-0.430381701,0.198164953
+arm64,armstack,gitdiff,Git working tree diff,development,holdout,True,24817949.0,24802972.0,-0.117701009,-0.259284275,0.068414241,6,7,0.2,-0.0,0.117701009
+arm64,armstack,gitindex,"Git add, commit and status",development,train,True,159684662.0,159669950.0,0.054938038,-1.00986148,0.615239427,2,7,0.2,,
+arm64,armstack,grep,GNU grep recursive code search,search,train,True,23863832.0,23854553.0,0.013845254,-0.214836186,0.154070503,3,7,0.2,,
+arm64,armstack,http,HTTP loopback downloads,network,train,True,39347550.0,39708009.0,0.597734802,-4.170881878,2.764409653,2,7,0.899994066,,
+arm64,armstack,interfaces,Network device counters,monitor,train,True,19307976.0,19289640.0,-0.102278975,-0.216152574,0.039046555,6,7,0.2,,
+arm64,armstack,iostat,sysstat device statistics,utilities,holdout,True,27865264.0,27812224.0,-0.172908021,-0.392788485,0.081203115,6,7,0.2,-0.111409623,0.061498398
+arm64,armstack,memstat,Memory and VM counters,monitor,train,True,18378165.0,17688239.0,-3.774900035,-3.851691833,-2.772407636,7,7,0.2,,
+arm64,armstack,metadata,Find and stat the source tree,filesystem,train,True,25974348.0,25958212.0,-0.081832679,-1.218236352,-0.004161798,7,7,0.2,,
+arm64,armstack,mmap,File-backed mmap and sync,storage,holdout,True,28322591.0,28213444.0,0.343897801,-2.130027581,7.318983989,3,7,1.558734234,-0.0,0.343897801
+arm64,armstack,netdev,net-tools interface report,utilities,train,True,27826101.0,27797648.0,-0.115114892,-0.230544369,0.131026311,4,7,0.2,,
+arm64,armstack,netstat,Extended TCP and IP counters,monitor,train,True,25441311.0,14300196.0,-43.786151299,-44.04057251,-42.964542983,7,7,0.2,,
+arm64,armstack,nettools,net-tools protocol report,utilities,holdout,True,28922102.0,27671459.0,-4.360838085,-4.654797575,-4.003405462,7,7,0.202410258,-4.554549767,0.193711682
+arm64,armstack,pidstat,sysstat process sampling,utilities,train,True,87779020.0,86741735.0,-1.118178957,-1.327080545,-1.045618523,7,7,0.2,,
+arm64,armstack,pipes,Two-process pipe stream,ipc,train,True,43282986.0,43294829.0,0.148472859,-0.093189804,0.400224986,2,7,0.216195272,,
+arm64,armstack,procstat,Process status and accounting,monitor,train,True,17860793.0,17657913.0,-1.087037309,-1.558969896,-0.507964914,7,7,0.2,,
+arm64,armstack,ps,procps process listing,utilities,holdout,True,68717381.0,67650686.0,-1.556964753,-1.71244125,-1.281834115,7,7,0.2,-1.776597677,0.219632924
+arm64,armstack,pycompile,Compile Python standard modules,development,train,True,25965008.0,26097882.0,0.172512945,-10.022417315,8.5272143,3,7,0.2,,
+arm64,armstack,redis,Redis pipelined SET and GET,network,train,True,79569329.0,78644252.0,-1.323954951,-2.044629533,0.613264794,5,7,0.784657395,,
+arm64,armstack,redissync,Redis synchronous requests,network,holdout,True,105411323.0,105261820.0,-0.22779394,-7.226248574,7.183801357,5,7,1.192846236,-0.082097136,0.145696804
+arm64,armstack,smaps,Process mapping reports,monitor,train,True,41045211.0,36781371.0,-10.433304874,-10.468481193,-9.871843875,7,7,0.2,,
+arm64,armstack,snmp,SNMP and UDP counters,monitor,train,True,18769764.0,15233277.0,-18.743633398,-19.306623064,-17.497338504,7,7,0.2,,
+arm64,armstack,sqlread,SQLite indexed reads,database,holdout,True,23114036.0,23115979.0,0.020275852,-4.762924985,0.270878699,3,7,0.2,-0.0,0.020275852
+arm64,armstack,sqltemp,SQLite temporary database,database,train,True,19694449.0,19685767.0,0.081425352,-0.389816872,7.259471497,2,7,0.2,,
+arm64,armstack,sqlwal,SQLite WAL transactions,database,train,True,25955455.0,26682360.0,-0.37456866,-13.571893423,5.578298694,4,7,3.900816679,,
+arm64,armstack,sysstat,"CPU, disk and scheduler counters",monitor,train,True,25673671.0,25475280.0,-0.646462616,-1.443291339,-0.165613246,7,7,0.2,,
+arm64,armstack,udp,Local UDP datagrams,network,train,True,33649471.0,33571560.0,-0.330397467,-0.759812923,1.438121494,5,7,4.455721658,,
+arm64,armstack,unix,Unix socket exchanges,ipc,train,True,25039927.0,25008295.0,-0.28139459,-2.852580254,0.404642845,4,7,0.2,,
+x86_64,tuned,archive,Tar and gzip round trip,filesystem,train,True,87311077.0,81997273.0,-6.000148878,-6.554415016,-5.934114863,7,7,0.2,,
+x86_64,tuned,cc,"GNU make, GCC and linker",development,train,True,127918143.0,118929538.0,-6.876516693,-7.517820687,-6.569995915,7,7,0.2,,
+x86_64,tuned,collector,Combined metrics scrape,utilities,holdout,True,51794443.0,44716032.0,-13.604610886,-13.812145832,-13.253823668,7,7,0.2,-17.536967131,3.932356245
+x86_64,tuned,copy,Copy Linux sources to ext4,filesystem,train,True,75186907.0,69900033.0,-7.016546112,-9.280816402,-6.910252321,7,7,0.2,,
+x86_64,tuned,disk,ext4 buffered write and sync,storage,train,True,67725212.0,65079659.0,-3.96721275,-4.16089818,-3.633561822,7,7,0.2,,
+x86_64,tuned,du,Disk usage and allocation,filesystem,holdout,True,35724345.0,33406549.0,-6.265758295,-6.956453342,-6.170643577,7,7,0.2,-6.219465145,0.04629315
+x86_64,tuned,fork,Fork and exec shell commands,ipc,train,True,42535514.0,40001404.0,-6.019881175,-6.906254845,-4.474122331,7,7,0.2,,
+x86_64,tuned,free,procps free and vmstat,utilities,holdout,True,63543398.0,59672802.0,-6.12094273,-6.428615403,-5.549878626,7,7,0.2,-5.974761526,0.146181204
+x86_64,tuned,gitdiff,Git working tree diff,development,holdout,True,25506730.0,23573132.0,-7.479347607,-9.21479427,-6.768568284,7,7,0.214954618,-7.210755626,0.268591981
+x86_64,tuned,gitindex,"Git add, commit and status",development,train,True,203129354.0,189819072.0,-6.565940086,-7.476251712,-5.738802163,7,7,0.2,,
+x86_64,tuned,grep,GNU grep recursive code search,search,train,True,32466326.0,30848251.0,-5.096388311,-5.995763265,-4.617615774,7,7,0.2,,
+x86_64,tuned,http,HTTP loopback downloads,network,train,True,56934107.0,53568737.0,-5.871781833,-6.088677734,-4.817057007,7,7,0.2,,
+x86_64,tuned,interfaces,Network device counters,monitor,train,True,25203155.0,23238797.0,-7.79409562,-8.784430974,-7.431199537,7,7,0.2,,
+x86_64,tuned,iostat,sysstat device statistics,utilities,holdout,True,30387664.0,28489730.0,-6.164144261,-6.665088603,-5.630108619,7,7,0.2,-6.738112839,0.573968578
+x86_64,tuned,memstat,Memory and VM counters,monitor,train,True,21227201.0,19731329.0,-6.951207177,-8.032496608,-6.628144602,7,7,0.214428271,,
+x86_64,tuned,metadata,Find and stat the source tree,filesystem,train,True,33774295.0,31631836.0,-6.35195588,-6.449671885,-6.169754422,7,7,0.276977777,,
+x86_64,tuned,mmap,File-backed mmap and sync,storage,holdout,True,35137738.0,33399452.0,-4.793284762,-5.183058331,-4.128600241,7,7,0.2,-4.931824765,0.138540003
+x86_64,tuned,netdev,net-tools interface report,utilities,train,True,29886326.0,27950277.0,-6.353621093,-7.223322801,-6.151211858,7,7,0.2,,
+x86_64,tuned,netstat,Extended TCP and IP counters,monitor,train,True,28581100.0,16943380.0,-40.756583093,-41.178839764,-40.26041484,7,7,0.244344616,,
+x86_64,tuned,nettools,net-tools protocol report,utilities,holdout,True,30757967.0,27700287.0,-9.755632449,-10.139573531,-9.529301344,7,7,0.363201931,-9.793638192,0.038005743
+x86_64,tuned,pidstat,sysstat process sampling,utilities,train,True,94703848.0,87176297.0,-7.902555243,-8.036354741,-7.728750571,7,7,0.2,,
+x86_64,tuned,pipes,Two-process pipe stream,ipc,train,True,66430249.0,62887169.0,-5.331976131,-5.44191274,-5.149152921,7,7,0.2,,
+x86_64,tuned,procstat,Process status and accounting,monitor,train,True,21182634.0,19701271.0,-7.004086461,-7.117539337,-6.910996778,7,7,0.2,,
+x86_64,tuned,ps,procps process listing,utilities,holdout,True,78504964.0,72225843.0,-8.040169622,-8.192904767,-7.862327528,7,7,0.2,-8.325878412,0.28570879
+x86_64,tuned,pycompile,Compile Python standard modules,development,train,True,44882305.0,42375891.0,-5.589212742,-6.584594856,-4.954674864,7,7,0.2,,
+x86_64,tuned,redis,Redis pipelined SET and GET,network,train,True,77711993.0,73785726.0,-4.933228915,-5.593063241,-4.756526219,7,7,0.453192151,,
+x86_64,tuned,redissync,Redis synchronous requests,network,holdout,True,99333852.0,93754481.0,-5.798944111,-6.27860178,-5.384594181,7,7,0.374313973,-5.304218623,0.494725488
+x86_64,tuned,smaps,Process mapping reports,monitor,train,True,43629990.0,39895288.0,-8.626736715,-8.906294266,-8.205476986,7,7,0.283055966,,
+x86_64,tuned,snmp,SNMP and UDP counters,monitor,train,True,21659509.0,17140600.0,-20.827042983,-21.24936216,-20.144131871,7,7,0.2,,
+x86_64,tuned,sqlread,SQLite indexed reads,database,holdout,True,30017642.0,28192643.0,-6.006852622,-7.114297239,-4.591602345,7,7,0.258710818,-6.170807659,0.163955037
+x86_64,tuned,sqltemp,SQLite temporary database,database,train,True,27011829.0,25481708.0,-5.724742891,-7.044031802,-4.718762287,7,7,0.2,,
+x86_64,tuned,sqlwal,SQLite WAL transactions,database,train,True,31719532.0,29754481.0,-6.198589392,-8.553608888,-5.386081358,7,7,0.688806992,,
+x86_64,tuned,sysstat,"CPU, disk and scheduler counters",monitor,train,True,27592241.0,25573794.0,-7.31527026,-7.438334156,-6.608529635,7,7,0.55897359,,
+x86_64,tuned,udp,Local UDP datagrams,network,train,True,41470264.0,39296303.0,-5.208377859,-5.567939728,-5.059035044,7,7,0.2,,
+x86_64,tuned,unix,Unix socket exchanges,ipc,train,True,33042190.0,31403769.0,-4.995761256,-5.198493649,-4.777205594,7,7,0.2,,
+x86_64,adapted,archive,Tar and gzip round trip,filesystem,train,True,87206550.0,82021155.0,-5.947367891,-6.104822316,-5.71419204,7,7,0.2,,
+x86_64,adapted,cc,"GNU make, GCC and linker",development,train,True,127713159.0,119057959.0,-6.858669613,-7.131413479,-6.454425734,7,7,0.2,,
+x86_64,adapted,collector,Combined metrics scrape,utilities,holdout,True,51847234.0,43854259.0,-15.33387388,-15.588703191,-15.250869595,7,7,0.2,-17.536967131,2.203093251
+x86_64,adapted,copy,Copy Linux sources to ext4,filesystem,train,True,75154292.0,69851669.0,-7.017879152,-7.187645041,-6.416639086,7,7,0.2,,
+x86_64,adapted,disk,ext4 buffered write and sync,storage,train,True,67732566.0,64995134.0,-4.059590817,-4.209356946,-3.743771656,7,7,0.2,,
+x86_64,adapted,du,Disk usage and allocation,filesystem,holdout,True,35761790.0,33384133.0,-6.283038276,-7.02864317,-5.936242566,7,7,0.2,-6.219465145,0.063573131
+x86_64,adapted,fork,Fork and exec shell commands,ipc,train,True,42486090.0,40057058.0,-5.280771949,-7.206587673,-4.777790166,7,7,0.2,,
+x86_64,adapted,free,procps free and vmstat,utilities,holdout,True,63554926.0,59548773.0,-6.146268734,-6.769068932,-5.902124401,7,7,0.2,-5.974761526,0.171507208
+x86_64,adapted,gitdiff,Git working tree diff,development,holdout,True,25516548.0,23584018.0,-7.575300364,-7.693219203,-6.479317799,7,7,0.214954618,-7.210755626,0.364544738
+x86_64,adapted,gitindex,"Git add, commit and status",development,train,True,203386838.0,189620177.0,-6.67664296,-7.496177013,-6.535682203,7,7,0.2,,
+x86_64,adapted,grep,GNU grep recursive code search,search,train,True,32528338.0,30830719.0,-5.234860687,-5.50696442,-4.947920352,7,7,0.2,,
+x86_64,adapted,http,HTTP loopback downloads,network,train,True,56923036.0,53608736.0,-5.862220232,-6.204719247,-5.568510173,7,7,0.2,,
+x86_64,adapted,interfaces,Network device counters,monitor,train,True,25148767.0,23240606.0,-7.6193477,-7.960376704,-7.338363195,7,7,0.2,,
+x86_64,adapted,iostat,sysstat device statistics,utilities,holdout,True,30435985.0,28477527.0,-6.465811605,-6.901891317,-5.621089379,7,7,0.2,-6.738112839,0.272301234
+x86_64,adapted,memstat,Memory and VM counters,monitor,train,True,21197918.0,19667849.0,-7.304294159,-7.63536052,-7.173879318,7,7,0.214428271,,
+x86_64,adapted,metadata,Find and stat the source tree,filesystem,train,True,33775895.0,31618866.0,-6.407431077,-6.617845521,-5.865694741,7,7,0.276977777,,
+x86_64,adapted,mmap,File-backed mmap and sync,storage,holdout,True,35112233.0,33473667.0,-4.844133541,-5.356467524,-4.139075974,7,7,0.2,-4.931824765,0.087691224
+x86_64,adapted,netdev,net-tools interface report,utilities,train,True,29920849.0,27979937.0,-6.326170758,-6.671707402,-5.619504232,7,7,0.2,,
+x86_64,adapted,netstat,Extended TCP and IP counters,monitor,train,True,28617457.0,16777653.0,-41.354434382,-41.680302483,-41.230414424,7,7,0.244344616,,
+x86_64,adapted,nettools,net-tools protocol report,utilities,holdout,True,30672095.0,27732301.0,-9.620037366,-10.613361204,-9.156349021,7,7,0.363201931,-9.793638192,0.173600826
+x86_64,adapted,pidstat,sysstat process sampling,utilities,train,True,94758287.0,87123591.0,-8.071131897,-8.162719083,-7.897909718,7,7,0.2,,
+x86_64,adapted,pipes,Two-process pipe stream,ipc,train,True,66373285.0,63007276.0,-5.109070403,-5.241829787,-5.004823551,7,7,0.2,,
+x86_64,adapted,procstat,Process status and accounting,monitor,train,True,21195855.0,19685165.0,-7.127289746,-7.342375365,-6.862422903,7,7,0.2,,
+x86_64,adapted,ps,procps process listing,utilities,holdout,True,78562945.0,72038989.0,-8.262118984,-8.546626315,-8.041740031,7,7,0.2,-8.325878412,0.063759428
+x86_64,adapted,pycompile,Compile Python standard modules,development,train,True,44872402.0,42415302.0,-5.493290519,-6.525310877,-4.986117815,7,7,0.2,,
+x86_64,adapted,redis,Redis pipelined SET and GET,network,train,True,78088297.0,73812273.0,-5.60898972,-6.165443403,-4.801901025,7,7,0.453192151,,
+x86_64,adapted,redissync,Redis synchronous requests,network,holdout,True,99209111.0,93703092.0,-5.717256619,-6.01860639,-4.658847109,7,7,0.374313973,-5.304218623,0.413037996
+x86_64,adapted,smaps,Process mapping reports,monitor,train,True,43572048.0,38818110.0,-10.916377017,-11.2095361,-10.766492526,7,7,0.283055966,,
+x86_64,adapted,snmp,SNMP and UDP counters,monitor,train,True,21690048.0,17147520.0,-20.914502259,-21.553452219,-20.226655948,7,7,0.2,,
+x86_64,adapted,sqlread,SQLite indexed reads,database,holdout,True,30004900.0,28192245.0,-6.072977608,-6.27999786,-5.092718189,7,7,0.258710818,-6.170807659,0.097830051
+x86_64,adapted,sqltemp,SQLite temporary database,database,train,True,27016130.0,25471979.0,-5.727963258,-6.162331509,-5.016551959,7,7,0.2,,
+x86_64,adapted,sqlwal,SQLite WAL transactions,database,train,True,31563312.0,29744480.0,-6.076302758,-9.598889823,-3.980924899,7,7,0.688806992,,
+x86_64,adapted,sysstat,"CPU, disk and scheduler counters",monitor,train,True,27645881.0,25560617.0,-7.357836706,-7.909668001,-7.252124597,7,7,0.55897359,,
+x86_64,adapted,udp,Local UDP datagrams,network,train,True,41438256.0,39285968.0,-5.247816535,-5.556215657,-4.440577876,7,7,0.2,,
+x86_64,adapted,unix,Unix socket exchanges,ipc,train,True,33079463.0,31383092.0,-5.085120503,-5.351377044,-4.777455425,7,7,0.2,,
+x86_64,plainopt,archive,Tar and gzip round trip,filesystem,train,True,85867572.0,80925345.0,-5.763478154,-5.94126863,-5.560946754,7,7,0.2,,
+x86_64,plainopt,cc,"GNU make, GCC and linker",development,train,True,126162789.0,117703913.0,-6.690975649,-7.336961781,-6.438826428,7,7,0.2,,
+x86_64,plainopt,collector,Combined metrics scrape,utilities,holdout,True,51103341.0,44232639.0,-13.421111936,-13.9216451,-13.01204807,7,7,0.2,-13.609270502,0.188158566
+x86_64,plainopt,copy,Copy Linux sources to ext4,filesystem,train,True,73781150.0,68852868.0,-6.666425017,-7.296545561,-4.3168055,7,7,0.2,,
+x86_64,plainopt,disk,ext4 buffered write and sync,storage,train,True,67007337.0,64419667.0,-3.877560415,-4.074662765,-3.648505425,7,7,0.2,,
+x86_64,plainopt,du,Disk usage and allocation,filesystem,holdout,True,35087749.0,32930642.0,-6.094022307,-6.386355772,-5.828625081,7,7,0.2,-6.24741548,0.153393173
+x86_64,plainopt,fork,Fork and exec shell commands,ipc,train,True,41697873.0,39694842.0,-5.387090854,-5.83649823,-4.32675453,7,7,0.313888012,,
+x86_64,plainopt,free,procps free and vmstat,utilities,holdout,True,62595372.0,58661596.0,-6.281535822,-6.56411149,-5.793494705,7,7,0.223645231,-6.034974349,0.246561473
+x86_64,plainopt,gitdiff,Git working tree diff,development,holdout,True,25071108.0,23200484.0,-7.46127375,-7.861110368,-6.964755454,7,7,0.2,-7.477165597,0.015891847
+x86_64,plainopt,gitindex,"Git add, commit and status",development,train,True,199791051.0,186973303.0,-6.398516328,-7.445401053,-6.251872908,7,7,0.530334753,,
+x86_64,plainopt,grep,GNU grep recursive code search,search,train,True,32037240.0,30420688.0,-5.089476869,-5.484992453,-4.333341908,7,7,0.2,,
+x86_64,plainopt,http,HTTP loopback downloads,network,train,True,56069955.0,53006265.0,-5.308190234,-5.852907103,-4.956247958,7,7,0.2,,
+x86_64,plainopt,interfaces,Network device counters,monitor,train,True,24756825.0,22948586.0,-7.309804657,-8.092620953,-7.206761157,7,7,0.346785427,,
+x86_64,plainopt,iostat,sysstat device statistics,utilities,holdout,True,29963336.0,28137614.0,-6.085755865,-6.872306933,-5.601207532,7,7,0.323781535,-6.27302693,0.187271065
+x86_64,plainopt,memstat,Memory and VM counters,monitor,train,True,20900472.0,19444657.0,-6.921376715,-7.168457925,-6.580745093,7,7,0.2,,
+x86_64,plainopt,metadata,Find and stat the source tree,filesystem,train,True,33211366.0,31139736.0,-6.239805864,-6.597458052,-5.524506143,7,7,0.257304704,,
+x86_64,plainopt,mmap,File-backed mmap and sync,storage,holdout,True,34659264.0,33058644.0,-4.76058722,-5.151727899,-4.394342758,7,7,0.2,-4.803131764,0.042544544
+x86_64,plainopt,netdev,net-tools interface report,utilities,train,True,29427455.0,27633063.0,-6.104133464,-6.611250669,-4.927573489,7,7,0.2,,
+x86_64,plainopt,netstat,Extended TCP and IP counters,monitor,train,True,28309865.0,16628458.0,-41.267399967,-41.541711035,-40.751268835,7,7,0.2,,
+x86_64,plainopt,nettools,net-tools protocol report,utilities,holdout,True,30229339.0,27361184.0,-9.502013921,-10.106025253,-9.014501879,7,7,0.2,-9.724043948,0.222030027
+x86_64,plainopt,pidstat,sysstat process sampling,utilities,train,True,91762863.0,84692333.0,-7.628428201,-7.829350555,-7.558437825,7,7,0.2,,
+x86_64,plainopt,pipes,Two-process pipe stream,ipc,train,True,65598446.0,62370266.0,-4.908685578,-5.208025232,-4.821354021,7,7,0.2,,
+x86_64,plainopt,procstat,Process status and accounting,monitor,train,True,20873060.0,19437273.0,-6.875015781,-7.272965929,-6.497475106,7,7,0.2,,
+x86_64,plainopt,ps,procps process listing,utilities,holdout,True,76683638.0,70537797.0,-7.983340541,-8.117441757,-7.807146552,7,7,0.2,-8.018717311,0.03537677
+x86_64,plainopt,pycompile,Compile Python standard modules,development,train,True,44351449.0,41952225.0,-5.451174774,-6.951468922,-5.308977461,7,7,0.369502309,,
+x86_64,plainopt,redis,Redis pipelined SET and GET,network,train,True,76945215.0,72924522.0,-4.907455949,-5.716020023,-4.522772237,7,7,0.308680005,,
+x86_64,plainopt,redissync,Redis synchronous requests,network,holdout,True,97532990.0,92125435.0,-5.544334281,-5.748212478,-4.883709732,7,7,0.2,-5.769480223,0.225145942
+x86_64,plainopt,smaps,Process mapping reports,monitor,train,True,42963107.0,39403516.0,-8.247358262,-8.870299441,-7.983810389,7,7,0.2,,
+x86_64,plainopt,snmp,SNMP and UDP counters,monitor,train,True,21464936.0,16958983.0,-20.921724719,-21.212282716,-20.472139046,7,7,0.295718229,,
+x86_64,plainopt,sqlread,SQLite indexed reads,database,holdout,True,29805748.0,27831479.0,-5.838216556,-7.655408279,-4.838200584,7,7,0.517852769,-6.025075935,0.186859379
+x86_64,plainopt,sqltemp,SQLite temporary database,database,train,True,26622975.0,25182797.0,-5.545255435,-5.700239009,-4.424818044,7,7,0.2,,
+x86_64,plainopt,sqlwal,SQLite WAL transactions,database,train,True,31630598.0,29417252.0,-6.599840171,-9.253023662,-4.372549419,7,7,0.363501716,,
+x86_64,plainopt,sysstat,"CPU, disk and scheduler counters",monitor,train,True,27255089.0,25289004.0,-7.188107278,-7.710251859,-6.718787238,7,7,0.2,,
+x86_64,plainopt,udp,Local UDP datagrams,network,train,True,40825076.0,38731257.0,-5.162636969,-5.462507334,-4.835253028,7,7,0.2,,
+x86_64,plainopt,unix,Unix socket exchanges,ipc,train,True,32636432.0,31018964.0,-4.994765349,-5.080688465,-4.90554179,7,7,0.2,,
+x86_64,broadstack,archive,Tar and gzip round trip,filesystem,train,True,88986502.0,88997742.0,0.039380212,-0.025877743,0.373520352,2,7,0.2,,
+x86_64,broadstack,cc,"GNU make, GCC and linker",development,train,True,132233343.0,132024010.0,-0.182973097,-0.472106714,0.13560125,6,7,0.228712092,,
+x86_64,broadstack,collector,Combined metrics scrape,utilities,holdout,True,53824511.0,48698952.0,-9.397419328,-9.796681533,-9.051875117,7,7,0.2,-9.595689969,0.198270641
+x86_64,broadstack,copy,Copy Linux sources to ext4,filesystem,train,True,76535448.0,76552678.0,0.077171447,-0.046134178,0.117200209,3,7,0.2,,
+x86_64,broadstack,disk,ext4 buffered write and sync,storage,train,True,68552012.0,68524130.0,-0.067432011,-0.162136418,0.263729419,5,7,0.2,,
+x86_64,broadstack,du,Disk usage and allocation,filesystem,holdout,True,35986250.0,35936060.0,-0.229729411,-0.581140784,0.497985134,4,7,0.2,-0.0,0.229729411
+x86_64,broadstack,fork,Fork and exec shell commands,ipc,train,True,42617510.0,42566734.0,0.291497556,-0.961878874,0.566984263,3,7,0.2,,
+x86_64,broadstack,free,procps free and vmstat,utilities,holdout,True,63849955.0,63702079.0,-0.123654483,-0.526069422,0.302330349,4,7,0.2,-0.339757877,0.216103394
+x86_64,broadstack,gitdiff,Git working tree diff,development,holdout,True,25591976.0,25645446.0,0.086069791,-0.344859329,0.860338959,3,7,0.253449786,-0.0,0.086069791
+x86_64,broadstack,gitindex,"Git add, commit and status",development,train,True,207612889.0,207603358.0,-0.003512355,-0.71989552,1.660922456,4,7,0.2,,
+x86_64,broadstack,grep,GNU grep recursive code search,search,train,True,32728446.0,32702916.0,-0.093714127,-0.324078937,0.376017353,4,7,0.2,,
+x86_64,broadstack,http,HTTP loopback downloads,network,train,True,57966294.0,57935812.0,-0.065121554,-1.004197936,0.608903487,5,7,0.246948092,,
+x86_64,broadstack,interfaces,Network device counters,monitor,train,True,31024315.0,31057244.0,0.021663989,-0.767493837,0.416527734,3,7,0.270053381,,
+x86_64,broadstack,iostat,sysstat device statistics,utilities,holdout,True,30559938.0,30512547.0,-0.155075576,-0.644248389,0.473399909,5,7,0.310476051,-0.090326523,0.064749053
+x86_64,broadstack,memstat,Memory and VM counters,monitor,train,True,21515614.0,20886974.0,-3.040249499,-3.217872093,-2.921785081,7,7,0.25441877,,
+x86_64,broadstack,metadata,Find and stat the source tree,filesystem,train,True,33992234.0,33995307.0,-0.098278557,-1.018972283,0.303392727,4,7,0.2,,
+x86_64,broadstack,mmap,File-backed mmap and sync,storage,holdout,True,35487382.0,35360495.0,-0.108104315,-0.838849499,0.223916255,4,7,0.742582791,-0.0,0.108104315
+x86_64,broadstack,netdev,net-tools interface report,utilities,train,True,30577028.0,30578712.0,-0.152803923,-0.604493028,0.878984283,4,7,0.291794368,,
+x86_64,broadstack,netstat,Extended TCP and IP counters,monitor,train,True,35692638.0,24818543.0,-30.321269963,-30.816647455,-29.922263469,7,7,0.2,,
+x86_64,broadstack,nettools,net-tools protocol report,utilities,holdout,True,31453169.0,30344379.0,-3.387003707,-4.404588755,-2.695147177,7,7,0.2,-3.26132834,0.125675367
+x86_64,broadstack,pidstat,sysstat process sampling,utilities,train,True,105296579.0,104042008.0,-1.195655469,-1.454919062,-1.015773199,7,7,0.2,,
+x86_64,broadstack,pipes,Two-process pipe stream,ipc,train,True,66561788.0,66594230.0,-0.024825859,-0.218503746,0.237122501,4,7,0.2,,
+x86_64,broadstack,procstat,Process status and accounting,monitor,train,True,21272464.0,21079154.0,-1.024125598,-1.344071624,0.416278717,6,7,0.2,,
+x86_64,broadstack,ps,procps process listing,utilities,holdout,True,83591629.0,82209884.0,-1.578213053,-1.763712912,-1.466226324,7,7,0.2,-1.338854263,0.23935879
+x86_64,broadstack,pycompile,Compile Python standard modules,development,train,True,45111672.0,45330335.0,0.56791492,-0.855074346,0.983995213,3,7,0.2,,
+x86_64,broadstack,redis,Redis pipelined SET and GET,network,train,True,78798157.0,78820677.0,-0.025448771,-0.47338219,0.748319331,4,7,0.2,,
+x86_64,broadstack,redissync,Redis synchronous requests,network,holdout,True,100799429.0,100695445.0,-0.292475946,-1.143151996,0.258794415,5,7,0.222029215,-0.016474067,0.276001879
+x86_64,broadstack,smaps,Process mapping reports,monitor,train,True,43622702.0,41400897.0,-4.982958185,-5.490599122,-4.791655401,7,7,0.2,,
+x86_64,broadstack,snmp,SNMP and UDP counters,monitor,train,True,21726687.0,18198689.0,-16.2267386,-16.614120099,-16.028660265,7,7,0.2,,
+x86_64,broadstack,sqlread,SQLite indexed reads,database,holdout,True,30207857.0,30170789.0,-0.068830125,-2.140196095,0.120245038,5,7,0.2,-0.0,0.068830125
+x86_64,broadstack,sqltemp,SQLite temporary database,database,train,True,27133955.0,27129578.0,0.030753424,-0.393793716,0.196790332,3,7,0.716087682,,
+x86_64,broadstack,sqlwal,SQLite WAL transactions,database,train,True,31742808.0,31855497.0,-0.291632907,-1.644413065,3.097276896,4,7,0.2,,
+x86_64,broadstack,sysstat,"CPU, disk and scheduler counters",monitor,train,True,27667916.0,27556672.0,-0.457708934,-0.683086837,0.094205605,6,7,0.2,,
+x86_64,broadstack,udp,Local UDP datagrams,network,train,True,41909862.0,41912853.0,-0.01066862,-0.381531143,0.304645044,5,7,0.2,,
+x86_64,broadstack,unix,Unix socket exchanges,ipc,train,True,33278184.0,33247157.0,-0.141128539,-0.408363496,0.329123338,4,7,0.21307481,,
+x86_64,broadopt,archive,Tar and gzip round trip,filesystem,train,True,89013816.0,83634595.0,-6.08005054,-6.237861221,-5.895813483,7,7,0.2,,
+x86_64,broadopt,cc,"GNU make, GCC and linker",development,train,True,132307975.0,122898596.0,-7.307132271,-7.54476667,-6.791586177,7,7,0.228712092,,
+x86_64,broadopt,collector,Combined metrics scrape,utilities,holdout,True,53725155.0,46505331.0,-13.501074124,-13.983440981,-13.170494068,7,7,0.2,-13.955571284,0.45449716
+x86_64,broadopt,copy,Copy Linux sources to ext4,filesystem,train,True,76596841.0,71259392.0,-6.968236458,-7.405234252,-4.520482627,7,7,0.2,,
+x86_64,broadopt,disk,ext4 buffered write and sync,storage,train,True,68509496.0,65672562.0,-4.141516564,-4.520824428,-4.032252636,7,7,0.2,,
+x86_64,broadopt,du,Disk usage and allocation,filesystem,holdout,True,35871398.0,33584121.0,-6.519793719,-6.705497333,-5.70747358,7,7,0.2,-6.404683553,0.115110166
+x86_64,broadopt,fork,Fork and exec shell commands,ipc,train,True,42579479.0,40055581.0,-6.173025562,-6.529970056,-5.418623191,7,7,0.2,,
+x86_64,broadopt,free,procps free and vmstat,utilities,holdout,True,63866431.0,59706155.0,-6.418284647,-6.880481822,-6.102792872,7,7,0.2,-5.843469236,0.574815411
+x86_64,broadopt,gitdiff,Git working tree diff,development,holdout,True,25577157.0,23635159.0,-7.607482509,-8.997839221,-7.356015231,7,7,0.253449786,-7.568334446,0.039148063
+x86_64,broadopt,gitindex,"Git add, commit and status",development,train,True,207658046.0,194048657.0,-6.506606193,-7.225053595,-5.699857313,7,7,0.2,,
+x86_64,broadopt,grep,GNU grep recursive code search,search,train,True,32724722.0,31047893.0,-5.185101722,-6.119490142,-4.337410685,7,7,0.2,,
+x86_64,broadopt,http,HTTP loopback downloads,network,train,True,57979206.0,54487175.0,-6.021148851,-6.578575145,-5.279837718,7,7,0.246948092,,
+x86_64,broadopt,interfaces,Network device counters,monitor,train,True,31076106.0,28362916.0,-8.75802389,-9.017645339,-8.358781798,7,7,0.270053381,,
+x86_64,broadopt,iostat,sysstat device statistics,utilities,holdout,True,30513328.0,28597677.0,-6.40846518,-7.035001584,-5.59618065,7,7,0.310476051,-6.190323678,0.218141502
+x86_64,broadopt,memstat,Memory and VM counters,monitor,train,True,21538548.0,19955186.0,-7.277550538,-7.504531679,-6.45514347,7,7,0.25441877,,
+x86_64,broadopt,metadata,Find and stat the source tree,filesystem,train,True,34016064.0,31812221.0,-6.388987274,-6.930994645,-6.233145666,7,7,0.2,,
+x86_64,broadopt,mmap,File-backed mmap and sync,storage,holdout,True,35362916.0,33526332.0,-5.265071926,-9.102666003,-4.175933742,7,7,0.742582791,-4.847793183,0.417278743
+x86_64,broadopt,netdev,net-tools interface report,utilities,train,True,30590979.0,28644635.0,-6.366275473,-6.682038519,-5.996456355,7,7,0.291794368,,
+x86_64,broadopt,netstat,Extended TCP and IP counters,monitor,train,True,35681571.0,23558180.0,-33.943679217,-34.146046485,-33.587442548,7,7,0.2,,
+x86_64,broadopt,nettools,net-tools protocol report,utilities,holdout,True,31367471.0,28328745.0,-9.55118621,-10.366051223,-9.401447402,7,7,0.2,-9.548410433,0.002775777
+x86_64,broadopt,pidstat,sysstat process sampling,utilities,train,True,105285078.0,96611613.0,-8.283997426,-8.426805871,-8.145211381,7,7,0.2,,
+x86_64,broadopt,pipes,Two-process pipe stream,ipc,train,True,66634485.0,63039172.0,-5.445564177,-5.664684271,-5.145272496,7,7,0.2,,
+x86_64,broadopt,procstat,Process status and accounting,monitor,train,True,21263932.0,19734415.0,-7.241939073,-7.624049777,-6.93049583,7,7,0.2,,
+x86_64,broadopt,ps,procps process listing,utilities,holdout,True,83654935.0,76627810.0,-8.369349715,-8.533173773,-8.169632828,7,7,0.2,-8.321830698,0.047519017
+x86_64,broadopt,pycompile,Compile Python standard modules,development,train,True,45138877.0,42750244.0,-5.876386779,-6.703038138,-5.167252495,7,7,0.2,,
+x86_64,broadopt,redis,Redis pipelined SET and GET,network,train,True,78885828.0,74316211.0,-5.750709516,-6.998844528,-5.502639818,7,7,0.2,,
+x86_64,broadopt,redissync,Redis synchronous requests,network,holdout,True,100942414.0,94960834.0,-6.254633083,-6.653454706,-5.425085414,7,7,0.222029215,-5.657003458,0.597629625
+x86_64,broadopt,smaps,Process mapping reports,monitor,train,True,43596853.0,39818974.0,-8.670545555,-9.17891014,-8.477042429,7,7,0.2,,
+x86_64,broadopt,snmp,SNMP and UDP counters,monitor,train,True,21727295.0,17200834.0,-20.953744276,-21.397928552,-20.52276561,7,7,0.2,,
+x86_64,broadopt,sqlread,SQLite indexed reads,database,holdout,True,30198288.0,28293140.0,-6.309395918,-6.950082645,-5.288266673,7,7,0.2,-6.15774611,0.151649808
+x86_64,broadopt,sqltemp,SQLite temporary database,database,train,True,27155744.0,25518024.0,-6.054774958,-6.802057897,-5.939170573,7,7,0.716087682,,
+x86_64,broadopt,sqlwal,SQLite WAL transactions,database,train,True,31823838.0,29781580.0,-6.49767956,-7.577495679,-5.258113906,7,7,0.2,,
+x86_64,broadopt,sysstat,"CPU, disk and scheduler counters",monitor,train,True,27716182.0,25681420.0,-7.289998971,-7.850514722,-6.931904494,7,7,0.2,,
+x86_64,broadopt,udp,Local UDP datagrams,network,train,True,41903774.0,39599949.0,-5.514080738,-5.979892274,-5.011030985,7,7,0.2,,
+x86_64,broadopt,unix,Unix socket exchanges,ipc,train,True,33272688.0,31567796.0,-4.986938401,-5.644274938,-4.758993368,7,7,0.21307481,,
+x86_64,pairwrite,archive,Tar and gzip round trip,filesystem,train,False,87195350.0,87161590.0,-0.038717661,-0.105723528,0.03775316,2,3,0.2,,
+x86_64,pairwrite,cc,"GNU make, GCC and linker",development,train,False,127745657.5,127870710.0,0.097891782,-0.198686597,0.266505732,1,3,0.2,,
+x86_64,pairwrite,collector,Combined metrics scrape,utilities,holdout,False,51788521.5,51577130.0,-0.408182149,-0.603625072,-0.179874801,3,3,0.2,-0.338826312,0.069355837
+x86_64,pairwrite,copy,Copy Linux sources to ext4,filesystem,train,False,75150977.0,75143919.0,-0.009391761,-0.16365722,-0.008518851,3,3,0.2,,
+x86_64,pairwrite,disk,ext4 buffered write and sync,storage,train,False,67651724.0,67666370.0,0.021649116,-0.082515266,0.136612927,1,3,0.2,,
+x86_64,pairwrite,du,Disk usage and allocation,filesystem,holdout,False,35708626.5,35750715.0,0.117866477,0.059104766,0.147369152,0,3,0.2,-0.0,0.117866477
+x86_64,pairwrite,fork,Fork and exec shell commands,ipc,train,False,42448397.0,42592748.0,0.340062311,0.15687047,0.406404039,0,3,0.2,,
+x86_64,pairwrite,free,procps free and vmstat,utilities,holdout,False,63630679.0,63450566.0,-0.28306,-0.366126849,-0.118593737,3,3,0.2,-0.451026701,0.167966701
+x86_64,pairwrite,gitdiff,Git working tree diff,development,holdout,False,25494378.5,25603263.0,0.427092192,0.07595596,0.672275655,0,3,0.214954618,-0.0,0.427092192
+x86_64,pairwrite,gitindex,"Git add, commit and status",development,train,False,203275888.0,205166891.0,0.930264292,0.096327706,1.781031206,0,3,0.2,,
+x86_64,pairwrite,grep,GNU grep recursive code search,search,train,False,32492680.5,32560803.0,0.20965491,-0.072291666,0.469239526,1,3,0.2,,
+x86_64,pairwrite,http,HTTP loopback downloads,network,train,False,56825118.5,56988712.0,0.287889413,-0.157911681,0.326483261,1,3,0.2,,
+x86_64,pairwrite,interfaces,Network device counters,monitor,train,False,25145923.5,25178341.0,0.128917516,0.058894238,0.36052961,0,3,0.2,,
+x86_64,pairwrite,iostat,sysstat device statistics,utilities,holdout,False,30450206.0,30311940.0,-0.454072462,-0.52838723,-0.011766751,3,3,0.2,-0.402763494,0.051308968
+x86_64,pairwrite,memstat,Memory and VM counters,monitor,train,False,21206543.5,20481920.0,-3.416980707,-3.507278308,-3.288265719,3,3,0.214428271,,
+x86_64,pairwrite,metadata,Find and stat the source tree,filesystem,train,False,33735335.5,33738866.0,0.010465288,-0.109907014,0.119579365,1,3,0.276977777,,
+x86_64,pairwrite,mmap,File-backed mmap and sync,storage,holdout,False,34968831.0,35145390.0,0.504903924,0.344741293,0.554922754,0,3,0.2,-0.0,0.504903924
+x86_64,pairwrite,netdev,net-tools interface report,utilities,train,False,29887691.5,29935314.0,0.159338168,-0.675376685,0.167629206,1,3,0.2,,
+x86_64,pairwrite,netstat,Extended TCP and IP counters,monitor,train,False,28591723.0,28562113.0,-0.10356144,-0.154121527,-0.09759118,3,3,0.244344616,,
+x86_64,pairwrite,nettools,net-tools protocol report,utilities,holdout,False,30747866.5,30651024.0,-0.314956812,-0.356667023,0.075984134,2,3,0.363201931,-0.381291287,0.066334475
+x86_64,pairwrite,pidstat,sysstat process sampling,utilities,train,False,94650347.5,93589115.0,-1.121213528,-1.150840466,-1.025631205,3,3,0.2,,
+x86_64,pairwrite,pipes,Two-process pipe stream,ipc,train,False,66421934.0,66374632.0,-0.071214427,-0.143634782,-0.010960235,3,3,0.2,,
+x86_64,pairwrite,procstat,Process status and accounting,monitor,train,False,21181439.5,21043039.0,-0.6534046,-0.787215147,-0.497395373,3,3,0.2,,
+x86_64,pairwrite,ps,procps process listing,utilities,holdout,False,78492051.0,77465782.0,-1.307481442,-1.334898231,-1.251377671,3,3,0.2,-1.04603989,0.261441552
+x86_64,pairwrite,pycompile,Compile Python standard modules,development,train,False,44897637.5,44911307.0,0.030445923,-0.035203411,0.418840524,1,3,0.2,,
+x86_64,pairwrite,redis,Redis pipelined SET and GET,network,train,False,77644832.0,77700198.0,0.071306742,-0.214225462,0.435377335,1,3,0.453192151,,
+x86_64,pairwrite,redissync,Redis synchronous requests,network,holdout,False,99405946.0,99278819.0,-0.127886716,-0.317499116,0.320628708,2,3,0.374313973,-0.098247776,0.02963894
+x86_64,pairwrite,smaps,Process mapping reports,monitor,train,False,43633247.5,43595434.0,-0.086662126,-0.275426439,-0.014348004,3,3,0.283055966,,
+x86_64,pairwrite,snmp,SNMP and UDP counters,monitor,train,False,21686412.0,21682162.0,-0.019597525,-0.15206296,0.009462146,2,3,0.2,,
+x86_64,pairwrite,sqlread,SQLite indexed reads,database,holdout,False,30030134.0,30033508.0,0.011235381,-0.008857769,0.042404073,1,3,0.258710818,-0.0,0.011235381
+x86_64,pairwrite,sqltemp,SQLite temporary database,database,train,False,27019132.0,27029489.0,0.038332097,-0.217793821,0.077378503,1,3,0.2,,
+x86_64,pairwrite,sqlwal,SQLite WAL transactions,database,train,False,31448644.5,32268867.0,2.608133079,0.098940671,3.297619075,0,3,0.688806992,,
+x86_64,pairwrite,sysstat,"CPU, disk and scheduler counters",monitor,train,False,27674341.5,27403152.0,-0.979931176,-1.178942234,-0.440969842,3,3,0.55897359,,
+x86_64,pairwrite,udp,Local UDP datagrams,network,train,False,41452156.5,41464815.0,0.030537615,0.019423597,0.946391052,0,3,0.2,,
+x86_64,pairwrite,unix,Unix socket exchanges,ipc,train,False,33043815.0,33031054.0,-0.038618422,-0.058485983,0.032027174,2,3,0.2,,
+x86_64,reportpair,archive,Tar and gzip round trip,filesystem,train,False,87195350.0,87294291.0,0.1134705,0.058632714,0.647437048,0,3,0.2,,
+x86_64,reportpair,cc,"GNU make, GCC and linker",development,train,False,127745657.5,127401691.0,-0.269258859,-0.437286489,0.047394566,2,3,0.2,,
+x86_64,reportpair,collector,Combined metrics scrape,utilities,holdout,False,51788521.5,47766833.0,-7.765598213,-7.871969274,-7.705109905,3,3,0.2,-1.973932755,5.791665458
+x86_64,reportpair,copy,Copy Linux sources to ext4,filesystem,train,False,75150977.0,75011768.0,-0.185239109,-0.185664918,2.501570938,2,3,0.2,,
+x86_64,reportpair,disk,ext4 buffered write and sync,storage,train,False,67651724.0,67710005.0,0.086148581,-0.052137622,0.133297416,1,3,0.2,,
+x86_64,reportpair,du,Disk usage and allocation,filesystem,holdout,False,35708626.5,35738361.0,0.083269795,0.010965138,0.164188617,0,3,0.2,-0.0,0.083269795
+x86_64,reportpair,fork,Fork and exec shell commands,ipc,train,False,42448397.0,42628248.0,0.423693267,0.316042559,0.751020115,0,3,0.2,,
+x86_64,reportpair,free,procps free and vmstat,utilities,holdout,False,63630679.0,63485133.0,-0.228735576,-0.235355024,-0.041190822,3,3,0.2,-0.972385066,0.74364949
+x86_64,reportpair,gitdiff,Git working tree diff,development,holdout,False,25494378.5,25484665.0,-0.038100556,-0.057697033,0.401431633,2,3,0.214954618,-0.0,0.038100556
+x86_64,reportpair,gitindex,"Git add, commit and status",development,train,False,203275888.0,203047435.0,-0.112385685,-0.127635896,0.11023639,2,3,0.2,,
+x86_64,reportpair,grep,GNU grep recursive code search,search,train,False,32492680.5,32475359.0,-0.053308929,-0.266276893,0.187742282,2,3,0.2,,
+x86_64,reportpair,http,HTTP loopback downloads,network,train,False,56825118.5,56806807.0,-0.032224306,-0.122165165,0.181066934,2,3,0.2,,
+x86_64,reportpair,interfaces,Network device counters,monitor,train,False,25145923.5,25172004.0,0.103716612,0.100280668,0.124030044,0,3,0.2,,
+x86_64,reportpair,iostat,sysstat device statistics,utilities,holdout,False,30450206.0,30363728.0,-0.283998079,-0.307515161,0.236050948,2,3,0.2,-0.753499597,0.469501518
+x86_64,reportpair,memstat,Memory and VM counters,monitor,train,False,21206543.5,20501808.0,-3.323198333,-3.591615484,-3.319279731,3,3,0.214428271,,
+x86_64,reportpair,metadata,Find and stat the source tree,filesystem,train,False,33735335.5,33710795.0,-0.0727442,-0.275211432,0.054202811,2,3,0.276977777,,
+x86_64,reportpair,mmap,File-backed mmap and sync,storage,holdout,False,34968831.0,35123011.0,0.440906932,-0.09174456,0.506551105,1,3,0.2,-0.0,0.440906932
+x86_64,reportpair,netdev,net-tools interface report,utilities,train,False,29887691.5,29872649.0,-0.050330083,-0.258971155,0.348305589,2,3,0.2,,
+x86_64,reportpair,netstat,Extended TCP and IP counters,monitor,train,False,28591723.0,17533486.0,-38.67635749,-38.791628612,-38.085459208,3,3,0.244344616,,
+x86_64,reportpair,nettools,net-tools protocol report,utilities,holdout,False,30747866.5,29598509.0,-3.738007318,-4.436384228,-3.485319868,3,3,0.363201931,-0.676978155,3.061029163
+x86_64,reportpair,pidstat,sysstat process sampling,utilities,train,False,94650347.5,93607717.0,-1.10156014,-1.209488956,-0.981603897,3,3,0.2,,
+x86_64,reportpair,pipes,Two-process pipe stream,ipc,train,False,66421934.0,66395960.0,-0.039104552,-0.089514105,0.183063023,2,3,0.2,,
+x86_64,reportpair,procstat,Process status and accounting,monitor,train,False,21181439.5,21031581.0,-0.707499129,-0.72665269,-0.648551294,3,3,0.2,,
+x86_64,reportpair,ps,procps process listing,utilities,holdout,False,78492051.0,77368934.0,-1.430867184,-1.522543983,-1.235419367,3,3,0.2,-2.866200054,1.43533287
+x86_64,reportpair,pycompile,Compile Python standard modules,development,train,False,44897637.5,44860572.0,-0.082555569,-0.110481314,0.030272194,2,3,0.2,,
+x86_64,reportpair,redis,Redis pipelined SET and GET,network,train,False,77644832.0,78044113.0,0.514240278,0.496940994,0.761758361,0,3,0.453192151,,
+x86_64,reportpair,redissync,Redis synchronous requests,network,holdout,False,99405946.0,99180275.0,-0.227019619,-0.297752812,0.591893165,2,3,0.374313973,-0.191204802,0.035814817
+x86_64,reportpair,smaps,Process mapping reports,monitor,train,False,43633247.5,42714172.0,-2.106365106,-2.241711438,-1.940402213,3,3,0.283055966,,
+x86_64,reportpair,snmp,SNMP and UDP counters,monitor,train,False,21686412.0,18095801.0,-16.556962028,-16.666749668,-16.361014445,3,3,0.2,,
+x86_64,reportpair,sqlread,SQLite indexed reads,database,holdout,False,30030134.0,30010843.0,-0.064238808,-0.074431902,-0.04329984,3,3,0.258710818,-0.0,0.064238808
+x86_64,reportpair,sqltemp,SQLite temporary database,database,train,False,27019132.0,27024191.0,0.01872377,-0.180016886,1.029392802,1,3,0.2,,
+x86_64,reportpair,sqlwal,SQLite WAL transactions,database,train,False,31448644.5,31915250.0,1.483706237,0.675814501,1.975247296,0,3,0.688806992,,
+x86_64,reportpair,sysstat,"CPU, disk and scheduler counters",monitor,train,False,27674341.5,27377303.0,-1.073335385,-1.172622301,-1.043878497,3,3,0.55897359,,
+x86_64,reportpair,udp,Local UDP datagrams,network,train,False,41452156.5,41450974.0,-0.002852686,-0.025932306,0.0152091,2,3,0.2,,
+x86_64,reportpair,unix,Unix socket exchanges,ipc,train,False,33043815.0,33052850.0,0.027342485,0.008449388,0.042534435,0,3,0.2,,

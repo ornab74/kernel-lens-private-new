@@ -1,0 +1,98 @@
+{
+  "early": {
+    "forecasts": {
+      "collector": {
+        "actual_pp": -0.115920475,
+        "predicted_pp": 0.115228143
+      },
+      "du": {
+        "actual_pp": 0.313947948,
+        "predicted_pp": 0.708009355
+      },
+      "free": {
+        "actual_pp": 0.742446894,
+        "predicted_pp": 1.201569208
+      },
+      "gitdiff": {
+        "actual_pp": 0.245142277,
+        "predicted_pp": 0.919364597
+      },
+      "iostat": {
+        "actual_pp": 0.729633816,
+        "predicted_pp": 1.124436741
+      },
+      "mmap": {
+        "actual_pp": 0.058337666,
+        "predicted_pp": 0.092404817
+      },
+      "nettools": {
+        "actual_pp": 0.735285162,
+        "predicted_pp": 1.2391981
+      },
+      "ps": {
+        "actual_pp": 0.302329977,
+        "predicted_pp": 0.583627508
+      },
+      "redissync": {
+        "actual_pp": 0.505497931,
+        "predicted_pp": 0.402204342
+      },
+      "sqlread": {
+        "actual_pp": 0.200958144,
+        "predicted_pp": 0.217400499
+      }
+    },
+    "mae_pp": 0.309237115,
+    "max_error_pp": 0.67422232,
+    "n": 10,
+    "zero_mae_pp": 0.394950029
+  },
+  "training": {
+    "forecasts": {
+      "collector": {
+        "actual_pp": -0.115920475,
+        "predicted_pp": 0.039400673
+      },
+      "du": {
+        "actual_pp": 0.313947948,
+        "predicted_pp": 0.202703924
+      },
+      "free": {
+        "actual_pp": 0.742446894,
+        "predicted_pp": 0.848854436
+      },
+      "gitdiff": {
+        "actual_pp": 0.245142277,
+        "predicted_pp": 0.39052554
+      },
+      "iostat": {
+        "actual_pp": 0.729633816,
+        "predicted_pp": 0.669921142
+      },
+      "mmap": {
+        "actual_pp": 0.058337666,
+        "predicted_pp": -0.318379375
+      },
+      "nettools": {
+        "actual_pp": 0.735285162,
+        "predicted_pp": 0.868476172
+      },
+      "ps": {
+        "actual_pp": 0.302329977,
+        "predicted_pp": 0.285574417
+      },
+      "redissync": {
+        "actual_pp": 0.505497931,
+        "predicted_pp": -0.284541644
+      },
+      "sqlread": {
+        "actual_pp": 0.200958144,
+        "predicted_pp": 0.070171547
+      }
+    },
+    "mae_pp": 0.202555843,
+    "max_error_pp": 0.790039575,
+    "n": 10,
+    "zero_mae_pp": 0.394950029
+  }
+}

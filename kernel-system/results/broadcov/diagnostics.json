@@ -1,0 +1,93 @@
+{
+  "attempt": {
+    "arm64": {
+      "described": {
+        "failed": 0,
+        "kunit": 93,
+        "messages": {
+          "EXPECT not found": 5,
+          "missing EXPECT begin": 4,
+          "unittest FAIL": 0
+        },
+        "passed": 388
+      },
+      "generic": {
+        "failed": 3,
+        "kunit": 93,
+        "messages": {
+          "EXPECT not found": 5,
+          "missing EXPECT begin": 4,
+          "unittest FAIL": 3
+        },
+        "passed": 380
+      }
+    },
+    "failed": 1,
+    "fixture_image": "5e6c31c35a8687376511481938c2832e47e11247150ce4f7d78f326b1117a42a",
+    "kernel": "e3a8e2797bad620dc4b9775d4b6c03d5a9903536b9f4594631aa7da0546c2765",
+    "log": "d7dda63928a4a48e7d9eb8b25e040c0748dc168633342a7b1b62309370ae7eb7",
+    "passed": 379
+  },
+  "common": 54082,
+  "controls": [
+    0,
+    1
+  ],
+  "dropped": [
+    "drivers/iommu/amd/debugfs.o",
+    "drivers/iommu/intel/debugfs.o",
+    "drivers/iommu/intel/perf.o",
+    "drivers/iommu/iommu-debugfs.o"
+  ],
+  "final": {
+    "edges": 1136348,
+    "files": 5062,
+    "files_hit": 940,
+    "hit_edges": 35653,
+    "hit_lines": 54162,
+    "image": "98069e9a26d8d9b4a2fca22cd1feae0a8c91c6348fb0ffe6bfa95399d8af4385",
+    "input": "9f55b8300a6bab5e028814c2232cf2351869e7242b52da18167e1ac06457425b",
+    "lines": 1069903,
+    "translation_units": 3571
+  },
+  "only_final": 80,
+  "only_pilot": 34,
+  "outputs": "74d3b921c6d3e99d2155f4d4d47068506dbb89153cf8b3ec0dbde44cb238b9e2",
+  "pilot": {
+    "edges": 1136780,
+    "files": 5066,
+    "files_hit": 940,
+    "hit_edges": 35612,
+    "hit_lines": 54116,
+    "image": "7b0f5407f5391a2569bb058f431d807ba45262899de5d81160b5f8ae01423b8f",
+    "input": "d1728a5e249007335ca60c44e51b018b6b1f700448591b84c8985269e3579c14",
+    "lines": 1070376,
+    "translation_units": 3575
+  },
+  "settings": {
+    "CONFIG_AMD_IOMMU_DEBUGFS": [
+      "y",
+      null
+    ],
+    "CONFIG_DMAR_DEBUG": [
+      "y",
+      null
+    ],
+    "CONFIG_DMAR_PERF": [
+      "y",
+      null
+    ],
+    "CONFIG_INTEL_IOMMU_DEBUGFS": [
+      "y",
+      null
+    ],
+    "CONFIG_IOMMU_DEBUGFS": [
+      "y",
+      "n"
+    ]
+  },
+  "workloads": [
+    25,
+    35
+  ]
+}

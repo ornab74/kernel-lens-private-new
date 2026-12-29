@@ -1,0 +1,98 @@
+{
+  "available_entries": 52669,
+  "by_subsystem": {
+    "arch": {
+      "calls": 168581,
+      "files": 29,
+      "jobs": 4,
+      "names": 96
+    },
+    "block": {
+      "calls": 5954,
+      "files": 6,
+      "jobs": 4,
+      "names": 41
+    },
+    "drivers": {
+      "calls": 4825,
+      "files": 34,
+      "jobs": 4,
+      "names": 121
+    },
+    "fs": {
+      "calls": 546740,
+      "files": 58,
+      "jobs": 4,
+      "names": 449
+    },
+    "ipc": {
+      "calls": 24,
+      "files": 2,
+      "jobs": 4,
+      "names": 3
+    },
+    "kernel": {
+      "calls": 1626546,
+      "files": 80,
+      "jobs": 4,
+      "names": 560
+    },
+    "lib": {
+      "calls": 191,
+      "files": 3,
+      "jobs": 4,
+      "names": 5
+    },
+    "mm": {
+      "calls": 544425,
+      "files": 39,
+      "jobs": 4,
+      "names": 305
+    },
+    "net": {
+      "calls": 90222,
+      "files": 58,
+      "jobs": 3,
+      "names": 524
+    },
+    "security": {
+      "calls": 159681,
+      "files": 9,
+      "jobs": 4,
+      "names": 163
+    }
+  },
+  "calls": 3147701,
+  "cases": {
+    "fullprobe": {
+      "calls": 1529002,
+      "mapped": 2225,
+      "names": 2227,
+      "unresolved_calls": 648
+    },
+    "hostprobe": {
+      "calls": 751279,
+      "mapped": 1953,
+      "names": 1955,
+      "unresolved_calls": 47
+    },
+    "netprobe": {
+      "calls": 838471,
+      "mapped": 1814,
+      "names": 1816,
+      "unresolved_calls": 27
+    },
+    "noop": {
+      "calls": 28949,
+      "mapped": 1110,
+      "names": 1112,
+      "unresolved_calls": 16
+    }
+  },
+  "image": "d62656d4d1f239dbbc4e482d531147e61f7025f80e0b881c83e735274ea243d6",
+  "mapped_files": 318,
+  "mapped_names": 2267,
+  "seen_names": 2269,
+  "unique_available": 52296,
+  "unresolved_calls": 738
+}

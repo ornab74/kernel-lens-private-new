@@ -1,0 +1,163 @@
+{
+  "base": [
+    "f69baa9eca896dc6a0214b3626bcc8a27293638518e22380b19cb3c19c1c165a",
+    "1b95e84c3065341edc6d9d49c723da42847123501812a84b61eadec48dcf87bb",
+    "037ce3528eb13e3431921895a8d03f81628103c708e98233fb91812a1a031787",
+    "8deb5d5e847ab968a57ce0363f494eb13a7d2de4e4c6e4986820c014b41a5cd1",
+    "9a38838678bd00a01b3de8f2c19dffa12617e10d19b4bfb34d63fca6b07f3d4f",
+    "94294206018b247f9a8d04bd8f5e162985ebf1900a09d30a8ea28c7e90ad040e",
+    "58c23d4dc5e48ab0f94d5cef2f4069812ee5bb8069bbd8f87b72ebac80f29634"
+  ],
+  "build": "locality",
+  "cases": {
+    "fullprobe": {
+      "after": [
+        69897408,
+        68518894,
+        69697053,
+        69784090,
+        71011054,
+        69397207,
+        68833435
+      ],
+      "baseline": 74926282,
+      "before": [
+        75608233,
+        76097838,
+        73156661,
+        76146346,
+        75046378,
+        74803801,
+        74744179
+      ],
+      "change_pp": 7.553178766,
+      "combined_pp": 0.743414866,
+      "flags": [
+        "exposure above training range"
+      ],
+      "lower_count": 7,
+      "mae_pp": 0.130869012,
+      "main_only_pp": 7.926803007,
+      "max_pp": 9.959473487,
+      "min_pp": 4.729040326,
+      "nearest": "interfaces",
+      "overlap": 0.878688203,
+      "predicted_pp": 7.422309754,
+      "requests": 8,
+      "runs": [
+        7.553178766,
+        9.959473487,
+        4.729040326,
+        8.355300463,
+        5.37710694,
+        7.227699566,
+        7.907965649
+      ],
+      "spread_proxy_pp": 0.931204777,
+      "title": "All enabled collectors"
+    },
+    "hostprobe": {
+      "after": [
+        50778820,
+        49804573,
+        51403191,
+        52052404,
+        50394634,
+        49151425,
+        52104055
+      ],
+      "baseline": 53274527,
+      "before": [
+        53789036,
+        54728446,
+        53026318,
+        53240433,
+        51770685,
+        55696738,
+        53625405
+      ],
+      "change_pp": 3.060983793,
+      "combined_pp": 0.126565718,
+      "flags": [],
+      "lower_count": 7,
+      "mae_pp": 2.949579291,
+      "main_only_pp": 6.335264452,
+      "max_pp": 11.751698995,
+      "min_pp": 2.231441281,
+      "nearest": "keepalive",
+      "overlap": 0.937184118,
+      "predicted_pp": 6.010563084,
+      "requests": 20,
+      "runs": [
+        5.596337514,
+        8.996917252,
+        3.060983793,
+        2.231441281,
+        2.65797333,
+        11.751698995,
+        2.836994891
+      ],
+      "spread_proxy_pp": 0.513935121,
+      "title": "Five system collectors"
+    },
+    "netprobe": {
+      "after": [
+        62500386,
+        64165121,
+        61868103,
+        62497653,
+        62023095,
+        61535895,
+        64397273
+      ],
+      "baseline": 67684884,
+      "before": [
+        67034840,
+        64196818,
+        67855391,
+        67132031,
+        65809282,
+        68516286,
+        69488896
+      ],
+      "change_pp": 6.90337821,
+      "combined_pp": 0.447624819,
+      "flags": [],
+      "lower_count": 7,
+      "mae_pp": 0.954308703,
+      "main_only_pp": 6.24131793,
+      "max_pp": 10.187929626,
+      "min_pp": 0.049374721,
+      "nearest": "keepalive",
+      "overlap": 0.942265076,
+      "predicted_pp": 5.949069507,
+      "requests": 40,
+      "runs": [
+        6.764324342,
+        0.049374721,
+        8.823599587,
+        6.90337821,
+        5.753272008,
+        10.187929626,
+        7.327246932
+      ],
+      "spread_proxy_pp": 0.431348691,
+      "title": "Network counters"
+    }
+  },
+  "changes": [
+    "9586aa35f2a2e0ad506b5825284132e86a72493c62397a454d2d2c020194628f",
+    "43273e8ba7e59ee6c10d3ff4c545306ae6b64591547e8e31253f818f0e995f7e",
+    "d58915b1548aff094852901bbcd0f11cdddde332e81813a33678ba94d7d3d429",
+    "ac779f8462d5ab29ce3df74fa906c89d0ab529309d1fbee07fb6dc79bac89c52",
+    "f48d4f0e145400581e806ebf5ccc6ea3e501a7fa574386ad3b40968ff52a5cd4",
+    "28789439f12f24c954e03075e4cb72c4a5ffedb7bacc55b7a83fb94e7c4eb654",
+    "319743f6cc5dced27273b402aef6ce43d00563385f9fc9be951a19fbf23ce91c"
+  ],
+  "forecast": "40f5be3b3e2d069bbda7d596509755717b3e9ac52621f3fe80612d097b16ec84",
+  "mae_pp": 1.344919002,
+  "main_only_mae_pp": 1.43665506,
+  "pairs": 7,
+  "trained": 42,
+  "zero_mae_pp": 5.839180256
+}

@@ -1,0 +1,27 @@
+{
+  "changed": {
+    "arch/x86/boot/compressed/misc.o": {
+      "after": "23e7bc5ef364e69a6d8a347b384fea532f33ae5938a9274e0193aeb60efb0500",
+      "before": "e355fef942a76fc6ee1edc7bb8a7acd703a05972bfe6397ef34cb7c66b280642",
+      "changed_inputs": [
+        "voffset.h"
+      ]
+    },
+    "arch/x86/boot/header.o": {
+      "after": "fd524f83e095ea3d15d30a0fe349e1ec2971dd8b5b25aa9df55b7a7498547831",
+      "before": "60d652f1f4a9bb97c6a38e6c010e01124dc30bb6880330001d46995053a37caf",
+      "changed_inputs": [
+        "voffset.h",
+        "zoffset.h"
+      ]
+    }
+  },
+  "offsets_after": {
+    "voffset.h": "#define VO___bss_start _AC(0xffffffff84074000,UL)\n#define VO___start_rodata _AC(0xffffffff82800000,UL)\n#define VO__end _AC(0xffffffff84230000,UL)\n#define VO__text _AC(0xffffffff81000000,UL)\n",
+    "zoffset.h": "#define ZO__data 0x0000000001106000\n#define ZO__edata 0x0000000001106600\n#define ZO__ehead 0x00000000000002c4\n#define ZO__end 0x0000000001141000\n#define ZO__text 0x00000000010f58c0\n#define ZO_efi32_pe_entry 0x00000000010fcc50\n#define ZO_efi32_stub_entry 0x00000000010fcb40\n#define ZO_efi64_stub_entry 0x00000000010fcd40\n#define ZO_efi_pe_entry 0x00000000011021cc\n#define ZO_input_data 0x00000000000002c4\n#define ZO_kernel_info 0x00000000011045dc\n#define ZO_startup_32 0x0000000000000000\n#define ZO_z_input_len 0x00000000010f55fb\n#define ZO_z_output_len 0x00000000035cd3c0\n"
+  },
+  "offsets_before": {
+    "voffset.h": "#define VO___bss_start _AC(0xffffffff83e66000,UL)\n#define VO___start_rodata _AC(0xffffffff82600000,UL)\n#define VO__end _AC(0xffffffff84030000,UL)\n#define VO__text _AC(0xffffffff81000000,UL)\n",
+    "zoffset.h": "#define ZO__data 0x00000000010e1000\n#define ZO__edata 0x00000000010e1600\n#define ZO__ehead 0x00000000000002c4\n#define ZO__end 0x000000000111c000\n#define ZO__text 0x00000000010d0c40\n#define ZO_efi32_pe_entry 0x00000000010d7fd0\n#define ZO_efi32_stub_entry 0x00000000010d7ec0\n#define ZO_efi64_stub_entry 0x00000000010d80c0\n#define ZO_efi_pe_entry 0x00000000010dd54c\n#define ZO_input_data 0x00000000000002c4\n#define ZO_kernel_info 0x00000000010df95c\n#define ZO_startup_32 0x0000000000000000\n#define ZO_z_input_len 0x00000000010d095b\n#define ZO_z_output_len 0x00000000033bed18\n"
+  }
+}

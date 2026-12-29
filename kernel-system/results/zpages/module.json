@@ -1,0 +1,29 @@
+{
+  "counts": [
+    109,
+    109
+  ],
+  "index": [
+    "23f4f8f92a59e482039e6e0250f66685168371d99b66ac676d0b62c9dd34af9c",
+    "411e5cb89bb05bbb74b58fed23c37e0d8dc9c24e193319d42a23af1e4309e2c0"
+  ],
+  "module": "drivers/block/zram/zram.ko",
+  "resized": [
+    {
+      "after": 415,
+      "before": 431,
+      "name": "disksize_store",
+      "new_line": 2197,
+      "old_line": 2190,
+      "path": "drivers/block/zram/zram_drv.c"
+    },
+    {
+      "after": 2190,
+      "before": 2161,
+      "name": "zram_submit_bio",
+      "new_line": 2106,
+      "old_line": 2099,
+      "path": "drivers/block/zram/zram_drv.c"
+    }
+  ]
+}

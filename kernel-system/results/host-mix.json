@@ -1,0 +1,2052 @@
+{
+  "errors": {
+    "one": 3.153893521,
+    "source": 3.18733585,
+    "train": 3.456327231,
+    "zero": 3.712731725
+  },
+  "fields": 2539,
+  "held_out": 28,
+  "passed": false,
+  "plan": "dff504d28be181b2f8879755473e62757a0edb09ab43e13862df5fd128d869be",
+  "predictions": {
+    "one": {
+      "base/files/memory": -2.806398333,
+      "base/files/netstat": 2.670408725,
+      "base/files/snmp": 2.618832294,
+      "base/files/stat": 2.209713898,
+      "base/files/vmstat": 2.371745134,
+      "base/initial/memory": -2.735006919,
+      "base/initial/netstat": 2.670408725,
+      "base/initial/snmp": 2.618832294,
+      "base/initial/stat": 2.209713898,
+      "base/initial/vmstat": 2.380426526,
+      "base/network/memory": -2.806398333,
+      "base/network/netstat": 2.583586609,
+      "base/network/snmp": 2.359784481,
+      "base/network/stat": 2.168205461,
+      "base/network/vmstat": 2.371781177,
+      "base/sqlite/memory": -2.828246667,
+      "base/sqlite/netstat": 2.670408725,
+      "base/sqlite/snmp": 2.618832294,
+      "base/sqlite/stat": 2.209713898,
+      "base/sqlite/vmstat": 2.37170909,
+      "broadbase/files/memory": -2.692972977,
+      "broadbase/files/netstat": 2.670408725,
+      "broadbase/files/snmp": 2.618832294,
+      "broadbase/files/stat": 2.209713898,
+      "broadbase/files/vmstat": 2.383457431,
+      "broadbase/initial/memory": -2.647794621,
+      "broadbase/initial/netstat": 2.670408725,
+      "broadbase/initial/snmp": 2.618832294,
+      "broadbase/initial/stat": 2.209713898,
+      "broadbase/initial/vmstat": 2.38331891,
+      "broadbase/network/memory": -2.692972977,
+      "broadbase/network/netstat": 2.583586609,
+      "broadbase/network/snmp": 2.359784481,
+      "broadbase/network/stat": 2.168547295,
+      "broadbase/network/vmstat": 2.383526692,
+      "broadbase/sqlite/memory": -2.713680972,
+      "broadbase/sqlite/netstat": 2.670408725,
+      "broadbase/sqlite/snmp": 2.618832294,
+      "broadbase/sqlite/stat": 2.210055733,
+      "broadbase/sqlite/vmstat": 2.383457431,
+      "control/mixed": 2.027027938,
+      "control/one": 2.670408725,
+      "control/padded": -0.641530553,
+      "control/wide": 1.410139301
+    },
+    "source": {
+      "base/files/memory": -4.182476299,
+      "base/files/netstat": 0.0,
+      "base/files/snmp": 0.0,
+      "base/files/stat": 0.0,
+      "base/files/vmstat": 0.0,
+      "base/initial/memory": -4.110630733,
+      "base/initial/netstat": 0.0,
+      "base/initial/snmp": 0.0,
+      "base/initial/stat": 0.0,
+      "base/initial/vmstat": 0.0,
+      "base/network/memory": -4.182476299,
+      "base/network/netstat": 0.0,
+      "base/network/snmp": 0.0,
+      "base/network/stat": 0.0,
+      "base/network/vmstat": 0.0,
+      "base/sqlite/memory": -4.204476016,
+      "base/sqlite/netstat": 0.0,
+      "base/sqlite/snmp": 0.0,
+      "base/sqlite/stat": 0.0,
+      "base/sqlite/vmstat": 0.0,
+      "broadbase/files/memory": -4.068314481,
+      "broadbase/files/netstat": 0.0,
+      "broadbase/files/snmp": 0.0,
+      "broadbase/files/stat": 0.0,
+      "broadbase/files/vmstat": 0.0,
+      "broadbase/initial/memory": -4.022849724,
+      "broadbase/initial/netstat": 0.0,
+      "broadbase/initial/snmp": 0.0,
+      "broadbase/initial/stat": 0.0,
+      "broadbase/initial/vmstat": 0.0,
+      "broadbase/network/memory": -4.068314481,
+      "broadbase/network/netstat": 0.0,
+      "broadbase/network/snmp": 0.0,
+      "broadbase/network/stat": 0.0,
+      "broadbase/network/vmstat": 0.0,
+      "broadbase/sqlite/memory": -4.089165677,
+      "broadbase/sqlite/netstat": 0.0,
+      "broadbase/sqlite/snmp": 0.0,
+      "broadbase/sqlite/stat": 0.0,
+      "broadbase/sqlite/vmstat": 0.0,
+      "control/mixed": 0.0,
+      "control/one": 0.0,
+      "control/padded": -2.003983984,
+      "control/wide": -0.0
+    },
+    "train": {
+      "base/files/memory": -4.239679913,
+      "base/files/netstat": 4.720834498,
+      "base/files/snmp": 4.570358524,
+      "base/files/stat": 3.459337908,
+      "base/files/vmstat": 3.860771724,
+      "base/initial/memory": -4.157296129,
+      "base/initial/netstat": 4.720834498,
+      "base/initial/snmp": 4.570358524,
+      "base/initial/stat": 3.459337908,
+      "base/initial/vmstat": 3.888453792,
+      "base/network/memory": -4.239679913,
+      "base/network/netstat": 4.474959152,
+      "base/network/snmp": 3.845026744,
+      "base/network/stat": 3.336003318,
+      "base/network/vmstat": 3.859935357,
+      "base/sqlite/memory": -4.254006008,
+      "base/sqlite/netstat": 4.720834498,
+      "base/sqlite/snmp": 4.570358524,
+      "base/sqlite/stat": 3.459337908,
+      "base/sqlite/vmstat": 3.86160809,
+      "broadbase/files/memory": -4.122336461,
+      "broadbase/files/netstat": 4.720834498,
+      "broadbase/files/snmp": 4.570358524,
+      "broadbase/files/stat": 3.459337908,
+      "broadbase/files/vmstat": 3.894499676,
+      "broadbase/initial/memory": -4.070225981,
+      "broadbase/initial/netstat": 4.720834498,
+      "broadbase/initial/snmp": 4.570358524,
+      "broadbase/initial/stat": 3.459337908,
+      "broadbase/initial/vmstat": 3.897713947,
+      "broadbase/network/memory": -4.122336461,
+      "broadbase/network/netstat": 4.474959152,
+      "broadbase/network/snmp": 3.845026744,
+      "broadbase/network/stat": 3.328071326,
+      "broadbase/network/vmstat": 3.89289254,
+      "broadbase/sqlite/memory": -4.135928825,
+      "broadbase/sqlite/netstat": 4.720834498,
+      "broadbase/sqlite/snmp": 4.570358524,
+      "broadbase/sqlite/stat": 3.451405916,
+      "broadbase/sqlite/vmstat": 3.894499676,
+      "control/mixed": 2.809148348,
+      "control/one": 4.720834498,
+      "control/padded": -2.002327373,
+      "control/wide": 0.28273282
+    },
+    "zero": {
+      "base/files/memory": 0.0,
+      "base/files/netstat": 0.0,
+      "base/files/snmp": 0.0,
+      "base/files/stat": 0.0,
+      "base/files/vmstat": 0.0,
+      "base/initial/memory": 0.0,
+      "base/initial/netstat": 0.0,
+      "base/initial/snmp": 0.0,
+      "base/initial/stat": 0.0,
+      "base/initial/vmstat": 0.0,
+      "base/network/memory": 0.0,
+      "base/network/netstat": 0.0,
+      "base/network/snmp": 0.0,
+      "base/network/stat": 0.0,
+      "base/network/vmstat": 0.0,
+      "base/sqlite/memory": 0.0,
+      "base/sqlite/netstat": 0.0,
+      "base/sqlite/snmp": 0.0,
+      "base/sqlite/stat": 0.0,
+      "base/sqlite/vmstat": 0.0,
+      "broadbase/files/memory": 0.0,
+      "broadbase/files/netstat": 0.0,
+      "broadbase/files/snmp": 0.0,
+      "broadbase/files/stat": 0.0,
+      "broadbase/files/vmstat": 0.0,
+      "broadbase/initial/memory": 0.0,
+      "broadbase/initial/netstat": 0.0,
+      "broadbase/initial/snmp": 0.0,
+      "broadbase/initial/stat": 0.0,
+      "broadbase/initial/vmstat": 0.0,
+      "broadbase/network/memory": 0.0,
+      "broadbase/network/netstat": 0.0,
+      "broadbase/network/snmp": 0.0,
+      "broadbase/network/stat": 0.0,
+      "broadbase/network/vmstat": 0.0,
+      "broadbase/sqlite/memory": 0.0,
+      "broadbase/sqlite/netstat": 0.0,
+      "broadbase/sqlite/snmp": 0.0,
+      "broadbase/sqlite/stat": 0.0,
+      "broadbase/sqlite/vmstat": 0.0,
+      "control/mixed": 0.0,
+      "control/one": 0.0,
+      "control/padded": 0.0,
+      "control/wide": 0.0
+    }
+  },
+  "rows": {
+    "base/files/memory": {
+      "control": {
+        "cost_pct": 0.520496402,
+        "layouts": [
+          2.072317986,
+          -1.266911687
+        ],
+        "lower": 8,
+        "maximum": 50.01591341,
+        "median_abs": 2.91523738,
+        "minimum": -8.149039
+      },
+      "digits": {
+        "cost_pct": -2.904758737,
+        "layouts": [
+          1.384569254,
+          -3.698689809
+        ],
+        "lower": 9,
+        "maximum": 106.166573868,
+        "median_abs": 6.827629473,
+        "minimum": -38.164545674
+      },
+      "paired": {
+        "cost_pct": -4.45956429,
+        "layouts": [
+          -8.413766853,
+          -3.373588988
+        ],
+        "lower": 11,
+        "maximum": 116.047233736,
+        "median_abs": 6.504833696,
+        "minimum": -26.618844577
+      }
+    },
+    "base/files/netstat": {
+      "control": {
+        "cost_pct": 0.492632045,
+        "layouts": [
+          10.409105455,
+          -0.008653382
+        ],
+        "lower": 8,
+        "maximum": 44.480637466,
+        "median_abs": 12.983590914,
+        "minimum": -31.371556559
+      },
+      "digits": {
+        "cost_pct": -17.115564697,
+        "layouts": [
+          -14.944004689,
+          -19.281628755
+        ],
+        "lower": 15,
+        "maximum": 3.760297449,
+        "median_abs": 17.115564697,
+        "minimum": -51.884376595
+      },
+      "paired": {
+        "cost_pct": 8.925651415,
+        "layouts": [
+          6.881256763,
+          8.925651415
+        ],
+        "lower": 5,
+        "maximum": 23.204066502,
+        "median_abs": 12.996087314,
+        "minimum": -38.638615003
+      }
+    },
+    "base/files/snmp": {
+      "control": {
+        "cost_pct": 14.707030773,
+        "layouts": [
+          15.036027335,
+          14.707030773
+        ],
+        "lower": 4,
+        "maximum": 45.571628318,
+        "median_abs": 16.0414426,
+        "minimum": -29.789577393
+      },
+      "digits": {
+        "cost_pct": -15.189063567,
+        "layouts": [
+          -14.517954637,
+          -15.189063567
+        ],
+        "lower": 15,
+        "maximum": 8.027249524,
+        "median_abs": 15.189063567,
+        "minimum": -35.682744159
+      },
+      "paired": {
+        "cost_pct": 3.981285725,
+        "layouts": [
+          0.523782805,
+          9.202599465
+        ],
+        "lower": 6,
+        "maximum": 26.152248271,
+        "median_abs": 7.087652102,
+        "minimum": -16.103468581
+      }
+    },
+    "base/files/stat": {
+      "control": {
+        "cost_pct": -2.025021392,
+        "layouts": [
+          -0.644845384,
+          -3.888378377
+        ],
+        "lower": 10,
+        "maximum": 36.50763257,
+        "median_abs": 11.209703654,
+        "minimum": -19.052739489
+      },
+      "digits": {
+        "cost_pct": -2.547863274,
+        "layouts": [
+          3.94989448,
+          -10.659474098
+        ],
+        "lower": 8,
+        "maximum": 109.858653906,
+        "median_abs": 25.856264412,
+        "minimum": -65.119324023
+      },
+      "paired": {
+        "cost_pct": 9.353958089,
+        "layouts": [
+          9.353958089,
+          11.423340943
+        ],
+        "lower": 3,
+        "maximum": 99.944101936,
+        "median_abs": 12.75069598,
+        "minimum": -66.189194641
+      }
+    },
+    "base/files/vmstat": {
+      "control": {
+        "cost_pct": -4.467655882,
+        "layouts": [
+          -6.154783436,
+          -3.253516284
+        ],
+        "lower": 10,
+        "maximum": 35.406318701,
+        "median_abs": 7.483226094,
+        "minimum": -26.982750893
+      },
+      "digits": {
+        "cost_pct": -11.817631193,
+        "layouts": [
+          -7.040307004,
+          -13.329868313
+        ],
+        "lower": 12,
+        "maximum": 42.142563593,
+        "median_abs": 14.906149095,
+        "minimum": -56.492545311
+      },
+      "paired": {
+        "cost_pct": -2.718160247,
+        "layouts": [
+          -3.994081844,
+          -1.79698721
+        ],
+        "lower": 10,
+        "maximum": 132.032709246,
+        "median_abs": 7.894909168,
+        "minimum": -11.001035282
+      }
+    },
+    "base/initial/memory": {
+      "control": {
+        "cost_pct": -1.713765498,
+        "layouts": [
+          -6.729611351,
+          2.066769862
+        ],
+        "lower": 9,
+        "maximum": 264.962079227,
+        "median_abs": 6.130259614,
+        "minimum": -38.605715334
+      },
+      "digits": {
+        "cost_pct": -5.687581782,
+        "layouts": [
+          -7.493923334,
+          -5.002598793
+        ],
+        "lower": 14,
+        "maximum": 11.266187582,
+        "median_abs": 6.752884102,
+        "minimum": -36.332775292
+      },
+      "paired": {
+        "cost_pct": -6.683973648,
+        "layouts": [
+          -12.27214606,
+          -6.086110702
+        ],
+        "lower": 16,
+        "maximum": -0.580807164,
+        "median_abs": 6.683973648,
+        "minimum": -61.496204612
+      }
+    },
+    "base/initial/netstat": {
+      "control": {
+        "cost_pct": -2.588340155,
+        "layouts": [
+          8.758255351,
+          -4.960180307
+        ],
+        "lower": 10,
+        "maximum": 117.690485794,
+        "median_abs": 13.252304513,
+        "minimum": -38.047376769
+      },
+      "digits": {
+        "cost_pct": -25.009066483,
+        "layouts": [
+          -25.009066483,
+          -23.447907626
+        ],
+        "lower": 15,
+        "maximum": 2.566668182,
+        "median_abs": 25.009066483,
+        "minimum": -44.142774673
+      },
+      "paired": {
+        "cost_pct": -0.122979617,
+        "layouts": [
+          -15.372246518,
+          4.421886596
+        ],
+        "lower": 8,
+        "maximum": 43.616911579,
+        "median_abs": 16.620175731,
+        "minimum": -47.333061511
+      }
+    },
+    "base/initial/snmp": {
+      "control": {
+        "cost_pct": -7.830993969,
+        "layouts": [
+          -7.993168635,
+          -6.480496311
+        ],
+        "lower": 12,
+        "maximum": 18.467233753,
+        "median_abs": 9.697922752,
+        "minimum": -57.710094349
+      },
+      "digits": {
+        "cost_pct": -13.502361298,
+        "layouts": [
+          -8.961811145,
+          -16.869720656
+        ],
+        "lower": 11,
+        "maximum": 52.640625757,
+        "median_abs": 20.952778606,
+        "minimum": -36.981421758
+      },
+      "paired": {
+        "cost_pct": 9.405821063,
+        "layouts": [
+          7.864805931,
+          11.835235281
+        ],
+        "lower": 4,
+        "maximum": 194.997854116,
+        "median_abs": 12.544559226,
+        "minimum": -16.79321676
+      }
+    },
+    "base/initial/stat": {
+      "control": {
+        "cost_pct": -2.087298678,
+        "layouts": [
+          -5.566151586,
+          -1.419690196
+        ],
+        "lower": 11,
+        "maximum": 38.18606346,
+        "median_abs": 13.577122349,
+        "minimum": -56.099394884
+      },
+      "digits": {
+        "cost_pct": -6.758027747,
+        "layouts": [
+          0.946650977,
+          -7.653925713
+        ],
+        "lower": 10,
+        "maximum": 87.65525083,
+        "median_abs": 7.037127876,
+        "minimum": -45.040345284
+      },
+      "paired": {
+        "cost_pct": 0.931361487,
+        "layouts": [
+          6.690615552,
+          0.083542573
+        ],
+        "lower": 7,
+        "maximum": 175.568101118,
+        "median_abs": 7.065462183,
+        "minimum": -54.399136101
+      }
+    },
+    "base/initial/vmstat": {
+      "control": {
+        "cost_pct": 3.607185185,
+        "layouts": [
+          10.161347584,
+          -6.767675664
+        ],
+        "lower": 7,
+        "maximum": 78.040143672,
+        "median_abs": 15.25808664,
+        "minimum": -40.409521516
+      },
+      "digits": {
+        "cost_pct": -11.775508803,
+        "layouts": [
+          -7.345010497,
+          -17.431851778
+        ],
+        "lower": 12,
+        "maximum": 42.046475931,
+        "median_abs": 17.431851778,
+        "minimum": -70.332828901
+      },
+      "paired": {
+        "cost_pct": 3.552290054,
+        "layouts": [
+          14.386985195,
+          2.09701192
+        ],
+        "lower": 6,
+        "maximum": 39.141829327,
+        "median_abs": 14.695286012,
+        "minimum": -53.533462784
+      }
+    },
+    "base/network/memory": {
+      "control": {
+        "cost_pct": -3.712314215,
+        "layouts": [
+          -0.105761689,
+          -3.712314215
+        ],
+        "lower": 10,
+        "maximum": 27.949889057,
+        "median_abs": 9.572546627,
+        "minimum": -19.785101579
+      },
+      "digits": {
+        "cost_pct": 0.354163755,
+        "layouts": [
+          0.354163755,
+          2.238702873
+        ],
+        "lower": 8,
+        "maximum": 35.19034544,
+        "median_abs": 5.610560898,
+        "minimum": -20.991630187
+      },
+      "paired": {
+        "cost_pct": -3.589620335,
+        "layouts": [
+          -8.090924327,
+          -1.511060674
+        ],
+        "lower": 11,
+        "maximum": 39.740377289,
+        "median_abs": 5.27441125,
+        "minimum": -18.90348387
+      }
+    },
+    "base/network/netstat": {
+      "control": {
+        "cost_pct": -5.11743155,
+        "layouts": [
+          -3.976949009,
+          -15.691853787
+        ],
+        "lower": 13,
+        "maximum": 17.033202331,
+        "median_abs": 14.45629838,
+        "minimum": -33.005784286
+      },
+      "digits": {
+        "cost_pct": -19.141971345,
+        "layouts": [
+          -19.141971345,
+          -18.51716423
+        ],
+        "lower": 15,
+        "maximum": 2.292047377,
+        "median_abs": 19.141971345,
+        "minimum": -31.954822442
+      },
+      "paired": {
+        "cost_pct": -3.406529934,
+        "layouts": [
+          0.196829514,
+          -9.090064149
+        ],
+        "lower": 11,
+        "maximum": 48.930432138,
+        "median_abs": 7.103408624,
+        "minimum": -13.120441884
+      }
+    },
+    "base/network/snmp": {
+      "control": {
+        "cost_pct": 0.403139938,
+        "layouts": [
+          -2.121034973,
+          1.760277919
+        ],
+        "lower": 7,
+        "maximum": 33.843152194,
+        "median_abs": 5.460810921,
+        "minimum": -15.686784321
+      },
+      "digits": {
+        "cost_pct": -13.786478346,
+        "layouts": [
+          -11.945784901,
+          -17.067674443
+        ],
+        "lower": 13,
+        "maximum": 39.635803934,
+        "median_abs": 16.043366699,
+        "minimum": -36.394863936
+      },
+      "paired": {
+        "cost_pct": 3.63814655,
+        "layouts": [
+          3.0608518,
+          3.63814655
+        ],
+        "lower": 6,
+        "maximum": 33.273434748,
+        "median_abs": 8.278670697,
+        "minimum": -25.371242684
+      }
+    },
+    "base/network/stat": {
+      "control": {
+        "cost_pct": -6.693801987,
+        "layouts": [
+          -8.984199127,
+          -2.691904575
+        ],
+        "lower": 12,
+        "maximum": 9.427309383,
+        "median_abs": 8.984199127,
+        "minimum": -37.129629965
+      },
+      "digits": {
+        "cost_pct": -7.760034351,
+        "layouts": [
+          -14.704793591,
+          -2.182202991
+        ],
+        "lower": 12,
+        "maximum": 21.775662795,
+        "median_abs": 13.346513484,
+        "minimum": -29.213262889
+      },
+      "paired": {
+        "cost_pct": -2.659510683,
+        "layouts": [
+          -4.474447133,
+          2.536989537
+        ],
+        "lower": 10,
+        "maximum": 34.254920637,
+        "median_abs": 6.582027984,
+        "minimum": -14.007981906
+      }
+    },
+    "base/network/vmstat": {
+      "control": {
+        "cost_pct": -1.179403808,
+        "layouts": [
+          -7.386850413,
+          4.578127101
+        ],
+        "lower": 8,
+        "maximum": 22.975185936,
+        "median_abs": 7.386850413,
+        "minimum": -29.269988587
+      },
+      "digits": {
+        "cost_pct": -10.357469649,
+        "layouts": [
+          19.036064937,
+          -19.13425457
+        ],
+        "lower": 12,
+        "maximum": 61.055275561,
+        "median_abs": 23.167935772,
+        "minimum": -38.30753693
+      },
+      "paired": {
+        "cost_pct": 8.507807429,
+        "layouts": [
+          21.399280047,
+          3.240141087
+        ],
+        "lower": 3,
+        "maximum": 81.419853221,
+        "median_abs": 13.703714808,
+        "minimum": -16.141169461
+      }
+    },
+    "base/sqlite/memory": {
+      "control": {
+        "cost_pct": 8.577654264,
+        "layouts": [
+          3.351921353,
+          10.813200233
+        ],
+        "lower": 5,
+        "maximum": 84.604654485,
+        "median_abs": 10.813200233,
+        "minimum": -37.693278822
+      },
+      "digits": {
+        "cost_pct": -3.267613229,
+        "layouts": [
+          -10.813325568,
+          5.213840044
+        ],
+        "lower": 9,
+        "maximum": 86.495644808,
+        "median_abs": 12.994166607,
+        "minimum": -32.73418882
+      },
+      "paired": {
+        "cost_pct": -2.503510552,
+        "layouts": [
+          -6.872131751,
+          1.646976387
+        ],
+        "lower": 11,
+        "maximum": 28.313026351,
+        "median_abs": 9.25825843,
+        "minimum": -25.303126006
+      }
+    },
+    "base/sqlite/netstat": {
+      "control": {
+        "cost_pct": 0.607853087,
+        "layouts": [
+          -0.531154262,
+          2.668497874
+        ],
+        "lower": 7,
+        "maximum": 36.03132182,
+        "median_abs": 5.805698686,
+        "minimum": -27.72130393
+      },
+      "digits": {
+        "cost_pct": -24.235508838,
+        "layouts": [
+          -25.830872679,
+          -22.094350964
+        ],
+        "lower": 16,
+        "maximum": -4.667522895,
+        "median_abs": 24.235508838,
+        "minimum": -42.257632079
+      },
+      "paired": {
+        "cost_pct": -1.072992119,
+        "layouts": [
+          -4.070996099,
+          -0.241294459
+        ],
+        "lower": 9,
+        "maximum": 10.220643972,
+        "median_abs": 7.478954961,
+        "minimum": -15.723578086
+      }
+    },
+    "base/sqlite/snmp": {
+      "control": {
+        "cost_pct": 4.104090436,
+        "layouts": [
+          11.024216711,
+          4.104090436
+        ],
+        "lower": 7,
+        "maximum": 190.121711941,
+        "median_abs": 11.307363617,
+        "minimum": -20.936456376
+      },
+      "digits": {
+        "cost_pct": -21.338372598,
+        "layouts": [
+          -25.956431919,
+          -14.695889718
+        ],
+        "lower": 15,
+        "maximum": 6.695398912,
+        "median_abs": 21.338372598,
+        "minimum": -71.871241891
+      },
+      "paired": {
+        "cost_pct": 7.108533857,
+        "layouts": [
+          0.6812535,
+          7.542216675
+        ],
+        "lower": 6,
+        "maximum": 40.971883948,
+        "median_abs": 13.454489092,
+        "minimum": -39.478059042
+      }
+    },
+    "base/sqlite/stat": {
+      "control": {
+        "cost_pct": -1.104974398,
+        "layouts": [
+          1.529751871,
+          -6.065452971
+        ],
+        "lower": 10,
+        "maximum": 20.764054517,
+        "median_abs": 7.004804458,
+        "minimum": -22.46191737
+      },
+      "digits": {
+        "cost_pct": -10.519883093,
+        "layouts": [
+          -10.362776793,
+          -10.519883093
+        ],
+        "lower": 13,
+        "maximum": 19.284288528,
+        "median_abs": 11.638374384,
+        "minimum": -20.760331952
+      },
+      "paired": {
+        "cost_pct": -1.545816899,
+        "layouts": [
+          -3.310277189,
+          1.732971795
+        ],
+        "lower": 9,
+        "maximum": 24.014209598,
+        "median_abs": 4.512834746,
+        "minimum": -14.983756444
+      }
+    },
+    "base/sqlite/vmstat": {
+      "control": {
+        "cost_pct": -2.695938911,
+        "layouts": [
+          -0.148472964,
+          -5.99686605
+        ],
+        "lower": 11,
+        "maximum": 23.636775351,
+        "median_abs": 7.581383595,
+        "minimum": -27.384439094
+      },
+      "digits": {
+        "cost_pct": -10.034162157,
+        "layouts": [
+          -12.328771116,
+          -5.903134974
+        ],
+        "lower": 12,
+        "maximum": 56.724768164,
+        "median_abs": 14.742165616,
+        "minimum": -35.604362717
+      },
+      "paired": {
+        "cost_pct": 8.015961916,
+        "layouts": [
+          5.574237846,
+          11.553583846
+        ],
+        "lower": 5,
+        "maximum": 41.080020743,
+        "median_abs": 9.161531309,
+        "minimum": -15.448400885
+      }
+    },
+    "broadbase/files/memory": {
+      "control": {
+        "cost_pct": 2.919244491,
+        "layouts": [
+          5.747007768,
+          2.069792352
+        ],
+        "lower": 4,
+        "maximum": 20.604658548,
+        "median_abs": 4.405462705,
+        "minimum": -9.183139395
+      },
+      "digits": {
+        "cost_pct": -3.583724578,
+        "layouts": [
+          -5.684416518,
+          -1.373365769
+        ],
+        "lower": 12,
+        "maximum": 12.984011916,
+        "median_abs": 5.684416518,
+        "minimum": -12.414063057
+      },
+      "paired": {
+        "cost_pct": -3.285213396,
+        "layouts": [
+          -7.705528786,
+          -0.098364094
+        ],
+        "lower": 11,
+        "maximum": 13.706683954,
+        "median_abs": 6.457258384,
+        "minimum": -16.672287658
+      }
+    },
+    "broadbase/files/netstat": {
+      "control": {
+        "cost_pct": -3.922243263,
+        "layouts": [
+          -3.922243263,
+          -4.222773303
+        ],
+        "lower": 10,
+        "maximum": 29.779031765,
+        "median_abs": 15.154064852,
+        "minimum": -49.066627593
+      },
+      "digits": {
+        "cost_pct": -24.09369168,
+        "layouts": [
+          -27.893101596,
+          -22.613426827
+        ],
+        "lower": 14,
+        "maximum": 80.736482634,
+        "median_abs": 25.916321588,
+        "minimum": -67.754224356
+      },
+      "paired": {
+        "cost_pct": -1.648632975,
+        "layouts": [
+          -5.005606948,
+          2.384622198
+        ],
+        "lower": 9,
+        "maximum": 90.293350076,
+        "median_abs": 8.0827243,
+        "minimum": -33.390124018
+      }
+    },
+    "broadbase/files/snmp": {
+      "control": {
+        "cost_pct": -0.1794373,
+        "layouts": [
+          0.715125006,
+          -3.317285395
+        ],
+        "lower": 9,
+        "maximum": 30.201745399,
+        "median_abs": 9.089077152,
+        "minimum": -34.023284121
+      },
+      "digits": {
+        "cost_pct": -23.332150018,
+        "layouts": [
+          -21.261286745,
+          -23.332150018
+        ],
+        "lower": 14,
+        "maximum": 5.953145242,
+        "median_abs": 23.332150018,
+        "minimum": -30.724749269
+      },
+      "paired": {
+        "cost_pct": 0.008484854,
+        "layouts": [
+          4.14531151,
+          0.008484854
+        ],
+        "lower": 8,
+        "maximum": 37.468662162,
+        "median_abs": 9.591922819,
+        "minimum": -32.961690649
+      }
+    },
+    "broadbase/files/stat": {
+      "control": {
+        "cost_pct": 4.322982435,
+        "layouts": [
+          10.409256308,
+          2.738324838
+        ],
+        "lower": 6,
+        "maximum": 64.165690698,
+        "median_abs": 9.049879579,
+        "minimum": -56.814655752
+      },
+      "digits": {
+        "cost_pct": -10.72171626,
+        "layouts": [
+          -9.804040135,
+          -10.72171626
+        ],
+        "lower": 14,
+        "maximum": 11.088919733,
+        "median_abs": 10.959590717,
+        "minimum": -21.67984072
+      },
+      "paired": {
+        "cost_pct": 1.516875614,
+        "layouts": [
+          4.558476328,
+          -3.771852724
+        ],
+        "lower": 7,
+        "maximum": 24.118269969,
+        "median_abs": 7.65092868,
+        "minimum": -40.882613505
+      }
+    },
+    "broadbase/files/vmstat": {
+      "control": {
+        "cost_pct": -10.339234159,
+        "layouts": [
+          -7.608013673,
+          -10.822474882
+        ],
+        "lower": 11,
+        "maximum": 11.900818916,
+        "median_abs": 11.260322192,
+        "minimum": -36.559365355
+      },
+      "digits": {
+        "cost_pct": -5.703466569,
+        "layouts": [
+          -5.052412667,
+          -7.912998346
+        ],
+        "lower": 13,
+        "maximum": 388.168900567,
+        "median_abs": 10.439875173,
+        "minimum": -27.375380806
+      },
+      "paired": {
+        "cost_pct": 3.70648175,
+        "layouts": [
+          5.686797143,
+          2.103687626
+        ],
+        "lower": 5,
+        "maximum": 380.286759683,
+        "median_abs": 5.686797143,
+        "minimum": -9.327292057
+      }
+    },
+    "broadbase/initial/memory": {
+      "control": {
+        "cost_pct": 0.8244308,
+        "layouts": [
+          -0.479535242,
+          5.097355194
+        ],
+        "lower": 6,
+        "maximum": 25.019593551,
+        "median_abs": 4.651422949,
+        "minimum": -14.275459017
+      },
+      "digits": {
+        "cost_pct": -2.097850191,
+        "layouts": [
+          1.028408669,
+          -3.556930087
+        ],
+        "lower": 10,
+        "maximum": 91.098717844,
+        "median_abs": 5.709817925,
+        "minimum": -46.090914368
+      },
+      "paired": {
+        "cost_pct": -5.751700299,
+        "layouts": [
+          -4.919375715,
+          -6.460608691
+        ],
+        "lower": 14,
+        "maximum": 56.85460413,
+        "median_abs": 6.140318179,
+        "minimum": -47.019786041
+      }
+    },
+    "broadbase/initial/netstat": {
+      "control": {
+        "cost_pct": -1.865933385,
+        "layouts": [
+          0.325216558,
+          -7.998351085
+        ],
+        "lower": 10,
+        "maximum": 64.009572727,
+        "median_abs": 7.998351085,
+        "minimum": -27.509477231
+      },
+      "digits": {
+        "cost_pct": -23.320038644,
+        "layouts": [
+          -21.080559889,
+          -24.487683123
+        ],
+        "lower": 15,
+        "maximum": 41.942516416,
+        "median_abs": 25.777756663,
+        "minimum": -61.977798469
+      },
+      "paired": {
+        "cost_pct": 4.23552354,
+        "layouts": [
+          5.898699233,
+          -0.021624473
+        ],
+        "lower": 7,
+        "maximum": 141.907981757,
+        "median_abs": 5.396138871,
+        "minimum": -26.440465192
+      }
+    },
+    "broadbase/initial/snmp": {
+      "control": {
+        "cost_pct": 4.600200787,
+        "layouts": [
+          6.848238932,
+          -1.653054352
+        ],
+        "lower": 5,
+        "maximum": 21.705101556,
+        "median_abs": 8.548735231,
+        "minimum": -64.719687862
+      },
+      "digits": {
+        "cost_pct": -21.554396994,
+        "layouts": [
+          -22.484494543,
+          -20.985259011
+        ],
+        "lower": 15,
+        "maximum": 3.739348131,
+        "median_abs": 21.554396994,
+        "minimum": -52.88873494
+      },
+      "paired": {
+        "cost_pct": -1.670223833,
+        "layouts": [
+          -0.571623928,
+          -3.753017026
+        ],
+        "lower": 11,
+        "maximum": 23.098749098,
+        "median_abs": 10.326126326,
+        "minimum": -45.882650185
+      }
+    },
+    "broadbase/initial/stat": {
+      "control": {
+        "cost_pct": -8.056599911,
+        "layouts": [
+          -8.501692111,
+          -5.431614281
+        ],
+        "lower": 12,
+        "maximum": 43.936985332,
+        "median_abs": 9.268823761,
+        "minimum": -13.041778056
+      },
+      "digits": {
+        "cost_pct": -5.455188699,
+        "layouts": [
+          -5.948865552,
+          -4.594437586
+        ],
+        "lower": 13,
+        "maximum": 22.422947516,
+        "median_abs": 6.846780333,
+        "minimum": -73.550112322
+      },
+      "paired": {
+        "cost_pct": -1.927559229,
+        "layouts": [
+          -2.517411166,
+          2.910397541
+        ],
+        "lower": 10,
+        "maximum": 19.560891114,
+        "median_abs": 8.504147295,
+        "minimum": -32.574892606
+      }
+    },
+    "broadbase/initial/vmstat": {
+      "control": {
+        "cost_pct": -0.053435862,
+        "layouts": [
+          -3.935392827,
+          0.757586307
+        ],
+        "lower": 8,
+        "maximum": 14.034402686,
+        "median_abs": 6.877806541,
+        "minimum": -30.673349654
+      },
+      "digits": {
+        "cost_pct": -13.264595967,
+        "layouts": [
+          -11.99331207,
+          -13.264595967
+        ],
+        "lower": 14,
+        "maximum": 3.381108191,
+        "median_abs": 13.264595967,
+        "minimum": -31.848570822
+      },
+      "paired": {
+        "cost_pct": -0.050344698,
+        "layouts": [
+          -0.687160092,
+          5.265743624
+        ],
+        "lower": 8,
+        "maximum": 16.609512168,
+        "median_abs": 5.699632467,
+        "minimum": -25.34703506
+      }
+    },
+    "broadbase/network/memory": {
+      "control": {
+        "cost_pct": -4.230203185,
+        "layouts": [
+          -4.307085201,
+          -3.785660711
+        ],
+        "lower": 12,
+        "maximum": 6.817440315,
+        "median_abs": 4.83435773,
+        "minimum": -56.730036873
+      },
+      "digits": {
+        "cost_pct": 1.681677583,
+        "layouts": [
+          3.53108031,
+          -3.005259922
+        ],
+        "lower": 7,
+        "maximum": 22.380452134,
+        "median_abs": 6.660975889,
+        "minimum": -17.669528774
+      },
+      "paired": {
+        "cost_pct": -4.85231636,
+        "layouts": [
+          -2.496486591,
+          -9.84647129
+        ],
+        "lower": 13,
+        "maximum": 11.457275466,
+        "median_abs": 7.678002353,
+        "minimum": -42.297571846
+      }
+    },
+    "broadbase/network/netstat": {
+      "control": {
+        "cost_pct": 3.68371461,
+        "layouts": [
+          0.613196401,
+          7.215734312
+        ],
+        "lower": 7,
+        "maximum": 20.543346334,
+        "median_abs": 9.536369224,
+        "minimum": -18.063826108
+      },
+      "digits": {
+        "cost_pct": -19.397402329,
+        "layouts": [
+          -21.481878811,
+          -19.09851981
+        ],
+        "lower": 16,
+        "maximum": -4.781232394,
+        "median_abs": 19.397402329,
+        "minimum": -29.834911406
+      },
+      "paired": {
+        "cost_pct": 1.327336134,
+        "layouts": [
+          2.217458523,
+          1.327336134
+        ],
+        "lower": 7,
+        "maximum": 352.148757673,
+        "median_abs": 4.434311163,
+        "minimum": -5.136983318
+      }
+    },
+    "broadbase/network/snmp": {
+      "control": {
+        "cost_pct": 1.945631888,
+        "layouts": [
+          3.795302523,
+          -0.659564741
+        ],
+        "lower": 6,
+        "maximum": 35.669726925,
+        "median_abs": 6.983070053,
+        "minimum": -32.84526922
+      },
+      "digits": {
+        "cost_pct": -12.825166049,
+        "layouts": [
+          -11.818217391,
+          -18.541648057
+        ],
+        "lower": 12,
+        "maximum": 36.451394727,
+        "median_abs": 14.995072399,
+        "minimum": -44.568113753
+      },
+      "paired": {
+        "cost_pct": 4.796911611,
+        "layouts": [
+          1.678440137,
+          6.696292582
+        ],
+        "lower": 7,
+        "maximum": 81.219845825,
+        "median_abs": 11.608276317,
+        "minimum": -21.286321034
+      }
+    },
+    "broadbase/network/stat": {
+      "control": {
+        "cost_pct": -2.84568043,
+        "layouts": [
+          -2.84568043,
+          -0.218258295
+        ],
+        "lower": 10,
+        "maximum": 91.023079511,
+        "median_abs": 7.219916702,
+        "minimum": -57.239968713
+      },
+      "digits": {
+        "cost_pct": -10.167847897,
+        "layouts": [
+          -4.483121587,
+          -19.223290648
+        ],
+        "lower": 12,
+        "maximum": 21.429112335,
+        "median_abs": 12.544896486,
+        "minimum": -46.63012451
+      },
+      "paired": {
+        "cost_pct": 7.673188384,
+        "layouts": [
+          11.276994916,
+          6.14985603
+        ],
+        "lower": 4,
+        "maximum": 101.328627243,
+        "median_abs": 10.714941106,
+        "minimum": -23.444763059
+      }
+    },
+    "broadbase/network/vmstat": {
+      "control": {
+        "cost_pct": -4.831838886,
+        "layouts": [
+          8.254950923,
+          -11.525176931
+        ],
+        "lower": 10,
+        "maximum": 28.475871361,
+        "median_abs": 14.488532719,
+        "minimum": -26.390586036
+      },
+      "digits": {
+        "cost_pct": -8.855055393,
+        "layouts": [
+          -11.271575385,
+          -2.426329664
+        ],
+        "lower": 10,
+        "maximum": 35.372489645,
+        "median_abs": 18.928567574,
+        "minimum": -27.985068938
+      },
+      "paired": {
+        "cost_pct": 8.87902916,
+        "layouts": [
+          8.87902916,
+          4.603043402
+        ],
+        "lower": 6,
+        "maximum": 63.38715909,
+        "median_abs": 12.196783568,
+        "minimum": -14.608262975
+      }
+    },
+    "broadbase/sqlite/memory": {
+      "control": {
+        "cost_pct": -1.914673608,
+        "layouts": [
+          -2.550997859,
+          -1.914673608
+        ],
+        "lower": 9,
+        "maximum": 18.070432286,
+        "median_abs": 7.760530935,
+        "minimum": -19.175949495
+      },
+      "digits": {
+        "cost_pct": -1.741201771,
+        "layouts": [
+          -2.894959229,
+          0.503157852
+        ],
+        "lower": 9,
+        "maximum": 12.905370795,
+        "median_abs": 6.971950713,
+        "minimum": -21.508139269
+      },
+      "paired": {
+        "cost_pct": -2.605104647,
+        "layouts": [
+          -6.98552523,
+          -0.656499465
+        ],
+        "lower": 11,
+        "maximum": 9.18727454,
+        "median_abs": 6.366835002,
+        "minimum": -16.825390355
+      }
+    },
+    "broadbase/sqlite/netstat": {
+      "control": {
+        "cost_pct": -11.621273448,
+        "layouts": [
+          -11.00904127,
+          -11.621273448
+        ],
+        "lower": 11,
+        "maximum": 34.614810302,
+        "median_abs": 19.379847739,
+        "minimum": -58.552965647
+      },
+      "digits": {
+        "cost_pct": -24.70358234,
+        "layouts": [
+          -25.893666559,
+          -24.70358234
+        ],
+        "lower": 15,
+        "maximum": 1.645710372,
+        "median_abs": 24.70358234,
+        "minimum": -39.175024251
+      },
+      "paired": {
+        "cost_pct": 0.04139484,
+        "layouts": [
+          -2.813281283,
+          0.04139484
+        ],
+        "lower": 8,
+        "maximum": 27.811911054,
+        "median_abs": 8.131803909,
+        "minimum": -25.541765812
+      }
+    },
+    "broadbase/sqlite/snmp": {
+      "control": {
+        "cost_pct": 0.094527565,
+        "layouts": [
+          -0.240374588,
+          0.094527565
+        ],
+        "lower": 8,
+        "maximum": 39.494630825,
+        "median_abs": 5.778942497,
+        "minimum": -23.04278588
+      },
+      "digits": {
+        "cost_pct": -18.952586364,
+        "layouts": [
+          -13.759149903,
+          -26.27823502
+        ],
+        "lower": 12,
+        "maximum": 22.965779648,
+        "median_abs": 20.641082791,
+        "minimum": -30.762560129
+      },
+      "paired": {
+        "cost_pct": 12.910999287,
+        "layouts": [
+          17.270662681,
+          9.978034781
+        ],
+        "lower": 3,
+        "maximum": 58.128072053,
+        "median_abs": 13.316187237,
+        "minimum": -16.433889185
+      }
+    },
+    "broadbase/sqlite/stat": {
+      "control": {
+        "cost_pct": -1.005992871,
+        "layouts": [
+          6.600913568,
+          -7.755392185
+        ],
+        "lower": 8,
+        "maximum": 100.059426975,
+        "median_abs": 11.65147022,
+        "minimum": -70.529647993
+      },
+      "digits": {
+        "cost_pct": -3.998689774,
+        "layouts": [
+          -1.09584227,
+          -5.223940785
+        ],
+        "lower": 10,
+        "maximum": 49.807542611,
+        "median_abs": 8.063328777,
+        "minimum": -21.934896897
+      },
+      "paired": {
+        "cost_pct": 2.708471611,
+        "layouts": [
+          12.034950477,
+          -3.92690579
+        ],
+        "lower": 7,
+        "maximum": 17.544825533,
+        "median_abs": 7.597364329,
+        "minimum": -56.548022277
+      }
+    },
+    "broadbase/sqlite/vmstat": {
+      "control": {
+        "cost_pct": -2.211714986,
+        "layouts": [
+          -1.920630617,
+          -5.342006528
+        ],
+        "lower": 10,
+        "maximum": 437.016943634,
+        "median_abs": 8.883364433,
+        "minimum": -48.203276672
+      },
+      "digits": {
+        "cost_pct": -7.943854235,
+        "layouts": [
+          -9.587094851,
+          -6.372333984
+        ],
+        "lower": 13,
+        "maximum": 133.985518487,
+        "median_abs": 13.509745684,
+        "minimum": -31.654116553
+      },
+      "paired": {
+        "cost_pct": 2.437457996,
+        "layouts": [
+          -0.476771954,
+          10.343639409
+        ],
+        "lower": 7,
+        "maximum": 34.654056021,
+        "median_abs": 8.245111944,
+        "minimum": -15.183575407
+      }
+    },
+    "control/mixed": {
+      "control": {
+        "cost_pct": -1.995263369,
+        "layouts": [
+          -1.995263369,
+          -1.471504861
+        ],
+        "lower": 8,
+        "maximum": 304.75457415,
+        "median_abs": 8.22715736,
+        "minimum": -14.267853891
+      },
+      "digits": {
+        "cost_pct": -6.88082751,
+        "layouts": [
+          -5.963306193,
+          -7.814074966
+        ],
+        "lower": 12,
+        "maximum": 93.37045613,
+        "median_abs": 9.435913715,
+        "minimum": -27.258657565
+      },
+      "paired": {
+        "cost_pct": 0.148512937,
+        "layouts": [
+          6.102623478,
+          -2.581711163
+        ],
+        "lower": 8,
+        "maximum": 174.281996677,
+        "median_abs": 7.553081704,
+        "minimum": -19.423003465
+      }
+    },
+    "control/one": {
+      "control": {
+        "cost_pct": -8.64194375,
+        "layouts": [
+          -11.710298478,
+          -3.026580373
+        ],
+        "lower": 9,
+        "maximum": 89.311444418,
+        "median_abs": 21.49839476,
+        "minimum": -36.658343377
+      },
+      "digits": {
+        "cost_pct": -22.873042357,
+        "layouts": [
+          -16.587635454,
+          -27.799700767
+        ],
+        "lower": 15,
+        "maximum": 21.969972038,
+        "median_abs": 22.873042357,
+        "minimum": -55.434499496
+      },
+      "paired": {
+        "cost_pct": -2.468208383,
+        "layouts": [
+          4.055828495,
+          -5.040960754
+        ],
+        "lower": 9,
+        "maximum": 17.009373206,
+        "median_abs": 9.302321382,
+        "minimum": -35.204508637
+      }
+    },
+    "control/padded": {
+      "control": {
+        "cost_pct": -2.976855883,
+        "layouts": [
+          -3.494575597,
+          1.388370124
+        ],
+        "lower": 9,
+        "maximum": 70.988495817,
+        "median_abs": 8.33932948,
+        "minimum": -16.380888285
+      },
+      "digits": {
+        "cost_pct": -1.41677303,
+        "layouts": [
+          -1.491402628,
+          0.000981519
+        ],
+        "lower": 8,
+        "maximum": 40.662616705,
+        "median_abs": 4.765828302,
+        "minimum": -21.018708355
+      },
+      "paired": {
+        "cost_pct": -17.964169919,
+        "layouts": [
+          -21.338344856,
+          -16.104826913
+        ],
+        "lower": 12,
+        "maximum": 2.255427675,
+        "median_abs": 17.964169919,
+        "minimum": -34.578031409
+      }
+    },
+    "control/wide": {
+      "control": {
+        "cost_pct": -2.661318727,
+        "layouts": [
+          -7.964517026,
+          1.256560547
+        ],
+        "lower": 9,
+        "maximum": 15.209646398,
+        "median_abs": 11.336361482,
+        "minimum": -58.283522139
+      },
+      "digits": {
+        "cost_pct": 2.122743014,
+        "layouts": [
+          0.798200855,
+          4.037376374
+        ],
+        "lower": 5,
+        "maximum": 64.704913508,
+        "median_abs": 6.102057053,
+        "minimum": -19.974321614
+      },
+      "paired": {
+        "cost_pct": -4.804156148,
+        "layouts": [
+          5.025411988,
+          -7.019947657
+        ],
+        "lower": 10,
+        "maximum": 41.822061075,
+        "median_abs": 7.625089507,
+        "minimum": -37.151794194
+      }
+    }
+  },
+  "sweeps": [
+    {
+      "digits": 33603.67922346808,
+      "fieldmix": 24478.61313793728,
+      "pairwrite": 25827.77279748567,
+      "repeat_pair": 25681.288222693678
+    },
+    {
+      "digits": 25841.986184646525,
+      "fieldmix": 23731.56704299464,
+      "pairwrite": 23806.66651055126,
+      "repeat_pair": 21608.766536010065
+    },
+    {
+      "digits": 25617.922508426072,
+      "fieldmix": 23915.253556087766,
+      "pairwrite": 22147.530482096077,
+      "repeat_pair": 23229.24113491036
+    },
+    {
+      "digits": 25817.588680195528,
+      "fieldmix": 23166.34406240194,
+      "pairwrite": 22714.53663794091,
+      "repeat_pair": 22066.80607438801
+    },
+    {
+      "digits": 34002.25759283021,
+      "fieldmix": 27504.796385951857,
+      "pairwrite": 22417.497632217503,
+      "repeat_pair": 22556.88227941104
+    },
+    {
+      "digits": 26117.19540097467,
+      "fieldmix": 23024.301798504064,
+      "pairwrite": 22978.447638947448,
+      "repeat_pair": 21273.115319159737
+    },
+    {
+      "digits": 25630.558154665025,
+      "fieldmix": 22599.81781386657,
+      "pairwrite": 22464.524147216853,
+      "repeat_pair": 23187.710479068002
+    },
+    {
+      "digits": 25732.999089616176,
+      "fieldmix": 23095.120525713253,
+      "pairwrite": 23596.55734987808,
+      "repeat_pair": 22097.874814727493
+    },
+    {
+      "digits": 25896.012721196785,
+      "fieldmix": 30367.01392913861,
+      "pairwrite": 23524.178720201606,
+      "repeat_pair": 21748.319825966326
+    },
+    {
+      "digits": 25450.323448721745,
+      "fieldmix": 21858.141462440122,
+      "pairwrite": 22490.19237734023,
+      "repeat_pair": 22036.990800315874
+    },
+    {
+      "digits": 26857.437628865686,
+      "fieldmix": 22952.961938130964,
+      "pairwrite": 23447.89162579177,
+      "repeat_pair": 22927.200533890755
+    },
+    {
+      "digits": 25963.77550667444,
+      "fieldmix": 23304.20179903931,
+      "pairwrite": 24036.966247995948,
+      "repeat_pair": 21882.54448092863
+    },
+    {
+      "digits": 25967.164886310384,
+      "fieldmix": 22550.587649328252,
+      "pairwrite": 21166.75576905573,
+      "repeat_pair": 21049.355609987026
+    },
+    {
+      "digits": 26380.624706460992,
+      "fieldmix": 24301.232088078163,
+      "pairwrite": 21586.348079026346,
+      "repeat_pair": 26609.30788347574
+    },
+    {
+      "digits": 24795.59022222722,
+      "fieldmix": 21553.365892648337,
+      "pairwrite": 22444.924145315257,
+      "repeat_pair": 21376.269191640586
+    },
+    {
+      "digits": 25939.150425751417,
+      "fieldmix": 21400.8582204572,
+      "pairwrite": 24625.134150203896,
+      "repeat_pair": 20661.806989703764
+    }
+  ],
+  "threshold": 4.822673131,
+  "totals": {
+    "control": {
+      "cost_pct": -2.53612162,
+      "layouts": [
+        -1.709385816,
+        -3.490931471
+      ],
+      "lower": 12,
+      "maximum": 23.269150419,
+      "median_abs": 4.822673131,
+      "minimum": -16.094641907
+    },
+    "digits": {
+      "cost_pct": -11.833539769,
+      "layouts": [
+        -11.046927843,
+        -13.116554072
+      ],
+      "lower": 15,
+      "maximum": 17.265210888,
+      "median_abs": 12.45908762,
+      "minimum": -27.154961291
+    },
+    "paired": {
+      "cost_pct": 1.2926357,
+      "layouts": [
+        3.762616326,
+        -0.083802552
+      ],
+      "lower": 6,
+      "maximum": 34.152144919,
+      "median_abs": 3.762616326,
+      "minimum": -5.487729214
+    }
+  },
+  "trials": {
+    "base-files-memory-forward-0.json": "ae23724f1617d41ab639730973e422d4c78b0ce0a996c042e23e65640b48aa5a",
+    "base-files-memory-forward-1.json": "f213a55c88329454979ed59654e64bb8ea82bc8162648f1a22af5989afb240c7",
+    "base-files-memory-reverse-0.json": "d577aea425a1fb90fbaf612e8e397931c17985179ed5c7dabdfec18835760aa9",
+    "base-files-memory-reverse-1.json": "89a749e0bab8c7531079771102a49f0516fde750dcd6807665f4e7d665a815c9",
+    "base-files-netstat-forward-0.json": "668c066c3e42983228cb2c276b98432c26d3e87fc9f3ba14b1acb53c4f4ec028",
+    "base-files-netstat-forward-1.json": "e18f75a495010269acc86e5c2830a35df852b31d98e07afc728680c484c2db29",
+    "base-files-netstat-reverse-0.json": "22850157365a3221c12c80a87515dae7365b5988aa6679c364c65f3b6bd92ab7",
+    "base-files-netstat-reverse-1.json": "12b5d2d02be8067d445ad15d95cd37b967164904a9ce8a2e70c517cc81c99e63",
+    "base-files-snmp-forward-0.json": "f0f381557738378bba8adf0b7b8c955faa07939e0cd07b40d6d9843a9bea906e",
+    "base-files-snmp-forward-1.json": "f4765904d40a84288b7c8878f601b1fa48cc6a3ddae8ff2a90c4a850f180da55",
+    "base-files-snmp-reverse-0.json": "66fab2e27618e7946f3544cd5a39995bc34b7b52a8dcde0ca8a645a246b3f503",
+    "base-files-snmp-reverse-1.json": "20609326c8c4d3c73ff8011e3f5c6f2160b2290da4946ba00c57d8f1298bb9c8",
+    "base-files-stat-forward-0.json": "c76285ae00e6d249a1f8e750d7d67de851898b65c5b593f468fdb4d82c32744b",
+    "base-files-stat-forward-1.json": "e670c834b70301f3fadc9032086160a2113db09fa0abbbc502574df27c44ce69",
+    "base-files-stat-reverse-0.json": "23db39dd756e73a3dda2158772e68556b109e44aa7c9ec3b4e1afb634f56dc0c",
+    "base-files-stat-reverse-1.json": "ccb2c2f5dd77218b6df95a0c85b9a453c3012e3b3d4ac68b8a4c4b0102d0d3b5",
+    "base-files-vmstat-forward-0.json": "40146cc4188378439adb5e6fe19f60c1cd22b288c85fe1765b52eb2f7e749468",
+    "base-files-vmstat-forward-1.json": "cfc9080bbc2851200b5cf043d29a1b477841b8a81e877c9b6494b16d151070c5",
+    "base-files-vmstat-reverse-0.json": "5dcb183e9fb1391d97473d235e7ae2eae33bdd054eb3fde3b11513132635e4d0",
+    "base-files-vmstat-reverse-1.json": "a90c1608eb25eb7b0e583a1c0ea2fa21c68e5e46eaeac09ead66d12ab90666ec",
+    "base-initial-memory-forward-0.json": "05cc19e5628c2b0ec631a5f3a44e0ca464a0dee0b2606e4febebde11588b2611",
+    "base-initial-memory-forward-1.json": "6759cf5e88ecdb45f52187ae5a46404e5f91f3c4457af56583b73d585f4bf3c4",
+    "base-initial-memory-reverse-0.json": "414214c65f7f8c09ae583044465c3702f2189002fdacb054e84a41012727675e",
+    "base-initial-memory-reverse-1.json": "c48e110e897fca38760a331145da5c02f47fa49020f68267aa76c35cf6cc05c5",
+    "base-initial-netstat-forward-0.json": "08957c01aa958dc9a941b945223dbf3890583a32b463376a7701d221d3481e2c",
+    "base-initial-netstat-forward-1.json": "60500b68f866bbd97ee427d7b883b72a56904edf5a1cc74ac21c4ee5c91e84c6",
+    "base-initial-netstat-reverse-0.json": "f5a8d8db9c0a13a82544141c105d838cc14a1616c0ce69ac35d6601896583d7a",
+    "base-initial-netstat-reverse-1.json": "246a23168a2f8ff27098307744eea9c38bdb3a3b8f66cd7b678c7bbdd26bc6df",
+    "base-initial-snmp-forward-0.json": "842ae4c2daa68f09c8ad9e1c3a9cfb84ba1e5ffed5517edc4805a4726e3f1a73",
+    "base-initial-snmp-forward-1.json": "14c78c7786dd8d8ddd3a949a8fad77994a71b37b06e977d3953c08e5b446a8e8",
+    "base-initial-snmp-reverse-0.json": "83d5572a235ce29e1e392f656348bce14aa7b929f9be03062bed1db6365ba8e8",
+    "base-initial-snmp-reverse-1.json": "99045f10ee7633e350abb343af1b5d07aae1b4d05a716f78da3a0eadf5b95b11",
+    "base-initial-stat-forward-0.json": "438f7512f4fb83e1d39e7ce3f1a3f4b7d9f3b8e70a24c8369b3108422bc5e657",
+    "base-initial-stat-forward-1.json": "4c846ba3cd3171e8de06c00bfc5baa728a0476de27793479b584deabba93f626",
+    "base-initial-stat-reverse-0.json": "f39028f1510a1494ce3aa936eb68696caa5afc9b4b9659c66db81267480de453",
+    "base-initial-stat-reverse-1.json": "7e63673eef51f7411a56950b91e133a7f070acabd8caf58f9e7408cd80f090de",
+    "base-initial-vmstat-forward-0.json": "865d5b5e5d44dfd5394ee9464d340a0573a77183a25ba43ee3ce10a8c4d28292",
+    "base-initial-vmstat-forward-1.json": "2f642f7f585887c429a93a318bec6bfe903844a7511ecab2f54c3f5d83e1fc89",
+    "base-initial-vmstat-reverse-0.json": "c62f1cff6af611d7b41135d56a1bf4dc376ebf53673860bb9e8bf4f979dc3bfa",
+    "base-initial-vmstat-reverse-1.json": "76ea2031869ee721cef71fd9b79ea5b79cd5aa059d639932fa5ff24a5d0df4ed",
+    "base-network-memory-forward-0.json": "8566fbd11a1d00a3af3dce12a8d835282cc271871ac46ecdae210df67028700c",
+    "base-network-memory-forward-1.json": "765ad52936dcba23c5db1c614304d3c61890f39d23e5c64eacf05b4b31451288",
+    "base-network-memory-reverse-0.json": "4c4ea35159a722420df26798d72b3c80d189e87c965a9b2a8fc22123caa96178",
+    "base-network-memory-reverse-1.json": "8d6508914a50f7d6c192a9250226a25da1302b17595d240b5742c55b03f7a1ec",
+    "base-network-netstat-forward-0.json": "dd29660debcc423b3e703287929fcbd7a0feea85184cfa9bf86a16614fb8546a",
+    "base-network-netstat-forward-1.json": "930970d72bf69c3232a120910e6acbf2823e82cddb5e146cc4853bbee7aed685",
+    "base-network-netstat-reverse-0.json": "24dd258f5bec357b5309d9601b7dccc2cd4edeeb3f209941d66c6f8d8ca0cfed",
+    "base-network-netstat-reverse-1.json": "f3ce0e11cce43da428a1497432a3e79caa749cbb80f09c655e2ece3bd57678fa",
+    "base-network-snmp-forward-0.json": "de0f3677cedf3676f42b6abc756cddf45f50101e56163284fb58751e4a144435",
+    "base-network-snmp-forward-1.json": "fccb41b58cea3af5d1191b3894858b2b6f250973f8531ae175cb3dc1f5fdcc6f",
+    "base-network-snmp-reverse-0.json": "ce9f204206fc731c049c9a18821993a13681a4f7c4f30b3268e3504eea1ac56f",
+    "base-network-snmp-reverse-1.json": "9f24213b479cf28832b15dfaa889fc0c60b51d0d731b872bf050aaf524f5bbdf",
+    "base-network-stat-forward-0.json": "d0d32b7e68501ca14c15099bfcf008a4c9bfcd79a4bce4abc1faaab7fdfb9150",
+    "base-network-stat-forward-1.json": "685b4933ccb72264358ddefeb02f288fd1b47c8963f716c1813f2523bad008cb",
+    "base-network-stat-reverse-0.json": "419195f3818f261cb8d0b65fe9a6f47673006c0aa83b5adc10a686c56bd19193",
+    "base-network-stat-reverse-1.json": "6626186ce794a5038e96ef083d91ddffd158e2979fd66d3ca1512e45be521d14",
+    "base-network-vmstat-forward-0.json": "bbae25aaa4c22b5e04bbb754b18609a90a4499fa193090d45ba76d4b39b784f4",
+    "base-network-vmstat-forward-1.json": "14efa14775edc7b1552152144ab42af362a0cbb14ab961a1308fc0160edc5ad9",
+    "base-network-vmstat-reverse-0.json": "ae12da1011467946c71b7a390fb4a12903a45a82bb286418e779cd2589ee964c",
+    "base-network-vmstat-reverse-1.json": "70a162fa125b929d6e2d0b7316da16a5993e2b529610d18554605e368a7cb33a",
+    "base-sqlite-memory-forward-0.json": "f55c932b99a7527b54ad1bfd90bc82dc5d7a05f8930cb684690c2dd41657868e",
+    "base-sqlite-memory-forward-1.json": "d32af050ad32c9729c0b74cf888f10992b50bce3928ed25745a7d211a8c06fe0",
+    "base-sqlite-memory-reverse-0.json": "8f784ea910d26658d68d5c91914c302c94c9b33eec633f6bdbb36710c0c6b60a",
+    "base-sqlite-memory-reverse-1.json": "9576f66a1511e651b458e7e8f4d935c631b1521101cbed67e6fc223215b98348",
+    "base-sqlite-netstat-forward-0.json": "27089c7432368639d27dfbcac861a2d25ddeac16adc9ba3ae5f7807ded0ea082",
+    "base-sqlite-netstat-forward-1.json": "2fe7efa3eb9b90878b1d9e3553e635849c8c6d1c2b8260fe8aaf9fdf9f62210f",
+    "base-sqlite-netstat-reverse-0.json": "b1d7c91b5d0d290732123451e9f6d20376ec387e7368395359290742fe784725",
+    "base-sqlite-netstat-reverse-1.json": "d8a02c88ea67c6e3a4ec6864072a89d7a882ec7fc0b3a6957119ad7704ab1a3e",
+    "base-sqlite-snmp-forward-0.json": "839d853e1efde792329972c642dbd717864c2fb7a8f4753211beb5c9e17f630c",
+    "base-sqlite-snmp-forward-1.json": "73e780c255c5d6d43d93c5d867c69e1942cf076b1ae24d0b38f04e3cf426e7e3",
+    "base-sqlite-snmp-reverse-0.json": "d1a1c152caa3a205c473f23a3050e07b2c803385e17d36f2142c8613aa13df66",
+    "base-sqlite-snmp-reverse-1.json": "75874b455faf6e42e4f994a87c1db83024da529ed6cd51577d7a75433d5d7713",
+    "base-sqlite-stat-forward-0.json": "ffcccb3dc1d6705a25d79ae6c7fca8661c7085a5b58fdb797b90ce479dd77f95",
+    "base-sqlite-stat-forward-1.json": "bcc7b81c16e5866f5a3d77912811c366b9fa8bbaddc97e9eb34518603a10f2b9",
+    "base-sqlite-stat-reverse-0.json": "ac55506e14333fc22615109e520b18d2e32d964d78ff35a7cd3deeb13b4c4ee9",
+    "base-sqlite-stat-reverse-1.json": "7d3b98ea56405363ba4b5284eedb10c85a2440aaa082e9d21974ff8ab9a8b2cc",
+    "base-sqlite-vmstat-forward-0.json": "57f01efd48df8c8ef64936b598d6822e0fe67876d587f118b98e55d01c14b7af",
+    "base-sqlite-vmstat-forward-1.json": "637e6f9e51431be903cba3a649c562d60a18bf8a77725366c9c7dc8161d596c2",
+    "base-sqlite-vmstat-reverse-0.json": "8e1e6b5466fe59d60354ebc5de2fa0b06a2f59030328230ff50c200cafdb7466",
+    "base-sqlite-vmstat-reverse-1.json": "9cac5ae309f869a947123a5f0486a56e5d5f1dfe551357a69f9165c587b642e8",
+    "broadbase-files-memory-forward-0.json": "705405adb8fd99786ae00375f92c4a8c83c8db02dadc5c8d0b027a53d6f2d2ae",
+    "broadbase-files-memory-forward-1.json": "02728209e4c168ef3615c3e572231fdb2070a2d442f97f869a068b9514fd84a8",
+    "broadbase-files-memory-reverse-0.json": "78dced7f0d03814ca5791c3ece98636725999d857a4ddb50180ddba75c2f016d",
+    "broadbase-files-memory-reverse-1.json": "7614f170dc7d04bb1765792c361ee1f6b30e74b608e85d90e1b81eeee8d46fa0",
+    "broadbase-files-netstat-forward-0.json": "a91bd276f1b48bbd3568bdd4661b69e21c39b1bb7e0e9e575fc3474f93e094cb",
+    "broadbase-files-netstat-forward-1.json": "b69d25972f032aa35ad47d8efa9bc9466bc0019bbd2cb8cf388005c357774221",
+    "broadbase-files-netstat-reverse-0.json": "8ec4d3c6560c78bdecc2881fa6301983c11f49aeb8c076ba4f330c83858c7da3",
+    "broadbase-files-netstat-reverse-1.json": "c513c0a0238a1d1763baeb096c217270a99dc4c3bb292243803be7ec799c746a",
+    "broadbase-files-snmp-forward-0.json": "76e03d88ec5269d3efb0e6ddf55d51cd422781dc26a8dfd278dbbe2ae262fbe8",
+    "broadbase-files-snmp-forward-1.json": "c50821434dbc3887543e70f3e69d321d3dfba48fcb06e9f821b18ec6d09f210c",
+    "broadbase-files-snmp-reverse-0.json": "fa58c515c3539601b4851c7d68c0f4f196291f06fa4a0963ad8f610545849d53",
+    "broadbase-files-snmp-reverse-1.json": "4e23bef2ee88b8dbf92fabb036d3844458f010106c92389212827f2e2e2dbece",
+    "broadbase-files-stat-forward-0.json": "f4e6ba80b3daa79012c8040d1407118b480be73fd27cb5d7940fa9ef1d51c9a4",
+    "broadbase-files-stat-forward-1.json": "4789d2a2fc89df6cf6130e1eab311596b7565ad2b62a9bad9b67c7dea02d0f91",
+    "broadbase-files-stat-reverse-0.json": "575a368360006f8dd46c0b8bc95c47e5cde8fbfd9df84261cac96f608b09679d",
+    "broadbase-files-stat-reverse-1.json": "cd79e418cd4de4a743b2003a96ae62b5daa59db20538836aeaa1de46f682a9ba",
+    "broadbase-files-vmstat-forward-0.json": "0ccb8e1b51e77f943c34541661168b7440daa18cfc21f50ba61d2fd511e9b4c6",
+    "broadbase-files-vmstat-forward-1.json": "cfc0bc040416e98e276f2e5d932e3fd7cf2ffed3228be30725d889664d4a893d",
+    "broadbase-files-vmstat-reverse-0.json": "76b42147a2992d6512ae4df5714c742ed46a6957224f67ecb8c84e8221130c94",
+    "broadbase-files-vmstat-reverse-1.json": "670215f84ba341c2fdea49d935b2085f65822c30a1f3da5ceab975532e22a81f",
+    "broadbase-initial-memory-forward-0.json": "2295a1743697959adfe359034eb21982456a4e9eb8693f8b70a2664ed2b47612",
+    "broadbase-initial-memory-forward-1.json": "39ab4efac2bb12a12eb928337e79d6cc5124985febf5ab7c5b883eed9f8ee9f8",
+    "broadbase-initial-memory-reverse-0.json": "2a6a1fa6a9ec99d6027d6a28cbc8791eabd77e76fcb97a918e817eedf41e464c",
+    "broadbase-initial-memory-reverse-1.json": "9d3d0b54641dc52de61cc82914356aa1ff378d6e2ef4277c433e687a29ff13d2",
+    "broadbase-initial-netstat-forward-0.json": "c35dfc5ef91b3b875cc6249eb40a6d000851bdbfe8c8bbefa38c73bce43515e6",
+    "broadbase-initial-netstat-forward-1.json": "fa1d91ab940ca43fcc4427ec204b9ebebc9db488ae7aad3bb9ad5d41911929a2",
+    "broadbase-initial-netstat-reverse-0.json": "1864a552b15479b60b92dabffef09fb64b325e6c70f1a7a5ab02fff27d12ca2e",
+    "broadbase-initial-netstat-reverse-1.json": "53699e18ed7f318c4d84255aea7b8ea51a2d606a0c5fdf31caa7191086328c70",
+    "broadbase-initial-snmp-forward-0.json": "afc0f8615b65a7be61af81036b0c4bb4efb0174dce42bc5292e153a7f0337853",
+    "broadbase-initial-snmp-forward-1.json": "7bc6b132d456995ffc2cbe59967c063f38694b17ce97fa6e748c2da92f15520a",
+    "broadbase-initial-snmp-reverse-0.json": "dadcd1dac91a26f311e6eca47cb2660efcb26cc4ab1070776a6395342e37a6eb",
+    "broadbase-initial-snmp-reverse-1.json": "b965c3eae1cf1ad705e82449d491e9df10138ed2a0419dff0322e0146a44b1e8",
+    "broadbase-initial-stat-forward-0.json": "bad8bec3f181541d38e89a1ff63000c1d3ff0232a332231ca1f3646ebe3e47e2",
+    "broadbase-initial-stat-forward-1.json": "b7ea3d7953ab8ce2c286a7fe55eff360c36d99c38de59654d685bfdbf017a1fb",
+    "broadbase-initial-stat-reverse-0.json": "cda549b35dcb3fd9dab009a3cebcbf48d4799307f66b78553369dfaddb90f0d0",
+    "broadbase-initial-stat-reverse-1.json": "113ad05280c513afefb5ab4375e43763438860d395cc4c0f6e0a704f0f093ea8",
+    "broadbase-initial-vmstat-forward-0.json": "53b02170ebe384e8be6a0d54de66179c3d4453195bc5a41ffb95dadc3509cf6e",
+    "broadbase-initial-vmstat-forward-1.json": "e040fac8ebaa85f2e33487573576fecef8fd78bbd9a458b24e2e4aa1cc4ca8f9",
+    "broadbase-initial-vmstat-reverse-0.json": "8b0d44515e7ca620148a1efeea42a84b6a062e7142b05e446a0382e5dd447d68",
+    "broadbase-initial-vmstat-reverse-1.json": "dfbb6768baa2ff1ec0f217f8cf6695e45bdc2eae97c94acfa05c8f13a9508cd8",
+    "broadbase-network-memory-forward-0.json": "b12f92dd09d7f97bcfec01a25215606011c815f3483e51bd3c91a0675bf3760e",
+    "broadbase-network-memory-forward-1.json": "a285f6469bdec82c758092581c5b210795601babf1e048946cd36e6b8cfa3c69",
+    "broadbase-network-memory-reverse-0.json": "d554c0ad1efa8903a07e8a0793457460c36c6cb37f7b4341982a9162b24d73ed",
+    "broadbase-network-memory-reverse-1.json": "b3584240fe87be96a9249c462b214e1d64c7e0a4ab687386457301dcc56c22c0",
+    "broadbase-network-netstat-forward-0.json": "253ff363143d7a5c14f81c7a9ca54c3b937459b7bfed98e04e16eefb316ebf6c",
+    "broadbase-network-netstat-forward-1.json": "c85987d9f4d3383072fddf92e59be503393ee4191fa40206c1ab27dc1dc67252",
+    "broadbase-network-netstat-reverse-0.json": "99f19bf94353d982d99b20c5448cef2500d69cf78c7683bba4b6b5a1635ef611",
+    "broadbase-network-netstat-reverse-1.json": "1c1a353b8ec81adaa759a03fd7d0932c8fa7b49e7b46e876100c099e309565d5",
+    "broadbase-network-snmp-forward-0.json": "a0d10004ec25840465d6ce11f220b5ac19632092327c48c3686009832330eba9",
+    "broadbase-network-snmp-forward-1.json": "e1290ead2c52d6f25413a51019dcf04950e91efd453ea3cb8379e46d856388ad",
+    "broadbase-network-snmp-reverse-0.json": "d6a07db97a76f87ab50052101f6b81d0d8189d313129b4613c72997a6cd04800",
+    "broadbase-network-snmp-reverse-1.json": "d8f1443bf6d9e771025f978dca1d2e8f894496a28d3ac81d0def4b72a00870a9",
+    "broadbase-network-stat-forward-0.json": "640075170487ad96520034e5a492f0a2dbf8d2a946a0ebf93a9f1c79d966de82",
+    "broadbase-network-stat-forward-1.json": "909f620d6dd02dddee8cc7d0397f5e381ffca51a48e579bec96b778ab0ef87c4",
+    "broadbase-network-stat-reverse-0.json": "0aa0f65c8ff488b96e6b12cda2ce3d10c7394ecaca839131681669e572a1009d",
+    "broadbase-network-stat-reverse-1.json": "a49887730555f9c2f7352238a46840ae3841a1f4fe55025e84eff7b5d95ac67a",
+    "broadbase-network-vmstat-forward-0.json": "0813ec98d8f0eb4ec8adb82d8fadb959dd8a98834f706343f84ab6453756ccaf",
+    "broadbase-network-vmstat-forward-1.json": "1ce3fd0d7ac6af340dc56ad275b3c77c83940f3149442d6feb0572e22a03b870",
+    "broadbase-network-vmstat-reverse-0.json": "6ecf0b6eb47e8d2d71fc6236e53dbb7960fe8204296cf44a297388df90faa1c7",
+    "broadbase-network-vmstat-reverse-1.json": "1c50ebc6daa0a12e7b273c05206684879a87409ee6ebe85967c69ff8a3fe8d33",
+    "broadbase-sqlite-memory-forward-0.json": "1eddab13e33ad06691b08f722e8752a8159f3365fd5ef7e74600bb3ce7564b87",
+    "broadbase-sqlite-memory-forward-1.json": "588b391302b40cd1b8c539d0392bfcac3d6d1da4e1f28080ecee704b2abaae47",
+    "broadbase-sqlite-memory-reverse-0.json": "b00aa7301d322336448535d5ec785ccbdf84850eac7d5d784590028935d6eac0",
+    "broadbase-sqlite-memory-reverse-1.json": "88a549db07d185ccae44325a56ddc82520cb3cc7eb6248a3c22f056024bb6b2b",
+    "broadbase-sqlite-netstat-forward-0.json": "384d185c744dbd9cb8adc5151248e71e424cac0bd69f22d80c8ae34662fe6966",
+    "broadbase-sqlite-netstat-forward-1.json": "364d7359037451462f60172b1baefb03d46088678076adcbae1a5e61e389fdda",
+    "broadbase-sqlite-netstat-reverse-0.json": "ce65ca8aee00ca32b8f0949eb14920693fead203d27979d3f5a27f0122e00441",
+    "broadbase-sqlite-netstat-reverse-1.json": "c51d5f46001ee09c30887521e4ec2fa26ce3c1d0cebe00a750b22043ebe1ec82",
+    "broadbase-sqlite-snmp-forward-0.json": "0a3e6bbbe38195263e4b8955d5384176ef50e005a9a35f935b1d6f513b9c4266",
+    "broadbase-sqlite-snmp-forward-1.json": "6e05012318f0c707e988b46aabeb7e094a9f992405cfd08484bf8de92f2c939f",
+    "broadbase-sqlite-snmp-reverse-0.json": "461dbc82d1cd127ffbef6560df62d57d9614d5657b7d380fff49160a3f8c943a",
+    "broadbase-sqlite-snmp-reverse-1.json": "649550352f4793b59cc82d830af4699906195f8efaa2239cabebefa5cd694f8f",
+    "broadbase-sqlite-stat-forward-0.json": "547d93f0e7e087d87a3ae96d7e8eb7bcab20625e7b10a5dcfeb350fb468711d0",
+    "broadbase-sqlite-stat-forward-1.json": "e111ad16c1741583c45dc19de6d404f1b2dc306a5acfabaec33670fbf3ec43af",
+    "broadbase-sqlite-stat-reverse-0.json": "98d967f4302285e4def31f94fb23f208f1da7ce7d1def82afebde7fff64eb443",
+    "broadbase-sqlite-stat-reverse-1.json": "00dd1ada2eb0686e6c65ed162af108b89f71ab60d88ecc1c9023d20a26d1a900",
+    "broadbase-sqlite-vmstat-forward-0.json": "426821318e90b0e0f6fbd93ef417703e79291bf91810d2d6396e021023465f1a",
+    "broadbase-sqlite-vmstat-forward-1.json": "d283c18348cf794851a0b71d83bb76c30a5e4349114021ea80e8e407e32cf522",
+    "broadbase-sqlite-vmstat-reverse-0.json": "dba3bc5cca845be697c436b99640206cf413d2cdb6d00d5dfa286981e0a99390",
+    "broadbase-sqlite-vmstat-reverse-1.json": "96d405ef78d79677148c311341dd56eb67f15aef7be913f56e961e3835cc9fd2",
+    "control-mixed-forward-0.json": "6ed7a852991c2040244692148a1ea04ea9c5fcd2244898f14bfd918f98e37db5",
+    "control-mixed-forward-1.json": "0392a0cb1ee787bd5c165365ef2fee9521287923eb046c5bec96c5a555ded9dc",
+    "control-mixed-reverse-0.json": "9554156faee352b79ef9cf34615e1d1a1a14410f46a3ce73e074485d4c627f3c",
+    "control-mixed-reverse-1.json": "9c7db09effeaa8f51e4605af0b8470518f0f2ec103645632d24dfd04892e4722",
+    "control-one-forward-0.json": "4666ce5066ee864b2bf7e168bc3fa4db4cbfaac02b11a4ddd887dad024db242a",
+    "control-one-forward-1.json": "a2b51effde28560933a26e130b020461e3610017e1fca23c6dd6c0a5976428ef",
+    "control-one-reverse-0.json": "46518e83510e20f632b194ed47ee8c17688928170950b61bbb29a524c65b33be",
+    "control-one-reverse-1.json": "9e525526254ecbc3a96c56392436d98faa7416537e02eae1605408c9822266a5",
+    "control-padded-forward-0.json": "8c1174d6e648b523460e9d0538443aec88e1cd3c21ec6cf11030576801c876f1",
+    "control-padded-forward-1.json": "c1c2342b00c3e67f8f3e09552d7738c78d4dacb8d0134d8dd1444c4149a30435",
+    "control-padded-reverse-0.json": "c2b13fcf9889a33fcca18100de314b9b0d157a09e3b1a892bfea495fd892f5c7",
+    "control-padded-reverse-1.json": "c360de7451f9138556811b6c002b8b91c8a5d6f92f2268d0d7da59926551bc45",
+    "control-wide-forward-0.json": "ce6ece2ae42f5133e927092e7e490caa3e1957e21dde1e04ce990c1ef04ec840",
+    "control-wide-forward-1.json": "7f7d8f920fcd7ec97183ee878951b257759baf6446ebf5a0f55ad63fb1888854",
+    "control-wide-reverse-0.json": "0e28ce1c7de6f057381548b8171a674f7f8d3b0ee50ceba9236fd87c1e38e49e",
+    "control-wide-reverse-1.json": "c9eb2b7c38b0dd843c888e7d8a0826cfa8a72becf6854079558bf8eb4e694361"
+  }
+}

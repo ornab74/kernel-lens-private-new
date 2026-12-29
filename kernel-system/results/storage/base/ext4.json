@@ -1,0 +1,2642 @@
+{
+  "build": "base",
+  "calls": 724001,
+  "drivers": [],
+  "files": 346,
+  "functions": 375,
+  "image": "d62656d4d1f239dbbc4e482d531147e61f7025f80e0b881c83e735274ea243d6",
+  "kind": "ext4",
+  "paths": 26,
+  "receipt": "eed9d6fa455863b30e7616dd97b6d8dd704adca71339743bde3e845c679c2c5d",
+  "serial": "8e43acd1702b9b3c55cc42b49ad44eb916628908982aa2674afe779aac5a0fce",
+  "traces": {
+    "__check_block_validity.constpr": {
+      "calls": 8514,
+      "line": 387,
+      "module": "",
+      "name": "__check_block_validity.constprop.0",
+      "path": "fs/ext4/inode.c"
+    },
+    "__es_find_extent_range": {
+      "calls": 972,
+      "line": 261,
+      "module": "",
+      "name": "__es_find_extent_range",
+      "path": "fs/ext4/extents_status.c"
+    },
+    "__es_insert_extent": {
+      "calls": 10784,
+      "line": 789,
+      "module": "",
+      "name": "__es_insert_extent",
+      "path": "fs/ext4/extents_status.c"
+    },
+    "__es_remove_extent": {
+      "calls": 11967,
+      "line": 1385,
+      "module": "",
+      "name": "__es_remove_extent",
+      "path": "fs/ext4/extents_status.c"
+    },
+    "__es_tree_search.isra.0": {
+      "calls": 13942,
+      "line": 211,
+      "module": "",
+      "name": "__es_tree_search.isra.0",
+      "path": "fs/ext4/extents_status.c"
+    },
+    "__ext4_block_zero_page_range": {
+      "calls": 9,
+      "line": 3692,
+      "module": "",
+      "name": "__ext4_block_zero_page_range",
+      "path": "fs/ext4/inode.c"
+    },
+    "__ext4_check_dir_entry": {
+      "calls": 29154,
+      "line": 83,
+      "module": "",
+      "name": "__ext4_check_dir_entry",
+      "path": "fs/ext4/dir.c"
+    },
+    "__ext4_ext_check": {
+      "calls": 609,
+      "line": 466,
+      "module": "",
+      "name": "__ext4_ext_check",
+      "path": "fs/ext4/extents.c"
+    },
+    "__ext4_ext_dirty": {
+      "calls": 1511,
+      "line": 198,
+      "module": "",
+      "name": "__ext4_ext_dirty",
+      "path": "fs/ext4/extents.c"
+    },
+    "__ext4_find_entry": {
+      "calls": 3143,
+      "line": 1555,
+      "module": "",
+      "name": "__ext4_find_entry",
+      "path": "fs/ext4/namei.c"
+    },
+    "__ext4_forget": {
+      "calls": 209,
+      "line": 267,
+      "module": "",
+      "name": "__ext4_forget",
+      "path": "fs/ext4/ext4_jbd2.c"
+    },
+    "__ext4_get_inode_loc": {
+      "calls": 13728,
+      "line": 4454,
+      "module": "",
+      "name": "__ext4_get_inode_loc",
+      "path": "fs/ext4/inode.c"
+    },
+    "__ext4_get_inode_loc_noinmem": {
+      "calls": 392,
+      "line": 4601,
+      "module": "",
+      "name": "__ext4_get_inode_loc_noinmem",
+      "path": "fs/ext4/inode.c"
+    },
+    "__ext4_handle_dirty_metadata": {
+      "calls": 22277,
+      "line": 352,
+      "module": "",
+      "name": "__ext4_handle_dirty_metadata",
+      "path": "fs/ext4/ext4_jbd2.c"
+    },
+    "__ext4_iget": {
+      "calls": 394,
+      "line": 4821,
+      "module": "",
+      "name": "__ext4_iget",
+      "path": "fs/ext4/inode.c"
+    },
+    "__ext4_journal_ensure_credits": {
+      "calls": 808,
+      "line": 169,
+      "module": "",
+      "name": "__ext4_journal_ensure_credits",
+      "path": "fs/ext4/ext4_jbd2.c"
+    },
+    "__ext4_journal_get_create_acce": {
+      "calls": 241,
+      "line": 329,
+      "module": "",
+      "name": "__ext4_journal_get_create_access",
+      "path": "fs/ext4/ext4_jbd2.c"
+    },
+    "__ext4_journal_get_write_acces": {
+      "calls": 22168,
+      "line": 233,
+      "module": "",
+      "name": "__ext4_journal_get_write_access",
+      "path": "fs/ext4/ext4_jbd2.c"
+    },
+    "__ext4_journal_start_reserved": {
+      "calls": 426,
+      "line": 145,
+      "module": "",
+      "name": "__ext4_journal_start_reserved",
+      "path": "fs/ext4/ext4_jbd2.c"
+    },
+    "__ext4_journal_start_sb": {
+      "calls": 6077,
+      "line": 94,
+      "module": "",
+      "name": "__ext4_journal_start_sb",
+      "path": "fs/ext4/ext4_jbd2.c"
+    },
+    "__ext4_journal_stop": {
+      "calls": 6503,
+      "line": 117,
+      "module": "",
+      "name": "__ext4_journal_stop",
+      "path": "fs/ext4/ext4_jbd2.c"
+    },
+    "__ext4_link": {
+      "calls": 368,
+      "line": 3463,
+      "module": "",
+      "name": "__ext4_link",
+      "path": "fs/ext4/namei.c"
+    },
+    "__ext4_mark_inode_dirty": {
+      "calls": 13336,
+      "line": 6127,
+      "module": "",
+      "name": "__ext4_mark_inode_dirty",
+      "path": "fs/ext4/inode.c"
+    },
+    "__ext4_msg": {
+      "calls": 4,
+      "line": 996,
+      "module": "",
+      "name": "__ext4_msg",
+      "path": "fs/ext4/super.c"
+    },
+    "__ext4_new_inode": {
+      "calls": 979,
+      "line": 936,
+      "module": "",
+      "name": "__ext4_new_inode",
+      "path": "fs/ext4/ialloc.c"
+    },
+    "__ext4_read_dirblock": {
+      "calls": 3219,
+      "line": 129,
+      "module": "",
+      "name": "__ext4_read_dirblock",
+      "path": "fs/ext4/namei.c"
+    },
+    "__ext4_sb_bread_gfp.isra.0": {
+      "calls": 6,
+      "line": 230,
+      "module": "",
+      "name": "__ext4_sb_bread_gfp.isra.0",
+      "path": "fs/ext4/super.c"
+    },
+    "__ext4_unlink": {
+      "calls": 761,
+      "line": 3240,
+      "module": "",
+      "name": "__ext4_unlink",
+      "path": "fs/ext4/namei.c"
+    },
+    "__ext4_xattr_set_credits": {
+      "calls": 979,
+      "line": 942,
+      "module": "",
+      "name": "__ext4_xattr_set_credits",
+      "path": "fs/ext4/xattr.c"
+    },
+    "__read_end_io": {
+      "calls": 410,
+      "line": 70,
+      "module": "",
+      "name": "__read_end_io",
+      "path": "fs/ext4/readpage.c"
+    },
+    "__read_extent_tree_block": {
+      "calls": 33,
+      "line": 560,
+      "module": "",
+      "name": "__read_extent_tree_block",
+      "path": "fs/ext4/extents.c"
+    },
+    "_ext4_get_block": {
+      "calls": 25,
+      "line": 777,
+      "module": "",
+      "name": "_ext4_get_block",
+      "path": "fs/ext4/inode.c"
+    },
+    "_ext4_show_options.isra.0": {
+      "calls": 7,
+      "line": 2950,
+      "module": "",
+      "name": "_ext4_show_options.isra.0",
+      "path": "fs/ext4/super.c"
+    },
+    "add_dirent_to_buf": {
+      "calls": 1360,
+      "line": 2139,
+      "module": "",
+      "name": "add_dirent_to_buf",
+      "path": "fs/ext4/namei.c"
+    },
+    "add_system_zone": {
+      "calls": 210,
+      "line": 72,
+      "module": "",
+      "name": "add_system_zone",
+      "path": "fs/ext4/block_validity.c"
+    },
+    "call_filldir": {
+      "calls": 2459,
+      "line": 549,
+      "module": "",
+      "name": "call_filldir",
+      "path": "fs/ext4/dir.c"
+    },
+    "check_igot_inode": {
+      "calls": 394,
+      "line": 4767,
+      "module": "",
+      "name": "check_igot_inode",
+      "path": "fs/ext4/inode.c"
+    },
+    "count_rsvd.isra.0": {
+      "calls": 3821,
+      "line": 1131,
+      "module": "",
+      "name": "count_rsvd.isra.0",
+      "path": "fs/ext4/extents_status.c"
+    },
+    "descriptor_loc": {
+      "calls": 8,
+      "line": 3528,
+      "module": "",
+      "name": "descriptor_loc",
+      "path": "fs/ext4/super.c"
+    },
+    "do_split": {
+      "calls": 3,
+      "line": 1942,
+      "module": "",
+      "name": "do_split",
+      "path": "fs/ext4/namei.c"
+    },
+    "dx_insert_block.isra.0": {
+      "calls": 3,
+      "line": 1379,
+      "module": "",
+      "name": "dx_insert_block.isra.0",
+      "path": "fs/ext4/namei.c"
+    },
+    "dx_probe": {
+      "calls": 742,
+      "line": 812,
+      "module": "",
+      "name": "dx_probe",
+      "path": "fs/ext4/namei.c"
+    },
+    "ext4_add_entry": {
+      "calls": 1357,
+      "line": 2385,
+      "module": "",
+      "name": "ext4_add_entry",
+      "path": "fs/ext4/namei.c"
+    },
+    "ext4_add_nondir": {
+      "calls": 758,
+      "line": 2801,
+      "module": "",
+      "name": "ext4_add_nondir",
+      "path": "fs/ext4/namei.c"
+    },
+    "ext4_alloc_da_blocks": {
+      "calls": 5,
+      "line": 3121,
+      "module": "",
+      "name": "ext4_alloc_da_blocks",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_alloc_flex_bg_array": {
+      "calls": 2,
+      "line": 3140,
+      "module": "",
+      "name": "ext4_alloc_flex_bg_array",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_alloc_inode": {
+      "calls": 1373,
+      "line": 1416,
+      "module": "",
+      "name": "ext4_alloc_inode",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_alloc_io_end_vec": {
+      "calls": 426,
+      "line": 57,
+      "module": "",
+      "name": "ext4_alloc_io_end_vec",
+      "path": "fs/ext4/page-io.c"
+    },
+    "ext4_append": {
+      "calls": 225,
+      "line": 56,
+      "module": "",
+      "name": "ext4_append",
+      "path": "fs/ext4/namei.c"
+    },
+    "ext4_apply_options": {
+      "calls": 2,
+      "line": 2841,
+      "module": "",
+      "name": "ext4_apply_options",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_bg_has_super": {
+      "calls": 254,
+      "line": 859,
+      "module": "",
+      "name": "ext4_bg_has_super",
+      "path": "fs/ext4/balloc.c"
+    },
+    "ext4_bg_num_gdb": {
+      "calls": 66,
+      "line": 915,
+      "module": "",
+      "name": "ext4_bg_num_gdb",
+      "path": "fs/ext4/balloc.c"
+    },
+    "ext4_bio_write_folio": {
+      "calls": 2070,
+      "line": 444,
+      "module": "",
+      "name": "ext4_bio_write_folio",
+      "path": "fs/ext4/page-io.c"
+    },
+    "ext4_block_bitmap": {
+      "calls": 1106,
+      "line": 332,
+      "module": "",
+      "name": "ext4_block_bitmap",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_block_bitmap_csum_set": {
+      "calls": 901,
+      "line": 87,
+      "module": "",
+      "name": "ext4_block_bitmap_csum_set",
+      "path": "fs/ext4/bitmap.c"
+    },
+    "ext4_block_bitmap_csum_verify": {
+      "calls": 12,
+      "line": 64,
+      "module": "",
+      "name": "ext4_block_bitmap_csum_verify",
+      "path": "fs/ext4/bitmap.c"
+    },
+    "ext4_block_write_begin": {
+      "calls": 3259,
+      "line": 1029,
+      "module": "",
+      "name": "ext4_block_write_begin",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_bmap": {
+      "calls": 2,
+      "line": 3176,
+      "module": "",
+      "name": "ext4_bmap",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_bread": {
+      "calls": 3572,
+      "line": 907,
+      "module": "",
+      "name": "ext4_bread",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_bread_batch": {
+      "calls": 2514,
+      "line": 928,
+      "module": "",
+      "name": "ext4_bread_batch",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_buffered_write_iter": {
+      "calls": 1849,
+      "line": 289,
+      "module": "",
+      "name": "ext4_buffered_write_iter",
+      "path": "fs/ext4/file.c"
+    },
+    "ext4_cache_extents": {
+      "calls": 2424,
+      "line": 534,
+      "module": "",
+      "name": "ext4_cache_extents",
+      "path": "fs/ext4/extents.c"
+    },
+    "ext4_calculate_overhead": {
+      "calls": 2,
+      "line": 4198,
+      "module": "",
+      "name": "ext4_calculate_overhead",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_can_extents_be_merged.isr": {
+      "calls": 7,
+      "line": 1798,
+      "module": "",
+      "name": "ext4_can_extents_be_merged.isra.0",
+      "path": "fs/ext4/extents.c"
+    },
+    "ext4_check_opt_consistency": {
+      "calls": 2,
+      "line": 2760,
+      "module": "",
+      "name": "ext4_check_opt_consistency",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_claim_free_clusters": {
+      "calls": 8161,
+      "line": 674,
+      "module": "",
+      "name": "ext4_claim_free_clusters",
+      "path": "fs/ext4/balloc.c"
+    },
+    "ext4_clear_inode": {
+      "calls": 1373,
+      "line": 1536,
+      "module": "",
+      "name": "ext4_clear_inode",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_clear_journal_err": {
+      "calls": 2,
+      "line": 6306,
+      "module": "",
+      "name": "ext4_clear_journal_err",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_commit_super": {
+      "calls": 2,
+      "line": 6213,
+      "module": "",
+      "name": "ext4_commit_super",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_convert_inline_data": {
+      "calls": 9,
+      "line": 2098,
+      "module": "",
+      "name": "ext4_convert_inline_data",
+      "path": "fs/ext4/inline.c"
+    },
+    "ext4_convert_unwritten_extents": {
+      "calls": 426,
+      "line": 4870,
+      "module": "",
+      "name": "ext4_convert_unwritten_extents",
+      "path": "fs/ext4/extents.c"
+    },
+    "ext4_convert_unwritten_io_end_": {
+      "calls": 426,
+      "line": 4919,
+      "module": "",
+      "name": "ext4_convert_unwritten_io_end_vec",
+      "path": "fs/ext4/extents.c"
+    },
+    "ext4_count_dirs": {
+      "calls": 2,
+      "line": 1497,
+      "module": "",
+      "name": "ext4_count_dirs",
+      "path": "fs/ext4/ialloc.c"
+    },
+    "ext4_count_free_clusters": {
+      "calls": 2,
+      "line": 775,
+      "module": "",
+      "name": "ext4_count_free_clusters",
+      "path": "fs/ext4/balloc.c"
+    },
+    "ext4_count_free_inodes": {
+      "calls": 2,
+      "line": 1446,
+      "module": "",
+      "name": "ext4_count_free_inodes",
+      "path": "fs/ext4/ialloc.c"
+    },
+    "ext4_create": {
+      "calls": 757,
+      "line": 2830,
+      "module": "",
+      "name": "ext4_create",
+      "path": "fs/ext4/namei.c"
+    },
+    "ext4_da_get_block_prep": {
+      "calls": 7936,
+      "line": 1863,
+      "module": "",
+      "name": "ext4_da_get_block_prep",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_da_release_space": {
+      "calls": 1590,
+      "line": 1511,
+      "module": "",
+      "name": "ext4_da_release_space",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_da_reserve_space": {
+      "calls": 7936,
+      "line": 1483,
+      "module": "",
+      "name": "ext4_da_reserve_space",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_da_update_reserve_space": {
+      "calls": 426,
+      "line": 344,
+      "module": "",
+      "name": "ext4_da_update_reserve_space",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_da_write_begin": {
+      "calls": 3259,
+      "line": 2940,
+      "module": "",
+      "name": "ext4_da_write_begin",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_da_write_end": {
+      "calls": 3259,
+      "line": 3097,
+      "module": "",
+      "name": "ext4_da_write_end",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_datasem_ensure_credits": {
+      "calls": 218,
+      "line": 149,
+      "module": "",
+      "name": "ext4_datasem_ensure_credits",
+      "path": "fs/ext4/extents.c"
+    },
+    "ext4_delete_entry": {
+      "calls": 968,
+      "line": 2726,
+      "module": "",
+      "name": "ext4_delete_entry",
+      "path": "fs/ext4/namei.c"
+    },
+    "ext4_destroy_inode": {
+      "calls": 1373,
+      "line": 1477,
+      "module": "",
+      "name": "ext4_destroy_inode",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_destroy_system_zone": {
+      "calls": 2,
+      "line": 194,
+      "module": "",
+      "name": "ext4_destroy_system_zone",
+      "path": "fs/ext4/block_validity.c"
+    },
+    "ext4_determine_insert_hole": {
+      "calls": 972,
+      "line": 4183,
+      "module": "",
+      "name": "ext4_determine_insert_hole",
+      "path": "fs/ext4/extents.c"
+    },
+    "ext4_dir_open": {
+      "calls": 319,
+      "line": 689,
+      "module": "",
+      "name": "ext4_dir_open",
+      "path": "fs/ext4/dir.c"
+    },
+    "ext4_dirblock_csum_verify": {
+      "calls": 37,
+      "line": 398,
+      "module": "",
+      "name": "ext4_dirblock_csum_verify",
+      "path": "fs/ext4/namei.c"
+    },
+    "ext4_dirty_folio": {
+      "calls": 27,
+      "line": 3596,
+      "module": "",
+      "name": "ext4_dirty_folio",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_dirty_inode": {
+      "calls": 2279,
+      "line": 6165,
+      "module": "",
+      "name": "ext4_dirty_inode",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_discard_preallocations": {
+      "calls": 1980,
+      "line": 5600,
+      "module": "",
+      "name": "ext4_discard_preallocations",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "ext4_do_writepages": {
+      "calls": 450,
+      "line": 2595,
+      "module": "",
+      "name": "ext4_do_writepages",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_drop_inode": {
+      "calls": 1373,
+      "line": 1456,
+      "module": "",
+      "name": "ext4_drop_inode",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_dx_add_entry": {
+      "calls": 113,
+      "line": 2498,
+      "module": "",
+      "name": "ext4_dx_add_entry",
+      "path": "fs/ext4/namei.c"
+    },
+    "ext4_dx_csum": {
+      "calls": 5,
+      "line": 474,
+      "module": "",
+      "name": "ext4_dx_csum",
+      "path": "fs/ext4/namei.c"
+    },
+    "ext4_dx_find_entry": {
+      "calls": 629,
+      "line": 1746,
+      "module": "",
+      "name": "ext4_dx_find_entry",
+      "path": "fs/ext4/namei.c"
+    },
+    "ext4_empty_dir": {
+      "calls": 193,
+      "line": 3077,
+      "module": "",
+      "name": "ext4_empty_dir",
+      "path": "fs/ext4/namei.c"
+    },
+    "ext4_end_bio": {
+      "calls": 530,
+      "line": 337,
+      "module": "",
+      "name": "ext4_end_bio",
+      "path": "fs/ext4/page-io.c"
+    },
+    "ext4_end_bitmap_read": {
+      "calls": 13,
+      "line": 70,
+      "module": "",
+      "name": "ext4_end_bitmap_read",
+      "path": "fs/ext4/ialloc.c"
+    },
+    "ext4_end_io_rsv_work": {
+      "calls": 421,
+      "line": 282,
+      "module": "",
+      "name": "ext4_end_io_rsv_work",
+      "path": "fs/ext4/page-io.c"
+    },
+    "ext4_es_cache_extent": {
+      "calls": 1003,
+      "line": 965,
+      "module": "",
+      "name": "ext4_es_cache_extent",
+      "path": "fs/ext4/extents_status.c"
+    },
+    "ext4_es_can_be_merged.isra.0": {
+      "calls": 23775,
+      "line": 536,
+      "module": "",
+      "name": "ext4_es_can_be_merged.isra.0",
+      "path": "fs/ext4/extents_status.c"
+    },
+    "ext4_es_destroy_stats": {
+      "calls": 1,
+      "line": 1799,
+      "module": "",
+      "name": "ext4_es_destroy_stats",
+      "path": "fs/ext4/extents_status.c"
+    },
+    "ext4_es_find_extent_range": {
+      "calls": 972,
+      "line": 312,
+      "module": "",
+      "name": "ext4_es_find_extent_range",
+      "path": "fs/ext4/extents_status.c"
+    },
+    "ext4_es_free_extent": {
+      "calls": 3596,
+      "line": 513,
+      "module": "",
+      "name": "ext4_es_free_extent",
+      "path": "fs/ext4/extents_status.c"
+    },
+    "ext4_es_init_tree": {
+      "calls": 1373,
+      "line": 173,
+      "module": "",
+      "name": "ext4_es_init_tree",
+      "path": "fs/ext4/extents_status.c"
+    },
+    "ext4_es_insert_delayed_extent": {
+      "calls": 7936,
+      "line": 2118,
+      "module": "",
+      "name": "ext4_es_insert_delayed_extent",
+      "path": "fs/ext4/extents_status.c"
+    },
+    "ext4_es_insert_extent": {
+      "calls": 2441,
+      "line": 852,
+      "module": "",
+      "name": "ext4_es_insert_extent",
+      "path": "fs/ext4/extents_status.c"
+    },
+    "ext4_es_lookup_extent": {
+      "calls": 25062,
+      "line": 1001,
+      "module": "",
+      "name": "ext4_es_lookup_extent",
+      "path": "fs/ext4/extents_status.c"
+    },
+    "ext4_es_register_shrinker": {
+      "calls": 2,
+      "line": 1742,
+      "module": "",
+      "name": "ext4_es_register_shrinker",
+      "path": "fs/ext4/extents_status.c"
+    },
+    "ext4_es_remove_extent": {
+      "calls": 1590,
+      "line": 1513,
+      "module": "",
+      "name": "ext4_es_remove_extent",
+      "path": "fs/ext4/extents_status.c"
+    },
+    "ext4_es_unregister_shrinker": {
+      "calls": 2,
+      "line": 1793,
+      "module": "",
+      "name": "ext4_es_unregister_shrinker",
+      "path": "fs/ext4/extents_status.c"
+    },
+    "ext4_evict_inode": {
+      "calls": 1373,
+      "line": 174,
+      "module": "",
+      "name": "ext4_evict_inode",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_ext_check_inode": {
+      "calls": 392,
+      "line": 528,
+      "module": "",
+      "name": "ext4_ext_check_inode",
+      "path": "fs/ext4/extents.c"
+    },
+    "ext4_ext_correct_indexes": {
+      "calls": 651,
+      "line": 1717,
+      "module": "",
+      "name": "ext4_ext_correct_indexes",
+      "path": "fs/ext4/extents.c"
+    },
+    "ext4_ext_find_goal": {
+      "calls": 651,
+      "line": 223,
+      "module": "",
+      "name": "ext4_ext_find_goal",
+      "path": "fs/ext4/extents.c"
+    },
+    "ext4_ext_get_access": {
+      "calls": 1511,
+      "line": 167,
+      "module": "",
+      "name": "ext4_ext_get_access",
+      "path": "fs/ext4/extents.c"
+    },
+    "ext4_ext_index_trans_blocks": {
+      "calls": 1088,
+      "line": 2426,
+      "module": "",
+      "name": "ext4_ext_index_trans_blocks",
+      "path": "fs/ext4/extents.c"
+    },
+    "ext4_ext_init": {
+      "calls": 2,
+      "line": 3110,
+      "module": "",
+      "name": "ext4_ext_init",
+      "path": "fs/ext4/extents.c"
+    },
+    "ext4_ext_insert_extent": {
+      "calls": 651,
+      "line": 2007,
+      "module": "",
+      "name": "ext4_ext_insert_extent",
+      "path": "fs/ext4/extents.c"
+    },
+    "ext4_ext_map_blocks": {
+      "calls": 2441,
+      "line": 4259,
+      "module": "",
+      "name": "ext4_ext_map_blocks",
+      "path": "fs/ext4/extents.c"
+    },
+    "ext4_ext_next_allocated_block": {
+      "calls": 46,
+      "line": 1653,
+      "module": "",
+      "name": "ext4_ext_next_allocated_block",
+      "path": "fs/ext4/extents.c"
+    },
+    "ext4_ext_release": {
+      "calls": 2,
+      "line": 3140,
+      "module": "",
+      "name": "ext4_ext_release",
+      "path": "fs/ext4/extents.c"
+    },
+    "ext4_ext_remove_space": {
+      "calls": 217,
+      "line": 2847,
+      "module": "",
+      "name": "ext4_ext_remove_space",
+      "path": "fs/ext4/extents.c"
+    },
+    "ext4_ext_search_right": {
+      "calls": 651,
+      "line": 1548,
+      "module": "",
+      "name": "ext4_ext_search_right",
+      "path": "fs/ext4/extents.c"
+    },
+    "ext4_ext_tree_init": {
+      "calls": 979,
+      "line": 894,
+      "module": "",
+      "name": "ext4_ext_tree_init",
+      "path": "fs/ext4/extents.c"
+    },
+    "ext4_ext_truncate": {
+      "calls": 217,
+      "line": 4519,
+      "module": "",
+      "name": "ext4_ext_truncate",
+      "path": "fs/ext4/extents.c"
+    },
+    "ext4_ext_try_to_merge": {
+      "calls": 651,
+      "line": 1928,
+      "module": "",
+      "name": "ext4_ext_try_to_merge",
+      "path": "fs/ext4/extents.c"
+    },
+    "ext4_ext_try_to_merge_right": {
+      "calls": 661,
+      "line": 1840,
+      "module": "",
+      "name": "ext4_ext_try_to_merge_right",
+      "path": "fs/ext4/extents.c"
+    },
+    "ext4_extent_block_csum_set": {
+      "calls": 33,
+      "line": 82,
+      "module": "",
+      "name": "ext4_extent_block_csum_set",
+      "path": "fs/ext4/extents.c"
+    },
+    "ext4_fc_commit": {
+      "calls": 85,
+      "line": 1210,
+      "module": "",
+      "name": "ext4_fc_commit",
+      "path": "fs/ext4/fast_commit.c"
+    },
+    "ext4_fc_del": {
+      "calls": 1373,
+      "line": 285,
+      "module": "",
+      "name": "ext4_fc_del",
+      "path": "fs/ext4/fast_commit.c"
+    },
+    "ext4_fc_free": {
+      "calls": 2,
+      "line": 2014,
+      "module": "",
+      "name": "ext4_fc_free",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_fc_init": {
+      "calls": 2,
+      "line": 2309,
+      "module": "",
+      "name": "ext4_fc_init",
+      "path": "fs/ext4/fast_commit.c"
+    },
+    "ext4_fc_init_inode": {
+      "calls": 2997,
+      "line": 196,
+      "module": "",
+      "name": "ext4_fc_init_inode",
+      "path": "fs/ext4/fast_commit.c"
+    },
+    "ext4_fc_replay_cleanup": {
+      "calls": 2,
+      "line": 2034,
+      "module": "",
+      "name": "ext4_fc_replay_cleanup",
+      "path": "fs/ext4/fast_commit.c"
+    },
+    "ext4_fc_track_create": {
+      "calls": 978,
+      "line": 567,
+      "module": "",
+      "name": "ext4_fc_track_create",
+      "path": "fs/ext4/fast_commit.c"
+    },
+    "ext4_fc_track_inode": {
+      "calls": 13336,
+      "line": 592,
+      "module": "",
+      "name": "ext4_fc_track_inode",
+      "path": "fs/ext4/fast_commit.c"
+    },
+    "ext4_fc_track_link": {
+      "calls": 368,
+      "line": 540,
+      "module": "",
+      "name": "ext4_fc_track_link",
+      "path": "fs/ext4/fast_commit.c"
+    },
+    "ext4_fc_track_range": {
+      "calls": 1079,
+      "line": 649,
+      "module": "",
+      "name": "ext4_fc_track_range",
+      "path": "fs/ext4/fast_commit.c"
+    },
+    "ext4_fc_track_unlink": {
+      "calls": 958,
+      "line": 513,
+      "module": "",
+      "name": "ext4_fc_track_unlink",
+      "path": "fs/ext4/fast_commit.c"
+    },
+    "ext4_feature_set_ok": {
+      "calls": 2,
+      "line": 3598,
+      "module": "",
+      "name": "ext4_feature_set_ok",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_file_getattr": {
+      "calls": 5152,
+      "line": 5780,
+      "module": "",
+      "name": "ext4_file_getattr",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_file_mmap": {
+      "calls": 1133,
+      "line": 792,
+      "module": "",
+      "name": "ext4_file_mmap",
+      "path": "fs/ext4/file.c"
+    },
+    "ext4_file_open": {
+      "calls": 3728,
+      "line": 868,
+      "module": "",
+      "name": "ext4_file_open",
+      "path": "fs/ext4/file.c"
+    },
+    "ext4_file_read_iter": {
+      "calls": 6384,
+      "line": 133,
+      "module": "",
+      "name": "ext4_file_read_iter",
+      "path": "fs/ext4/file.c"
+    },
+    "ext4_file_splice_read": {
+      "calls": 4,
+      "line": 155,
+      "module": "",
+      "name": "ext4_file_splice_read",
+      "path": "fs/ext4/file.c"
+    },
+    "ext4_file_write_iter": {
+      "calls": 1849,
+      "line": 694,
+      "module": "",
+      "name": "ext4_file_write_iter",
+      "path": "fs/ext4/file.c"
+    },
+    "ext4_fill_raw_inode": {
+      "calls": 13336,
+      "line": 4351,
+      "module": "",
+      "name": "ext4_fill_raw_inode",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_fill_super": {
+      "calls": 2,
+      "line": 5711,
+      "module": "",
+      "name": "ext4_fill_super",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_find_dest_de": {
+      "calls": 1357,
+      "line": 2066,
+      "module": "",
+      "name": "ext4_find_dest_de",
+      "path": "fs/ext4/namei.c"
+    },
+    "ext4_find_extent": {
+      "calls": 2457,
+      "line": 902,
+      "module": "",
+      "name": "ext4_find_extent",
+      "path": "fs/ext4/extents.c"
+    },
+    "ext4_finish_bio": {
+      "calls": 530,
+      "line": 101,
+      "module": "",
+      "name": "ext4_finish_bio",
+      "path": "fs/ext4/page-io.c"
+    },
+    "ext4_force_commit": {
+      "calls": 21,
+      "line": 6349,
+      "module": "",
+      "name": "ext4_force_commit",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_free_blocks": {
+      "calls": 234,
+      "line": 6647,
+      "module": "",
+      "name": "ext4_free_blocks",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "ext4_free_clusters_after_init": {
+      "calls": 40,
+      "line": 242,
+      "module": "",
+      "name": "ext4_free_clusters_after_init",
+      "path": "fs/ext4/balloc.c"
+    },
+    "ext4_free_ext_path": {
+      "calls": 2658,
+      "line": 131,
+      "module": "",
+      "name": "ext4_free_ext_path",
+      "path": "fs/ext4/extents.c"
+    },
+    "ext4_free_group_clusters": {
+      "calls": 1037,
+      "line": 356,
+      "module": "",
+      "name": "ext4_free_group_clusters",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_free_group_clusters_set": {
+      "calls": 902,
+      "line": 412,
+      "module": "",
+      "name": "ext4_free_group_clusters_set",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_free_in_core_inode": {
+      "calls": 1373,
+      "line": 1467,
+      "module": "",
+      "name": "ext4_free_in_core_inode",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_free_inode": {
+      "calls": 590,
+      "line": 236,
+      "module": "",
+      "name": "ext4_free_inode",
+      "path": "fs/ext4/ialloc.c"
+    },
+    "ext4_free_inodes_count": {
+      "calls": 3591,
+      "line": 364,
+      "module": "",
+      "name": "ext4_free_inodes_count",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_free_inodes_set": {
+      "calls": 1569,
+      "line": 420,
+      "module": "",
+      "name": "ext4_free_inodes_set",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_generic_delete_entry": {
+      "calls": 968,
+      "line": 2678,
+      "module": "",
+      "name": "ext4_generic_delete_entry",
+      "path": "fs/ext4/namei.c"
+    },
+    "ext4_generic_write_checks": {
+      "calls": 1849,
+      "line": 247,
+      "module": "",
+      "name": "ext4_generic_write_checks",
+      "path": "fs/ext4/file.c"
+    },
+    "ext4_get_acl": {
+      "calls": 1,
+      "line": 146,
+      "module": "",
+      "name": "ext4_get_acl",
+      "path": "fs/ext4/acl.c"
+    },
+    "ext4_get_block": {
+      "calls": 24,
+      "line": 803,
+      "module": "",
+      "name": "ext4_get_block",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_get_dquots": {
+      "calls": 1373,
+      "line": 1616,
+      "module": "",
+      "name": "ext4_get_dquots",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_get_group_desc": {
+      "calls": 30755,
+      "line": 268,
+      "module": "",
+      "name": "ext4_get_group_desc",
+      "path": "fs/ext4/balloc.c"
+    },
+    "ext4_get_group_info": {
+      "calls": 15981,
+      "line": 328,
+      "module": "",
+      "name": "ext4_get_group_info",
+      "path": "fs/ext4/balloc.c"
+    },
+    "ext4_get_group_no_and_offset": {
+      "calls": 1309,
+      "line": 56,
+      "module": "",
+      "name": "ext4_get_group_no_and_offset",
+      "path": "fs/ext4/balloc.c"
+    },
+    "ext4_get_group_number": {
+      "calls": 29,
+      "line": 38,
+      "module": "",
+      "name": "ext4_get_group_number",
+      "path": "fs/ext4/balloc.c"
+    },
+    "ext4_get_inode_loc": {
+      "calls": 13336,
+      "line": 4616,
+      "module": "",
+      "name": "ext4_get_inode_loc",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_get_journal_inode": {
+      "calls": 2,
+      "line": 5798,
+      "module": "",
+      "name": "ext4_get_journal_inode",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_get_reserved_space": {
+      "calls": 8729,
+      "line": 333,
+      "module": "",
+      "name": "ext4_get_reserved_space",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_get_tree": {
+      "calls": 2,
+      "line": 5761,
+      "module": "",
+      "name": "ext4_get_tree",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_getattr": {
+      "calls": 5714,
+      "line": 5721,
+      "module": "",
+      "name": "ext4_getattr",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_getblk": {
+      "calls": 6086,
+      "line": 842,
+      "module": "",
+      "name": "ext4_getblk",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_group_desc_csum": {
+      "calls": 2554,
+      "line": 3222,
+      "module": "",
+      "name": "ext4_group_desc_csum",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_group_desc_csum_set": {
+      "calls": 2470,
+      "line": 3276,
+      "module": "",
+      "name": "ext4_group_desc_csum_set",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_group_desc_csum_verify": {
+      "calls": 84,
+      "line": 3266,
+      "module": "",
+      "name": "ext4_group_desc_csum_verify",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_handle_dirty_dirblock": {
+      "calls": 2554,
+      "line": 438,
+      "module": "",
+      "name": "ext4_handle_dirty_dirblock",
+      "path": "fs/ext4/namei.c"
+    },
+    "ext4_has_free_clusters": {
+      "calls": 8161,
+      "line": 626,
+      "module": "",
+      "name": "ext4_has_free_clusters",
+      "path": "fs/ext4/balloc.c"
+    },
+    "ext4_htree_fill_tree": {
+      "calls": 298,
+      "line": 1185,
+      "module": "",
+      "name": "ext4_htree_fill_tree",
+      "path": "fs/ext4/namei.c"
+    },
+    "ext4_htree_next_block": {
+      "calls": 433,
+      "line": 1011,
+      "module": "",
+      "name": "ext4_htree_next_block",
+      "path": "fs/ext4/namei.c"
+    },
+    "ext4_htree_store_dirent": {
+      "calls": 2459,
+      "line": 489,
+      "module": "",
+      "name": "ext4_htree_store_dirent",
+      "path": "fs/ext4/dir.c"
+    },
+    "ext4_inc_count": {
+      "calls": 589,
+      "line": 2775,
+      "module": "",
+      "name": "ext4_inc_count",
+      "path": "fs/ext4/namei.c"
+    },
+    "ext4_init_acl": {
+      "calls": 979,
+      "line": 280,
+      "module": "",
+      "name": "ext4_init_acl",
+      "path": "fs/ext4/acl.c"
+    },
+    "ext4_init_dot_dotdot": {
+      "calls": 221,
+      "line": 2942,
+      "module": "",
+      "name": "ext4_init_dot_dotdot",
+      "path": "fs/ext4/namei.c"
+    },
+    "ext4_init_fs_context": {
+      "calls": 2,
+      "line": 2029,
+      "module": "",
+      "name": "ext4_init_fs_context",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_init_io_end": {
+      "calls": 871,
+      "line": 289,
+      "module": "",
+      "name": "ext4_init_io_end",
+      "path": "fs/ext4/page-io.c"
+    },
+    "ext4_init_journal_params": {
+      "calls": 2,
+      "line": 5771,
+      "module": "",
+      "name": "ext4_init_journal_params",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_init_new_dir": {
+      "calls": 221,
+      "line": 2969,
+      "module": "",
+      "name": "ext4_init_new_dir",
+      "path": "fs/ext4/namei.c"
+    },
+    "ext4_init_orphan_info": {
+      "calls": 2,
+      "line": 570,
+      "module": "",
+      "name": "ext4_init_orphan_info",
+      "path": "fs/ext4/orphan.c"
+    },
+    "ext4_init_pending_tree": {
+      "calls": 1373,
+      "line": 1943,
+      "module": "",
+      "name": "ext4_init_pending_tree",
+      "path": "fs/ext4/extents_status.c"
+    },
+    "ext4_init_security": {
+      "calls": 979,
+      "line": 57,
+      "module": "",
+      "name": "ext4_init_security",
+      "path": "fs/ext4/xattr_security.c"
+    },
+    "ext4_initialize_dirent_tail": {
+      "calls": 228,
+      "line": 333,
+      "module": "",
+      "name": "ext4_initialize_dirent_tail",
+      "path": "fs/ext4/namei.c"
+    },
+    "ext4_inode_attach_jinode": {
+      "calls": 759,
+      "line": 4138,
+      "module": "",
+      "name": "ext4_inode_attach_jinode",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_inode_bitmap": {
+      "calls": 1929,
+      "line": 340,
+      "module": "",
+      "name": "ext4_inode_bitmap",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_inode_bitmap_csum_set": {
+      "calls": 1569,
+      "line": 46,
+      "module": "",
+      "name": "ext4_inode_bitmap_csum_set",
+      "path": "fs/ext4/bitmap.c"
+    },
+    "ext4_inode_bitmap_csum_verify": {
+      "calls": 1,
+      "line": 22,
+      "module": "",
+      "name": "ext4_inode_bitmap_csum_verify",
+      "path": "fs/ext4/bitmap.c"
+    },
+    "ext4_inode_block_valid": {
+      "calls": 8869,
+      "line": 345,
+      "module": "",
+      "name": "ext4_inode_block_valid",
+      "path": "fs/ext4/block_validity.c"
+    },
+    "ext4_inode_csum": {
+      "calls": 13728,
+      "line": 61,
+      "module": "",
+      "name": "ext4_inode_csum",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_inode_csum_set": {
+      "calls": 13336,
+      "line": 114,
+      "module": "",
+      "name": "ext4_inode_csum_set",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_inode_is_fast_symlink": {
+      "calls": 590,
+      "line": 156,
+      "module": "",
+      "name": "ext4_inode_is_fast_symlink",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_inode_journal_mode": {
+      "calls": 9445,
+      "line": 11,
+      "module": "",
+      "name": "ext4_inode_journal_mode",
+      "path": "fs/ext4/ext4_jbd2.c"
+    },
+    "ext4_inode_table": {
+      "calls": 24118,
+      "line": 348,
+      "module": "",
+      "name": "ext4_inode_table",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_inode_to_goal_block": {
+      "calls": 621,
+      "line": 967,
+      "module": "",
+      "name": "ext4_inode_to_goal_block",
+      "path": "fs/ext4/balloc.c"
+    },
+    "ext4_insert_dentry": {
+      "calls": 1357,
+      "line": 2100,
+      "module": "",
+      "name": "ext4_insert_dentry",
+      "path": "fs/ext4/namei.c"
+    },
+    "ext4_invalidate_folio": {
+      "calls": 2336,
+      "line": 3234,
+      "module": "",
+      "name": "ext4_invalidate_folio",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_io_submit": {
+      "calls": 871,
+      "line": 385,
+      "module": "",
+      "name": "ext4_io_submit",
+      "path": "fs/ext4/page-io.c"
+    },
+    "ext4_io_submit_init": {
+      "calls": 443,
+      "line": 398,
+      "module": "",
+      "name": "ext4_io_submit_init",
+      "path": "fs/ext4/page-io.c"
+    },
+    "ext4_iomap_begin": {
+      "calls": 2,
+      "line": 3424,
+      "module": "",
+      "name": "ext4_iomap_begin",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_iomap_end": {
+      "calls": 2,
+      "line": 3492,
+      "module": "",
+      "name": "ext4_iomap_end",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_itable_unused_count": {
+      "calls": 985,
+      "line": 380,
+      "module": "",
+      "name": "ext4_itable_unused_count",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_itable_unused_set": {
+      "calls": 944,
+      "line": 436,
+      "module": "",
+      "name": "ext4_itable_unused_set",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_journal_bmap": {
+      "calls": 1162,
+      "line": 5829,
+      "module": "",
+      "name": "ext4_journal_bmap",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_journal_check_start": {
+      "calls": 6503,
+      "line": 65,
+      "module": "",
+      "name": "ext4_journal_check_start",
+      "path": "fs/ext4/ext4_jbd2.c"
+    },
+    "ext4_journal_commit_callback": {
+      "calls": 63,
+      "line": 512,
+      "module": "",
+      "name": "ext4_journal_commit_callback",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_journal_finish_inode_data": {
+      "calls": 1,
+      "line": 608,
+      "module": "",
+      "name": "ext4_journal_finish_inode_data_buffers",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_journal_submit_inode_data": {
+      "calls": 1,
+      "line": 597,
+      "module": "",
+      "name": "ext4_journal_submit_inode_data_buffers",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_kill_sb": {
+      "calls": 2,
+      "line": 7403,
+      "module": "",
+      "name": "ext4_kill_sb",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_last_io_end_vec": {
+      "calls": 1900,
+      "line": 81,
+      "module": "",
+      "name": "ext4_last_io_end_vec",
+      "path": "fs/ext4/page-io.c"
+    },
+    "ext4_lazyinit_thread": {
+      "calls": 1,
+      "line": 3802,
+      "module": "",
+      "name": "ext4_lazyinit_thread",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_link": {
+      "calls": 368,
+      "line": 3502,
+      "module": "",
+      "name": "ext4_link",
+      "path": "fs/ext4/namei.c"
+    },
+    "ext4_llseek": {
+      "calls": 18,
+      "line": 906,
+      "module": "",
+      "name": "ext4_llseek",
+      "path": "fs/ext4/file.c"
+    },
+    "ext4_load_and_init_journal": {
+      "calls": 2,
+      "line": 4901,
+      "module": "",
+      "name": "ext4_load_and_init_journal",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_lookup": {
+      "calls": 2161,
+      "line": 1797,
+      "module": "",
+      "name": "ext4_lookup",
+      "path": "fs/ext4/namei.c"
+    },
+    "ext4_map_blocks": {
+      "calls": 8764,
+      "line": 603,
+      "module": "",
+      "name": "ext4_map_blocks",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_map_query_blocks": {
+      "calls": 1364,
+      "line": 469,
+      "module": "",
+      "name": "ext4_map_query_blocks",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_mark_bitmap_end": {
+      "calls": 20,
+      "line": 56,
+      "module": "",
+      "name": "ext4_mark_bitmap_end",
+      "path": "fs/ext4/ialloc.c"
+    },
+    "ext4_mark_bitmap_end.part.0": {
+      "calls": 1,
+      "line": 55,
+      "module": "",
+      "name": "ext4_mark_bitmap_end.part.0",
+      "path": "fs/ext4/ialloc.c"
+    },
+    "ext4_mark_iloc_dirty": {
+      "calls": 13336,
+      "line": 5909,
+      "module": "",
+      "name": "ext4_mark_iloc_dirty",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_mb_add_groupinfo": {
+      "calls": 64,
+      "line": 3422,
+      "module": "",
+      "name": "ext4_mb_add_groupinfo",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "ext4_mb_alloc_groupinfo": {
+      "calls": 2,
+      "line": 3388,
+      "module": "",
+      "name": "ext4_mb_alloc_groupinfo",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "ext4_mb_complex_scan_group": {
+      "calls": 290,
+      "line": 2556,
+      "module": "",
+      "name": "ext4_mb_complex_scan_group",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "ext4_mb_find_by_goal": {
+      "calls": 318,
+      "line": 2429,
+      "module": "",
+      "name": "ext4_mb_find_by_goal",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "ext4_mb_free_metadata": {
+      "calls": 234,
+      "line": 6392,
+      "module": "",
+      "name": "ext4_mb_free_metadata",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "ext4_mb_generate_buddy": {
+      "calls": 32,
+      "line": 1284,
+      "module": "",
+      "name": "ext4_mb_generate_buddy",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "ext4_mb_generate_from_pa": {
+      "calls": 32,
+      "line": 5075,
+      "module": "",
+      "name": "ext4_mb_generate_from_pa",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "ext4_mb_good_group": {
+      "calls": 626,
+      "line": 2707,
+      "module": "",
+      "name": "ext4_mb_good_group",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "ext4_mb_init": {
+      "calls": 2,
+      "line": 3708,
+      "module": "",
+      "name": "ext4_mb_init",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "ext4_mb_init_cache": {
+      "calls": 16,
+      "line": 1375,
+      "module": "",
+      "name": "ext4_mb_init_cache",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "ext4_mb_init_group": {
+      "calls": 16,
+      "line": 1608,
+      "module": "",
+      "name": "ext4_mb_init_group",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "ext4_mb_initialize_context": {
+      "calls": 667,
+      "line": 5877,
+      "module": "",
+      "name": "ext4_mb_initialize_context",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "ext4_mb_load_buddy_gfp": {
+      "calls": 620,
+      "line": 1679,
+      "module": "",
+      "name": "ext4_mb_load_buddy_gfp",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "ext4_mb_mark_context": {
+      "calls": 901,
+      "line": 4076,
+      "module": "",
+      "name": "ext4_mb_mark_context",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "ext4_mb_mark_diskspace_used": {
+      "calls": 667,
+      "line": 4182,
+      "module": "",
+      "name": "ext4_mb_mark_diskspace_used",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "ext4_mb_mark_free_simple.isra.": {
+      "calls": 197,
+      "line": 807,
+      "module": "",
+      "name": "ext4_mb_mark_free_simple.isra.0",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "ext4_mb_mark_pa_deleted": {
+      "calls": 29,
+      "line": 5113,
+      "module": "",
+      "name": "ext4_mb_mark_pa_deleted",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "ext4_mb_new_blocks": {
+      "calls": 667,
+      "line": 6223,
+      "module": "",
+      "name": "ext4_mb_new_blocks",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "ext4_mb_new_group_pa": {
+      "calls": 4,
+      "line": 5344,
+      "module": "",
+      "name": "ext4_mb_new_group_pa",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "ext4_mb_new_inode_pa": {
+      "calls": 26,
+      "line": 5244,
+      "module": "",
+      "name": "ext4_mb_new_inode_pa",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "ext4_mb_normalize_request.cons": {
+      "calls": 318,
+      "line": 4504,
+      "module": "",
+      "name": "ext4_mb_normalize_request.constprop.0",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "ext4_mb_pa_callback": {
+      "calls": 3,
+      "line": 5140,
+      "module": "",
+      "name": "ext4_mb_pa_callback",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "ext4_mb_pa_put_free": {
+      "calls": 288,
+      "line": 5721,
+      "module": "",
+      "name": "ext4_mb_pa_put_free",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "ext4_mb_prefetch": {
+      "calls": 314,
+      "line": 2854,
+      "module": "",
+      "name": "ext4_mb_prefetch",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "ext4_mb_prefetch_fini": {
+      "calls": 314,
+      "line": 2934,
+      "module": "",
+      "name": "ext4_mb_prefetch_fini",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "ext4_mb_regular_allocator": {
+      "calls": 318,
+      "line": 2999,
+      "module": "",
+      "name": "ext4_mb_regular_allocator",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "ext4_mb_release": {
+      "calls": 2,
+      "line": 3868,
+      "module": "",
+      "name": "ext4_mb_release",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "ext4_mb_release_inode_pa": {
+      "calls": 19,
+      "line": 5411,
+      "module": "",
+      "name": "ext4_mb_release_inode_pa",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "ext4_mb_scan_group": {
+      "calls": 536,
+      "line": 2955,
+      "module": "",
+      "name": "ext4_mb_scan_group",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "ext4_mb_scan_groups_linear.con": {
+      "calls": 313,
+      "line": 1166,
+      "module": "",
+      "name": "ext4_mb_scan_groups_linear.constprop.0",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "ext4_mb_simple_scan_group": {
+      "calls": 23,
+      "line": 2502,
+      "module": "",
+      "name": "ext4_mb_simple_scan_group",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "ext4_mb_unload_buddy": {
+      "calls": 620,
+      "line": 1835,
+      "module": "",
+      "name": "ext4_mb_unload_buddy",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "ext4_mb_use_best_found": {
+      "calls": 318,
+      "line": 2236,
+      "module": "",
+      "name": "ext4_mb_use_best_found",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "ext4_mb_use_inode_pa": {
+      "calls": 56,
+      "line": 4753,
+      "module": "",
+      "name": "ext4_mb_use_inode_pa",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "ext4_mb_use_preallocated.const": {
+      "calls": 667,
+      "line": 4868,
+      "module": "",
+      "name": "ext4_mb_use_preallocated.constprop.0",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "ext4_meta_trans_blocks": {
+      "calls": 1088,
+      "line": 5832,
+      "module": "",
+      "name": "ext4_meta_trans_blocks",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_mkdir": {
+      "calls": 221,
+      "line": 3010,
+      "module": "",
+      "name": "ext4_mkdir",
+      "path": "fs/ext4/namei.c"
+    },
+    "ext4_mpage_readpages": {
+      "calls": 1023,
+      "line": 213,
+      "module": "",
+      "name": "ext4_mpage_readpages",
+      "path": "fs/ext4/readpage.c"
+    },
+    "ext4_new_meta_blocks": {
+      "calls": 16,
+      "line": 743,
+      "module": "",
+      "name": "ext4_new_meta_blocks",
+      "path": "fs/ext4/balloc.c"
+    },
+    "ext4_nonda_switch": {
+      "calls": 3268,
+      "line": 2904,
+      "module": "",
+      "name": "ext4_nonda_switch",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_normal_submit_inode_data_": {
+      "calls": 1,
+      "line": 2866,
+      "module": "",
+      "name": "ext4_normal_submit_inode_data_buffers",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_num_base_meta_blocks": {
+      "calls": 124,
+      "line": 933,
+      "module": "",
+      "name": "ext4_num_base_meta_blocks",
+      "path": "fs/ext4/balloc.c"
+    },
+    "ext4_orphan_add": {
+      "calls": 808,
+      "line": 102,
+      "module": "",
+      "name": "ext4_orphan_add",
+      "path": "fs/ext4/orphan.c"
+    },
+    "ext4_orphan_cleanup": {
+      "calls": 2,
+      "line": 379,
+      "module": "",
+      "name": "ext4_orphan_cleanup",
+      "path": "fs/ext4/orphan.c"
+    },
+    "ext4_orphan_del": {
+      "calls": 593,
+      "line": 226,
+      "module": "",
+      "name": "ext4_orphan_del",
+      "path": "fs/ext4/orphan.c"
+    },
+    "ext4_orphan_file_block_trigger": {
+      "calls": 24,
+      "line": 553,
+      "module": "",
+      "name": "ext4_orphan_file_block_trigger",
+      "path": "fs/ext4/orphan.c"
+    },
+    "ext4_orphan_file_empty": {
+      "calls": 2,
+      "line": 660,
+      "module": "",
+      "name": "ext4_orphan_file_empty",
+      "path": "fs/ext4/orphan.c"
+    },
+    "ext4_page_mkwrite": {
+      "calls": 9,
+      "line": 6271,
+      "module": "",
+      "name": "ext4_page_mkwrite",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_parse_param": {
+      "calls": 2,
+      "line": 2157,
+      "module": "",
+      "name": "ext4_parse_param",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_percpu_param_destroy": {
+      "calls": 2,
+      "line": 1259,
+      "module": "",
+      "name": "ext4_percpu_param_destroy",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_process_freed_data": {
+      "calls": 63,
+      "line": 4005,
+      "module": "",
+      "name": "ext4_process_freed_data",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "ext4_put_io_end": {
+      "calls": 428,
+      "line": 314,
+      "module": "",
+      "name": "ext4_put_io_end",
+      "path": "fs/ext4/page-io.c"
+    },
+    "ext4_put_io_end_defer": {
+      "calls": 973,
+      "line": 302,
+      "module": "",
+      "name": "ext4_put_io_end_defer",
+      "path": "fs/ext4/page-io.c"
+    },
+    "ext4_put_sbi_rcu": {
+      "calls": 1,
+      "line": 1293,
+      "module": "",
+      "name": "ext4_put_sbi_rcu",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_put_super": {
+      "calls": 2,
+      "line": 1301,
+      "module": "",
+      "name": "ext4_put_super",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_quota_off": {
+      "calls": 6,
+      "line": 7195,
+      "module": "",
+      "name": "ext4_quota_off",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_read_bh": {
+      "calls": 143,
+      "line": 198,
+      "module": "",
+      "name": "ext4_read_bh",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_read_bh_lock": {
+      "calls": 162,
+      "line": 215,
+      "module": "",
+      "name": "ext4_read_bh_lock",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_read_bh_nowait": {
+      "calls": 160,
+      "line": 186,
+      "module": "",
+      "name": "ext4_read_bh_nowait",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_read_block_bitmap": {
+      "calls": 920,
+      "line": 600,
+      "module": "",
+      "name": "ext4_read_block_bitmap",
+      "path": "fs/ext4/balloc.c"
+    },
+    "ext4_read_block_bitmap_nowait": {
+      "calls": 982,
+      "line": 470,
+      "module": "",
+      "name": "ext4_read_block_bitmap_nowait",
+      "path": "fs/ext4/balloc.c"
+    },
+    "ext4_read_folio": {
+      "calls": 616,
+      "line": 3206,
+      "module": "",
+      "name": "ext4_read_folio",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_read_inode_bitmap": {
+      "calls": 1569,
+      "line": 124,
+      "module": "",
+      "name": "ext4_read_inode_bitmap",
+      "path": "fs/ext4/ialloc.c"
+    },
+    "ext4_readahead": {
+      "calls": 407,
+      "line": 3222,
+      "module": "",
+      "name": "ext4_readahead",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_readdir": {
+      "calls": 596,
+      "line": 130,
+      "module": "",
+      "name": "ext4_readdir",
+      "path": "fs/ext4/dir.c"
+    },
+    "ext4_register_li_request": {
+      "calls": 2,
+      "line": 4007,
+      "module": "",
+      "name": "ext4_register_li_request",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_register_sysfs": {
+      "calls": 2,
+      "line": 565,
+      "module": "",
+      "name": "ext4_register_sysfs",
+      "path": "fs/ext4/sysfs.c"
+    },
+    "ext4_release_dir": {
+      "calls": 319,
+      "line": 657,
+      "module": "",
+      "name": "ext4_release_dir",
+      "path": "fs/ext4/dir.c"
+    },
+    "ext4_release_file": {
+      "calls": 3728,
+      "line": 169,
+      "module": "",
+      "name": "ext4_release_file",
+      "path": "fs/ext4/file.c"
+    },
+    "ext4_release_folio": {
+      "calls": 2336,
+      "line": 3268,
+      "module": "",
+      "name": "ext4_release_folio",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_release_io_end": {
+      "calls": 871,
+      "line": 150,
+      "module": "",
+      "name": "ext4_release_io_end",
+      "path": "fs/ext4/page-io.c"
+    },
+    "ext4_release_orphan_info": {
+      "calls": 2,
+      "line": 510,
+      "module": "",
+      "name": "ext4_release_orphan_info",
+      "path": "fs/ext4/orphan.c"
+    },
+    "ext4_release_system_zone": {
+      "calls": 2,
+      "line": 284,
+      "module": "",
+      "name": "ext4_release_system_zone",
+      "path": "fs/ext4/block_validity.c"
+    },
+    "ext4_rename": {
+      "calls": 14,
+      "line": 3803,
+      "module": "",
+      "name": "ext4_rename",
+      "path": "fs/ext4/namei.c"
+    },
+    "ext4_rename2": {
+      "calls": 14,
+      "line": 4199,
+      "module": "",
+      "name": "ext4_rename2",
+      "path": "fs/ext4/namei.c"
+    },
+    "ext4_reserve_inode_write": {
+      "calls": 13336,
+      "line": 5935,
+      "module": "",
+      "name": "ext4_reserve_inode_write",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_rmdir": {
+      "calls": 193,
+      "line": 3148,
+      "module": "",
+      "name": "ext4_rmdir",
+      "path": "fs/ext4/namei.c"
+    },
+    "ext4_sb_block_valid": {
+      "calls": 8869,
+      "line": 297,
+      "module": "",
+      "name": "ext4_sb_block_valid",
+      "path": "fs/ext4/block_validity.c"
+    },
+    "ext4_sb_breadahead_unmovable": {
+      "calls": 125,
+      "line": 279,
+      "module": "",
+      "name": "ext4_sb_breadahead_unmovable",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_sb_release": {
+      "calls": 2,
+      "line": 524,
+      "module": "",
+      "name": "ext4_sb_release",
+      "path": "fs/ext4/sysfs.c"
+    },
+    "ext4_search_dir": {
+      "calls": 3143,
+      "line": 1491,
+      "module": "",
+      "name": "ext4_search_dir",
+      "path": "fs/ext4/namei.c"
+    },
+    "ext4_set_aops": {
+      "calls": 1119,
+      "line": 3665,
+      "module": "",
+      "name": "ext4_set_aops",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_set_inode_flags": {
+      "calls": 1371,
+      "line": 4662,
+      "module": "",
+      "name": "ext4_set_inode_flags",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_set_iomap.isra.0": {
+      "calls": 2,
+      "line": 3302,
+      "module": "",
+      "name": "ext4_set_iomap.isra.0",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_setattr": {
+      "calls": 776,
+      "line": 5467,
+      "module": "",
+      "name": "ext4_setattr",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_setent": {
+      "calls": 4,
+      "line": 3646,
+      "module": "",
+      "name": "ext4_setent",
+      "path": "fs/ext4/namei.c"
+    },
+    "ext4_setup_super": {
+      "calls": 2,
+      "line": 3083,
+      "module": "",
+      "name": "ext4_setup_super",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_setup_system_zone": {
+      "calls": 2,
+      "line": 212,
+      "module": "",
+      "name": "ext4_setup_system_zone",
+      "path": "fs/ext4/block_validity.c"
+    },
+    "ext4_show_options": {
+      "calls": 7,
+      "line": 3066,
+      "module": "",
+      "name": "ext4_show_options",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_stop_mmpd": {
+      "calls": 2,
+      "line": 259,
+      "module": "",
+      "name": "ext4_stop_mmpd",
+      "path": "fs/ext4/mmp.c"
+    },
+    "ext4_superblock_csum_set": {
+      "calls": 3,
+      "line": 321,
+      "module": "",
+      "name": "ext4_superblock_csum_set",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_symlink": {
+      "calls": 1,
+      "line": 3373,
+      "module": "",
+      "name": "ext4_symlink",
+      "path": "fs/ext4/namei.c"
+    },
+    "ext4_sync_file": {
+      "calls": 106,
+      "line": 142,
+      "module": "",
+      "name": "ext4_sync_file",
+      "path": "fs/ext4/fsync.c"
+    },
+    "ext4_sync_fs": {
+      "calls": 10,
+      "line": 6354,
+      "module": "",
+      "name": "ext4_sync_fs",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_truncate": {
+      "calls": 217,
+      "line": 4196,
+      "module": "",
+      "name": "ext4_truncate",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_try_merge_freed_extent": {
+      "calls": 379,
+      "line": 6369,
+      "module": "",
+      "name": "ext4_try_merge_freed_extent",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "ext4_unlink": {
+      "calls": 761,
+      "line": 3311,
+      "module": "",
+      "name": "ext4_unlink",
+      "path": "fs/ext4/namei.c"
+    },
+    "ext4_unregister_li_request": {
+      "calls": 2,
+      "line": 3777,
+      "module": "",
+      "name": "ext4_unregister_li_request",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_unregister_sysfs": {
+      "calls": 2,
+      "line": 601,
+      "module": "",
+      "name": "ext4_unregister_sysfs",
+      "path": "fs/ext4/sysfs.c"
+    },
+    "ext4_update_overhead": {
+      "calls": 2,
+      "line": 1726,
+      "module": "",
+      "name": "ext4_update_overhead",
+      "path": "fs/ext4/ioctl.c"
+    },
+    "ext4_update_super": {
+      "calls": 2,
+      "line": 6139,
+      "module": "",
+      "name": "ext4_update_super",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_used_dirs_count": {
+      "calls": 478,
+      "line": 372,
+      "module": "",
+      "name": "ext4_used_dirs_count",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_used_dirs_set": {
+      "calls": 414,
+      "line": 428,
+      "module": "",
+      "name": "ext4_used_dirs_set",
+      "path": "fs/ext4/super.c"
+    },
+    "ext4_validate_block_bitmap": {
+      "calls": 962,
+      "line": 407,
+      "module": "",
+      "name": "ext4_validate_block_bitmap",
+      "path": "fs/ext4/balloc.c"
+    },
+    "ext4_wait_block_bitmap": {
+      "calls": 952,
+      "line": 573,
+      "module": "",
+      "name": "ext4_wait_block_bitmap",
+      "path": "fs/ext4/balloc.c"
+    },
+    "ext4_write_inode": {
+      "calls": 389,
+      "line": 5345,
+      "module": "",
+      "name": "ext4_write_inode",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_writepage_trans_blocks": {
+      "calls": 217,
+      "line": 5877,
+      "module": "",
+      "name": "ext4_writepage_trans_blocks",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_writepages": {
+      "calls": 449,
+      "line": 2838,
+      "module": "",
+      "name": "ext4_writepages",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4_xattr_create_cache": {
+      "calls": 2,
+      "line": 3246,
+      "module": "",
+      "name": "ext4_xattr_create_cache",
+      "path": "fs/ext4/xattr.c"
+    },
+    "ext4_xattr_delete_inode": {
+      "calls": 590,
+      "line": 2943,
+      "module": "",
+      "name": "ext4_xattr_delete_inode",
+      "path": "fs/ext4/xattr.c"
+    },
+    "ext4_xattr_destroy_cache": {
+      "calls": 4,
+      "line": 3251,
+      "module": "",
+      "name": "ext4_xattr_destroy_cache",
+      "path": "fs/ext4/xattr.c"
+    },
+    "ext4_xattr_get": {
+      "calls": 775,
+      "line": 699,
+      "module": "",
+      "name": "ext4_xattr_get",
+      "path": "fs/ext4/xattr.c"
+    },
+    "ext4_xattr_ibody_get": {
+      "calls": 775,
+      "line": 637,
+      "module": "",
+      "name": "ext4_xattr_ibody_get",
+      "path": "fs/ext4/xattr.c"
+    },
+    "ext4_xattr_inode_array_free": {
+      "calls": 590,
+      "line": 3042,
+      "module": "",
+      "name": "ext4_xattr_inode_array_free",
+      "path": "fs/ext4/xattr.c"
+    },
+    "ext4_xattr_security_get": {
+      "calls": 774,
+      "line": 19,
+      "module": "",
+      "name": "ext4_xattr_security_get",
+      "path": "fs/ext4/xattr_security.c"
+    },
+    "ext4_zero_partial_blocks": {
+      "calls": 8,
+      "line": 3840,
+      "module": "",
+      "name": "ext4_zero_partial_blocks",
+      "path": "fs/ext4/inode.c"
+    },
+    "ext4fs_dirhash": {
+      "calls": 3751,
+      "line": 296,
+      "module": "",
+      "name": "ext4fs_dirhash",
+      "path": "fs/ext4/hash.c"
+    },
+    "find_group_orlov": {
+      "calls": 221,
+      "line": 425,
+      "module": "",
+      "name": "find_group_orlov",
+      "path": "fs/ext4/ialloc.c"
+    },
+    "find_inode_bit": {
+      "calls": 979,
+      "line": 726,
+      "module": "",
+      "name": "find_inode_bit",
+      "path": "fs/ext4/ialloc.c"
+    },
+    "free_rb_tree_fname": {
+      "calls": 617,
+      "line": 448,
+      "module": "",
+      "name": "free_rb_tree_fname",
+      "path": "fs/ext4/dir.c"
+    },
+    "htree_dirblock_to_tree": {
+      "calls": 298,
+      "line": 1074,
+      "module": "",
+      "name": "htree_dirblock_to_tree",
+      "path": "fs/ext4/namei.c"
+    },
+    "is_dx_dir": {
+      "calls": 1192,
+      "line": 46,
+      "module": "",
+      "name": "is_dx_dir",
+      "path": "fs/ext4/dir.c"
+    },
+    "make_indexed_dir": {
+      "calls": 1,
+      "line": 2239,
+      "module": "",
+      "name": "make_indexed_dir",
+      "path": "fs/ext4/namei.c"
+    },
+    "mb_avg_fragment_size_order": {
+      "calls": 411,
+      "line": 844,
+      "module": "",
+      "name": "mb_avg_fragment_size_order",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "mb_clear_bits": {
+      "calls": 234,
+      "line": 1863,
+      "module": "",
+      "name": "mb_clear_bits",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "mb_find_buddy": {
+      "calls": 642,
+      "line": 533,
+      "module": "",
+      "name": "mb_find_buddy",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "mb_find_extent": {
+      "calls": 1386,
+      "line": 2087,
+      "module": "",
+      "name": "mb_find_extent",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "mb_find_order_for_block": {
+      "calls": 1953,
+      "line": 1844,
+      "module": "",
+      "name": "mb_find_order_for_block",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "mb_free_blocks": {
+      "calls": 63,
+      "line": 1999,
+      "module": "",
+      "name": "mb_free_blocks",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "mb_mark_used": {
+      "calls": 318,
+      "line": 2145,
+      "module": "",
+      "name": "mb_mark_used",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "mb_set_bits": {
+      "calls": 985,
+      "line": 1908,
+      "module": "",
+      "name": "mb_set_bits",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "mb_set_largest_free_order": {
+      "calls": 413,
+      "line": 1246,
+      "module": "",
+      "name": "mb_set_largest_free_order",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "mb_update_avg_fragment_size": {
+      "calls": 413,
+      "line": 864,
+      "module": "",
+      "name": "mb_update_avg_fragment_size",
+      "path": "fs/ext4/mballoc.c"
+    },
+    "mpage_end_io": {
+      "calls": 410,
+      "line": 163,
+      "module": "",
+      "name": "mpage_end_io",
+      "path": "fs/ext4/readpage.c"
+    },
+    "mpage_map_and_submit_buffers": {
+      "calls": 426,
+      "line": 2153,
+      "module": "",
+      "name": "mpage_map_and_submit_buffers",
+      "path": "fs/ext4/inode.c"
+    },
+    "mpage_prepare_extent_to_map": {
+      "calls": 871,
+      "line": 2434,
+      "module": "",
+      "name": "mpage_prepare_extent_to_map",
+      "path": "fs/ext4/inode.c"
+    },
+    "mpage_process_page_bufs": {
+      "calls": 2839,
+      "line": 2029,
+      "module": "",
+      "name": "mpage_process_page_bufs",
+      "path": "fs/ext4/inode.c"
+    },
+    "mpage_release_unused_pages": {
+      "calls": 871,
+      "line": 1573,
+      "module": "",
+      "name": "mpage_release_unused_pages",
+      "path": "fs/ext4/inode.c"
+    },
+    "mpage_submit_folio": {
+      "calls": 2070,
+      "line": 1916,
+      "module": "",
+      "name": "mpage_submit_folio",
+      "path": "fs/ext4/inode.c"
+    },
+    "num_clusters_in_group": {
+      "calls": 32,
+      "line": 164,
+      "module": "",
+      "name": "num_clusters_in_group",
+      "path": "fs/ext4/balloc.c"
+    },
+    "str2hashbuf_signed": {
+      "calls": 3846,
+      "line": 136,
+      "module": "",
+      "name": "str2hashbuf_signed",
+      "path": "fs/ext4/hash.c"
+    }
+  },
+  "tree": "55fbecfc0dfab11b972dffd79450dd7e199a6edb",
+  "wal": "5715811",
+  "writable": true
+}

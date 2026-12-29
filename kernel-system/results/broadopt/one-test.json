@@ -1,0 +1,410 @@
+{
+  "build": "broadopt",
+  "cases": {
+    "archive": {
+      "actual": 6.08005054,
+      "before": 5.972494371,
+      "equal": 5.903664974,
+      "one": 5.961444285,
+      "standard": 6.482146971,
+      "teacher": 5.979975917,
+      "zero": 0.0
+    },
+    "cc": {
+      "actual": 7.307132271,
+      "before": 6.866509795,
+      "equal": 6.808720652,
+      "one": 6.861816363,
+      "standard": 6.866052776,
+      "teacher": 6.836424505,
+      "zero": 0.0
+    },
+    "collector": {
+      "actual": 13.501074124,
+      "before": 14.319605477,
+      "equal": 14.119865567,
+      "one": 14.663272721,
+      "standard": 13.955571284,
+      "teacher": 13.609270502,
+      "zero": 0.0
+    },
+    "copy": {
+      "actual": 6.968236458,
+      "before": 7.014926505,
+      "equal": 6.900283427,
+      "one": 7.014546666,
+      "standard": 7.5193331,
+      "teacher": 6.995014174,
+      "zero": 0.0
+    },
+    "disk": {
+      "actual": 4.141516564,
+      "before": 4.012011163,
+      "equal": 3.968121327,
+      "one": 4.029078861,
+      "standard": 4.304068904,
+      "teacher": 3.964892857,
+      "zero": 0.0
+    },
+    "du": {
+      "actual": 6.519793719,
+      "before": 6.27322052,
+      "equal": 6.214272959,
+      "one": 6.276997757,
+      "standard": 6.404683553,
+      "teacher": 6.24741548,
+      "zero": 0.0
+    },
+    "fork": {
+      "actual": 6.173025562,
+      "before": 5.652000678,
+      "equal": 5.562581326,
+      "one": 5.455061199,
+      "standard": 5.696990448,
+      "teacher": 5.988755109,
+      "zero": 0.0
+    },
+    "free": {
+      "actual": 6.418284647,
+      "before": 6.134012331,
+      "equal": 6.182915762,
+      "one": 6.140857156,
+      "standard": 5.843469236,
+      "teacher": 6.034974349,
+      "zero": 0.0
+    },
+    "gitdiff": {
+      "actual": 7.607482509,
+      "before": 7.526908458,
+      "equal": 7.50530724,
+      "one": 7.550760677,
+      "standard": 7.568334446,
+      "teacher": 7.477165597,
+      "zero": 0.0
+    },
+    "gitindex": {
+      "actual": 6.506606193,
+      "before": 6.619762559,
+      "equal": 6.547033125,
+      "one": 6.643139271,
+      "standard": 6.99931111,
+      "teacher": 6.614279042,
+      "zero": 0.0
+    },
+    "grep": {
+      "actual": 5.185101722,
+      "before": 5.16392227,
+      "equal": 5.140241956,
+      "one": 5.19607382,
+      "standard": 5.375775109,
+      "teacher": 5.118868248,
+      "zero": 0.0
+    },
+    "http": {
+      "actual": 6.021148851,
+      "before": 5.862764385,
+      "equal": 5.680730766,
+      "one": 5.859133439,
+      "standard": 5.687175649,
+      "teacher": 5.848365171,
+      "zero": 0.0
+    },
+    "interfaces": {
+      "actual": 8.75802389,
+      "before": 7.705775575,
+      "equal": 7.574415992,
+      "one": 7.666644795,
+      "standard": 7.888889468,
+      "teacher": 7.7540684,
+      "zero": 0.0
+    },
+    "iostat": {
+      "actual": 6.40846518,
+      "before": 6.309011276,
+      "equal": 6.238570577,
+      "one": 6.385190012,
+      "standard": 6.190323678,
+      "teacher": 6.27302693,
+      "zero": 0.0
+    },
+    "memstat": {
+      "actual": 7.277550538,
+      "before": 7.116864999,
+      "equal": 7.05895935,
+      "one": 7.192723165,
+      "standard": 7.141352577,
+      "teacher": 6.956503027,
+      "zero": 0.0
+    },
+    "metadata": {
+      "actual": 6.388987274,
+      "before": 6.37856023,
+      "equal": 6.333064274,
+      "one": 6.391850596,
+      "standard": 6.495171246,
+      "teacher": 6.350282571,
+      "zero": 0.0
+    },
+    "mmap": {
+      "actual": 5.265071926,
+      "before": 4.818344584,
+      "equal": 4.799335174,
+      "one": 4.829546417,
+      "standard": 4.847793183,
+      "teacher": 4.803131764,
+      "zero": 0.0
+    },
+    "netdev": {
+      "actual": 6.366275473,
+      "before": 6.338805792,
+      "equal": 6.261308438,
+      "one": 6.331207361,
+      "standard": 6.20455481,
+      "teacher": 6.394349653,
+      "zero": 0.0
+    },
+    "netstat": {
+      "actual": 33.943679217,
+      "before": 41.03686792,
+      "equal": 41.126139147,
+      "one": 41.175886425,
+      "standard": 40.938780612,
+      "teacher": 40.75840055,
+      "zero": 0.0
+    },
+    "nettools": {
+      "actual": 9.55118621,
+      "before": 9.689968488,
+      "equal": 9.625894579,
+      "one": 9.654479913,
+      "standard": 9.548410433,
+      "teacher": 9.724043948,
+      "zero": 0.0
+    },
+    "pidstat": {
+      "actual": 8.283997426,
+      "before": 7.97889551,
+      "equal": 7.86737178,
+      "one": 8.013837031,
+      "standard": 8.208097368,
+      "teacher": 7.900958118,
+      "zero": 0.0
+    },
+    "pipes": {
+      "actual": 5.445564177,
+      "before": 5.219229413,
+      "equal": 5.116577371,
+      "one": 5.170412077,
+      "standard": 5.349160941,
+      "teacher": 5.336589198,
+      "zero": 0.0
+    },
+    "procstat": {
+      "actual": 7.241939073,
+      "before": 7.060137997,
+      "equal": 7.002130663,
+      "one": 7.087673595,
+      "standard": 7.264571421,
+      "teacher": 7.027261831,
+      "zero": 0.0
+    },
+    "ps": {
+      "actual": 8.369349715,
+      "before": 8.142381304,
+      "equal": 8.095209716,
+      "one": 8.192442587,
+      "standard": 8.321830698,
+      "teacher": 8.018717311,
+      "zero": 0.0
+    },
+    "pycompile": {
+      "actual": 5.876386779,
+      "before": 5.540685556,
+      "equal": 5.511226012,
+      "one": 5.518017535,
+      "standard": 5.498541238,
+      "teacher": 5.615204985,
+      "zero": 0.0
+    },
+    "redis": {
+      "actual": 5.750709516,
+      "before": 5.263064457,
+      "equal": 5.149891528,
+      "one": 5.43069038,
+      "standard": 4.869419621,
+      "teacher": 5.058997934,
+      "zero": 0.0
+    },
+    "redissync": {
+      "actual": 6.254633083,
+      "before": 5.75691818,
+      "equal": 5.686845004,
+      "one": 5.7380742,
+      "standard": 5.657003458,
+      "teacher": 5.769480223,
+      "zero": 0.0
+    },
+    "smaps": {
+      "actual": 8.670545555,
+      "before": 9.538199562,
+      "equal": 9.263490665,
+      "one": 9.983383733,
+      "standard": 8.947047583,
+      "teacher": 8.622793004,
+      "zero": 0.0
+    },
+    "snmp": {
+      "actual": 20.953744276,
+      "before": 20.868759923,
+      "equal": 20.887756654,
+      "one": 20.889917927,
+      "standard": 20.925608525,
+      "teacher": 20.82803828,
+      "zero": 0.0
+    },
+    "sqlread": {
+      "actual": 6.309395918,
+      "before": 6.03864388,
+      "equal": 5.972682262,
+      "one": 6.053257794,
+      "standard": 6.15774611,
+      "teacher": 6.025075935,
+      "zero": 0.0
+    },
+    "sqltemp": {
+      "actual": 6.054774958,
+      "before": 5.725208487,
+      "equal": 5.665987195,
+      "one": 5.725596545,
+      "standard": 5.689366311,
+      "teacher": 5.722864658,
+      "zero": 0.0
+    },
+    "sqlwal": {
+      "actual": 6.49767956,
+      "before": 6.140745541,
+      "equal": 6.29157744,
+      "one": 6.114169859,
+      "standard": 6.241940323,
+      "teacher": 6.130186446,
+      "zero": 0.0
+    },
+    "sysstat": {
+      "actual": 7.289998971,
+      "before": 7.334616087,
+      "equal": 7.287071415,
+      "one": 7.343912087,
+      "standard": 7.542105404,
+      "teacher": 7.308914953,
+      "zero": 0.0
+    },
+    "udp": {
+      "actual": 5.514080738,
+      "before": 5.227554689,
+      "equal": 5.206277121,
+      "one": 5.235576688,
+      "standard": 5.115357446,
+      "teacher": 5.216718435,
+      "zero": 0.0
+    },
+    "unix": {
+      "actual": 4.986938401,
+      "before": 5.040131822,
+      "equal": 5.025215703,
+      "one": 5.059936474,
+      "standard": 4.871243117,
+      "teacher": 4.992132641,
+      "zero": 0.0
+    }
+  },
+  "clipped": false,
+  "conventional": [
+    "netdev",
+    "metadata",
+    "memstat",
+    "disk"
+  ],
+  "conventional_events": 487924784,
+  "donors": [
+    "tuned",
+    "adapted",
+    "plainopt"
+  ],
+  "events": 111721297,
+  "forecast": "ac5fa24d4d82dff54855af1e3bd85a7afff3bf5e0f18262f1d500166d2b71824",
+  "holdout": {
+    "n": 10,
+    "scores": {
+      "before": {
+        "mae_pp": 0.311034979,
+        "max_pp": 0.818531353
+      },
+      "equal": {
+        "mae_pp": 0.315083782,
+        "max_pp": 0.618791443
+      },
+      "one": {
+        "mae_pp": 0.32508424,
+        "max_pp": 1.162198597
+      },
+      "standard": {
+        "mae_pp": 0.261856527,
+        "max_pp": 0.597629625
+      },
+      "teacher": {
+        "mae_pp": 0.278454322,
+        "max_pp": 0.48515286
+      },
+      "zero": {
+        "mae_pp": 7.620473703,
+        "max_pp": 13.501074124
+      }
+    }
+  },
+  "holdout_ids": [
+    "du",
+    "gitdiff",
+    "sqlread",
+    "mmap",
+    "redissync",
+    "free",
+    "ps",
+    "iostat",
+    "nettools",
+    "collector"
+  ],
+  "observed": 5.339350867,
+  "outcomes": "829105f2627b7f03cda9faf089f9262f6062a28c9c90f4a337d1af23dbc5ef1f",
+  "plan": "bbc56a12086121720a80df0c96b0514715ced2a4e9700331af6f2a818cadbe98",
+  "reference": "broadbase",
+  "selected": "fork",
+  "unselected": {
+    "n": 30,
+    "scores": {
+      "before": {
+        "mae_pp": 0.523447842,
+        "max_pp": 7.093188703
+      },
+      "equal": {
+        "mae_pp": 0.541319712,
+        "max_pp": 7.18245993
+      },
+      "one": {
+        "mae_pp": 0.545563863,
+        "max_pp": 7.232207208
+      },
+      "standard": {
+        "mae_pp": 0.534693564,
+        "max_pp": 6.995101395
+      },
+      "teacher": {
+        "mae_pp": 0.480046318,
+        "max_pp": 6.814721333
+      },
+      "zero": {
+        "mae_pp": 8.318035853,
+        "max_pp": 33.943679217
+      }
+    }
+  }
+}

@@ -1,0 +1,176 @@
+job,title,reserved,outside_both,decimal_hits,hex_hits,features,selection,probed,paired_instructions,status,forecast_cost_pct,measured_cost_pct,absolute_error_pp
+copy,Copy Linux sources to ext4,False,True,24,120,binary,binary,False,666312308,transfer,-0.01460865,0.011405653,0.026014303
+copy,Copy Linux sources to ext4,False,True,24,120,binary,direct,False,894065428,transfer,0.021223233,0.011405653,0.00981758
+copy,Copy Linux sources to ext4,False,True,24,120,direct,binary,False,666312308,transfer,-0.000666365,0.011405653,0.012072018
+copy,Copy Linux sources to ext4,False,True,24,120,direct,direct,False,894065428,transfer,0.000490469,0.011405653,0.010915184
+copy,Copy Linux sources to ext4,False,True,24,120,zero,none,False,0,baseline,0.0,0.011405653,0.011405653
+archive,Tar and gzip round trip,False,True,24,120,binary,binary,False,666312308,transfer,-0.012147866,0.118545043,0.130692909
+archive,Tar and gzip round trip,False,True,24,120,binary,direct,False,894065428,transfer,0.016697284,0.118545043,0.101847759
+archive,Tar and gzip round trip,False,True,24,120,direct,binary,False,666312308,transfer,-0.000558279,0.118545043,0.119103322
+archive,Tar and gzip round trip,False,True,24,120,direct,direct,False,894065428,transfer,0.000165201,0.118545043,0.118379842
+archive,Tar and gzip round trip,False,True,24,120,zero,none,False,0,baseline,0.0,0.118545043,0.118545043
+metadata,Find and stat the source tree,False,True,0,0,binary,binary,False,666312308,no exposure,-0.0,0.192239552,0.192239552
+metadata,Find and stat the source tree,False,True,0,0,binary,direct,False,894065428,no exposure,-0.0,0.192239552,0.192239552
+metadata,Find and stat the source tree,False,True,0,0,direct,binary,False,666312308,no exposure,-0.0,0.192239552,0.192239552
+metadata,Find and stat the source tree,False,True,0,0,direct,direct,False,894065428,no exposure,-0.0,0.192239552,0.192239552
+metadata,Find and stat the source tree,False,True,0,0,zero,none,False,0,baseline,0.0,0.192239552,0.192239552
+du,Disk usage and allocation,True,True,0,0,binary,binary,False,666312308,no exposure,-0.0,-0.201017344,0.201017344
+du,Disk usage and allocation,True,True,0,0,binary,direct,False,894065428,no exposure,-0.0,-0.201017344,0.201017344
+du,Disk usage and allocation,True,True,0,0,direct,binary,False,666312308,no exposure,-0.0,-0.201017344,0.201017344
+du,Disk usage and allocation,True,True,0,0,direct,direct,False,894065428,no exposure,-0.0,-0.201017344,0.201017344
+du,Disk usage and allocation,True,True,0,0,zero,none,False,0,baseline,0.0,-0.201017344,0.201017344
+grep,GNU grep recursive code search,False,True,90,450,binary,binary,False,666312308,transfer,-0.129448423,0.095531135,0.224979558
+grep,GNU grep recursive code search,False,True,90,450,binary,direct,False,894065428,transfer,0.189102108,0.095531135,0.093570973
+grep,GNU grep recursive code search,False,True,90,450,direct,binary,False,666312308,transfer,-0.005818502,0.095531135,0.101349637
+grep,GNU grep recursive code search,False,True,90,450,direct,direct,False,894065428,transfer,0.004813544,0.095531135,0.090717591
+grep,GNU grep recursive code search,False,True,90,450,zero,none,False,0,baseline,0.0,0.095531135,0.095531135
+gitindex,"Git add, commit and status",False,True,0,0,binary,binary,False,666312308,no exposure,-0.0,0.001953821,0.001953821
+gitindex,"Git add, commit and status",False,True,0,0,binary,direct,False,894065428,no exposure,-0.0,0.001953821,0.001953821
+gitindex,"Git add, commit and status",False,True,0,0,direct,binary,False,666312308,no exposure,-0.0,0.001953821,0.001953821
+gitindex,"Git add, commit and status",False,True,0,0,direct,direct,False,894065428,no exposure,-0.0,0.001953821,0.001953821
+gitindex,"Git add, commit and status",False,True,0,0,zero,none,False,0,baseline,0.0,0.001953821,0.001953821
+gitdiff,Git working tree diff,True,True,0,0,binary,binary,False,666312308,no exposure,-0.0,-0.082093566,0.082093566
+gitdiff,Git working tree diff,True,True,0,0,binary,direct,False,894065428,no exposure,-0.0,-0.082093566,0.082093566
+gitdiff,Git working tree diff,True,True,0,0,direct,binary,False,666312308,no exposure,-0.0,-0.082093566,0.082093566
+gitdiff,Git working tree diff,True,True,0,0,direct,direct,False,894065428,no exposure,-0.0,-0.082093566,0.082093566
+gitdiff,Git working tree diff,True,True,0,0,zero,none,False,0,baseline,0.0,-0.082093566,0.082093566
+cc,"GNU make, GCC and linker",False,True,54,270,binary,binary,False,666312308,transfer,-0.019844221,0.225615818,0.245460039
+cc,"GNU make, GCC and linker",False,True,54,270,binary,direct,False,894065428,transfer,0.032107065,0.225615818,0.193508753
+cc,"GNU make, GCC and linker",False,True,54,270,direct,binary,False,666312308,transfer,-0.000840548,0.225615818,0.226456366
+cc,"GNU make, GCC and linker",False,True,54,270,direct,direct,False,894065428,transfer,0.001011472,0.225615818,0.224604346
+cc,"GNU make, GCC and linker",False,True,54,270,zero,none,False,0,baseline,0.0,0.225615818,0.225615818
+pycompile,Compile Python standard modules,False,True,0,0,binary,binary,False,666312308,no exposure,-0.0,0.111613185,0.111613185
+pycompile,Compile Python standard modules,False,True,0,0,binary,direct,False,894065428,no exposure,-0.0,0.111613185,0.111613185
+pycompile,Compile Python standard modules,False,True,0,0,direct,binary,False,666312308,no exposure,-0.0,0.111613185,0.111613185
+pycompile,Compile Python standard modules,False,True,0,0,direct,direct,False,894065428,no exposure,-0.0,0.111613185,0.111613185
+pycompile,Compile Python standard modules,False,True,0,0,zero,none,False,0,baseline,0.0,0.111613185,0.111613185
+sqlwal,SQLite WAL transactions,False,True,0,0,binary,binary,False,666312308,no exposure,-0.0,0.630678769,0.630678769
+sqlwal,SQLite WAL transactions,False,True,0,0,binary,direct,False,894065428,no exposure,-0.0,0.630678769,0.630678769
+sqlwal,SQLite WAL transactions,False,True,0,0,direct,binary,False,666312308,no exposure,-0.0,0.630678769,0.630678769
+sqlwal,SQLite WAL transactions,False,True,0,0,direct,direct,False,894065428,no exposure,-0.0,0.630678769,0.630678769
+sqlwal,SQLite WAL transactions,False,True,0,0,zero,none,False,0,baseline,0.0,0.630678769,0.630678769
+sqlread,SQLite indexed reads,True,True,0,0,binary,binary,False,666312308,no exposure,-0.0,-0.123130656,0.123130656
+sqlread,SQLite indexed reads,True,True,0,0,binary,direct,False,894065428,no exposure,-0.0,-0.123130656,0.123130656
+sqlread,SQLite indexed reads,True,True,0,0,direct,binary,False,666312308,no exposure,-0.0,-0.123130656,0.123130656
+sqlread,SQLite indexed reads,True,True,0,0,direct,direct,False,894065428,no exposure,-0.0,-0.123130656,0.123130656
+sqlread,SQLite indexed reads,True,True,0,0,zero,none,False,0,baseline,0.0,-0.123130656,0.123130656
+sqltemp,SQLite temporary database,False,True,0,0,binary,binary,False,666312308,no exposure,-0.0,-0.025587032,0.025587032
+sqltemp,SQLite temporary database,False,True,0,0,binary,direct,False,894065428,no exposure,-0.0,-0.025587032,0.025587032
+sqltemp,SQLite temporary database,False,True,0,0,direct,binary,False,666312308,no exposure,-0.0,-0.025587032,0.025587032
+sqltemp,SQLite temporary database,False,True,0,0,direct,direct,False,894065428,no exposure,-0.0,-0.025587032,0.025587032
+sqltemp,SQLite temporary database,False,True,0,0,zero,none,False,0,baseline,0.0,-0.025587032,0.025587032
+disk,ext4 buffered write and sync,False,True,24,120,binary,binary,False,666312308,transfer,-0.014395348,0.055860064,0.070255412
+disk,ext4 buffered write and sync,False,True,24,120,binary,direct,False,894065428,transfer,0.018422607,0.055860064,0.037437457
+disk,ext4 buffered write and sync,False,True,24,120,direct,binary,False,666312308,transfer,-0.000579567,0.055860064,0.056439631
+disk,ext4 buffered write and sync,False,True,24,120,direct,direct,False,894065428,transfer,-0.000549971,0.055860064,0.056410035
+disk,ext4 buffered write and sync,False,True,24,120,zero,none,False,0,baseline,0.0,0.055860064,0.055860064
+mmap,File-backed mmap and sync,True,True,0,0,binary,binary,False,666312308,no exposure,-0.0,0.097831838,0.097831838
+mmap,File-backed mmap and sync,True,True,0,0,binary,direct,False,894065428,no exposure,-0.0,0.097831838,0.097831838
+mmap,File-backed mmap and sync,True,True,0,0,direct,binary,False,666312308,no exposure,-0.0,0.097831838,0.097831838
+mmap,File-backed mmap and sync,True,True,0,0,direct,direct,False,894065428,no exposure,-0.0,0.097831838,0.097831838
+mmap,File-backed mmap and sync,True,True,0,0,zero,none,False,0,baseline,0.0,0.097831838,0.097831838
+pipes,Two-process pipe stream,False,True,24,120,binary,binary,False,666312308,transfer,-0.015794441,-0.087814523,0.072020082
+pipes,Two-process pipe stream,False,True,24,120,binary,direct,False,894065428,transfer,0.020584498,-0.087814523,0.108399021
+pipes,Two-process pipe stream,False,True,24,120,direct,binary,False,666312308,transfer,-0.000647268,-0.087814523,0.087167255
+pipes,Two-process pipe stream,False,True,24,120,direct,direct,False,894065428,transfer,-0.000280034,-0.087814523,0.087534489
+pipes,Two-process pipe stream,False,True,24,120,zero,none,False,0,baseline,0.0,-0.087814523,0.087814523
+fork,Fork and exec shell commands,False,True,30,150,binary,binary,False,666312308,transfer,-0.034747594,-0.155241384,0.12049379
+fork,Fork and exec shell commands,False,True,30,150,binary,direct,False,894065428,transfer,0.045883871,-0.155241384,0.201125255
+fork,Fork and exec shell commands,False,True,30,150,direct,binary,False,666312308,transfer,-0.001258274,-0.155241384,0.15398311
+fork,Fork and exec shell commands,False,True,30,150,direct,direct,False,894065428,transfer,0.000353475,-0.155241384,0.155594859
+fork,Fork and exec shell commands,False,True,30,150,zero,none,False,0,baseline,0.0,-0.155241384,0.155241384
+unix,Unix socket exchanges,False,True,0,0,binary,binary,False,666312308,no exposure,-0.0,-0.058636284,0.058636284
+unix,Unix socket exchanges,False,True,0,0,binary,direct,False,894065428,no exposure,-0.0,-0.058636284,0.058636284
+unix,Unix socket exchanges,False,True,0,0,direct,binary,False,666312308,no exposure,-0.0,-0.058636284,0.058636284
+unix,Unix socket exchanges,False,True,0,0,direct,direct,False,894065428,no exposure,-0.0,-0.058636284,0.058636284
+unix,Unix socket exchanges,False,True,0,0,zero,none,False,0,baseline,0.0,-0.058636284,0.058636284
+redis,Redis pipelined SET and GET,False,True,354,1050,binary,binary,False,666312308,transfer,-0.132247664,0.079827587,0.212075251
+redis,Redis pipelined SET and GET,False,True,354,1050,binary,direct,False,894065428,transfer,0.17978606,0.079827587,0.099958473
+redis,Redis pipelined SET and GET,False,True,354,1050,direct,binary,False,666312308,transfer,-0.008279281,0.079827587,0.088106868
+redis,Redis pipelined SET and GET,False,True,354,1050,direct,direct,False,894065428,transfer,0.002973457,0.079827587,0.07685413
+redis,Redis pipelined SET and GET,False,True,354,1050,zero,none,False,0,baseline,0.0,0.079827587,0.079827587
+redissync,Redis synchronous requests,True,True,426,1050,binary,binary,False,666312308,transfer,-0.098247776,-0.201902772,0.103654996
+redissync,Redis synchronous requests,True,True,426,1050,binary,direct,False,894065428,transfer,0.131864628,-0.201902772,0.3337674
+redissync,Redis synchronous requests,True,True,426,1050,direct,binary,False,666312308,transfer,-0.007516586,-0.201902772,0.194386186
+redissync,Redis synchronous requests,True,True,426,1050,direct,direct,False,894065428,transfer,0.001205881,-0.201902772,0.203108653
+redissync,Redis synchronous requests,True,True,426,1050,zero,none,False,0,baseline,0.0,-0.201902772,0.201902772
+http,HTTP loopback downloads,False,True,0,0,binary,binary,False,666312308,no exposure,-0.0,0.012534201,0.012534201
+http,HTTP loopback downloads,False,True,0,0,binary,direct,False,894065428,no exposure,-0.0,0.012534201,0.012534201
+http,HTTP loopback downloads,False,True,0,0,direct,binary,False,666312308,no exposure,-0.0,0.012534201,0.012534201
+http,HTTP loopback downloads,False,True,0,0,direct,direct,False,894065428,no exposure,-0.0,0.012534201,0.012534201
+http,HTTP loopback downloads,False,True,0,0,zero,none,False,0,baseline,0.0,0.012534201,0.012534201
+udp,Local UDP datagrams,False,True,0,0,binary,binary,False,666312308,no exposure,-0.0,0.00701856,0.00701856
+udp,Local UDP datagrams,False,True,0,0,binary,direct,False,894065428,no exposure,-0.0,0.00701856,0.00701856
+udp,Local UDP datagrams,False,True,0,0,direct,binary,False,666312308,no exposure,-0.0,0.00701856,0.00701856
+udp,Local UDP datagrams,False,True,0,0,direct,direct,False,894065428,no exposure,-0.0,0.00701856,0.00701856
+udp,Local UDP datagrams,False,True,0,0,zero,none,False,0,baseline,0.0,0.00701856,0.00701856
+memstat,Memory and VM counters,False,False,17472,0,binary,binary,True,666312308,observed,-1.25724094,-3.277828457,2.020587517
+memstat,Memory and VM counters,False,False,17472,0,binary,direct,True,894065428,observed,-5.127217586,-3.277828457,1.849389129
+memstat,Memory and VM counters,False,False,17472,0,direct,binary,True,666312308,observed,-1.27247027,-3.277828457,2.005358187
+memstat,Memory and VM counters,False,False,17472,0,direct,direct,True,894065428,observed,-5.262653296,-3.277828457,1.984824839
+memstat,Memory and VM counters,False,False,17472,0,zero,none,False,0,baseline,0.0,-3.277828457,3.277828457
+procstat,Process status and accounting,False,False,8160,480,binary,binary,True,666312308,observed,-0.827972347,-0.726690352,0.101281995
+procstat,Process status and accounting,False,False,8160,480,binary,direct,True,894065428,observed,1.120400194,-0.726690352,1.847090546
+procstat,Process status and accounting,False,False,8160,480,direct,binary,True,666312308,observed,-0.838660356,-0.726690352,0.111970004
+procstat,Process status and accounting,False,False,8160,480,direct,direct,True,894065428,observed,1.588073513,-0.726690352,2.314763865
+procstat,Process status and accounting,False,False,8160,480,zero,none,False,0,baseline,0.0,-0.726690352,0.726690352
+smaps,Process mapping reports,False,False,27456,10560,binary,binary,True,666312308,observed,0.159947171,-0.338420427,0.498367598
+smaps,Process mapping reports,False,False,27456,10560,binary,direct,True,894065428,observed,0.349947083,-0.338420427,0.68836751
+smaps,Process mapping reports,False,False,27456,10560,direct,binary,True,666312308,observed,0.19477865,-0.338420427,0.533199077
+smaps,Process mapping reports,False,False,27456,10560,direct,direct,True,894065428,observed,0.272516292,-0.338420427,0.610936719
+smaps,Process mapping reports,False,False,27456,10560,zero,none,False,0,baseline,0.0,-0.338420427,0.338420427
+netstat,Extended TCP and IP counters,False,True,0,0,binary,binary,False,666312308,no exposure,-0.0,-0.064794153,0.064794153
+netstat,Extended TCP and IP counters,False,True,0,0,binary,direct,False,894065428,no exposure,-0.0,-0.064794153,0.064794153
+netstat,Extended TCP and IP counters,False,True,0,0,direct,binary,False,666312308,no exposure,-0.0,-0.064794153,0.064794153
+netstat,Extended TCP and IP counters,False,True,0,0,direct,direct,False,894065428,no exposure,-0.0,-0.064794153,0.064794153
+netstat,Extended TCP and IP counters,False,True,0,0,zero,none,False,0,baseline,0.0,-0.064794153,0.064794153
+snmp,SNMP and UDP counters,False,True,0,0,binary,binary,False,666312308,no exposure,-0.0,0.080693518,0.080693518
+snmp,SNMP and UDP counters,False,True,0,0,binary,direct,False,894065428,no exposure,-0.0,0.080693518,0.080693518
+snmp,SNMP and UDP counters,False,True,0,0,direct,binary,False,666312308,no exposure,-0.0,0.080693518,0.080693518
+snmp,SNMP and UDP counters,False,True,0,0,direct,direct,False,894065428,no exposure,-0.0,0.080693518,0.080693518
+snmp,SNMP and UDP counters,False,True,0,0,zero,none,False,0,baseline,0.0,0.080693518,0.080693518
+interfaces,Network device counters,False,True,0,0,binary,binary,False,666312308,no exposure,-0.0,-0.038088842,0.038088842
+interfaces,Network device counters,False,True,0,0,binary,direct,False,894065428,no exposure,-0.0,-0.038088842,0.038088842
+interfaces,Network device counters,False,True,0,0,direct,binary,False,666312308,no exposure,-0.0,-0.038088842,0.038088842
+interfaces,Network device counters,False,True,0,0,direct,direct,False,894065428,no exposure,-0.0,-0.038088842,0.038088842
+interfaces,Network device counters,False,True,0,0,zero,none,False,0,baseline,0.0,-0.038088842,0.038088842
+sysstat,"CPU, disk and scheduler counters",False,True,4992,0,binary,binary,False,666312308,transfer,-0.291202467,-0.816421649,0.525219182
+sysstat,"CPU, disk and scheduler counters",False,True,4992,0,binary,direct,False,894065428,transfer,0.077461343,-0.816421649,0.893882992
+sysstat,"CPU, disk and scheduler counters",False,True,4992,0,direct,binary,False,666312308,transfer,-0.37378683,-0.816421649,0.442634819
+sysstat,"CPU, disk and scheduler counters",False,True,4992,0,direct,direct,False,894065428,transfer,0.400586701,-0.816421649,1.21700835
+sysstat,"CPU, disk and scheduler counters",False,True,4992,0,zero,none,False,0,baseline,0.0,-0.816421649,0.816421649
+free,procps free and vmstat,True,True,4784,2400,binary,binary,False,666312308,transfer,-0.451026701,-0.240667155,0.210359546
+free,procps free and vmstat,True,True,4784,2400,binary,direct,False,894065428,transfer,0.287285298,-0.240667155,0.527952453
+free,procps free and vmstat,True,True,4784,2400,direct,binary,False,666312308,transfer,-0.133714688,-0.240667155,0.106952467
+free,procps free and vmstat,True,True,4784,2400,direct,direct,False,894065428,transfer,-0.11440513,-0.240667155,0.126262025
+free,procps free and vmstat,True,True,4784,2400,zero,none,False,0,baseline,0.0,-0.240667155,0.240667155
+ps,procps process listing,True,True,31960,3840,binary,binary,False,666312308,transfer,-1.04603989,-1.474262334,0.428222444
+ps,procps process listing,True,True,31960,3840,binary,direct,False,894065428,transfer,0.87188469,-1.474262334,2.346147024
+ps,procps process listing,True,True,31960,3840,direct,binary,False,666312308,transfer,-0.846997737,-1.474262334,0.627264597
+ps,procps process listing,True,True,31960,3840,direct,direct,False,894065428,transfer,0.900407364,-1.474262334,2.374669698
+ps,procps process listing,True,True,31960,3840,zero,none,False,0,baseline,0.0,-1.474262334,1.474262334
+pidstat,sysstat process sampling,False,False,31744,3800,binary,binary,False,666312308,transfer,-0.838157827,-1.201527935,0.363370108
+pidstat,sysstat process sampling,False,False,31744,3800,binary,direct,True,894065428,observed,-0.809844483,-1.201527935,0.391683452
+pidstat,sysstat process sampling,False,False,31744,3800,direct,binary,False,666312308,transfer,-0.683713133,-1.201527935,0.517814802
+pidstat,sysstat process sampling,False,False,31744,3800,direct,direct,True,894065428,observed,-0.97982903,-1.201527935,0.221698905
+pidstat,sysstat process sampling,False,False,31744,3800,zero,none,False,0,baseline,0.0,-1.201527935,1.201527935
+iostat,sysstat device statistics,True,True,656,1200,binary,binary,False,666312308,transfer,-0.402763494,0.058245234,0.461008728
+iostat,sysstat device statistics,True,True,656,1200,binary,direct,False,894065428,transfer,0.460820366,0.058245234,0.402575132
+iostat,sysstat device statistics,True,True,656,1200,direct,binary,False,666312308,transfer,-0.041725478,0.058245234,0.099970712
+iostat,sysstat device statistics,True,True,656,1200,direct,direct,False,894065428,transfer,-5.03e-07,0.058245234,0.058245737
+iostat,sysstat device statistics,True,True,656,1200,zero,none,False,0,baseline,0.0,0.058245234,0.058245234
+nettools,net-tools protocol report,True,True,240,1200,binary,binary,False,666312308,transfer,-0.381291287,-0.081654663,0.299636624
+nettools,net-tools protocol report,True,True,240,1200,binary,direct,False,894065428,transfer,0.519297373,-0.081654663,0.600952036
+nettools,net-tools protocol report,True,True,240,1200,direct,binary,False,666312308,transfer,-0.014318214,-0.081654663,0.067336449
+nettools,net-tools protocol report,True,True,240,1200,direct,direct,False,894065428,transfer,0.006246135,-0.081654663,0.087900798
+nettools,net-tools protocol report,True,True,240,1200,zero,none,False,0,baseline,0.0,-0.081654663,0.081654663
+netdev,net-tools interface report,False,False,240,1200,binary,binary,True,666312308,observed,-0.403491221,-0.439376544,0.035885323
+netdev,net-tools interface report,False,False,240,1200,binary,direct,False,894065428,transfer,0.54635648,-0.439376544,0.985733024
+netdev,net-tools interface report,False,False,240,1200,direct,binary,True,666312308,observed,-0.015324045,-0.439376544,0.424052499
+netdev,net-tools interface report,False,False,240,1200,direct,direct,False,894065428,transfer,0.009113647,-0.439376544,0.448490191
+netdev,net-tools interface report,False,False,240,1200,zero,none,False,0,baseline,0.0,-0.439376544,0.439376544
+collector,Combined metrics scrape,True,True,29260,8900,binary,binary,False,666312308,transfer,-0.338826312,-0.626215833,0.287389521
+collector,Combined metrics scrape,True,True,29260,8900,binary,direct,False,894065428,transfer,0.127172006,-0.626215833,0.753387839
+collector,Combined metrics scrape,True,True,29260,8900,direct,binary,False,666312308,transfer,-0.094541263,-0.626215833,0.53167457
+collector,Combined metrics scrape,True,True,29260,8900,direct,direct,False,894065428,transfer,-0.163928255,-0.626215833,0.462287578
+collector,Combined metrics scrape,True,True,29260,8900,zero,none,False,0,baseline,0.0,-0.626215833,0.626215833

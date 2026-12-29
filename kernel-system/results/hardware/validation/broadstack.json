@@ -1,0 +1,18 @@
+{
+  "build": "broadstack",
+  "cases": [
+    "noop",
+    "sata",
+    "usb",
+    "scsi",
+    "adapter"
+  ],
+  "checks": {
+    "adapter": "http=2 payload=4194304",
+    "sata": "fs=ext4 roundtrip=346 payload=2097152",
+    "scsi": "fs=ext4 roundtrip=346 payload=2097152",
+    "usb": "fs=vfat roundtrip=346 payload=2097152"
+  },
+  "image": "47ea66ecb35d11b242feb7e1f8ae67d4c478c9f659ded0ec9ccc37acccdc38c3",
+  "trace": "a129719ab4278c985ee23af29890f97d16dac6a46e5beb9c9b3bc0e94f117020"
+}

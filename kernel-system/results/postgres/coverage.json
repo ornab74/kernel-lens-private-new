@@ -1,0 +1,110 @@
+{
+  "available_entries": 52669,
+  "by_subsystem": {
+    "arch": {
+      "calls": 379578,
+      "files": 32,
+      "jobs": 5,
+      "names": 105
+    },
+    "block": {
+      "calls": 103431,
+      "files": 14,
+      "jobs": 5,
+      "names": 116
+    },
+    "crypto": {
+      "calls": 27218,
+      "files": 2,
+      "jobs": 3,
+      "names": 2
+    },
+    "drivers": {
+      "calls": 11584,
+      "files": 30,
+      "jobs": 5,
+      "names": 112
+    },
+    "fs": {
+      "calls": 1154510,
+      "files": 80,
+      "jobs": 5,
+      "names": 784
+    },
+    "ipc": {
+      "calls": 204,
+      "files": 3,
+      "jobs": 5,
+      "names": 8
+    },
+    "kernel": {
+      "calls": 3168178,
+      "files": 93,
+      "jobs": 5,
+      "names": 644
+    },
+    "lib": {
+      "calls": 441,
+      "files": 3,
+      "jobs": 5,
+      "names": 5
+    },
+    "mm": {
+      "calls": 2965470,
+      "files": 37,
+      "jobs": 5,
+      "names": 371
+    },
+    "net": {
+      "calls": 95972,
+      "files": 13,
+      "jobs": 4,
+      "names": 113
+    },
+    "security": {
+      "calls": 182567,
+      "files": 8,
+      "jobs": 5,
+      "names": 138
+    }
+  },
+  "calls": 8089657,
+  "cases": {
+    "noop": {
+      "calls": 27287,
+      "mapped": 1039,
+      "names": 1041,
+      "unresolved_calls": 16
+    },
+    "pgbackup": {
+      "calls": 4605393,
+      "mapped": 2362,
+      "names": 2364,
+      "unresolved_calls": 23927
+    },
+    "pggroup": {
+      "calls": 633288,
+      "mapped": 1613,
+      "names": 1615,
+      "unresolved_calls": 51
+    },
+    "pgread": {
+      "calls": 1461722,
+      "mapped": 1870,
+      "names": 1872,
+      "unresolved_calls": 62
+    },
+    "pgwrite": {
+      "calls": 1361967,
+      "mapped": 2002,
+      "names": 2004,
+      "unresolved_calls": 350
+    }
+  },
+  "image": "d62656d4d1f239dbbc4e482d531147e61f7025f80e0b881c83e735274ea243d6",
+  "mapped_files": 315,
+  "mapped_names": 2398,
+  "seen_names": 2400,
+  "unique_available": 52296,
+  "unresolved_calls": 24406
+}

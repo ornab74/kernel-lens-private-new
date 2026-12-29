@@ -1,0 +1,35 @@
+{
+  "changes": {
+    "CONFIG_CONSTRUCTORS": [
+      null,
+      "y"
+    ],
+    "CONFIG_GCOV_KERNEL": [
+      "n",
+      "y"
+    ],
+    "CONFIG_GCOV_PROFILE_ALL": [
+      null,
+      "y"
+    ],
+    "CONFIG_GCOV_PROFILE_FTRACE": [
+      null,
+      "n"
+    ],
+    "CONFIG_GCOV_PROFILE_RDS": [
+      null,
+      "n"
+    ],
+    "CONFIG_GCOV_PROFILE_URING": [
+      null,
+      "n"
+    ]
+  },
+  "excluded": [
+    "net/core/skbuff.o"
+  ],
+  "rule": "GCOV_PROFILE_skbuff.o=$(if $(filter net/core/skbuff.o,$@),n,)",
+  "scope": "built-in only",
+  "source": "93265fb8f6fe01461fe508a83290baf4c2710d5140f4589a1bea2579030ad319",
+  "target": "de52c6ad21cb52ea7a5812903b797211af9205614d8de45381fc4fbb1da34e47"
+}
