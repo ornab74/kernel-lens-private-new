@@ -10,6 +10,16 @@
 - The wider ARM64 reference has 1,998 modules. The first-appearance model selected 10,485 correct file and line pairs from 10,534 proposals, versus 10,123 for the opening brace. In the [confidence study](kernel-system/results/entry-confidence.json), 2 of 3,916 proposals at or above 99.96% were wrong. These were development data.
 - The second ARM64 build completed seven paired runs and profiling. The 35-job median fell 1.487% in kernel instructions and 0.225% including userspace. The remaining 21 jobs after excluding monitoring and utilities rose 0.759% in the kernel. The two-vCPU audit and journal registration are separate steps. RISC-V compilation and independent x86-64 rebuilds are in progress. The `fieldmix` kernel compiled. Its guest confirmation is pending.
 
+## Check this snapshot
+
+The checkpoint includes 28 registered builds and two compiled candidates. All 40,994 distinct files referenced by those 28 journal entries were checked locally. The [compact explorer](kernel-system/Kernel-Lens-Compact.html) and the workload dashboard cover the 27-build report. Open the explorer locally or try the following query from the repository root with Node.js 24.
+
+```sh
+node kernel-system/ask.js --binary kernel-system/builds/stack/bzImage 'Where is start_kernel?'
+```
+
+It should identify the stack build and resolve the compiler entry to `init/main.c:888`. The source archives on the companion branch were restored from a clean remote checkout and compared byte for byte with the original inputs.
+
 ## What to do next
 
 1. Validate the wider ARM64 treatment and register `armplusstack`. Keep incomplete trials out of the model. Update the file ranker and forecast returning and new source entries before registering `rvbase`.

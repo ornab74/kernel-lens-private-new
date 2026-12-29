@@ -1,0 +1,90 @@
+[    0.004000] ..MP-BIOS bug: 8254 timer not connected to IO-APIC
+MODULES_BEGIN 6.12.123
+MODULE_LOADED brd
+MODULE_LOADED minix
+MODULE_LOADED mtd
+MODULE_LOADED cramfs
+MODULE_LOADED bfs
+MODULE_LOADED dummy
+115+0 records in
+115+0 records out
+2048+0 records in
+2048+0 records out
+2048+0 records in
+2048+0 records out
+MODULE_FILES 96 912f8106cc6683085265ade256627ebddfa48f69f8a126596eafad30f929b911
+MODULE_LINKS 32 24
+MODULE_HITS brd_submit_bio 8975
+MODULE_HITS brd_insert_page 5852
+MODULE_HITS cramfs_read 5730
+MODULE_HITS bfs_get_block 5188
+MODULE_HITS V2_minix_get_block 2554
+MODULE_HITS minix_get_block 2554
+MODULE_HITS minix_new_block 1333
+MODULE_HITS dummy_get_stats64 832
+MODULE_HITS bfs_write_begin 587
+MODULE_HITS minix_read_folio 361
+MODULE_HITS cramfs_uncompress_block 357
+MODULE_HITS cramfs_read_folio 357
+MODULE_HITS minix_write_begin 355
+MODULE_HITS bfs_read_folio 325
+MODULE_HITS minix_V2_raw_inode 294
+MODULE_HITS minix_free_in_core_inode 196
+MODULE_HITS minix_evict_inode 196
+MODULE_HITS minix_set_inode 196
+MODULE_HITS minix_alloc_inode 196
+MODULE_HITS minix_write_inode 195
+MODULE_HITS minix_writepages 195
+MODULE_HITS cramino 195
+MODULE_HITS minix_find_entry 194
+MODULE_HITS minix_inode_by_name 194
+MODULE_HITS minix_lookup 194
+MODULE_HITS V2_minix_blocks 100
+MODULE_HITS minix_getattr 100
+MODULE_HITS minix_iget 99
+MODULE_HITS get_cramfs_inode 99
+MODULE_HITS dir_commit_chunk 98
+MODULE_HITS minix_prepare_chunk 98
+MODULE_HITS cramfs_lookup 98
+MODULE_HITS minix_add_link 97
+MODULE_HITS minix_new_inode 97
+MODULE_HITS minix_create 96
+MODULE_HITS set_multicast_list 64
+MODULE_HITS dummy_xmit 60
+MODULE_HITS bfs_free_inode 4
+MODULE_HITS bfs_evict_inode 4
+MODULE_HITS bfs_alloc_inode 4
+MODULE_HITS bfs_iget 3
+MODULE_HITS bfs_put_super 2
+MODULE_HITS find_inode 2
+MODULE_HITS bfs_write_inode 2
+MODULE_HITS minix_readdir 2
+MODULE_HITS bfs_find_entry.isra.0 2
+MODULE_HITS bfs_lookup 2
+MODULE_HITS minix_put_super 2
+MODULE_HITS cramfs_readdir 2
+MODULE_HITS bfs_fill_super 2
+MODULE_HITS bfs_mount 2
+MODULE_HITS minix_fill_super 2
+MODULE_HITS minix_get_tree 2
+MODULE_HITS minix_init_fs_context 2
+MODULE_HITS cramfs_kill_sb 1
+MODULE_HITS bfs_writepages 1
+MODULE_HITS bfs_add_entry.isra.0 1
+MODULE_HITS bfs_dump_imap 1
+MODULE_HITS bfs_create 1
+MODULE_HITS minix_make_empty 1
+MODULE_HITS minix_mkdir 1
+MODULE_HITS cramfs_read_super 1
+MODULE_HITS cramfs_blkdev_fill_super 1
+MODULE_HITS get_tree_mtd 1
+MODULE_HITS cramfs_get_tree 1
+MODULE_HITS cramfs_init_fs_context 1
+MODULE_REMOVED dummy
+MODULE_REMOVED bfs
+MODULE_REMOVED cramfs
+MODULE_REMOVED mtd
+MODULE_REMOVED minix
+MODULE_REMOVED brd
+MODULES_COMPLETE
+[  100.400014] reboot: Restarting system

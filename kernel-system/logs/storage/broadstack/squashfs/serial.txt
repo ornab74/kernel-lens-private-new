@@ -1,0 +1,53 @@
+STORAGE_BEGIN squashfs 6.12.123
+STORAGE_LOAD squashfs
+STORAGE_FILES 346 0f39128df398472bd57cc1f7f13ed76ffbf88e19d18fb894fa59c7b67bc40a4d
+STORAGE_TREE 55fbecfc0dfab11b972dffd79450dd7e199a6edb
+STORAGE_REMOUNT squashfs
+STORAGE_HIT squashfs_copy_data 32530
+STORAGE_HIT squashfs_cache_put 31672
+STORAGE_HIT squashfs_cache_get 31672
+STORAGE_HIT squashfs_read_metadata 30980
+STORAGE_HIT handle_next_page 2242
+STORAGE_HIT direct_next_page 1550
+STORAGE_HIT squashfs_get_id 1452
+STORAGE_HIT cache_next_page 1152
+STORAGE_HIT squashfs_alloc_inode 728
+STORAGE_HIT squashfs_free_inode 727
+STORAGE_HIT squashfs_read_inode 726
+STORAGE_HIT squashfs_iget 724
+STORAGE_HIT squashfs_lookup 724
+STORAGE_HIT squashfs_read_folio 692
+STORAGE_HIT direct_first_page 692
+STORAGE_HIT squashfs_page_actor_init_speci 692
+STORAGE_HIT squashfs_get_fragment 692
+STORAGE_HIT squashfs_readahead 692
+STORAGE_HIT squashfs_frag_lookup 692
+STORAGE_HIT squashfs_readdir 68
+STORAGE_HIT squashfs_bio_read 68
+STORAGE_HIT cache_finish_page 58
+STORAGE_HIT cache_first_page 58
+STORAGE_HIT squashfs_read_data 58
+STORAGE_HIT zstd_uncompress 48
+STORAGE_HIT squashfs_listxattr 34
+STORAGE_HIT squashfs_page_actor_init 32
+STORAGE_HIT squashfs_read_table 8
+STORAGE_HIT squashfs_show_options 7
+STORAGE_HIT squashfs_cache_delete.part.0 6
+STORAGE_HIT squashfs_cache_delete 6
+STORAGE_HIT squashfs_cache_init 6
+STORAGE_HIT zstd_free 2
+STORAGE_HIT squashfs_put_super 2
+STORAGE_HIT squashfs_free_fs_context 2
+STORAGE_HIT squashfs_read_fragment_index_t 2
+STORAGE_HIT squashfs_read_inode_lookup_tab 2
+STORAGE_HIT squashfs_read_id_index_table 2
+STORAGE_HIT zstd_init 2
+STORAGE_HIT squashfs_decompressor_setup 2
+STORAGE_HIT squashfs_lookup_decompressor 2
+STORAGE_HIT squashfs_fill_super 2
+STORAGE_HIT squashfs_get_tree 2
+STORAGE_HIT squashfs_parse_param 2
+STORAGE_HIT squashfs_init_fs_context 2
+STORAGE_UNLOAD squashfs
+STORAGE_COMPLETE squashfs
+[   11.533436] reboot: Restarting system
