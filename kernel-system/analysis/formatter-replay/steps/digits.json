@@ -1,0 +1,35 @@
+{
+  "build": "digits",
+  "commands": "ace460b8a9c5965f706ccd0f9254264dcdfb91e370b0b3b4509fdbc585809a38",
+  "log": "b4c82df02e6f067031afe53ec6d1ba74449508e339c5b4d400e0899a38700714",
+  "logical": [
+    "/workspace/scratch/kernel-system/linux-6.12.123",
+    "/workspace/scratch/kernel-system/build"
+  ],
+  "physical": [
+    "/workspace/scratch/kernel-system/clean-stack/linux-6.12.123",
+    "/workspace/scratch/kernel-system/clean-stack/objects"
+  ],
+  "recipe": "7451223a9f1ab5ee9fe0d6cdee7a39388e568ef70b7e69db2bb712b37b862172",
+  "tools": {
+    "tools/deps.py": "2da737e0006d7306a8bf2615461e32d2aa59ba8d70ba614d15134522addb2573",
+    "tools/formatter_replay.py": "dad5181173105d9fa70df1479dde9bbae264b1159a84c2c56e70a7e27d4ffa52",
+    "tools/index.py": "4ee35f4e5b04bd16bae6d55126bf5c3bc4435bc57856aa2f2b762246b47e7677"
+  },
+  "verified": {
+    "config": "73b7233912bb339939cd3b9f83beb7c58558495019bab58bdd66285ff8a8264a",
+    "elf": "d999c0feacf742f6197e3fe25de726fdfac91e3370306ddc83d351bb42ff36fc",
+    "graph": "d921978679dd9f8cd1178a33366864b4aabd4e0c6edc02cbc010e8a3b77b7ecd",
+    "image": "febdb9016addd884b6736137f66ce25b9ac84e5d5fd31ec1df8d011a91dcaef9",
+    "index": "ea8c1efabc8f210f992414860a7aa18420e75159995f6baa394725dafac7f6de",
+    "mapped": 65256,
+    "meta": "018c45f75f4e63a37d4d65ecb79c11e7ee766009911885088fe88b2058e0bcac",
+    "modules": "60cfb267ec5c42d8b1cabebdc2d5c64781397835edfc7dafb30c34434817d04a",
+    "source": {
+      "@build/arch/x86/entry/vdso/vdso-image-32.c": "2f7852cbced7f589f583f3935d80bae382856725a11bb0351d62ae789fa3f34a",
+      "@build/arch/x86/entry/vdso/vdso-image-64.c": "cab70f4031acd6b0bd8a2f9824a0b49c41e8431db38a233ebab1f67811c8341d",
+      "fs/seq_file.c": "893635ffe2ef7a0785e53d487864ba09c56a3a5f8d691fbe8770f22a7929150e"
+    },
+    "text": "ce9decd561c082d984dcf31247494f3f405d5e4a74f91e05d5d006da4a959001"
+  }
+}

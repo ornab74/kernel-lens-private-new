@@ -1,0 +1,118 @@
+{
+  "build": "armplus",
+  "dropped": 27277,
+  "duplicate_records": 2485,
+  "identities_after": 463492,
+  "index": "538702e1615ca3b6d1a054b21a5936652c79c17a66a001e9ce806b72b5356e07",
+  "ledger": "c63005e0cc764978c4cb0f076011e54ccc87233eeee3e878d45938b711d90551",
+  "model_delta": "0a125597838a1e304e40d5d1c191368769a58bc2af2d3e5c294d3715ed248adc",
+  "model_file": "a6c8253f65671ccf310f003836b059762ee3b07cbd033a5e93d47f4526e40b22",
+  "no_target": 17,
+  "predictions": "41df21bbcfd4be6d8d53265fd535acb08e3cc7131a1014961e94341e3cda3794",
+  "previous": "5b7ddeda6f034dd46af6c19776a4c72f865372770404216c0108cca38901148e",
+  "rows": 156197,
+  "scores": {
+    "all": {
+      "abstained": 13579,
+      "correct": 140115,
+      "errors": 1,
+      "guessed": 140116,
+      "previous": 37058,
+      "previous_correct": 36696,
+      "resolved": 153695
+    },
+    "conflict": {
+      "abstained": 0,
+      "correct": 0,
+      "errors": 0,
+      "guessed": 0,
+      "previous": 0,
+      "previous_correct": 0,
+      "resolved": 0
+    },
+    "edited": {
+      "abstained": 0,
+      "correct": 0,
+      "errors": 0,
+      "guessed": 0,
+      "previous": 0,
+      "previous_correct": 0,
+      "resolved": 0
+    },
+    "edited_and_new_size": {
+      "abstained": 0,
+      "correct": 0,
+      "errors": 0,
+      "guessed": 0,
+      "previous": 0,
+      "previous_correct": 0,
+      "resolved": 0
+    },
+    "new": {
+      "abstained": 13579,
+      "correct": 0,
+      "errors": 0,
+      "guessed": 0,
+      "previous": 0,
+      "previous_correct": 0,
+      "resolved": 13579
+    },
+    "other_arch": {
+      "abstained": 0,
+      "correct": 635,
+      "errors": 0,
+      "guessed": 635,
+      "previous": 0,
+      "previous_correct": 0,
+      "resolved": 635
+    },
+    "other_config": {
+      "abstained": 0,
+      "correct": 139480,
+      "errors": 1,
+      "guessed": 139481,
+      "previous": 37058,
+      "previous_correct": 36696,
+      "resolved": 139481
+    },
+    "same_config": {
+      "abstained": 0,
+      "correct": 0,
+      "errors": 0,
+      "guessed": 0,
+      "previous": 0,
+      "previous_correct": 0,
+      "resolved": 0
+    },
+    "same_shape": {
+      "abstained": 0,
+      "correct": 0,
+      "errors": 0,
+      "guessed": 0,
+      "previous": 0,
+      "previous_correct": 0,
+      "resolved": 0
+    },
+    "size_transition": {
+      "abstained": 0,
+      "correct": 36636,
+      "errors": 0,
+      "guessed": 36636,
+      "previous": 36636,
+      "previous_correct": 36286,
+      "resolved": 36636
+    }
+  },
+  "training_rows": 153695,
+  "updated": 153285,
+  "wrong_paths": [
+    [
+      "",
+      "xhci_mvebu_mbus_init_quirk",
+      "drivers/usb/host/xhci-mvebu.h",
+      "drivers/usb/host/xhci-mvebu.c",
+      "other_config",
+      2
+    ]
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "build": "guided",
+  "dropped": 4486,
+  "duplicate_records": 1162,
+  "identities_after": 69562,
+  "index": "e63993f8662035bdea279e703d96e01539ca72599ef54120913d5c8bd94d7ac7",
+  "ledger": "65dd46bfbb15a79c4f37f04e2b7c53e255d99476dfc83157abe199912dfcf3da",
+  "model_delta": "ddce218c6ba62b38525ad0f93e984cd84c9ae0cc6e459bf5286cfc3507bfd6ae",
+  "model_file": "8082cc143689e69f6389cb91bcfd11cf3592c9b0570cb385d1818b70545ca88f",
+  "no_target": 2134,
+  "predictions": "61224d20214d43f81c7ce45ba74c1a811d574b3c4ea81c6aa87eef36406d61a1",
+  "previous": "fee8eb183c11cabc211cdc76807573d7100f71325f389bb454ee828d756bec03",
+  "rows": 68297,
+  "scores": {
+    "all": {
+      "abstained": 645,
+      "correct": 64355,
+      "errors": 1,
+      "guessed": 64356,
+      "previous": 62495,
+      "previous_correct": 62402,
+      "resolved": 65001
+    },
+    "conflict": {
+      "abstained": 0,
+      "correct": 0,
+      "errors": 0,
+      "guessed": 0,
+      "previous": 0,
+      "previous_correct": 0,
+      "resolved": 0
+    },
+    "edited": {
+      "abstained": 0,
+      "correct": 0,
+      "errors": 0,
+      "guessed": 0,
+      "previous": 0,
+      "previous_correct": 0,
+      "resolved": 0
+    },
+    "edited_and_new_size": {
+      "abstained": 0,
+      "correct": 0,
+      "errors": 0,
+      "guessed": 0,
+      "previous": 0,
+      "previous_correct": 0,
+      "resolved": 0
+    },
+    "new": {
+      "abstained": 645,
+      "correct": 0,
+      "errors": 0,
+      "guessed": 0,
+      "previous": 0,
+      "previous_correct": 0,
+      "resolved": 645
+    },
+    "other_arch": {
+      "abstained": 0,
+      "correct": 0,
+      "errors": 0,
+      "guessed": 0,
+      "previous": 0,
+      "previous_correct": 0,
+      "resolved": 0
+    },
+    "other_config": {
+      "abstained": 0,
+      "correct": 193,
+      "errors": 0,
+      "guessed": 193,
+      "previous": 193,
+      "previous_correct": 193,
+      "resolved": 193
+    },
+    "same_config": {
+      "abstained": 0,
+      "correct": 4324,
+      "errors": 1,
+      "guessed": 4325,
+      "previous": 4242,
+      "previous_correct": 4239,
+      "resolved": 4325
+    },
+    "same_shape": {
+      "abstained": 0,
+      "correct": 59838,
+      "errors": 0,
+      "guessed": 59838,
+      "previous": 58060,
+      "previous_correct": 57970,
+      "resolved": 59838
+    },
+    "size_transition": {
+      "abstained": 0,
+      "correct": 62269,
+      "errors": 1,
+      "guessed": 62270,
+      "previous": 62270,
+      "previous_correct": 62177,
+      "resolved": 62270
+    }
+  },
+  "training_rows": 65001,
+  "updated": 64776,
+  "wrong_paths": [
+    [
+      "",
+      "rcu_exp_wait_wake.cold",
+      "kernel/rcu/tree.c",
+      "kernel/rcu/tree_exp.h",
+      "same_config",
+      7
+    ]
+  ]
+}

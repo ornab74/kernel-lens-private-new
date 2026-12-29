@@ -1,0 +1,131 @@
+{
+  "build": "locality",
+  "examples": {
+    "correct": [
+      {
+        "guess": "fs/namei.c",
+        "left": "full_name_hash.cold",
+        "method": "family",
+        "module": "",
+        "name": "__check_sticky.cold",
+        "right": "break_deleg_wait.cold",
+        "source": "fs/namei.c"
+      },
+      {
+        "guess": "fs/stat.c",
+        "left": "__register_chrdev_region.cold",
+        "method": "family",
+        "module": "",
+        "name": "__do_sys_fstat.cold",
+        "right": "__x64_sys_statx.cold",
+        "source": "fs/stat.c"
+      },
+      {
+        "guess": "fs/stat.c",
+        "left": "__register_chrdev_region.cold",
+        "method": "family",
+        "module": "",
+        "name": "__do_sys_lstat.cold",
+        "right": "__x64_sys_statx.cold",
+        "source": "fs/stat.c"
+      },
+      {
+        "guess": "fs/stat.c",
+        "left": "__register_chrdev_region.cold",
+        "method": "family",
+        "module": "",
+        "name": "__do_sys_stat.cold",
+        "right": "__x64_sys_statx.cold",
+        "source": "fs/stat.c"
+      },
+      {
+        "guess": "fs/ext4/extents_status.c",
+        "left": "ext4_ext_map_blocks.cold",
+        "method": "family",
+        "module": "",
+        "name": "__es_insert_extent.cold",
+        "right": "ext4_sync_file.cold",
+        "source": "fs/ext4/extents_status.c"
+      },
+      {
+        "guess": "mm/filemap.c",
+        "left": "filemap_alloc_folio_noprof.part.0.cold",
+        "method": "family",
+        "module": "",
+        "name": "__filemap_remove_folio.cold",
+        "right": "oom_reaper.cold",
+        "source": "mm/filemap.c"
+      }
+    ]
+  },
+  "frozen": "557d784732223adae12acfd493ee3e93a6d02e6e9a63b7df890bd1e0fc866121",
+  "ledger": "08dde4f029cbcbe9ec6046b479d4a67f1ab0166c6158a64b612f4cb1e9836f49",
+  "new": 2209,
+  "previous": "65dd46bfbb15a79c4f37f04e2b7c53e255d99476dfc83157abe199912dfcf3da",
+  "scores": {
+    "both": {
+      "abstained": 0,
+      "correct": 28,
+      "errors": 0,
+      "offered": 28,
+      "tested": 28
+    },
+    "built-in": {
+      "abstained": 8,
+      "correct": 71,
+      "errors": 0,
+      "offered": 71,
+      "tested": 79
+    },
+    "combined": {
+      "abstained": 8,
+      "correct": 71,
+      "errors": 0,
+      "offered": 71,
+      "tested": 79
+    },
+    "conflict": {
+      "abstained": 0,
+      "correct": 0,
+      "errors": 0,
+      "offered": 0,
+      "tested": 0
+    },
+    "family": {
+      "abstained": 0,
+      "correct": 33,
+      "errors": 0,
+      "offered": 33,
+      "tested": 33
+    },
+    "family alone": {
+      "abstained": 18,
+      "correct": 61,
+      "errors": 0,
+      "offered": 61,
+      "tested": 79
+    },
+    "neighbors": {
+      "abstained": 0,
+      "correct": 10,
+      "errors": 0,
+      "offered": 10,
+      "tested": 10
+    },
+    "neighbors alone": {
+      "abstained": 41,
+      "correct": 38,
+      "errors": 0,
+      "offered": 38,
+      "tested": 79
+    },
+    "no agreement": {
+      "abstained": 8,
+      "correct": 0,
+      "errors": 0,
+      "offered": 0,
+      "tested": 8
+    }
+  },
+  "window": 8
+}

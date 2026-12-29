@@ -1,0 +1,65 @@
+{
+  "build": "mib",
+  "examples": {
+    "correct": [
+      {
+        "guess": "net/ipv4/proc.c",
+        "left": "ip_proc_init_net",
+        "method": "neighbors",
+        "module": "",
+        "name": "snmp_seq_put_name",
+        "right": "sockstat_seq_show",
+        "source": "net/ipv4/proc.c"
+      }
+    ]
+  },
+  "frozen": "bb173d69de427c0a5a29cf205b5550ae122450812b6014540e4887368cda0808",
+  "ledger": "61b09850606b10ca6e07d3f73cf9d700463fa5f80dbad0ecb9be11a41d04ee21",
+  "new": 2132,
+  "previous": "86e0ebcca3e31139dc23f298163eba6b7403580cc30117d9282342d0e4ba9ea1",
+  "scores": {
+    "built-in": {
+      "abstained": 0,
+      "correct": 1,
+      "errors": 0,
+      "offered": 1,
+      "tested": 1
+    },
+    "combined": {
+      "abstained": 0,
+      "correct": 1,
+      "errors": 0,
+      "offered": 1,
+      "tested": 1
+    },
+    "conflict": {
+      "abstained": 0,
+      "correct": 0,
+      "errors": 0,
+      "offered": 0,
+      "tested": 0
+    },
+    "family alone": {
+      "abstained": 1,
+      "correct": 0,
+      "errors": 0,
+      "offered": 0,
+      "tested": 1
+    },
+    "neighbors": {
+      "abstained": 0,
+      "correct": 1,
+      "errors": 0,
+      "offered": 1,
+      "tested": 1
+    },
+    "neighbors alone": {
+      "abstained": 0,
+      "correct": 1,
+      "errors": 0,
+      "offered": 1,
+      "tested": 1
+    }
+  },
+  "window": 8
+}

@@ -1,0 +1,47 @@
+{
+  "after": "951bca72d6bbe7df48139272206adca3fdad9fe30c5b9cbffdff45e31a6368a5",
+  "ambiguous": 67,
+  "baseline": "base",
+  "before": "d62656d4d1f239dbbc4e482d531147e61f7025f80e0b881c83e735274ea243d6",
+  "build": "mib",
+  "entries": [
+    {
+      "after": 667,
+      "before": 681,
+      "changed_source": true,
+      "kind": "resized",
+      "name": "netstat_seq_show",
+      "new_line": 484,
+      "old_line": 478,
+      "path": "net/ipv4/proc.c"
+    },
+    {
+      "after": 36,
+      "before": null,
+      "changed_source": true,
+      "kind": "added",
+      "name": "snmp_seq_put_name",
+      "new_line": 384,
+      "old_line": null,
+      "path": "net/ipv4/proc.c"
+    },
+    {
+      "after": 929,
+      "before": 952,
+      "changed_source": true,
+      "kind": "resized",
+      "name": "snmp_seq_show_tcp_udp.isra.0",
+      "new_line": 418,
+      "old_line": 412,
+      "path": "net/ipv4/proc.c"
+    }
+  ],
+  "files": [
+    "net/ipv4/proc.c"
+  ],
+  "size_diff": 0,
+  "summary": {
+    "added": 1,
+    "resized": 2
+  }
+}

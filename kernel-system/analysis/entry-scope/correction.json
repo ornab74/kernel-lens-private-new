@@ -1,0 +1,10 @@
+{
+  "after": "6f63bcd70323732b675316d3d932fc743bb6d78c930252e8d8c1f6566eb121ab",
+  "before": "8ba30ddf35ccc2c737211b82da27f01281549485d314480953c55be992cc2c51",
+  "corrected": "3e08b622458e98855fd755fa354e14e6d851aea3389778eba9b6a6a3c9707718",
+  "identical_without_code_digest": "ecdcb287336321820bb2ce03e0e1ff02c5a1b9628fdd2ea45a98173f6c8c30b6",
+  "initial": "050d7d94410aab86d8943df3726f32d731ace8f3cf6f4529e7dd05851c71cf66",
+  "measurements": "The check stopped while reading the original calibration. Both revised jobs ran only after the corrected design was written. Neither feature set, job selection, input, split nor score changed.",
+  "reason": "The initial replay expected the requested order in the counters. The guest always filters the standard panel in place. Check the header in requested order and the events in panel order.",
+  "script": "tools/entry_scope.py"
+}

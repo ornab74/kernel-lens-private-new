@@ -1,0 +1,462 @@
+{
+  "build": "broadbase",
+  "dropped": 1118,
+  "duplicate_records": 3530,
+  "identities_after": 448788,
+  "index": "f7cb984134b8459c9bfbec2300fbc41e44705dfce62daf82bda86e5e2f978ac1",
+  "ledger": "deb8fca37d6dd11e529a208f7820c85e3aae8dd8d7874cbb761ff80a796df0ac",
+  "model_delta": "d630ee747def8fc617fe7b94fd97fea16b395c824c4e9dce1e5e87ccf7c26298",
+  "model_file": "22f0a891908383c879792e7a80fd049e848956e924af5d590a16b045a14df6a3",
+  "no_target": 5990,
+  "predictions": "dc5c43de76fe644241d6721a4c714b8c8d5da0d2d7190f62c168877aef47eca9",
+  "previous": "51b759c8c954f950af0881852fad5c75d4a37130de8cbf265a9ceb6ac12358bc",
+  "rows": 395561,
+  "scores": {
+    "all": {
+      "abstained": 276777,
+      "correct": 109220,
+      "errors": 44,
+      "guessed": 109264,
+      "previous": 63472,
+      "previous_correct": 63442,
+      "resolved": 386041
+    },
+    "conflict": {
+      "abstained": 4,
+      "correct": 0,
+      "errors": 0,
+      "guessed": 0,
+      "previous": 4,
+      "previous_correct": 4,
+      "resolved": 4
+    },
+    "edited": {
+      "abstained": 0,
+      "correct": 0,
+      "errors": 0,
+      "guessed": 0,
+      "previous": 0,
+      "previous_correct": 0,
+      "resolved": 0
+    },
+    "edited_and_new_size": {
+      "abstained": 0,
+      "correct": 0,
+      "errors": 0,
+      "guessed": 0,
+      "previous": 0,
+      "previous_correct": 0,
+      "resolved": 0
+    },
+    "new": {
+      "abstained": 276773,
+      "correct": 0,
+      "errors": 0,
+      "guessed": 0,
+      "previous": 0,
+      "previous_correct": 0,
+      "resolved": 276773
+    },
+    "other_arch": {
+      "abstained": 0,
+      "correct": 45086,
+      "errors": 13,
+      "guessed": 45099,
+      "previous": 0,
+      "previous_correct": 0,
+      "resolved": 45099
+    },
+    "other_config": {
+      "abstained": 0,
+      "correct": 64134,
+      "errors": 31,
+      "guessed": 64165,
+      "previous": 63468,
+      "previous_correct": 63438,
+      "resolved": 64165
+    },
+    "same_config": {
+      "abstained": 0,
+      "correct": 0,
+      "errors": 0,
+      "guessed": 0,
+      "previous": 0,
+      "previous_correct": 0,
+      "resolved": 0
+    },
+    "same_shape": {
+      "abstained": 0,
+      "correct": 0,
+      "errors": 0,
+      "guessed": 0,
+      "previous": 0,
+      "previous_correct": 0,
+      "resolved": 0
+    },
+    "size_transition": {
+      "abstained": 4,
+      "correct": 52904,
+      "errors": 29,
+      "guessed": 52933,
+      "previous": 52937,
+      "previous_correct": 52907,
+      "resolved": 52937
+    }
+  },
+  "training_rows": 386041,
+  "updated": 375506,
+  "wrong_paths": [
+    [
+      "",
+      "__ia32_compat_sys_fanotify_mark",
+      "kernel/sys_ni.c",
+      "fs/notify/fanotify/fanotify_user.c",
+      "other_config",
+      16
+    ],
+    [
+      "",
+      "__ia32_sys_bpf",
+      "kernel/sys_ni.c",
+      "kernel/bpf/syscall.c",
+      "other_config",
+      16
+    ],
+    [
+      "",
+      "__ia32_sys_fanotify_init",
+      "kernel/sys_ni.c",
+      "fs/notify/fanotify/fanotify_user.c",
+      "other_config",
+      16
+    ],
+    [
+      "",
+      "__ia32_sys_fanotify_mark",
+      "kernel/sys_ni.c",
+      "fs/notify/fanotify/fanotify_user.c",
+      "other_config",
+      16
+    ],
+    [
+      "",
+      "__x64_sys_bpf",
+      "kernel/sys_ni.c",
+      "kernel/bpf/syscall.c",
+      "other_config",
+      16
+    ],
+    [
+      "",
+      "__x64_sys_fanotify_init",
+      "kernel/sys_ni.c",
+      "fs/notify/fanotify/fanotify_user.c",
+      "other_config",
+      16
+    ],
+    [
+      "",
+      "__x64_sys_fanotify_mark",
+      "kernel/sys_ni.c",
+      "fs/notify/fanotify/fanotify_user.c",
+      "other_config",
+      16
+    ],
+    [
+      "",
+      "arch_apei_enable_cmcff",
+      "drivers/acpi/apei/apei-base.c",
+      "arch/x86/kernel/acpi/apei.c",
+      "other_arch",
+      2
+    ],
+    [
+      "",
+      "arch_apei_report_mem_error",
+      "drivers/acpi/apei/apei-base.c",
+      "arch/x86/kernel/acpi/apei.c",
+      "other_arch",
+      2
+    ],
+    [
+      "",
+      "blake2s_compress",
+      "lib/crypto/blake2s-generic.c",
+      "arch/x86/crypto/blake2s-glue.c",
+      "other_config",
+      16
+    ],
+    [
+      "",
+      "bpf_arena_get_kern_vm_start",
+      "kernel/bpf/core.c",
+      "kernel/bpf/arena.c",
+      "other_config",
+      16
+    ],
+    [
+      "",
+      "bpf_arena_get_user_vm_start",
+      "kernel/bpf/core.c",
+      "kernel/bpf/arena.c",
+      "other_config",
+      16
+    ],
+    [
+      "",
+      "bpf_event_output",
+      "kernel/bpf/core.c",
+      "kernel/trace/bpf_trace.c",
+      "other_config",
+      16
+    ],
+    [
+      "",
+      "bpf_get_perf_event_read_value_proto",
+      "kernel/bpf/core.c",
+      "kernel/trace/bpf_trace.c",
+      "other_config",
+      12
+    ],
+    [
+      "",
+      "bpf_get_trace_printk_proto",
+      "kernel/bpf/core.c",
+      "kernel/trace/bpf_trace.c",
+      "other_config",
+      16
+    ],
+    [
+      "",
+      "bpf_get_trace_vprintk_proto",
+      "kernel/bpf/core.c",
+      "kernel/trace/bpf_trace.c",
+      "other_config",
+      16
+    ],
+    [
+      "",
+      "bpf_prog_test_run_flow_dissector",
+      "include/linux/bpf.h",
+      "net/bpf/test_run.c",
+      "other_config",
+      16
+    ],
+    [
+      "",
+      "bpf_prog_test_run_sk_lookup",
+      "include/linux/bpf.h",
+      "net/bpf/test_run.c",
+      "other_config",
+      16
+    ],
+    [
+      "",
+      "bpf_prog_test_run_skb",
+      "include/linux/bpf.h",
+      "net/bpf/test_run.c",
+      "other_config",
+      16
+    ],
+    [
+      "",
+      "bpf_prog_test_run_xdp",
+      "include/linux/bpf.h",
+      "net/bpf/test_run.c",
+      "other_config",
+      16
+    ],
+    [
+      "",
+      "fib6_lookup",
+      "net/ipv6/ip6_fib.c",
+      "net/ipv6/fib6_rules.c",
+      "other_config",
+      16
+    ],
+    [
+      "",
+      "fib6_rule_lookup",
+      "net/ipv6/ip6_fib.c",
+      "net/ipv6/fib6_rules.c",
+      "other_config",
+      16
+    ],
+    [
+      "",
+      "intel_svm_domain_alloc",
+      "drivers/iommu/intel/iommu.h",
+      "drivers/iommu/intel/svm.c",
+      "other_config",
+      16
+    ],
+    [
+      "",
+      "memory_add_physaddr_to_nid",
+      "mm/numa.c",
+      "mm/numa_memblks.c",
+      "other_config",
+      16
+    ],
+    [
+      "",
+      "ms_hyperv_late_init",
+      "include/asm-generic/mshyperv.h",
+      "drivers/hv/hv_common.c",
+      "other_config",
+      16
+    ],
+    [
+      "",
+      "netkit_peer_dev",
+      "include/net/netkit.h",
+      "drivers/net/netkit.c",
+      "other_config",
+      16
+    ],
+    [
+      "",
+      "of_numa_init",
+      "include/linux/of.h",
+      "drivers/of/of_numa.c",
+      "other_config",
+      16
+    ],
+    [
+      "",
+      "of_pci_make_dev_node",
+      "drivers/pci/pci.h",
+      "drivers/pci/of.c",
+      "other_config",
+      16
+    ],
+    [
+      "",
+      "pci_real_dma_dev",
+      "drivers/pci/pci.c",
+      "arch/x86/pci/common.c",
+      "other_config",
+      16
+    ],
+    [
+      "",
+      "pcibios_get_phb_of_node",
+      "drivers/pci/of.c",
+      "arch/x86/kernel/devicetree.c",
+      "other_arch",
+      2
+    ],
+    [
+      "",
+      "phys_to_target_node",
+      "mm/numa.c",
+      "mm/numa_memblks.c",
+      "other_config",
+      16
+    ],
+    [
+      "",
+      "queue_zone_wplugs_show",
+      "block/blk-mq-debugfs.h",
+      "block/blk-zoned.c",
+      "other_config",
+      16
+    ],
+    [
+      "",
+      "recv_data",
+      "drivers/char/tpm/tpm_i2c_infineon.c",
+      "drivers/char/tpm/tpm_tis_core.c",
+      "other_arch",
+      2
+    ],
+    [
+      "",
+      "reset_write",
+      "kernel/gcov/fs.c",
+      "net/mac80211/debugfs.c",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "state_open",
+      "drivers/usb/dwc2/debugfs.c",
+      "drivers/android/binder.c",
+      "other_arch",
+      2
+    ],
+    [
+      "",
+      "synaptics_send_cmd",
+      "drivers/input/mouse/synaptics.c",
+      "drivers/input/mouse/elantech.c",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "unpriv_ebpf_notify",
+      "arch/arm64/kernel/proton-pack.c",
+      "arch/x86/kernel/cpu/bugs.c",
+      "other_arch",
+      2
+    ],
+    [
+      "drivers/mtd/ubi/ubi.ko",
+      "get_peb_for_wl",
+      "drivers/mtd/ubi/wl.c",
+      "drivers/mtd/ubi/fastmap-wl.c",
+      "other_arch",
+      2
+    ],
+    [
+      "drivers/mtd/ubi/ubi.ko",
+      "ubi_wl_get_peb",
+      "drivers/mtd/ubi/wl.c",
+      "drivers/mtd/ubi/fastmap-wl.c",
+      "other_arch",
+      2
+    ],
+    [
+      "drivers/net/ethernet/mellanox/mlx5/core/mlx5_core.ko",
+      "mlx5e_rep_setup_tc",
+      "drivers/net/ethernet/mellanox/mlx5/core/en/rep/tc.h",
+      "drivers/net/ethernet/mellanox/mlx5/core/en/rep/tc.c",
+      "other_arch",
+      2
+    ],
+    [
+      "drivers/net/ethernet/mellanox/mlx5/core/mlx5_core.ko",
+      "mlx5e_setup_tc_block_cb",
+      "drivers/net/ethernet/mellanox/mlx5/core/en_tc.h",
+      "drivers/net/ethernet/mellanox/mlx5/core/en_tc.c",
+      "other_arch",
+      2
+    ],
+    [
+      "drivers/net/ethernet/stmicro/stmmac/stmmac.ko",
+      "stmmac_selftest_run",
+      "drivers/net/ethernet/stmicro/stmmac/stmmac.h",
+      "drivers/net/ethernet/stmicro/stmmac/stmmac_selftests.c",
+      "other_arch",
+      2
+    ],
+    [
+      "drivers/net/wireless/broadcom/brcm80211/brcmfmac/brcmfmac.ko",
+      "__brcmf_err",
+      "drivers/net/wireless/broadcom/brcm80211/brcmfmac/common.c",
+      "drivers/net/wireless/broadcom/brcm80211/brcmfmac/tracepoint.c",
+      "other_arch",
+      2
+    ],
+    [
+      "net/bluetooth/bluetooth.ko",
+      "msft_vendor_evt",
+      "net/bluetooth/msft.h",
+      "net/bluetooth/msft.c",
+      "other_arch",
+      2
+    ]
+  ]
+}

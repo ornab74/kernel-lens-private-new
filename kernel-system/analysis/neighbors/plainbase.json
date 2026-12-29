@@ -1,0 +1,90 @@
+{
+  "build": "plainbase",
+  "examples": {
+    "correct": [
+      {
+        "guess": "kernel/kprobes.c",
+        "left": "enable_kprobe",
+        "method": "neighbors",
+        "module": "",
+        "name": "__disarm_kprobe",
+        "right": "__disable_kprobe",
+        "source": "kernel/kprobes.c"
+      },
+      {
+        "guess": "kernel/trace/trace.c",
+        "left": "trace_options_write",
+        "method": "both",
+        "module": "",
+        "name": "__ftrace_trace_stack.isra.0",
+        "right": "buffer_subbuf_size_write",
+        "source": "kernel/trace/trace.c"
+      },
+      {
+        "guess": "kernel/trace/trace_events.c",
+        "left": "event_filter_pid_sched_switch_probe_pre",
+        "method": "neighbors",
+        "module": "",
+        "name": "ignore_task_cpu",
+        "right": "__ftrace_clear_event_pids",
+        "source": "kernel/trace/trace_events.c"
+      }
+    ]
+  },
+  "frozen": "0250a5c8c2a9eeedfcc49ee38f2bcbe722649e76320cf4c98833e83a65e52505",
+  "ledger": "ca65be92bd3ec9ebe31e26e5076a0891fd6e8e8d04b01a7dc50e90d633112e1d",
+  "new": 2132,
+  "previous": "efeeacca66f24d8d26fe20ba4e2c61d08fdc68a89c39f26c93a153e1c0e57122",
+  "scores": {
+    "both": {
+      "abstained": 0,
+      "correct": 1,
+      "errors": 0,
+      "offered": 1,
+      "tested": 1
+    },
+    "built-in": {
+      "abstained": 0,
+      "correct": 3,
+      "errors": 0,
+      "offered": 3,
+      "tested": 3
+    },
+    "combined": {
+      "abstained": 0,
+      "correct": 3,
+      "errors": 0,
+      "offered": 3,
+      "tested": 3
+    },
+    "conflict": {
+      "abstained": 0,
+      "correct": 0,
+      "errors": 0,
+      "offered": 0,
+      "tested": 0
+    },
+    "family alone": {
+      "abstained": 2,
+      "correct": 1,
+      "errors": 0,
+      "offered": 1,
+      "tested": 3
+    },
+    "neighbors": {
+      "abstained": 0,
+      "correct": 2,
+      "errors": 0,
+      "offered": 2,
+      "tested": 2
+    },
+    "neighbors alone": {
+      "abstained": 0,
+      "correct": 3,
+      "errors": 0,
+      "offered": 3,
+      "tested": 3
+    }
+  },
+  "window": 8
+}

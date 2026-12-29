@@ -1,0 +1,29 @@
+{
+  "attestation": {
+    "build_id": "e18111c0fc4c56047f339080325ebc9a365079ba",
+    "elf": "72bdd57a90697af9676f8a5320ad72adafb7bf837e0ac64bcdcdd395d568ffa1",
+    "image": "71b55d678c96b5fe06a43e9cf7358cbe9698d4402a62a3501fb31fb1a63bc171",
+    "image_bytes": 14071296,
+    "text": "b306396d4c76e7dcaefb0ac84aa19212948214fe44543597f011502fb033de20",
+    "text_bytes": 20971520
+  },
+  "build": "plainopt",
+  "comparison": "ec79c1f45fb7bfaedc3805a789c5e91e3d5c9c6ce502dc6aac8bc0b980ddc30c",
+  "kit": "4b00e3a97bddaaec0ae5134e88d16ee36d58a508219fb11c9626e2193bc75120",
+  "log": "e2b5a6403aecd881dfeeda854b0fd4040a8c2f84d85fedd39fd6bd5de61a1571",
+  "modules": {
+    "drivers/thermal/intel/x86_pkg_temp_thermal.ko": "698e3045b1beb66000e0f8ae1a8650fa3ed138914746f84eb98edaf0bfdb28fb",
+    "fs/efivarfs/efivarfs.ko": "bcd865fcf4d98f38bd2e63e86eb85edf35573f8185e3a5bf16e708020a6afcc1",
+    "net/ipv4/netfilter/iptable_nat.ko": "330bd8881868e4b1db135978fdd651650b808ea6441d11eb460939ed144eeabf",
+    "net/netfilter/nf_log_syslog.ko": "1870738cc4cdc5d238ae47647919a4f86b407fe6045d3ca9288e820e4721a286",
+    "net/netfilter/xt_LOG.ko": "77fb89d7b0b0ce49d9042ed7aea6d4d93117a2c0c0f12cbedeacd4116e789569",
+    "net/netfilter/xt_MASQUERADE.ko": "e9eac78bf15294f7b7eb6cd1440de56635228337f8ad2e350e11f6cc0aac31ed",
+    "net/netfilter/xt_addrtype.ko": "75182bb3202be1072074e63ae71bf0892381cfca467c133cd8b9d2e6c06c18b6",
+    "net/netfilter/xt_mark.ko": "076bf4659acae40a7b9bbd81d0481381db2a5d90f22b7976851044dace4c6ba8",
+    "net/netfilter/xt_nat.ko": "f7d98645cecfa1f9bffcaafdc966e285b72e200867ff6b09ae7ca79b48e6b080"
+  },
+  "paths": [
+    "/workspace/scratch/kernel-system/clean-plainopt/linux-6.12.123",
+    "/workspace/scratch/kernel-system/clean-plainopt/objects"
+  ]
+}

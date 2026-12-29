@@ -1,0 +1,65 @@
+{
+  "abstained": 955,
+  "after": {
+    "family": {
+      "allow": true,
+      "errors": 35,
+      "reasons": [],
+      "recent_errors": 0,
+      "recent_total": 137,
+      "total": 7558
+    },
+    "neighbors": {
+      "allow": false,
+      "errors": 602,
+      "reasons": [
+        "historical error",
+        "recent error"
+      ],
+      "recent_errors": 54,
+      "recent_total": 805,
+      "total": 6241
+    }
+  },
+  "build": "broadpilot",
+  "correct": 137,
+  "correct_withheld": 751,
+  "errors": 0,
+  "ledger": "1abee6e02456cfef93c3afce2f1faccf736f525cf63a86715f826cd5d48e4284",
+  "observations": {
+    "family": {
+      "errors": 0,
+      "total": 137
+    },
+    "neighbors": {
+      "errors": 54,
+      "total": 805
+    }
+  },
+  "offered": 137,
+  "phase": "later revision",
+  "policy": "8419d58e8e30eda426bd4fcbd344a76e6ef9964a98394db473ad03ab152bf90a",
+  "predictions": "4c745cd18a36c84235ef707f0e9ed3599682e927b55f5ea3a867835ce0448716",
+  "prior": {
+    "family": {
+      "allow": true,
+      "errors": 35,
+      "reasons": [],
+      "recent_errors": 19,
+      "recent_total": 6312,
+      "total": 7421
+    },
+    "neighbors": {
+      "allow": false,
+      "errors": 548,
+      "reasons": [
+        "historical error"
+      ],
+      "recent_errors": 28,
+      "recent_total": 798,
+      "total": 5436
+    }
+  },
+  "tested": 1092,
+  "wrong_withheld": 54
+}

@@ -1,0 +1,35 @@
+{
+  "files": {
+    "attempt.log": "efea4f3bea85b33345e00995d8034055e6ce368efc66efc8ce7d99534f724f30",
+    "generator.cmd": "50ca759ee4fba328cea809a37b99bb3a01bde479fb4f0aadcaa88001ab407e86",
+    "original-check.py.txt": "f6f9dcd11e46ef14f2613445a17470c55900b588deac55cb9adb08a695296b30"
+  },
+  "headers": {
+    "broadopt": {
+      "count": 1,
+      "digest": "3d72785720bd8a5164f6641c40a3fd9e8e75ed563311c2ab5450ba06dea2b81d"
+    },
+    "broadstack": {
+      "count": 0,
+      "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  },
+  "inputs": {
+    "scripts/selinux/genheaders/genheaders.c": "5d9eace7b96ddd48033baca107e0a3350ac1352be48c004e4a93bcc7ab95b017",
+    "security/selinux/include/classmap.h": "e150546ef575faea24f4c3f97e611e5e4ebb8ba954de8b281aa6b955e32991f5",
+    "security/selinux/include/initial_sid_to_string.h": "162ef7ffa773cd3cfbba9e11503aecb6242dd4284744087b686bd5e5f8ba3f25"
+  },
+  "observations": [
+    "original Kbuild directory",
+    "second Kbuild directory during clean replay",
+    "fresh build of the release generator"
+  ],
+  "outputs": {
+    "av_permissions.h": "5f992a8741ba4f795ac1ed34571f46698ec7fa8bcaba6f0c8695c9196d47ce88",
+    "flask.h": "e586888a0a5153bcd0c42ffa129118c0a29abd7bdfbd6df237c5e58753578eb8"
+  },
+  "steps": [
+    "gcc -O2 -I security/selinux/include scripts/selinux/genheaders/genheaders.c -o genheaders",
+    "./genheaders flask.h av_permissions.h"
+  ]
+}

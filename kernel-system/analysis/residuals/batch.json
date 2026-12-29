@@ -1,0 +1,148 @@
+{
+  "build": "batch",
+  "calibrated_on": [
+    "archive",
+    "cc",
+    "disk",
+    "gitindex",
+    "grep",
+    "http",
+    "interfaces",
+    "memstat",
+    "netstat",
+    "pidstat",
+    "pipes",
+    "procstat",
+    "pycompile",
+    "redis",
+    "smaps",
+    "snmp",
+    "sqltemp",
+    "sqlwal",
+    "sysstat",
+    "udp",
+    "unix"
+  ],
+  "cases": {
+    "collector": {
+      "actual_pp": 0.218709661,
+      "error_pp": 0.237745742,
+      "excludes_zero": false,
+      "lower_pp": -0.453358749,
+      "missed": false,
+      "predicted_pp": -0.019036081,
+      "upper_pp": 0.415286587
+    },
+    "du": {
+      "actual_pp": 0.164499466,
+      "error_pp": 0.736148402,
+      "excludes_zero": true,
+      "lower_pp": -1.005971604,
+      "missed": true,
+      "predicted_pp": -0.571648936,
+      "upper_pp": -0.137326268
+    },
+    "free": {
+      "actual_pp": 0.171069996,
+      "error_pp": 0.194551569,
+      "excludes_zero": false,
+      "lower_pp": -0.457804241,
+      "missed": false,
+      "predicted_pp": -0.023481573,
+      "upper_pp": 0.410841095
+    },
+    "gitdiff": {
+      "actual_pp": 0.060905584,
+      "error_pp": 0.615400363,
+      "excludes_zero": true,
+      "lower_pp": -0.988817447,
+      "missed": true,
+      "predicted_pp": -0.554494779,
+      "upper_pp": -0.120172111
+    },
+    "iostat": {
+      "actual_pp": 0.15791683,
+      "error_pp": 0.276429028,
+      "excludes_zero": false,
+      "lower_pp": -0.552834866,
+      "missed": false,
+      "predicted_pp": -0.118512198,
+      "upper_pp": 0.31581047
+    },
+    "mmap": {
+      "actual_pp": -0.432691044,
+      "error_pp": 0.321980017,
+      "excludes_zero": false,
+      "lower_pp": -0.545033695,
+      "missed": false,
+      "predicted_pp": -0.110711027,
+      "upper_pp": 0.323611641
+    },
+    "nettools": {
+      "actual_pp": 0.11201265,
+      "error_pp": 0.065267954,
+      "excludes_zero": false,
+      "lower_pp": -0.387577972,
+      "missed": false,
+      "predicted_pp": 0.046744696,
+      "upper_pp": 0.481067364
+    },
+    "ps": {
+      "actual_pp": 0.195683509,
+      "error_pp": 0.320011105,
+      "excludes_zero": false,
+      "lower_pp": -0.558650264,
+      "missed": false,
+      "predicted_pp": -0.124327596,
+      "upper_pp": 0.309995072
+    },
+    "redissync": {
+      "actual_pp": 0.465503341,
+      "error_pp": 0.59768865,
+      "excludes_zero": false,
+      "lower_pp": -0.566507977,
+      "missed": true,
+      "predicted_pp": -0.132185309,
+      "upper_pp": 0.302137359
+    },
+    "sqlread": {
+      "actual_pp": 0.044318817,
+      "error_pp": 0.284277784,
+      "excludes_zero": false,
+      "lower_pp": -0.674281635,
+      "missed": false,
+      "predicted_pp": -0.239958967,
+      "upper_pp": 0.194363701
+    }
+  },
+  "directional": [
+    "du",
+    "gitdiff"
+  ],
+  "first_stage": "early",
+  "inside": 7,
+  "ledger": "0dea5ad1f6f77a7d88ca544aeeeeab304abd99f6aeb788db6cedbff14d85080d",
+  "mae_pp": 0.364950061,
+  "misses": [
+    "du",
+    "gitdiff",
+    "redissync"
+  ],
+  "model": "664c0f4a5935abca1620fee413f7b7097ca3d234ef577634288b9c4f6aaca513",
+  "observations": "512cfaeef4849f85e734b27b850a78db638b2cacbaa6b56912a8987f3b198236",
+  "orders": 21,
+  "outcome": "8cf5f12a7d531e3e5534385864058b317e9c1e2ab6e95911e87d0f240081b0a4",
+  "probes": [
+    "copy",
+    "fork",
+    "metadata",
+    "netdev"
+  ],
+  "radius_pp": 0.434322668,
+  "rank": 20,
+  "reversals": [
+    "du",
+    "gitdiff"
+  ],
+  "test_size": 10
+}

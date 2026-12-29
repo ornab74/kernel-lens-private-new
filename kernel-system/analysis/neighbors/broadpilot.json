@@ -1,0 +1,207 @@
+{
+  "build": "broadpilot",
+  "examples": {
+    "conflict": [
+      {
+        "guess": null,
+        "left": "gpiolib_seq_stop",
+        "method": "conflict",
+        "module": "",
+        "name": "class_srcu_destructor",
+        "right": "gpiod_set_config",
+        "source": "include/linux/srcu.h"
+      },
+      {
+        "guess": null,
+        "left": "bpf_map_value_size",
+        "method": "conflict",
+        "module": "",
+        "name": "copy_from_bpfptr_offset.constprop.0",
+        "right": "bpf_link_put",
+        "source": "include/linux/bpfptr.h"
+      }
+    ],
+    "correct": [
+      {
+        "guess": "kernel/bpf/syscall.c",
+        "left": "bpf_map_free_rcu_gp",
+        "method": "neighbors",
+        "module": "",
+        "name": "___bpf_copy_key",
+        "right": "bpf_link_get_from_fd",
+        "source": "kernel/bpf/syscall.c"
+      },
+      {
+        "guess": "kernel/printk/printk.c",
+        "left": "console_verbose",
+        "method": "both",
+        "module": "",
+        "name": "__add_preferred_console",
+        "right": "match_devname_and_update_preferred_console",
+        "source": "kernel/printk/printk.c"
+      },
+      {
+        "guess": "drivers/mfd/adp5520.c",
+        "left": "adp5520_write",
+        "method": "neighbors",
+        "module": "",
+        "name": "__adp5520_read",
+        "right": "adp5520_suspend",
+        "source": "drivers/mfd/adp5520.c"
+      },
+      {
+        "guess": "fs/nfs/blocklayout/blocklayout.c",
+        "left": "bl_alloc_lseg",
+        "method": "neighbors",
+        "module": "",
+        "name": "__bl_alloc_layout_hdr.isra.0",
+        "right": "bl_alloc_layout_hdr",
+        "source": "fs/nfs/blocklayout/blocklayout.c"
+      },
+      {
+        "guess": "kernel/bpf/helpers.c",
+        "left": "bpf_spin_lock",
+        "method": "neighbors",
+        "module": "",
+        "name": "__bpf_async_cancel_and_free",
+        "right": "__bpf_async_set_callback.constprop.0.isra.0",
+        "source": "kernel/bpf/helpers.c"
+      },
+      {
+        "guess": "kernel/bpf/syscall.c",
+        "left": "__bpf_prog_put_noref",
+        "method": "neighbors",
+        "module": "",
+        "name": "__bpf_copy_key",
+        "right": "bpf_map_inc_with_uref",
+        "source": "kernel/bpf/syscall.c"
+      }
+    ],
+    "wrong": [
+      {
+        "guess": "net/ipv6/esp6.c",
+        "left": "esp_alloc_tmp",
+        "method": "neighbors",
+        "module": "",
+        "name": "__skb_fill_netmem_desc",
+        "right": "esp6_err",
+        "source": "include/linux/skbuff.h"
+      },
+      {
+        "guess": "include/trace/events/clk.h",
+        "left": "trace_event_raw_event_clk_parent",
+        "method": "neighbors",
+        "module": "",
+        "name": "alloc_clk",
+        "right": "trace_event_raw_event_clk_rate_request",
+        "source": "drivers/clk/clk.c"
+      },
+      {
+        "guess": "block/blk-throttle.c",
+        "left": "throtl_trim_slice",
+        "method": "neighbors",
+        "module": "",
+        "name": "blk_throtl_activated",
+        "right": "throtl_pop_queued",
+        "source": "block/blk-throttle.h"
+      },
+      {
+        "guess": "kernel/bpf/verifier.c",
+        "left": "check_reg_type",
+        "method": "neighbors",
+        "module": "",
+        "name": "btf_field_type_name",
+        "right": "check_map_access",
+        "source": "include/linux/bpf.h"
+      },
+      {
+        "guess": "drivers/clk/clk-devres.c",
+        "left": "devm_clk_get",
+        "method": "neighbors",
+        "module": "",
+        "name": "clk_get_optional",
+        "right": "devm_clk_bulk_release_all_enable",
+        "source": "include/linux/clk.h"
+      },
+      {
+        "guess": "fs/configfs/dir.c",
+        "left": "configfs_readdir",
+        "method": "neighbors",
+        "module": "",
+        "name": "fsnotify_rmdir",
+        "right": "configfs_detach_prep.isra.0",
+        "source": "include/linux/fsnotify.h"
+      }
+    ]
+  },
+  "frozen": "e2d7cc6dee739a47b062ecf134dfe4b5d2fd4c86bfaa4d3e9f8ee904010a3aad",
+  "ledger": "1abee6e02456cfef93c3afce2f1faccf736f525cf63a86715f826cd5d48e4284",
+  "new": 3544,
+  "previous": "16265fdd0f7bef9c12099a13824dc807aeae9d1ba1040cba5a697b098da12ce2",
+  "scores": {
+    "both": {
+      "abstained": 0,
+      "correct": 115,
+      "errors": 0,
+      "offered": 115,
+      "tested": 115
+    },
+    "built-in": {
+      "abstained": 150,
+      "correct": 888,
+      "errors": 54,
+      "offered": 942,
+      "tested": 1092
+    },
+    "combined": {
+      "abstained": 150,
+      "correct": 888,
+      "errors": 54,
+      "offered": 942,
+      "tested": 1092
+    },
+    "conflict": {
+      "abstained": 2,
+      "correct": 0,
+      "errors": 0,
+      "offered": 0,
+      "tested": 2
+    },
+    "family": {
+      "abstained": 0,
+      "correct": 22,
+      "errors": 0,
+      "offered": 22,
+      "tested": 22
+    },
+    "family alone": {
+      "abstained": 953,
+      "correct": 139,
+      "errors": 0,
+      "offered": 139,
+      "tested": 1092
+    },
+    "neighbors": {
+      "abstained": 0,
+      "correct": 751,
+      "errors": 54,
+      "offered": 805,
+      "tested": 805
+    },
+    "neighbors alone": {
+      "abstained": 170,
+      "correct": 866,
+      "errors": 56,
+      "offered": 922,
+      "tested": 1092
+    },
+    "no agreement": {
+      "abstained": 148,
+      "correct": 0,
+      "errors": 0,
+      "offered": 0,
+      "tested": 148
+    }
+  },
+  "window": 8
+}

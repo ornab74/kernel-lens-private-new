@@ -1,0 +1,74 @@
+{
+  "build": "tuned",
+  "examples": {
+    "wrong": [
+      {
+        "guess": "mm/gup.c",
+        "left": "try_grab_folio_fast",
+        "method": "neighbors",
+        "module": "",
+        "name": "mmap_read_lock_killable",
+        "right": "pofs_get_folio.part.0.isra.0",
+        "source": "include/linux/mmap_lock.h"
+      },
+      {
+        "guess": "fs/exec.c",
+        "left": "unregister_binfmt",
+        "method": "neighbors",
+        "module": "",
+        "name": "mmdrop",
+        "right": "bprm_change_interp",
+        "source": "include/linux/sched/mm.h"
+      }
+    ]
+  },
+  "frozen": "e3c7aef8e15cb44e205e44f96734dd159d5b34e7a3fa04ae1b6547bda1a7444b",
+  "ledger": "d7c8308c615da58efac2463181ada1d11f62c63109f051c0fd7883e5a2f283b1",
+  "new": 2132,
+  "previous": "dff879671272a6eed5e9ab713a03b59bb111d9120a81df4da722789f8c242af9",
+  "scores": {
+    "built-in": {
+      "abstained": 0,
+      "correct": 0,
+      "errors": 2,
+      "offered": 2,
+      "tested": 2
+    },
+    "combined": {
+      "abstained": 0,
+      "correct": 0,
+      "errors": 2,
+      "offered": 2,
+      "tested": 2
+    },
+    "conflict": {
+      "abstained": 0,
+      "correct": 0,
+      "errors": 0,
+      "offered": 0,
+      "tested": 0
+    },
+    "family alone": {
+      "abstained": 2,
+      "correct": 0,
+      "errors": 0,
+      "offered": 0,
+      "tested": 2
+    },
+    "neighbors": {
+      "abstained": 0,
+      "correct": 0,
+      "errors": 2,
+      "offered": 2,
+      "tested": 2
+    },
+    "neighbors alone": {
+      "abstained": 0,
+      "correct": 0,
+      "errors": 2,
+      "offered": 2,
+      "tested": 2
+    }
+  },
+  "window": 8
+}

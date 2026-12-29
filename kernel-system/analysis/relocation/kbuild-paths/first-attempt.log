@@ -1,0 +1,10 @@
+Unpacking the verified upstream archive
+Building broadbase in /workspace/scratch/kernel-system/rep-wide/fresh with 4 jobs. See build.log.
+Traceback (most recent call last):
+  File "/workspace/scratch/kernel-system/rep-wide/kit/linux-6.12.123-broadbase/tools/reproduce.py", line 403, in <module>
+    build(args.build,args.work,args.archive,args.jobs,args.host,standalone=args.kit)
+  File "/workspace/scratch/kernel-system/rep-wide/kit/linux-6.12.123-broadbase/tools/reproduce.py", line 376, in build
+    subprocess.run(cmd+["-j"+str(jobs),"bzImage","modules"],env=env,
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['make', '-C', '/workspace/scratch/kernel-system/rep-wide/fresh/linux-6.12.123', 'O=/workspace/scratch/kernel-system/rep-wide/fresh/objects', 'ARCH=x86_64', 'KCFLAGS=-g1 -fdebug-prefix-map=/workspace/scratch/kernel-system/rep-wide/fresh/linux-6.12.123=/workspace/scratch/kernel-system/linux-6.12.123 -fdebug-prefix-map=/workspace/scratch/kernel-system/rep-wide/fresh/objects=/workspace/scratch/kernel-system/broad-objects', 'KAFLAGS=-fdebug-prefix-map=/workspace/scratch/kernel-system/rep-wide/fresh/linux-6.12.123=/workspace/scratch/kernel-system/linux-6.12.123 -fdebug-prefix-map=/workspace/scratch/kernel-system/rep-wide/fresh/objects=/workspace/scratch/kernel-system/broad-objects', 'CC=/workspace/scratch/kernel-system/rep-wide/kit/linux-6.12.123-broadbase/tools/replay-cc', '-j4', 'bzImage', 'modules']' returned non-zero exit status 2.

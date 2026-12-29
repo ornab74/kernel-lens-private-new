@@ -1,0 +1,56 @@
+{
+  "after": "3a8a7222471961936408bba4dce156178aa482d7b38e261b86e2baf80fca9a1c",
+  "ambiguous": 67,
+  "baseline": "base",
+  "before": "d62656d4d1f239dbbc4e482d531147e61f7025f80e0b881c83e735274ea243d6",
+  "build": "vmlookup",
+  "entries": [
+    {
+      "after": 7055,
+      "before": 6714,
+      "changed_source": true,
+      "kind": "resized",
+      "name": "copy_page_range",
+      "new_line": 1379,
+      "old_line": 1373,
+      "path": "mm/memory.c"
+    },
+    {
+      "after": 1061,
+      "before": 1077,
+      "changed_source": true,
+      "kind": "resized",
+      "name": "finish_fault",
+      "new_line": 5148,
+      "old_line": 5142,
+      "path": "mm/memory.c"
+    },
+    {
+      "after": 4575,
+      "before": 4323,
+      "changed_source": true,
+      "kind": "resized",
+      "name": "unmap_page_range",
+      "new_line": 1818,
+      "old_line": 1812,
+      "path": "mm/memory.c"
+    },
+    {
+      "after": 30,
+      "before": 29,
+      "changed_source": true,
+      "kind": "resized",
+      "name": "unmap_page_range.cold",
+      "new_line": 1829,
+      "old_line": 1823,
+      "path": "mm/memory.c"
+    }
+  ],
+  "files": [
+    "mm/memory.c"
+  ],
+  "size_diff": 0,
+  "summary": {
+    "resized": 4
+  }
+}

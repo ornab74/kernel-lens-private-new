@@ -1,0 +1,566 @@
+{
+  "build": "broadpilot",
+  "dropped": 308680,
+  "duplicate_records": 9309,
+  "identities_after": 449880,
+  "index": "bdb3547add5c53f9d3594a9c032643f6b6411512ff3ddb34471e85b4fa6db729",
+  "ledger": "1abee6e02456cfef93c3afce2f1faccf736f525cf63a86715f826cd5d48e4284",
+  "model_delta": "54ad4c49f9e34143c9ffb507a5922739cc714605473a6a9139405d58f1481c40",
+  "model_file": "c6d15f73035c6b4082240a1874d6eabdf752ffea74be37afd030b6693b63b411",
+  "no_target": 3498,
+  "predictions": "a6ec58e4f6fa9cd5d379ea1098668ab68fa49254c21b8a66ac40ad72080ee258",
+  "previous": "16265fdd0f7bef9c12099a13824dc807aeae9d1ba1040cba5a697b098da12ce2",
+  "rows": 95769,
+  "scores": {
+    "all": {
+      "abstained": 1101,
+      "correct": 81804,
+      "errors": 57,
+      "guessed": 81861,
+      "previous": 77361,
+      "previous_correct": 77222,
+      "resolved": 82962
+    },
+    "conflict": {
+      "abstained": 9,
+      "correct": 0,
+      "errors": 0,
+      "guessed": 0,
+      "previous": 9,
+      "previous_correct": 6,
+      "resolved": 9
+    },
+    "edited": {
+      "abstained": 0,
+      "correct": 0,
+      "errors": 0,
+      "guessed": 0,
+      "previous": 0,
+      "previous_correct": 0,
+      "resolved": 0
+    },
+    "edited_and_new_size": {
+      "abstained": 0,
+      "correct": 0,
+      "errors": 0,
+      "guessed": 0,
+      "previous": 0,
+      "previous_correct": 0,
+      "resolved": 0
+    },
+    "new": {
+      "abstained": 1092,
+      "correct": 0,
+      "errors": 0,
+      "guessed": 0,
+      "previous": 0,
+      "previous_correct": 0,
+      "resolved": 1092
+    },
+    "other_arch": {
+      "abstained": 0,
+      "correct": 34,
+      "errors": 0,
+      "guessed": 34,
+      "previous": 0,
+      "previous_correct": 0,
+      "resolved": 34
+    },
+    "other_config": {
+      "abstained": 0,
+      "correct": 81770,
+      "errors": 57,
+      "guessed": 81827,
+      "previous": 77352,
+      "previous_correct": 77216,
+      "resolved": 81827
+    },
+    "same_config": {
+      "abstained": 0,
+      "correct": 0,
+      "errors": 0,
+      "guessed": 0,
+      "previous": 0,
+      "previous_correct": 0,
+      "resolved": 0
+    },
+    "same_shape": {
+      "abstained": 0,
+      "correct": 0,
+      "errors": 0,
+      "guessed": 0,
+      "previous": 0,
+      "previous_correct": 0,
+      "resolved": 0
+    },
+    "size_transition": {
+      "abstained": 9,
+      "correct": 76887,
+      "errors": 54,
+      "guessed": 76941,
+      "previous": 76950,
+      "previous_correct": 76811,
+      "resolved": 76950
+    }
+  },
+  "training_rows": 82962,
+  "updated": 82551,
+  "wrong_paths": [
+    [
+      "",
+      "__genpd_dev_pm_attach.cold",
+      "drivers/pmdomain/core.c",
+      "include/linux/device.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "__ip6_tnl_rcv.isra.0.cold",
+      "net/ipv6/ip6_tunnel.c",
+      "include/net/ip_tunnels.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "__of_mdiobus_register.cold",
+      "drivers/net/mdio/of_mdio.c",
+      "include/linux/of_mdio.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "_add_opp_table_indexed.cold",
+      "drivers/opp/core.c",
+      "include/linux/kref.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "acpi_os_signal.cold",
+      "drivers/acpi/osl.c",
+      "include/linux/printk.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "aer_root_reset.cold",
+      "drivers/pci/pcie/aer.c",
+      "include/ras/ras_event.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "bpf_get_perf_event_read_value_proto",
+      "kernel/bpf/core.c",
+      "kernel/trace/bpf_trace.c",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "build_sched_domains.cold",
+      "kernel/sched/topology.c",
+      "kernel/sched/cpufreq_schedutil.c",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "cdns_pcie_ep_assert_intx.cold",
+      "drivers/pci/controller/cadence/pcie-cadence-ep.c",
+      "drivers/pci/controller/cadence/pcie-cadence.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "cdns_pcie_ep_get_msi.cold",
+      "drivers/pci/controller/cadence/pcie-cadence-ep.c",
+      "drivers/pci/controller/cadence/pcie-cadence.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "cdns_pcie_ep_get_msix.cold",
+      "drivers/pci/controller/cadence/pcie-cadence-ep.c",
+      "drivers/pci/controller/cadence/pcie-cadence.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "cdns_pcie_ep_set_msi.cold",
+      "drivers/pci/controller/cadence/pcie-cadence-ep.c",
+      "drivers/pci/controller/cadence/pcie-cadence.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "cdns_pcie_ep_set_msix.cold",
+      "drivers/pci/controller/cadence/pcie-cadence-ep.c",
+      "drivers/pci/controller/cadence/pcie-cadence.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "cdns_pcie_ep_setup.cold",
+      "drivers/pci/controller/cadence/pcie-cadence-ep.c",
+      "drivers/pci/controller/cadence/pcie-cadence.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "cdns_pcie_ep_write_header.cold",
+      "drivers/pci/controller/cadence/pcie-cadence-ep.c",
+      "drivers/pci/controller/cadence/pcie-cadence.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "dev_pm_genpd_add_notifier.cold",
+      "drivers/pmdomain/core.c",
+      "include/linux/device.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "doe_statemachine_work.cold",
+      "drivers/pci/doe.c",
+      "arch/x86/include/asm/bitops.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "dpc_log_size.cold",
+      "drivers/pci/quirks.c",
+      "include/linux/device.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "framer_create.cold",
+      "drivers/net/wan/framer/framer-core.c",
+      "include/linux/device.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "fscrypt_get_encryption_info.cold",
+      "fs/crypto/keysetup.c",
+      "fs/crypto/fscrypt_private.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "hid_map_usage.isra.0.cold",
+      "include/linux/hid.h",
+      "drivers/hid/hid-input.c",
+      "other_config",
+      16
+    ],
+    [
+      "",
+      "i915_driver_probe.cold",
+      "drivers/gpu/drm/i915/i915_driver.c",
+      "arch/x86/include/asm/atomic.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "intel_gsc_uc_init.cold",
+      "drivers/gpu/drm/i915/gt/uc/intel_gsc_uc.c",
+      "drivers/gpu/drm/i915/gt/uc/intel_uc_fw.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "intel_pxp_gsccs_create_session.cold",
+      "drivers/gpu/drm/i915/pxp/intel_pxp_gsccs.c",
+      "drivers/gpu/drm/i915/i915_vma.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "md_integrity_register.cold",
+      "drivers/md/md.c",
+      "drivers/md/md.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "module_license_taint_check.cold",
+      "kernel/module/main.c",
+      "include/linux/dynamic_debug.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "nvmem_add_cells_from_dt.cold",
+      "drivers/nvmem/core.c",
+      "include/linux/device.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "nvmem_register.cold",
+      "include/linux/device.h",
+      "drivers/nvmem/core.c",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "of_find_gpio_rename.cold",
+      "drivers/gpio/gpiolib-of.c",
+      "include/linux/of.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "of_get_named_gpiod_flags.cold",
+      "drivers/gpio/gpiolib-of.c",
+      "include/linux/notifier.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "of_gpiochip_add.cold",
+      "drivers/gpio/gpiolib-of.c",
+      "include/linux/of.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "of_i2c_register_devices.cold",
+      "drivers/i2c/i2c-core-of.c",
+      "include/linux/notifier.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "of_mm_gpiochip_add_data.cold",
+      "drivers/gpio/gpiolib-of.c",
+      "include/linux/of.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "of_pwm_get.cold",
+      "drivers/pwm/core.c",
+      "include/linux/device.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "of_register_spi_device.cold",
+      "drivers/spi/spi.c",
+      "include/linux/device.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "pcie_wait_cmd.cold",
+      "drivers/pci/hotplug/pciehp_hpc.c",
+      "include/linux/pm_runtime.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "pinctrl_get_group_selector.cold",
+      "drivers/pinctrl/core.c",
+      "include/linux/device.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "pm_genpd_remove_subdomain.cold",
+      "drivers/pmdomain/core.c",
+      "include/linux/device.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "psmouse_pre_receive_byte.cold",
+      "drivers/input/mouse/psmouse-base.c",
+      "include/linux/workqueue.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "pwm_device_link_add.cold",
+      "drivers/pwm/core.c",
+      "include/linux/mutex.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "rb_alloc_aux.cold",
+      "include/linux/gfp.h",
+      "kernel/events/ring_buffer.c",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "regulator_bulk_register_supply_alias.cold",
+      "drivers/regulator/core.c",
+      "include/linux/device.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "rproc_virtio_probe.cold",
+      "drivers/remoteproc/remoteproc_virtio.c",
+      "include/linux/device.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "shpchp_handle_switch_change.cold",
+      "drivers/pci/hotplug/shpchp_ctrl.c",
+      "drivers/pci/hotplug/shpchp.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "shpchp_unconfigure_device.cold",
+      "drivers/pci/hotplug/shpchp_pci.c",
+      "include/linux/device.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "spi_new_ancillary_device.cold",
+      "drivers/spi/spi.c",
+      "include/linux/device.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "spi_new_device.cold",
+      "drivers/spi/spi.c",
+      "include/linux/notifier.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "svc_process_common.cold",
+      "net/sunrpc/svc.c",
+      "include/linux/gfp.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "svc_register.cold",
+      "include/linux/gfp.h",
+      "net/sunrpc/svc.c",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "tcp_parse_options.cold",
+      "include/linux/ipv6.h",
+      "net/ipv4/tcp_input.c",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "tg3_start.cold",
+      "drivers/net/ethernet/broadcom/tg3.c",
+      "include/linux/spinlock.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "ti1250_override.cold",
+      "drivers/pcmcia/ti113x.h",
+      "drivers/pcmcia/yenta_socket.c",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "usb_add_phy_dev.cold",
+      "drivers/usb/phy/phy.c",
+      "include/linux/usb/phy.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "usb_authorize_device.cold",
+      "include/linux/pm_runtime.h",
+      "include/linux/device.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "virtnet_vlan_rx_kill_vid.cold",
+      "include/linux/err.h",
+      "drivers/net/virtio_net.c",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "watchdog_init_timeout.cold",
+      "drivers/watchdog/watchdog_core.c",
+      "include/linux/device.h",
+      "other_config",
+      2
+    ],
+    [
+      "",
+      "xhci_urb_enqueue.cold",
+      "drivers/usb/host/xhci.c",
+      "include/linux/list.h",
+      "other_config",
+      2
+    ]
+  ]
+}

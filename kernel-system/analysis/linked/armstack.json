@@ -1,0 +1,85 @@
+{
+  "additional": [
+    "@build/lib/raid6/tables.c",
+    "@build/net/wireless/shipped-certs.c"
+  ],
+  "count": 1307,
+  "generated": {
+    "arch/arm64/crypto/sha512-core.o": {
+      "command": "notes/linked/cf002134c1bb32369f66c8a85900db7c710eaae944edd9c9d3cb9a415eac2ef2.cmd",
+      "output": "notes/linked/32aae88105ed10ac41093b69bfc91e92610d5dca517bbe39eff999a04615314a.o",
+      "source": "notes/linked/527009fbdd1faa79dee68028a3fd92440412c24e29ec95b32718f911216d27ec.S"
+    },
+    "lib/raid6/int1.o": {
+      "command": "notes/linked/4b64d45cd2060db8e49d7dd335fa636b30d8abcfa55095155b0e961039ea9151.cmd",
+      "output": "notes/linked/ce607352af70791cb2ce75eec2c55b13dd78362d9da5a69c20aedbf430b9f5a7.o",
+      "source": "notes/linked/12e3173ba51cf800f1a22b79383e2c8d20929edd71a6d3a4bcbe31806f420ec0.c"
+    },
+    "lib/raid6/int2.o": {
+      "command": "notes/linked/9a111d4b3e1671c2db1f091a4934316dc59c366bac1cc9adeb3ce2294f295603.cmd",
+      "output": "notes/linked/cce41fdba72fe2e0027065efbeb7c017ade7af312bfaaddbb174f7143936c536.o",
+      "source": "notes/linked/f3360fde4de8626321bd57aa5a1846d15b22bba0fa5b415acc2cd91fa9584237.c"
+    },
+    "lib/raid6/int4.o": {
+      "command": "notes/linked/8147975cda094fefd8fe5c1a229b18e5eaeda7a4536aa68576e49198057a25e1.cmd",
+      "output": "notes/linked/9e448f2cc22101f0394721cae93ff73e77ce0dca21bc2e96f631a0c76977b0ad.o",
+      "source": "notes/linked/a7fd7eee25dc07aeafebce1ac9bde5a98cb7565fae78052c6dc4ead5e1a99f7d.c"
+    },
+    "lib/raid6/int8.o": {
+      "command": "notes/linked/681fa5ba5c2b4c5f185ad43c9b7135914b69075f203c7a87659dc055fd7a066b.cmd",
+      "output": "notes/linked/ae815ce55a0422ede339068bf3a6ed4d649359aa66066fbbd5d33095951b9296.o",
+      "source": "notes/linked/d93430524fd8c8bc2b3849ef28699306b2e223b2558981003f82f6a7a03bc352.c"
+    },
+    "lib/raid6/neon1.o": {
+      "command": "notes/linked/059b2a60fd64a214a22e2455ac804c2d02f436edc4f433dd7297285dfe1fca1d.cmd",
+      "output": "notes/linked/b3b63b72260ba01e2e37ae5561976d3c547f14cb331f0aee726f9325a93cdffd.o",
+      "source": "notes/linked/db53571f4a48e6cd34029c81a3d69da5d9311f95b3376258ddcbb09b92853710.c"
+    },
+    "lib/raid6/neon2.o": {
+      "command": "notes/linked/480797c23a6cb91e2779296e90b37a44779ec49b58b937a0f9f19f8f24dd17f6.cmd",
+      "output": "notes/linked/df8aec99e193bc5e915964152fef545aa9fd12ae6d3c9e8499aca219e7cc57da.o",
+      "source": "notes/linked/f7c9d3e098f4c2cf25fb3c0f2461144b9157e7767e59ebcdeb97b3d7196ed985.c"
+    },
+    "lib/raid6/neon4.o": {
+      "command": "notes/linked/11952f78a36facb70fbfa2fabac32108d10cb663ec3202ac35c5a3215d358367.cmd",
+      "output": "notes/linked/17c54d19da6437000e332bfe2ca678bc2140447c3f711db76849763cd9fbd051.o",
+      "source": "notes/linked/59ea8a2dd4ed6923e21c488bf20e676e0eb1e79ccbf980d0db12e00503a4bdb5.c"
+    },
+    "lib/raid6/neon8.o": {
+      "command": "notes/linked/b393faf9db74ffc389c19ba5deacf86835acdd9a2b888e913c3778ffa2565064.cmd",
+      "output": "notes/linked/cc1ad7c8c9c2a1e690b6c21b26ca6f62149e05e1dd61290d79388df6ff3baefc.o",
+      "source": "notes/linked/e5f239ef70a17129182f67fe80c21719b1229bae7586af273dbe1b26f6ae8b5e.c"
+    },
+    "lib/raid6/tables.o": {
+      "command": "notes/linked/47737844a50b28d06942a24e916e08a9b72e7a40077933129999a323f19c155b.cmd",
+      "output": "notes/linked/c8621dfe14347aa1b96d6789d0ce2c3de168b2470c22a7a6fee4caa5e88f08eb.o",
+      "source": "notes/linked/0b8e6b6efaed70dd41b5287e015b77abf0416f65deab50c700a4c7b69d280c7f.c"
+    },
+    "net/wireless/shipped-certs.o": {
+      "command": "notes/linked/cd5b912f31a5ad5040d22d22ce52482f7da5e05adba0b1921538512811a9062d.cmd",
+      "output": "notes/linked/bb646d6ce4d4bcaf3c42e0f5e85564fc2a5610421a4af69303eae03786ccc9e9.o",
+      "source": "notes/linked/f61b209f5973973735691bdaf0013d775b307780335720a0b9862591d82d5aec.c"
+    }
+  },
+  "image": "e0e8b6f8c866e3ed287d29612120d62c9c07736c9d2aa8c0ede2e48c612d3cbc",
+  "index": "7b898a8af3b75359440bbdb0eed7648cdf23e167ed134c46cfc9475dc6451d76",
+  "inputs": {
+    "@build/arch/arm64/crypto/sha512-core.S": "notes/linked/527009fbdd1faa79dee68028a3fd92440412c24e29ec95b32718f911216d27ec.S",
+    "@build/lib/raid6/int1.c": "notes/linked/12e3173ba51cf800f1a22b79383e2c8d20929edd71a6d3a4bcbe31806f420ec0.c",
+    "@build/lib/raid6/int2.c": "notes/linked/f3360fde4de8626321bd57aa5a1846d15b22bba0fa5b415acc2cd91fa9584237.c",
+    "@build/lib/raid6/int4.c": "notes/linked/a7fd7eee25dc07aeafebce1ac9bde5a98cb7565fae78052c6dc4ead5e1a99f7d.c",
+    "@build/lib/raid6/int8.c": "notes/linked/d93430524fd8c8bc2b3849ef28699306b2e223b2558981003f82f6a7a03bc352.c",
+    "@build/lib/raid6/neon1.c": "notes/linked/db53571f4a48e6cd34029c81a3d69da5d9311f95b3376258ddcbb09b92853710.c",
+    "@build/lib/raid6/neon2.c": "notes/linked/f7c9d3e098f4c2cf25fb3c0f2461144b9157e7767e59ebcdeb97b3d7196ed985.c",
+    "@build/lib/raid6/neon4.c": "notes/linked/59ea8a2dd4ed6923e21c488bf20e676e0eb1e79ccbf980d0db12e00503a4bdb5.c",
+    "@build/lib/raid6/neon8.c": "notes/linked/e5f239ef70a17129182f67fe80c21719b1229bae7586af273dbe1b26f6ae8b5e.c",
+    "@build/lib/raid6/tables.c": "notes/linked/0b8e6b6efaed70dd41b5287e015b77abf0416f65deab50c700a4c7b69d280c7f.c",
+    "@build/net/wireless/shipped-certs.c": "notes/linked/f61b209f5973973735691bdaf0013d775b307780335720a0b9862591d82d5aec.c"
+  },
+  "key": "armstack",
+  "lists": "c3bb363c076cbbf35b57c579222b5d7a8d159815e34d314990d134964564c4b9",
+  "modules": "37c719ba8af06ff3fd890b67eb8a120f8a3fe7684a9d27d5b3377a3a9e9a9ae6",
+  "parts": 3949,
+  "resolved": "61c0f1b66d043a0e068e081dfb4f3fbd569474a1e62beb13fc2afb0664cc646c",
+  "schema": 1
+}

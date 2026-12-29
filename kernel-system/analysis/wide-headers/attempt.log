@@ -1,0 +1,55 @@
+BEGIN compile Tue Dec 29 00:34:56 UTC 2026
+Frozen 145e466b6b6ca5a77ad1bda2d11661a6a195096bd73007f15c6462d671f70db3 465 targets 46 inline
+Prepared 471 active translation units from 3571 files. Largest measured arc 1950581
+patching file net/ipv4/proc.c
+patching file fs/seq_file.c
+patching file fs/proc/task_mmu.c
+applied 460 fallback 5 functions 7051 edges 253414
+verified boot image 58f9e0178c6f52243e979f55ddc11e0316689816
+84234 vmlinux functions
+200 modules indexed
+400 modules indexed
+600 modules indexed
+800 modules indexed
+1000 modules indexed
+1200 modules indexed
+1400 modules indexed
+1600 modules indexed
+1800 modules indexed
+2000 modules indexed
+2200 modules indexed
+2400 modules indexed
+2600 modules indexed
+2800 modules indexed
+3000 modules indexed
+3200 modules indexed
+3400 modules indexed
+3600 modules indexed
+3800 modules indexed
+4000 modules indexed
+4200 modules indexed
+4400 modules indexed
+4600 modules indexed
+4800 modules indexed
+5000 modules indexed
+5200 modules indexed
+5400 modules indexed
+5600 modules indexed
+5800 modules indexed
+6000 modules indexed
+6200 modules indexed
+6400 modules indexed
+6600 modules indexed
+6800 modules indexed
+broadopt Kbuild inputs 34150 edges 12755378 config references 13473753
+396334 function records, 390338 mapped, 18975 objects, 6800 modules
+broadopt 6800 modules 15218 component references 13 unresolved
+Traceback (most recent call last):
+  File "/workspace/work/kernel-system/tools/wideopt.py", line 304, in <module>
+    build(args.src.resolve(),args.work.resolve(),args.j)
+  File "/workspace/work/kernel-system/tools/wideopt.py", line 287, in build
+    save(dest/"wide-proof.json",details(ROOT,spec))
+                                ^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/kernel-system/tools/wideopt.py", line 189, in details
+    raise ValueError("unmatched wide control")
+ValueError: unmatched wide control

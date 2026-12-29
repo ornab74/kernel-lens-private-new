@@ -1,0 +1,223 @@
+{
+  "build": "armbase",
+  "examples": {
+    "conflict": [
+      {
+        "guess": null,
+        "left": "return_unused_surplus_pages",
+        "method": "conflict",
+        "module": "",
+        "name": "css_get",
+        "right": "region_del",
+        "source": "include/linux/cgroup_refcnt.h"
+      },
+      {
+        "guess": null,
+        "left": "wireless_status_show",
+        "method": "conflict",
+        "module": "",
+        "name": "level_store",
+        "right": "usb_remove_sysfs_dev_files",
+        "source": "drivers/usb/core/sysfs.c"
+      },
+      {
+        "guess": null,
+        "left": "unix_dgram_disconnected",
+        "method": "conflict",
+        "module": "",
+        "name": "scm_recv_unix.isra.0",
+        "right": "unix_sock_destructor",
+        "source": "include/net/scm.h"
+      }
+    ],
+    "correct": [
+      {
+        "guess": "lib/zstd/decompress/huf_decompress.c",
+        "left": "HUF_fillDTableX2ForWeight",
+        "method": "both",
+        "module": "",
+        "name": "HUF_decompress1X1_usingDTable_internal.isra.0",
+        "right": "HUF_decompress4X1_usingDTable_internal_default",
+        "source": "lib/zstd/decompress/huf_decompress.c"
+      },
+      {
+        "guess": "lib/zstd/decompress/huf_decompress.c",
+        "left": "HUF_fillDTableX2ForWeight",
+        "method": "neighbors",
+        "module": "",
+        "name": "HUF_decompress1X2_usingDTable_internal.isra.0",
+        "right": "HUF_decompress4X1_usingDTable_internal_default",
+        "source": "lib/zstd/decompress/huf_decompress.c"
+      },
+      {
+        "guess": "drivers/acpi/device_pm.c",
+        "left": "acpi_subsys_complete",
+        "method": "both",
+        "module": "",
+        "name": "__acpi_device_wakeup_enable.constprop.0",
+        "right": "acpi_pm_device_sleep_state",
+        "source": "drivers/acpi/device_pm.c"
+      },
+      {
+        "guess": "kernel/resource.c",
+        "left": "find_next_iomem_res",
+        "method": "neighbors",
+        "module": "",
+        "name": "__adjust_resource",
+        "right": "adjust_resource",
+        "source": "kernel/resource.c"
+      },
+      {
+        "guess": "mm/page_alloc.c",
+        "left": "init_per_zone_wmark_min",
+        "method": "neighbors",
+        "module": "",
+        "name": "__alloc_contig_migrate_range",
+        "right": "zone_pcp_disable",
+        "source": "mm/page_alloc.c"
+      },
+      {
+        "guess": "mm/hugetlb.c",
+        "left": "hugetlb_vm_op_close",
+        "method": "both",
+        "module": "",
+        "name": "__alloc_hugetlb_folio",
+        "right": "hugepage_put_subpool",
+        "source": "mm/hugetlb.c"
+      }
+    ],
+    "wrong": [
+      {
+        "guess": "arch/x86/kernel/acpi/boot.c",
+        "left": "acpi_map_cpu",
+        "method": "neighbors",
+        "module": "",
+        "name": "__acpi_get_mem_attribute",
+        "right": "arch_reserve_mem_area",
+        "source": "arch/arm64/kernel/acpi.c"
+      },
+      {
+        "guess": "arch/x86/kernel/acpi/boot.c",
+        "left": "acpi_unmap_cpu",
+        "method": "neighbors",
+        "module": "",
+        "name": "__acpi_get_writethrough_mem_attribute",
+        "right": "acpi_map_cpu",
+        "source": "arch/arm64/kernel/acpi.c"
+      },
+      {
+        "guess": "fs/jbd2/journal.c",
+        "left": "jbd2_seq_info_stop",
+        "method": "neighbors",
+        "module": "",
+        "name": "__bpf_trace_jbd2_checkpoint_stats",
+        "right": "get_slab",
+        "source": "include/trace/events/jbd2.h"
+      },
+      {
+        "guess": "fs/jbd2/journal.c",
+        "left": "jbd2_seq_info_stop",
+        "method": "neighbors",
+        "module": "",
+        "name": "__bpf_trace_jbd2_end_commit",
+        "right": "get_slab",
+        "source": "include/trace/events/jbd2.h"
+      },
+      {
+        "guess": "lib/maple_tree.c",
+        "left": "mas_set_parent.isra.0",
+        "method": "neighbors",
+        "module": "",
+        "name": "__bpf_trace_ma_read",
+        "right": "mt_free_walk",
+        "source": "include/trace/events/maple_tree.h"
+      },
+      {
+        "guess": "kernel/rcu/tasks.h",
+        "left": "rcu_tasks_trace_postscan",
+        "method": "neighbors",
+        "module": "",
+        "name": "__bpf_trace_rcu_exp_grace_period",
+        "right": "rcu_tasks_wait_gp",
+        "source": "include/trace/events/rcu.h"
+      }
+    ]
+  },
+  "frozen": "6ef45408146e14b519daea20d9a2ac1605291e137aa52a005765f12d27803e49",
+  "ledger": "efeeacca66f24d8d26fe20ba4e2c61d08fdc68a89c39f26c93a153e1c0e57122",
+  "new": 102387,
+  "previous": "08dde4f029cbcbe9ec6046b479d4a67f1ab0166c6158a64b612f4cb1e9836f49",
+  "scores": {
+    "both": {
+      "abstained": 0,
+      "correct": 108,
+      "errors": 0,
+      "offered": 108,
+      "tested": 108
+    },
+    "built-in": {
+      "abstained": 37607,
+      "correct": 1098,
+      "errors": 140,
+      "offered": 1238,
+      "tested": 38845
+    },
+    "combined": {
+      "abstained": 101130,
+      "correct": 1099,
+      "errors": 140,
+      "offered": 1239,
+      "tested": 102369
+    },
+    "conflict": {
+      "abstained": 3,
+      "correct": 0,
+      "errors": 0,
+      "offered": 0,
+      "tested": 3
+    },
+    "family": {
+      "abstained": 0,
+      "correct": 14,
+      "errors": 6,
+      "offered": 20,
+      "tested": 20
+    },
+    "family alone": {
+      "abstained": 102238,
+      "correct": 124,
+      "errors": 7,
+      "offered": 131,
+      "tested": 102369
+    },
+    "modules": {
+      "abstained": 63523,
+      "correct": 1,
+      "errors": 0,
+      "offered": 1,
+      "tested": 63524
+    },
+    "neighbors": {
+      "abstained": 0,
+      "correct": 977,
+      "errors": 134,
+      "offered": 1111,
+      "tested": 1111
+    },
+    "neighbors alone": {
+      "abstained": 101147,
+      "correct": 1086,
+      "errors": 136,
+      "offered": 1222,
+      "tested": 102369
+    },
+    "no agreement": {
+      "abstained": 101127,
+      "correct": 0,
+      "errors": 0,
+      "offered": 0,
+      "tested": 101127
+    }
+  },
+  "window": 8
+}

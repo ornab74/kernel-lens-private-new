@@ -1,0 +1,380 @@
+{
+  "build": "reportpair",
+  "frozen_before_counts": true,
+  "ledger": "5b7ddeda6f034dd46af6c19776a4c72f865372770404216c0108cca38901148e",
+  "prior": {
+    "build": "reportpair",
+    "cases": {
+      "archive": {
+        "predicted_pp": -0.009031506
+      },
+      "cc": {
+        "predicted_pp": -0.014530901
+      },
+      "collector": {
+        "predicted_pp": 7.217869599
+      },
+      "copy": {
+        "predicted_pp": -0.010593526
+      },
+      "disk": {
+        "predicted_pp": -0.01058417
+      },
+      "du": {
+        "predicted_pp": 4.8616e-05
+      },
+      "fork": {
+        "predicted_pp": -0.02185548
+      },
+      "free": {
+        "predicted_pp": 0.017644472
+      },
+      "gitdiff": {
+        "predicted_pp": 5.6561e-05
+      },
+      "gitindex": {
+        "predicted_pp": 5.2134e-05
+      },
+      "grep": {
+        "predicted_pp": -0.097477921
+      },
+      "http": {
+        "predicted_pp": 4.4346e-05
+      },
+      "interfaces": {
+        "predicted_pp": 5.8231e-05
+      },
+      "iostat": {
+        "predicted_pp": -0.189623124
+      },
+      "memstat": {
+        "predicted_pp": 3.41631594
+      },
+      "metadata": {
+        "predicted_pp": 4.9064e-05
+      },
+      "mmap": {
+        "predicted_pp": 3.8626e-05
+      },
+      "netdev": {
+        "predicted_pp": -0.24570469
+      },
+      "netstat": {
+        "predicted_pp": 35.237239438
+      },
+      "nettools": {
+        "predicted_pp": 3.355240683
+      },
+      "pidstat": {
+        "predicted_pp": 1.069038276
+      },
+      "pipes": {
+        "predicted_pp": -0.010788637
+      },
+      "procstat": {
+        "predicted_pp": 0.831113433
+      },
+      "ps": {
+        "predicted_pp": 0.828371875
+      },
+      "pycompile": {
+        "predicted_pp": 4.323e-05
+      },
+      "redis": {
+        "predicted_pp": -0.078455709
+      },
+      "redissync": {
+        "predicted_pp": -0.058030282
+      },
+      "smaps": {
+        "predicted_pp": 2.17409436
+      },
+      "snmp": {
+        "predicted_pp": 15.234524146
+      },
+      "sqlread": {
+        "predicted_pp": 4.8113e-05
+      },
+      "sqltemp": {
+        "predicted_pp": 4.4709e-05
+      },
+      "sqlwal": {
+        "predicted_pp": 4.6197e-05
+      },
+      "sysstat": {
+        "predicted_pp": 0.591312256
+      },
+      "udp": {
+        "predicted_pp": 4.0867e-05
+      },
+      "unix": {
+        "predicted_pp": 3.8677e-05
+      }
+    },
+    "comparison": "33ef9e3cf778690b14fc65f22088c970a145915dd2e34db340a8e89d141fb888",
+    "history": [
+      {
+        "build": "mib",
+        "coefficient": 0.966929963,
+        "comparison": "5aa3c844607c0e5270a44000cb2c100b2538e1799d6ab956716e106f96a047dd",
+        "ledger": "61b09850606b10ca6e07d3f73cf9d700463fa5f80dbad0ecb9be11a41d04ee21",
+        "response": "ad2251af595870d583bf13db4afda1ac3993fb60470762e9b13fa1ea7b8ff238"
+      },
+      {
+        "build": "digits",
+        "coefficient": 0.0,
+        "comparison": "7d5ac09a4b607168217c68232a237475e668625caa45ef69fccb8d1adff423a5",
+        "ledger": "5b817257b2032600a9d18bbbfedbd3067b15257ea8e3d1d1d363333b1f430640",
+        "response": "695f47f64a967496ec46733b2c0cb581a58ddd987238717cae6a67a78cc52dd4"
+      },
+      {
+        "build": "smaps",
+        "coefficient": 0.966925363,
+        "comparison": "b8de74c2fabce46a3873df2af88bb08c7c1c388ab362e799026dd18404b29410",
+        "ledger": "7a2bde7ae5b1159d02a0a308c7db7b5a9e77ebeb94a4f1dde905dd07fa81e9c7",
+        "response": "c9434a772ed0bccedc326222c5ab077ece590c8b460fd6d78a23b7df7bdfa966"
+      },
+      {
+        "build": "filemap",
+        "coefficient": 0.0,
+        "comparison": "d03bc93bae585f19d072505f9cbdc0c55622a989360c62329f0a4a0b28bfcc06",
+        "ledger": "8ac93dade73819cd823584c910b12acc86d5023df0b40829fda4dbf1f8816e51",
+        "response": "5e8311ff3c1584158ad01911d0a7882015a20653514b61d693c0a56eb44ad91f"
+      },
+      {
+        "build": "batch",
+        "coefficient": 0.0,
+        "comparison": "f252641615aef0ae1b7d27b1dcc264af002445803fa0525270ec5e92473f44cc",
+        "ledger": "0dea5ad1f6f77a7d88ca544aeeeeab304abd99f6aeb788db6cedbff14d85080d",
+        "response": "cdb79139bf0901279e67bfe01f72344e0c01495a600ccded7ba8601ea54526b9"
+      },
+      {
+        "build": "stack",
+        "coefficient": 0.023400737,
+        "comparison": "cef9d29f25f346d3682114e9f5461eb6afbd5a43710e8441882721d9b4317fc7",
+        "ledger": "9bb4a03f22351d8061b5e1a8cee25f0e04b430f7e5d507b862fe8391f05302b7",
+        "response": "fa1f826a02440ac6b17c51615d334c6ac23f1a39566df336c46f85ee031f1bd9"
+      },
+      {
+        "build": "guided",
+        "coefficient": 0.0,
+        "comparison": "1a106a8dd09a7265c587474e057d9eb75f9e043be031055ad71cf9bde4859f49",
+        "ledger": "65dd46bfbb15a79c4f37f04e2b7c53e255d99476dfc83157abe199912dfcf3da",
+        "response": "3e7b06fc09711fdfc8e1af3f633e4e4ca96a3955269da4389958d533025e338b"
+      },
+      {
+        "build": "locality",
+        "coefficient": 3.721e-06,
+        "comparison": "d3f1e211ae71761c666a0acd87ba4e3243a330865265cdeb8d580cc87c00c78c",
+        "ledger": "08dde4f029cbcbe9ec6046b479d4a67f1ab0166c6158a64b612f4cb1e9836f49",
+        "response": "b80c2e06f7c9ed3ab19a9c9960f38b9479428c3ecc5734b4dba84aabaef2ca2d"
+      },
+      {
+        "build": "vmlookup",
+        "coefficient": 0.0,
+        "comparison": "e9376cc0b19f5dbf76984a63fa3842bb5bb8cfdb19aee3e83618172bd31f5c00",
+        "ledger": "b25e6744cff9d8488adb8ba9f7ab8034c3d790b9ca80e3b661b4346827823646",
+        "response": "4377c7f92ea5f65e6a48caac0a4930131312ffefe7e14f1c569d59ed2ce519c2"
+      },
+      {
+        "build": "tuned",
+        "coefficient": 0.0,
+        "comparison": "3442c4e04db1ae0b88823ec5a224b2f0635d38a8e249f838007d2ee5117d6334",
+        "ledger": "d7c8308c615da58efac2463181ada1d11f62c63109f051c0fd7883e5a2f283b1",
+        "response": "ad460b51446f76add933a62fb892a8d3763ae584aa75a607be4a0bf8e8b2abdb"
+      },
+      {
+        "build": "adapted",
+        "coefficient": 4.027e-06,
+        "comparison": "92df9480619d9682fe8390fca711284da8886d9e8041cb1e2e63b03259f2163d",
+        "ledger": "0e004deb02432ab0230218ba35483c18dcad5ec640c439cf090ce3acf0d72243",
+        "response": "7fdf3139848b32e32f121e6e6ad0ce809eea2b23a0bb124b7aad1f56d6cf8c20"
+      },
+      {
+        "build": "pairwrite",
+        "coefficient": 0.99009901,
+        "comparison": "0243bb1daaf61c2de8b6279940551de8d01cfb8d69341716698961427af3382e",
+        "ledger": "d4f2bd5eec24d134391bec4a7736ce897358b462659e0843c8a4676542458c05",
+        "response": "9ca412fe47694ea1c3b2a2807df97b02ccb1a6edcf57ede6a0902f10a96337d4"
+      }
+    ],
+    "observed": 6,
+    "relative_residual": 0.014862187,
+    "state": "matched changes",
+    "support": 1.0,
+    "targets": [
+      "copy",
+      "archive",
+      "metadata",
+      "grep",
+      "gitindex",
+      "cc",
+      "pycompile",
+      "sqlwal",
+      "sqltemp",
+      "disk",
+      "pipes",
+      "fork",
+      "unix",
+      "redis",
+      "http",
+      "udp",
+      "memstat",
+      "procstat",
+      "smaps",
+      "netstat",
+      "snmp",
+      "interfaces",
+      "sysstat",
+      "pidstat",
+      "netdev"
+    ],
+    "training": "06acef924d238fc7133889079268aa5151c3988c3a60798f0b256f7b92ad9183"
+  },
+  "scores": {
+    "before": {
+      "forecasts": {
+        "collector": {
+          "actual_pp": 7.765598213,
+          "predicted_pp": 7.217869599
+        },
+        "du": {
+          "actual_pp": -0.083269795,
+          "predicted_pp": 4.8616e-05
+        },
+        "free": {
+          "actual_pp": 0.228735576,
+          "predicted_pp": 0.017644472
+        },
+        "gitdiff": {
+          "actual_pp": 0.038100556,
+          "predicted_pp": 5.6561e-05
+        },
+        "iostat": {
+          "actual_pp": 0.283998079,
+          "predicted_pp": -0.189623124
+        },
+        "mmap": {
+          "actual_pp": -0.440906932,
+          "predicted_pp": 3.8626e-05
+        },
+        "nettools": {
+          "actual_pp": 3.738007318,
+          "predicted_pp": 3.355240683
+        },
+        "ps": {
+          "actual_pp": 1.430867184,
+          "predicted_pp": 0.828371875
+        },
+        "redissync": {
+          "actual_pp": 0.227019619,
+          "predicted_pp": -0.058030282
+        },
+        "sqlread": {
+          "actual_pp": 0.064238808,
+          "predicted_pp": 4.8113e-05
+        }
+      },
+      "mae_pp": 0.312925143,
+      "max_error_pp": 0.602495309,
+      "n": 10,
+      "zero_mae_pp": 1.430074208
+    },
+    "early": {
+      "forecasts": {
+        "collector": {
+          "actual_pp": 7.765598213,
+          "predicted_pp": 7.270004202
+        },
+        "du": {
+          "actual_pp": -0.083269795,
+          "predicted_pp": 4.8616e-05
+        },
+        "free": {
+          "actual_pp": 0.228735576,
+          "predicted_pp": 1.037372901
+        },
+        "gitdiff": {
+          "actual_pp": 0.038100556,
+          "predicted_pp": 5.6561e-05
+        },
+        "iostat": {
+          "actual_pp": 0.283998079,
+          "predicted_pp": 0.817609107
+        },
+        "mmap": {
+          "actual_pp": -0.440906932,
+          "predicted_pp": 3.8626e-05
+        },
+        "nettools": {
+          "actual_pp": 3.738007318,
+          "predicted_pp": 4.324006304
+        },
+        "ps": {
+          "actual_pp": 1.430867184,
+          "predicted_pp": 2.821370302
+        },
+        "redissync": {
+          "actual_pp": 0.227019619,
+          "predicted_pp": 0.204607593
+        },
+        "sqlread": {
+          "actual_pp": 0.064238808,
+          "predicted_pp": 4.8113e-05
+        }
+      },
+      "mae_pp": 0.446325515,
+      "max_error_pp": 1.390503118,
+      "n": 10,
+      "zero_mae_pp": 1.430074208
+    },
+    "training": {
+      "forecasts": {
+        "collector": {
+          "actual_pp": 7.765598213,
+          "predicted_pp": 7.182401639
+        },
+        "du": {
+          "actual_pp": -0.083269795,
+          "predicted_pp": 4.8616e-05
+        },
+        "free": {
+          "actual_pp": 0.228735576,
+          "predicted_pp": 0.189377333
+        },
+        "gitdiff": {
+          "actual_pp": 0.038100556,
+          "predicted_pp": 5.6561e-05
+        },
+        "iostat": {
+          "actual_pp": 0.283998079,
+          "predicted_pp": 0.004065528
+        },
+        "mmap": {
+          "actual_pp": -0.440906932,
+          "predicted_pp": 3.8626e-05
+        },
+        "nettools": {
+          "actual_pp": 3.738007318,
+          "predicted_pp": 3.551692742
+        },
+        "ps": {
+          "actual_pp": 1.430867184,
+          "predicted_pp": 0.888846374
+        },
+        "redissync": {
+          "actual_pp": 0.227019619,
+          "predicted_pp": -0.010950942
+        },
+        "sqlread": {
+          "actual_pp": 0.064238808,
+          "predicted_pp": 4.8113e-05
+        }
+      },
+      "mae_pp": 0.249529197,
+      "max_error_pp": 0.583196574,
+      "n": 10,
+      "zero_mae_pp": 1.430074208
+    }
+  }
+}

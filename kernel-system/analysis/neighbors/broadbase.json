@@ -1,0 +1,250 @@
+{
+  "build": "broadbase",
+  "examples": {
+    "conflict": [
+      {
+        "guess": null,
+        "left": "genl_pernet_init.cold",
+        "method": "conflict",
+        "module": "",
+        "name": "bpf_prog_test_run_skb.cold",
+        "right": "__dev_ethtool.cold",
+        "source": "net/bpf/test_run.c"
+      },
+      {
+        "guess": null,
+        "left": "",
+        "method": "conflict",
+        "module": "",
+        "name": "gpiod_set_value_cansleep.cold",
+        "right": "",
+        "source": "drivers/gpio/gpiolib.c"
+      },
+      {
+        "guess": null,
+        "left": "decode_fsinfo.cold",
+        "method": "conflict",
+        "module": "",
+        "name": "nfs4_xdr_dec_copy_notify.cold",
+        "right": "decode_getfattr_attrs.cold",
+        "source": "fs/nfs/nfs42xdr.c"
+      },
+      {
+        "guess": null,
+        "left": "ext4_release_dir",
+        "method": "conflict",
+        "module": "",
+        "name": "page_cache_sync_readahead.constprop.0",
+        "right": "call_filldir",
+        "source": "include/linux/pagemap.h"
+      },
+      {
+        "guess": null,
+        "left": "msrs_alloc.cold",
+        "method": "conflict",
+        "module": "",
+        "name": "phy_init.cold",
+        "right": "",
+        "source": "drivers/phy/phy-core.c"
+      },
+      {
+        "guess": null,
+        "left": "regmap_spi_async_alloc",
+        "method": "conflict",
+        "module": "",
+        "name": "spi_write",
+        "right": "regmap_spi_write",
+        "source": "include/linux/spi/spi.h"
+      }
+    ],
+    "correct": [
+      {
+        "guess": "kernel/printk/printk.c",
+        "left": "__control_devkmsg",
+        "method": "both",
+        "module": "",
+        "name": "__add_preferred_console.part.0",
+        "right": "match_devname_and_update_preferred_console",
+        "source": "kernel/printk/printk.c"
+      },
+      {
+        "guess": "drivers/acpi/apei/apei-base.c",
+        "left": "acpi_cppc_processor_probe.cold",
+        "method": "family",
+        "module": "",
+        "name": "__apei_exec_run.cold",
+        "right": "apei_hest_parse",
+        "source": "drivers/acpi/apei/apei-base.c"
+      },
+      {
+        "guess": "kernel/bpf/helpers.c",
+        "left": "bpf_spin_lock",
+        "method": "neighbors",
+        "module": "",
+        "name": "__bpf_async_set_callback.constprop.0.isra.0",
+        "right": "bpf_timer_set_callback",
+        "source": "kernel/bpf/helpers.c"
+      },
+      {
+        "guess": "net/core/filter.c",
+        "left": "bpf_redirect_neigh",
+        "method": "both",
+        "module": "",
+        "name": "__bpf_sk_lookup",
+        "right": "bpf_tc_sk_lookup_tcp",
+        "source": "net/core/filter.c"
+      },
+      {
+        "guess": "net/core/bpf_sk_storage.c",
+        "left": "bpf_iter_init_sk_storage_map",
+        "method": "neighbors",
+        "module": "",
+        "name": "__bpf_sk_storage_map_seq_show",
+        "right": "bpf_sk_storage_map_seq_show",
+        "source": "net/core/bpf_sk_storage.c"
+      },
+      {
+        "guess": "net/core/filter.c",
+        "left": "sk_select_reuseport",
+        "method": "both",
+        "module": "",
+        "name": "__bpf_skc_lookup",
+        "right": "bpf_tc_skc_lookup_tcp",
+        "source": "net/core/filter.c"
+      }
+    ],
+    "wrong": [
+      {
+        "guess": "net/mac80211/trace.h",
+        "left": "__probestub_api_radar_detected",
+        "method": "neighbors",
+        "module": "",
+        "name": "__probestub_mac80211_dbg",
+        "right": "trace_event_raw_event_api_sched_scan_results",
+        "source": "net/mac80211/trace_msg.h"
+      },
+      {
+        "guess": "net/mac80211/trace.h",
+        "left": "__probestub_drv_prepare_multicast",
+        "method": "neighbors",
+        "module": "",
+        "name": "__probestub_mac80211_err",
+        "right": "trace_event_raw_event_drv_get_ftm_responder_stats",
+        "source": "net/mac80211/trace_msg.h"
+      },
+      {
+        "guess": "net/mac80211/trace.h",
+        "left": "__probestub_api_radar_detected",
+        "method": "neighbors",
+        "module": "",
+        "name": "__probestub_mac80211_info",
+        "right": "trace_event_raw_event_api_sched_scan_results",
+        "source": "net/mac80211/trace_msg.h"
+      },
+      {
+        "guess": "net/mac80211/trace.h",
+        "left": "__traceiter_drv_neg_ttlm_res",
+        "method": "neighbors",
+        "module": "",
+        "name": "__traceiter_mac80211_dbg",
+        "right": "perf_trace_local_only_evt",
+        "source": "net/mac80211/trace_msg.h"
+      },
+      {
+        "guess": "net/mac80211/trace.h",
+        "left": "__traceiter_drv_neg_ttlm_res",
+        "method": "neighbors",
+        "module": "",
+        "name": "__traceiter_mac80211_err",
+        "right": "perf_trace_local_only_evt",
+        "source": "net/mac80211/trace_msg.h"
+      },
+      {
+        "guess": "net/mac80211/trace.h",
+        "left": "__traceiter_drv_neg_ttlm_res",
+        "method": "neighbors",
+        "module": "",
+        "name": "__traceiter_mac80211_info",
+        "right": "perf_trace_local_only_evt",
+        "source": "net/mac80211/trace_msg.h"
+      }
+    ]
+  },
+  "frozen": "59bdd0d255f625d7b594d6f1581bafe75348509bfc0265d2683efe8c6e056b2f",
+  "ledger": "deb8fca37d6dd11e529a208f7820c85e3aae8dd8d7874cbb761ff80a796df0ac",
+  "new": 282754,
+  "previous": "51b759c8c954f950af0881852fad5c75d4a37130de8cbf265a9ceb6ac12358bc",
+  "scores": {
+    "both": {
+      "abstained": 0,
+      "correct": 303,
+      "errors": 1,
+      "offered": 304,
+      "tested": 304
+    },
+    "built-in": {
+      "abstained": 6863,
+      "correct": 1085,
+      "errors": 26,
+      "offered": 1111,
+      "tested": 7974
+    },
+    "combined": {
+      "abstained": 269663,
+      "correct": 7063,
+      "errors": 47,
+      "offered": 7110,
+      "tested": 276773
+    },
+    "conflict": {
+      "abstained": 11,
+      "correct": 0,
+      "errors": 0,
+      "offered": 0,
+      "tested": 11
+    },
+    "family": {
+      "abstained": 0,
+      "correct": 5990,
+      "errors": 18,
+      "offered": 6008,
+      "tested": 6008
+    },
+    "family alone": {
+      "abstained": 270453,
+      "correct": 6300,
+      "errors": 20,
+      "offered": 6320,
+      "tested": 276773
+    },
+    "modules": {
+      "abstained": 262800,
+      "correct": 5978,
+      "errors": 21,
+      "offered": 5999,
+      "tested": 268799
+    },
+    "neighbors": {
+      "abstained": 0,
+      "correct": 770,
+      "errors": 28,
+      "offered": 798,
+      "tested": 798
+    },
+    "neighbors alone": {
+      "abstained": 275663,
+      "correct": 1074,
+      "errors": 36,
+      "offered": 1110,
+      "tested": 276773
+    },
+    "no agreement": {
+      "abstained": 269652,
+      "correct": 0,
+      "errors": 0,
+      "offered": 0,
+      "tested": 269652
+    }
+  },
+  "window": 8
+}

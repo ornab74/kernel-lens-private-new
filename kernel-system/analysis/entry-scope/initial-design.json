@@ -1,0 +1,438 @@
+{
+  "calls": {
+    "archive": {
+      "seq_put_decimal_ull_width": 24,
+      "seq_put_hex_ll": 120
+    },
+    "cc": {
+      "seq_put_decimal_ull_width": 54,
+      "seq_put_hex_ll": 270
+    },
+    "collector": {
+      "seq_put_decimal_ull_width": 29260,
+      "seq_put_hex_ll": 8900
+    },
+    "copy": {
+      "seq_put_decimal_ull_width": 24,
+      "seq_put_hex_ll": 120
+    },
+    "disk": {
+      "seq_put_decimal_ull_width": 24,
+      "seq_put_hex_ll": 120
+    },
+    "du": {
+      "seq_put_decimal_ull_width": 0,
+      "seq_put_hex_ll": 0
+    },
+    "fork": {
+      "seq_put_decimal_ull_width": 30,
+      "seq_put_hex_ll": 150
+    },
+    "free": {
+      "seq_put_decimal_ull_width": 4784,
+      "seq_put_hex_ll": 2400
+    },
+    "gitdiff": {
+      "seq_put_decimal_ull_width": 0,
+      "seq_put_hex_ll": 0
+    },
+    "gitindex": {
+      "seq_put_decimal_ull_width": 0,
+      "seq_put_hex_ll": 0
+    },
+    "grep": {
+      "seq_put_decimal_ull_width": 90,
+      "seq_put_hex_ll": 450
+    },
+    "http": {
+      "seq_put_decimal_ull_width": 0,
+      "seq_put_hex_ll": 0
+    },
+    "interfaces": {
+      "seq_put_decimal_ull_width": 0,
+      "seq_put_hex_ll": 0
+    },
+    "iostat": {
+      "seq_put_decimal_ull_width": 656,
+      "seq_put_hex_ll": 1200
+    },
+    "memstat": {
+      "seq_put_decimal_ull_width": 17472,
+      "seq_put_hex_ll": 0
+    },
+    "metadata": {
+      "seq_put_decimal_ull_width": 0,
+      "seq_put_hex_ll": 0
+    },
+    "mmap": {
+      "seq_put_decimal_ull_width": 0,
+      "seq_put_hex_ll": 0
+    },
+    "netdev": {
+      "seq_put_decimal_ull_width": 240,
+      "seq_put_hex_ll": 1200
+    },
+    "netstat": {
+      "seq_put_decimal_ull_width": 0,
+      "seq_put_hex_ll": 0
+    },
+    "nettools": {
+      "seq_put_decimal_ull_width": 240,
+      "seq_put_hex_ll": 1200
+    },
+    "pidstat": {
+      "seq_put_decimal_ull_width": 31744,
+      "seq_put_hex_ll": 3800
+    },
+    "pipes": {
+      "seq_put_decimal_ull_width": 24,
+      "seq_put_hex_ll": 120
+    },
+    "procstat": {
+      "seq_put_decimal_ull_width": 8160,
+      "seq_put_hex_ll": 480
+    },
+    "ps": {
+      "seq_put_decimal_ull_width": 31960,
+      "seq_put_hex_ll": 3840
+    },
+    "pycompile": {
+      "seq_put_decimal_ull_width": 0,
+      "seq_put_hex_ll": 0
+    },
+    "redis": {
+      "seq_put_decimal_ull_width": 354,
+      "seq_put_hex_ll": 1050
+    },
+    "redissync": {
+      "seq_put_decimal_ull_width": 426,
+      "seq_put_hex_ll": 1050
+    },
+    "smaps": {
+      "seq_put_decimal_ull_width": 27456,
+      "seq_put_hex_ll": 10560
+    },
+    "snmp": {
+      "seq_put_decimal_ull_width": 0,
+      "seq_put_hex_ll": 0
+    },
+    "sqlread": {
+      "seq_put_decimal_ull_width": 0,
+      "seq_put_hex_ll": 0
+    },
+    "sqltemp": {
+      "seq_put_decimal_ull_width": 0,
+      "seq_put_hex_ll": 0
+    },
+    "sqlwal": {
+      "seq_put_decimal_ull_width": 0,
+      "seq_put_hex_ll": 0
+    },
+    "sysstat": {
+      "seq_put_decimal_ull_width": 4992,
+      "seq_put_hex_ll": 0
+    },
+    "udp": {
+      "seq_put_decimal_ull_width": 0,
+      "seq_put_hex_ll": 0
+    },
+    "unix": {
+      "seq_put_decimal_ull_width": 0,
+      "seq_put_hex_ll": 0
+    }
+  },
+  "designs": {
+    "binary": {
+      "action": "pairwrite",
+      "budget": 4,
+      "image": "8bfc027e5a06cf89c9427295fec85acc931f2af75898669b891221781f29f0af",
+      "initial_proxy": 221.690860001,
+      "input_hash": "06acef924d238fc7133889079268aa5151c3988c3a60798f0b256f7b92ad9183",
+      "patch": "c939c966526a3fc023c25a7697d1e18538a1417a2cc6f48f96a78ebde0c7a4d8",
+      "selected": [
+        {
+          "case": "netdev",
+          "cost": 0.37172655,
+          "reduction": 83.925878784,
+          "remaining_proxy": 0.621428331
+        },
+        {
+          "case": "memstat",
+          "cost": 0.878260726,
+          "reduction": 125.129326173,
+          "remaining_proxy": 0.056996734
+        },
+        {
+          "case": "smaps",
+          "cost": 1.072819365,
+          "reduction": 10.761635215,
+          "remaining_proxy": 0.008453302
+        },
+        {
+          "case": "procstat",
+          "cost": 0.916896697,
+          "reduction": 0.548078051,
+          "remaining_proxy": 0.005981039
+        }
+      ],
+      "spec": {
+        "automatic": true,
+        "contract": "Preserve exact output, widths, overflow state and all buffer positions. Validate the complete audit and compare every original application check.",
+        "description": "Combine a one-byte separator and an unpadded single digit after the existing room check. Keep the original multi-digit and padded conversion.",
+        "features": [
+          [
+            "seq_put_decimal_ull_width"
+          ],
+          [
+            "seq_put_hex_ll"
+          ]
+        ],
+        "files": [
+          "fs/seq_file.c"
+        ],
+        "group": "Virtual filesystem",
+        "primary": [
+          "memstat",
+          "procstat",
+          "smaps",
+          "sysstat"
+        ],
+        "title": "One-byte separator and digit"
+      }
+    },
+    "direct": {
+      "action": "direct",
+      "budget": 4,
+      "initial_proxy": 273.934288423,
+      "input_hash": "06acef924d238fc7133889079268aa5151c3988c3a60798f0b256f7b92ad9183",
+      "selected": [
+        {
+          "case": "memstat",
+          "cost": 0.878260726,
+          "reduction": 266.140302552,
+          "remaining_proxy": 0.028452027
+        },
+        {
+          "case": "smaps",
+          "cost": 1.072819365,
+          "reduction": 5.516142483,
+          "remaining_proxy": 0.008315291
+        },
+        {
+          "case": "procstat",
+          "cost": 0.916896697,
+          "reduction": 0.965376864,
+          "remaining_proxy": 0.004791173
+        },
+        {
+          "case": "pidstat",
+          "cost": 1.475240788,
+          "reduction": 0.415425518,
+          "remaining_proxy": 0.003274658
+        }
+      ],
+      "spec": {
+        "automatic": true,
+        "contract": "Preserve exact output, widths, overflow state and all buffer positions. Validate the complete audit and compare every original application check.",
+        "description": "Combine a one-byte separator and an unpadded single digit after the existing room check. Keep the original multi-digit and padded conversion.",
+        "features": [
+          [
+            "seq_put_decimal_ull_width"
+          ]
+        ],
+        "files": [
+          "fs/seq_file.c"
+        ],
+        "group": "Virtual filesystem",
+        "primary": [
+          "memstat",
+          "procstat",
+          "smaps",
+          "sysstat"
+        ],
+        "title": "One-byte separator and digit"
+      }
+    }
+  },
+  "order": [
+    "copy",
+    "archive",
+    "metadata",
+    "du",
+    "grep",
+    "gitindex",
+    "gitdiff",
+    "cc",
+    "pycompile",
+    "sqlwal",
+    "sqlread",
+    "sqltemp",
+    "disk",
+    "mmap",
+    "pipes",
+    "fork",
+    "unix",
+    "redis",
+    "redissync",
+    "http",
+    "udp",
+    "memstat",
+    "procstat",
+    "smaps",
+    "netstat",
+    "snmp",
+    "interfaces",
+    "sysstat",
+    "free",
+    "ps",
+    "pidstat",
+    "iostat",
+    "nettools",
+    "netdev",
+    "collector"
+  ],
+  "plan": "acb700112610dd843e08084ab22eb382a08ebadfeefd5bf8bd29fbb05f409b29",
+  "remaining": [
+    "copy",
+    "archive",
+    "metadata",
+    "du",
+    "grep",
+    "gitindex",
+    "gitdiff",
+    "cc",
+    "pycompile",
+    "sqlwal",
+    "sqlread",
+    "sqltemp",
+    "disk",
+    "mmap",
+    "pipes",
+    "fork",
+    "unix",
+    "redis",
+    "redissync",
+    "http",
+    "udp",
+    "netstat",
+    "snmp",
+    "interfaces",
+    "sysstat",
+    "free",
+    "ps",
+    "iostat",
+    "nettools",
+    "collector"
+  ],
+  "reserved": [
+    "du",
+    "gitdiff",
+    "sqlread",
+    "mmap",
+    "redissync",
+    "free",
+    "ps",
+    "iostat",
+    "nettools",
+    "collector"
+  ],
+  "scripts": {
+    "tools/entry_scope.py": "8ba30ddf35ccc2c737211b82da27f01281549485d314480953c55be992cc2c51",
+    "tools/guest_boot.py": "98a6ad9aef58a4fdfe0e1cccda831894f9ef2ece7b022e8da483be9e61bc1fca",
+    "tools/surface.py": "2685fef41d0ccc441b068ca84a99cf42933feac2152145d9e8c1120605bdddcc"
+  },
+  "selection": {
+    "binary": [
+      "netdev",
+      "memstat",
+      "smaps",
+      "procstat"
+    ],
+    "direct": [
+      "memstat",
+      "smaps",
+      "procstat",
+      "pidstat"
+    ]
+  },
+  "source": {
+    "definitions": {
+      "seq_put_decimal_ull_width": {
+        "after": {
+          "bytes": 802,
+          "first": 691,
+          "last": 731,
+          "sha256": "87570fe7a0018fc42944d59f4b69ad9ed40c7fcdfed1695bd595ab0107a5d458"
+        },
+        "before": {
+          "bytes": 585,
+          "first": 691,
+          "last": 721,
+          "sha256": "8c5b4a5b3a639b32eb9cebd22ba598a0140ce676678692d972d4b8450a97045d"
+        },
+        "changed": true,
+        "entry": [
+          693,
+          693
+        ],
+        "size": [
+          259,
+          296
+        ]
+      },
+      "seq_put_hex_ll": {
+        "after": {
+          "bytes": 630,
+          "first": 752,
+          "last": 784,
+          "sha256": "b535d956a2cc208ffafd89cd5055abd64f59abd64a5cc43b329c8c3bf4f85cb2"
+        },
+        "before": {
+          "bytes": 630,
+          "first": 742,
+          "last": 774,
+          "sha256": "b535d956a2cc208ffafd89cd5055abd64f59abd64a5cc43b329c8c3bf4f85cb2"
+        },
+        "changed": false,
+        "entry": [
+          744,
+          754
+        ],
+        "size": [
+          335,
+          303
+        ]
+      }
+    },
+    "edited": "83959041119cbe826631f6d18d3ee5909752009fe70e5a7d1e9e368c137a6f4f",
+    "file": "fs/seq_file.c",
+    "release": "51611d69c6eb1526c9c1365a08bf0d5fa66957ddf4904a8e843da6525e6977b5"
+  },
+  "train": [
+    "copy",
+    "archive",
+    "metadata",
+    "grep",
+    "gitindex",
+    "cc",
+    "pycompile",
+    "sqlwal",
+    "sqltemp",
+    "disk",
+    "pipes",
+    "fork",
+    "unix",
+    "redis",
+    "http",
+    "udp",
+    "memstat",
+    "procstat",
+    "smaps",
+    "netstat",
+    "snmp",
+    "interfaces",
+    "sysstat",
+    "pidstat",
+    "netdev"
+  ]
+}

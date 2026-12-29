@@ -1,0 +1,37 @@
+{
+  "after": "12cae9397b0f69e661f4e302e21a0a61d420d32962a396b71972e976dac729ed",
+  "ambiguous": 67,
+  "baseline": "base",
+  "before": "d62656d4d1f239dbbc4e482d531147e61f7025f80e0b881c83e735274ea243d6",
+  "build": "filemap",
+  "entries": [
+    {
+      "after": 3398,
+      "before": 1551,
+      "changed_source": true,
+      "kind": "resized",
+      "name": "filemap_map_pages",
+      "new_line": 3643,
+      "old_line": 3643,
+      "path": "mm/filemap.c"
+    },
+    {
+      "after": null,
+      "before": 702,
+      "changed_source": true,
+      "kind": "absent",
+      "name": "next_uptodate_folio",
+      "new_line": null,
+      "old_line": 3501,
+      "path": "mm/filemap.c"
+    }
+  ],
+  "files": [
+    "mm/filemap.c"
+  ],
+  "size_diff": 0,
+  "summary": {
+    "absent": 1,
+    "resized": 1
+  }
+}

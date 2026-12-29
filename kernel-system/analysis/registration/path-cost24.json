@@ -1,0 +1,43 @@
+{
+  "build": "zpages",
+  "cpu_savings_pct": [
+    40.05372317046258,
+    49.69633019088078
+  ],
+  "groups": [
+    {
+      "full": {
+        "cpu_ns": 131090108781,
+        "elapsed_ns": 501879130481
+      },
+      "order": [
+        "restore",
+        "full"
+      ],
+      "restore": {
+        "cpu_ns": 78583639506,
+        "elapsed_ns": 448187535140
+      }
+    },
+    {
+      "full": {
+        "cpu_ns": 233819501866,
+        "elapsed_ns": 927952619149
+      },
+      "order": [
+        "full",
+        "restore"
+      ],
+      "restore": {
+        "cpu_ns": 117619790168,
+        "elapsed_ns": 445287376251
+      }
+    }
+  ],
+  "head": "8640018ab3037802db5f5993d5da266442efdb567a26bbb1c0f75402d14f2fa3",
+  "median_cpu_savings_pct": 44.87502668067168,
+  "method": "2aa629e169aef1f91dcf945e2032bd4f5b78a5cd309b6625de4d0cbc0a5c8ec5",
+  "n": 24,
+  "scope": "Same Python process and verified ledger prefix. Both paths reread the indexes. Only the final revision receives a new score on the restore path. The comparison excludes compilation, guest execution and initial ledger verification.",
+  "scores": "b0ae091b38cb7a3dc123533d91ba80f2c282cf30aaf69d91c0dfdc433e30a35e"
+}

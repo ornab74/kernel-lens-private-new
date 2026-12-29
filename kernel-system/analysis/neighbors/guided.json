@@ -1,0 +1,243 @@
+{
+  "build": "guided",
+  "examples": {
+    "conflict": [
+      {
+        "guess": null,
+        "left": "vfs_test_lock",
+        "method": "conflict",
+        "module": "",
+        "name": "__do_sys_flock.part.0",
+        "right": "locks_translate_pid",
+        "source": "fs/locks.c"
+      },
+      {
+        "guess": null,
+        "left": "locks_check_ctx_file_list.cold",
+        "method": "conflict",
+        "module": "",
+        "name": "__do_sys_flock.part.0.cold",
+        "right": "lease_modify.cold",
+        "source": "fs/locks.c"
+      },
+      {
+        "guess": null,
+        "left": "inet_sk_rebuild_header.cold",
+        "method": "conflict",
+        "module": "",
+        "name": "__skb_queue_purge_reason.constprop.0.cold",
+        "right": "inet_sock_destruct.cold",
+        "source": "include/linux/skbuff.h"
+      },
+      {
+        "guess": null,
+        "left": "trace_writeback_pages_written",
+        "method": "conflict",
+        "module": "",
+        "name": "__wakeup_flusher_threads_bdi.part.0",
+        "right": "__probestub_writeback_single_inode",
+        "source": "fs/fs-writeback.c"
+      },
+      {
+        "guess": null,
+        "left": "sock_ioctl_inout",
+        "method": "conflict",
+        "module": "",
+        "name": "copy_to_sockptr_offset",
+        "right": "sock_kmalloc",
+        "source": "include/linux/sockptr.h"
+      },
+      {
+        "guess": null,
+        "left": "tty_unregister_driver",
+        "method": "conflict",
+        "module": "",
+        "name": "get_file",
+        "right": "tty_unregister_device",
+        "source": "include/linux/fs.h"
+      }
+    ],
+    "correct": [
+      {
+        "guess": "mm/slub.c",
+        "left": "deactivate_slab.cold",
+        "method": "both",
+        "module": "",
+        "name": "___slab_alloc.cold",
+        "right": "on_freelist.cold",
+        "source": "mm/slub.c"
+      },
+      {
+        "guess": "mm/page_alloc.c",
+        "left": "warn_alloc",
+        "method": "neighbors",
+        "module": "",
+        "name": "__alloc_pages_slowpath.constprop.0",
+        "right": "__folio_alloc_noprof",
+        "source": "mm/page_alloc.c"
+      },
+      {
+        "guess": "fs/ext4/extents_status.c",
+        "left": "ext4_es_count",
+        "method": "neighbors",
+        "module": "",
+        "name": "__alloc_pending",
+        "right": "__insert_pending",
+        "source": "fs/ext4/extents_status.c"
+      },
+      {
+        "guess": "mm/rmap.c",
+        "left": "pmd_clear_bad",
+        "method": "family",
+        "module": "",
+        "name": "__anon_vma_prepare.cold",
+        "right": "alloc_vmap_area.cold",
+        "source": "mm/rmap.c"
+      },
+      {
+        "guess": "fs/dcache.c",
+        "left": "do_vfs_ioctl.cold",
+        "method": "family",
+        "module": "",
+        "name": "__d_move.cold",
+        "right": "d_splice_alias.cold",
+        "source": "fs/dcache.c"
+      },
+      {
+        "guess": "fs/dcache.c",
+        "left": "do_vfs_ioctl.cold",
+        "method": "family",
+        "module": "",
+        "name": "__dentry_kill.cold",
+        "right": "d_splice_alias.cold",
+        "source": "fs/dcache.c"
+      }
+    ],
+    "wrong": [
+      {
+        "guess": "lib/iov_iter.c",
+        "left": "iov_iter_init",
+        "method": "neighbors",
+        "module": "",
+        "name": "__access_ok",
+        "right": "fault_in_iov_iter_readable",
+        "source": "arch/x86/include/asm/uaccess_64.h"
+      },
+      {
+        "guess": "net/core/skbuff.c",
+        "left": "__skb_warn_lro_forwarding",
+        "method": "neighbors",
+        "module": "",
+        "name": "__kunmap_atomic.isra.0",
+        "right": "__skb_checksum",
+        "source": "include/linux/highmem-internal.h"
+      },
+      {
+        "guess": "mm/vma.c",
+        "left": "__remove_shared_vm_struct",
+        "method": "neighbors",
+        "module": "",
+        "name": "__mas_set_range.constprop.0",
+        "right": "can_vma_merge_right",
+        "source": "include/linux/maple_tree.h"
+      },
+      {
+        "guess": "kernel/sched/core.c",
+        "left": "preempt_model_full",
+        "method": "neighbors",
+        "module": "",
+        "name": "__mm_cid_try_get",
+        "right": "task_mm_cid_work",
+        "source": "kernel/sched/sched.h"
+      },
+      {
+        "guess": "ipc/sem.c",
+        "left": "copy_compat_semid_to_user",
+        "method": "neighbors",
+        "module": "",
+        "name": "__refcount_add.part.0",
+        "right": "copy_semid_from_user.constprop.0",
+        "source": "include/linux/refcount.h"
+      },
+      {
+        "guess": "kernel/task_work.c",
+        "left": "task_work_set_notify_irq",
+        "method": "neighbors",
+        "module": "",
+        "name": "__set_notify_signal",
+        "right": "task_work_cancel_match",
+        "source": "include/linux/sched/signal.h"
+      }
+    ]
+  },
+  "frozen": "d230d79bf52bd5936bdc5775cd577c6ed6065d9ce4079171001178fea3ee89c6",
+  "ledger": "65dd46bfbb15a79c4f37f04e2b7c53e255d99476dfc83157abe199912dfcf3da",
+  "new": 2776,
+  "previous": "fee8eb183c11cabc211cdc76807573d7100f71325f389bb454ee828d756bec03",
+  "scores": {
+    "both": {
+      "abstained": 0,
+      "correct": 99,
+      "errors": 0,
+      "offered": 99,
+      "tested": 99
+    },
+    "built-in": {
+      "abstained": 146,
+      "correct": 383,
+      "errors": 116,
+      "offered": 499,
+      "tested": 645
+    },
+    "combined": {
+      "abstained": 146,
+      "correct": 383,
+      "errors": 116,
+      "offered": 499,
+      "tested": 645
+    },
+    "conflict": {
+      "abstained": 25,
+      "correct": 0,
+      "errors": 0,
+      "offered": 0,
+      "tested": 25
+    },
+    "family": {
+      "abstained": 0,
+      "correct": 205,
+      "errors": 0,
+      "offered": 205,
+      "tested": 205
+    },
+    "family alone": {
+      "abstained": 318,
+      "correct": 327,
+      "errors": 0,
+      "offered": 327,
+      "tested": 645
+    },
+    "neighbors": {
+      "abstained": 0,
+      "correct": 79,
+      "errors": 116,
+      "offered": 195,
+      "tested": 195
+    },
+    "neighbors alone": {
+      "abstained": 326,
+      "correct": 180,
+      "errors": 139,
+      "offered": 319,
+      "tested": 645
+    },
+    "no agreement": {
+      "abstained": 121,
+      "correct": 0,
+      "errors": 0,
+      "offered": 0,
+      "tested": 121
+    }
+  },
+  "window": 8
+}

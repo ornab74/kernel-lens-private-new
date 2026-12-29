@@ -1,0 +1,235 @@
+{
+  "build": "stack",
+  "frozen_before_counts": false,
+  "ledger": "9bb4a03f22351d8061b5e1a8cee25f0e04b430f7e5d507b862fe8391f05302b7",
+  "prior": {
+    "build": "stack",
+    "cases": {
+      "archive": {
+        "predicted_pp": 0.000791989
+      },
+      "cc": {
+        "predicted_pp": 0.001076332
+      },
+      "collector": {
+        "predicted_pp": 9.479898052
+      },
+      "copy": {
+        "predicted_pp": 0.000867491
+      },
+      "disk": {
+        "predicted_pp": 0.001105226
+      },
+      "du": {
+        "predicted_pp": 0.0
+      },
+      "fork": {
+        "predicted_pp": 0.001954999
+      },
+      "free": {
+        "predicted_pp": 0.259935828
+      },
+      "gitdiff": {
+        "predicted_pp": 0.0
+      },
+      "gitindex": {
+        "predicted_pp": 0.0
+      },
+      "grep": {
+        "predicted_pp": 0.007514686
+      },
+      "http": {
+        "predicted_pp": 0.0
+      },
+      "interfaces": {
+        "predicted_pp": 0.0
+      },
+      "iostat": {
+        "predicted_pp": 0.062371981
+      },
+      "memstat": {
+        "predicted_pp": 2.915575067
+      },
+      "metadata": {
+        "predicted_pp": 0.0
+      },
+      "mmap": {
+        "predicted_pp": 0.0
+      },
+      "netdev": {
+        "predicted_pp": 0.021224384
+      },
+      "netstat": {
+        "predicted_pp": 35.17598311
+      },
+      "nettools": {
+        "predicted_pp": 3.610514195
+      },
+      "pidstat": {
+        "predicted_pp": 1.098480513
+      },
+      "pipes": {
+        "predicted_pp": 0.001085397
+      },
+      "procstat": {
+        "predicted_pp": 0.982990183
+      },
+      "ps": {
+        "predicted_pp": 0.988383449
+      },
+      "pycompile": {
+        "predicted_pp": 0.0
+      },
+      "redis": {
+        "predicted_pp": 0.012413243
+      },
+      "redissync": {
+        "predicted_pp": 0.01203337
+      },
+      "smaps": {
+        "predicted_pp": 5.428399338
+      },
+      "snmp": {
+        "predicted_pp": 15.213776415
+      },
+      "sqlread": {
+        "predicted_pp": 0.0
+      },
+      "sqltemp": {
+        "predicted_pp": 0.0
+      },
+      "sqlwal": {
+        "predicted_pp": 0.0
+      },
+      "sysstat": {
+        "predicted_pp": 0.543164562
+      },
+      "udp": {
+        "predicted_pp": 0.0
+      },
+      "unix": {
+        "predicted_pp": 0.0
+      }
+    },
+    "comparison": "cef9d29f25f346d3682114e9f5461eb6afbd5a43710e8441882721d9b4317fc7",
+    "history": [
+      {
+        "build": "mib",
+        "coefficient": 0.99009901,
+        "comparison": "5aa3c844607c0e5270a44000cb2c100b2538e1799d6ab956716e106f96a047dd",
+        "ledger": "61b09850606b10ca6e07d3f73cf9d700463fa5f80dbad0ecb9be11a41d04ee21",
+        "response": "ad2251af595870d583bf13db4afda1ac3993fb60470762e9b13fa1ea7b8ff238"
+      },
+      {
+        "build": "digits",
+        "coefficient": 0.99009901,
+        "comparison": "7d5ac09a4b607168217c68232a237475e668625caa45ef69fccb8d1adff423a5",
+        "ledger": "5b817257b2032600a9d18bbbfedbd3067b15257ea8e3d1d1d363333b1f430640",
+        "response": "695f47f64a967496ec46733b2c0cb581a58ddd987238717cae6a67a78cc52dd4"
+      },
+      {
+        "build": "smaps",
+        "coefficient": 0.99009901,
+        "comparison": "b8de74c2fabce46a3873df2af88bb08c7c1c388ab362e799026dd18404b29410",
+        "ledger": "7a2bde7ae5b1159d02a0a308c7db7b5a9e77ebeb94a4f1dde905dd07fa81e9c7",
+        "response": "c9434a772ed0bccedc326222c5ab077ece590c8b460fd6d78a23b7df7bdfa966"
+      },
+      {
+        "build": "filemap",
+        "coefficient": 0.0,
+        "comparison": "d03bc93bae585f19d072505f9cbdc0c55622a989360c62329f0a4a0b28bfcc06",
+        "ledger": "8ac93dade73819cd823584c910b12acc86d5023df0b40829fda4dbf1f8816e51",
+        "response": "5e8311ff3c1584158ad01911d0a7882015a20653514b61d693c0a56eb44ad91f"
+      },
+      {
+        "build": "batch",
+        "coefficient": 0.0,
+        "comparison": "f252641615aef0ae1b7d27b1dcc264af002445803fa0525270ec5e92473f44cc",
+        "ledger": "0dea5ad1f6f77a7d88ca544aeeeeab304abd99f6aeb788db6cedbff14d85080d",
+        "response": "cdb79139bf0901279e67bfe01f72344e0c01495a600ccded7ba8601ea54526b9"
+      }
+    ],
+    "observed": 5,
+    "relative_residual": 0.00990099,
+    "state": "matched changes",
+    "support": 1.0,
+    "targets": [
+      "copy",
+      "archive",
+      "metadata",
+      "grep",
+      "gitindex",
+      "cc",
+      "pycompile",
+      "sqlwal",
+      "sqltemp",
+      "disk",
+      "pipes",
+      "fork",
+      "unix",
+      "redis",
+      "http",
+      "udp",
+      "memstat",
+      "procstat",
+      "smaps",
+      "netstat",
+      "snmp",
+      "interfaces",
+      "sysstat",
+      "pidstat",
+      "netdev"
+    ],
+    "training": "06acef924d238fc7133889079268aa5151c3988c3a60798f0b256f7b92ad9183"
+  },
+  "scores": {
+    "before": {
+      "forecasts": {
+        "collector": {
+          "actual_pp": 9.833409829,
+          "predicted_pp": 9.479898052
+        },
+        "du": {
+          "actual_pp": 0.149885132,
+          "predicted_pp": 0.0
+        },
+        "free": {
+          "actual_pp": 0.443949116,
+          "predicted_pp": 0.259935828
+        },
+        "gitdiff": {
+          "actual_pp": 0.074010116,
+          "predicted_pp": 0.0
+        },
+        "iostat": {
+          "actual_pp": 0.154685247,
+          "predicted_pp": 0.062371981
+        },
+        "mmap": {
+          "actual_pp": -0.261607436,
+          "predicted_pp": 0.0
+        },
+        "nettools": {
+          "actual_pp": 4.143470383,
+          "predicted_pp": 3.610514195
+        },
+        "ps": {
+          "actual_pp": 1.507509676,
+          "predicted_pp": 0.988383449
+        },
+        "redissync": {
+          "actual_pp": 0.038262091,
+          "predicted_pp": 0.01203337
+        },
+        "sqlread": {
+          "actual_pp": 0.082768962,
+          "predicted_pp": 0.0
+        }
+      },
+      "mae_pp": 0.227642111,
+      "max_error_pp": 0.532956188,
+      "n": 10,
+      "zero_mae_pp": 1.668955799
+    }
+  }
+}

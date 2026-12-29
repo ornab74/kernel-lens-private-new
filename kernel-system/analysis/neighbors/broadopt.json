@@ -1,0 +1,187 @@
+{
+  "build": "broadopt",
+  "examples": {
+    "correct": [
+      {
+        "guess": "kernel/kprobes.c",
+        "left": "write_enabled_file_bool.cold",
+        "method": "family",
+        "module": "",
+        "name": "__is_insn_slot_addr.cold",
+        "right": "relay_close.cold",
+        "source": "kernel/kprobes.c"
+      },
+      {
+        "guess": "block/bio.c",
+        "left": "blkdev_get_no_open.cold",
+        "method": "family",
+        "module": "",
+        "name": "bio_endio.cold",
+        "right": "elevator_init_mq.cold",
+        "source": "block/bio.c"
+      },
+      {
+        "guess": "kernel/printk/printk.c",
+        "left": "printk_get_next_message",
+        "method": "neighbors",
+        "module": "",
+        "name": "console_flush_one_record",
+        "right": "console_unlock",
+        "source": "kernel/printk/printk.c"
+      },
+      {
+        "guess": "kernel/printk/printk_ringbuffer.c",
+        "left": "space_used.isra.0",
+        "method": "both",
+        "module": "",
+        "name": "desc_make_reusable.isra.0",
+        "right": "data_push_tail",
+        "source": "kernel/printk/printk_ringbuffer.c"
+      },
+      {
+        "guess": "fs/jbd2/journal.c",
+        "left": "jbd2_journal_destroy_caches",
+        "method": "both",
+        "module": "",
+        "name": "jbd2_journal_grab_journal_head.cold",
+        "right": "jbd2_write_superblock.cold",
+        "source": "fs/jbd2/journal.c"
+      },
+      {
+        "guess": "kernel/sched/core.c",
+        "left": "__sched_dynamic_update.cold",
+        "method": "both",
+        "module": "",
+        "name": "migrate_disable.cold",
+        "right": "sched_show_task.cold",
+        "source": "kernel/sched/core.c"
+      }
+    ],
+    "wrong": [
+      {
+        "guess": "lib/stackdepot.c",
+        "left": "stack_depot_put",
+        "method": "neighbors",
+        "module": "",
+        "name": "__refcount_add_not_zero.constprop.0",
+        "right": "__stack_depot_get_stack_record",
+        "source": "include/linux/refcount.h"
+      },
+      {
+        "guess": "block/blk-core.c",
+        "left": "blk_free_queue_rcu",
+        "method": "neighbors",
+        "module": "",
+        "name": "blkg_rwstat_add",
+        "right": "kblockd_schedule_work",
+        "source": "block/blk-cgroup-rwstat.h"
+      },
+      {
+        "guess": "fs/read_write.c",
+        "left": "rw_verify_area",
+        "method": "neighbors",
+        "module": "",
+        "name": "fsnotify_file.isra.0",
+        "right": "generic_file_llseek_size",
+        "source": "include/linux/fsnotify.h"
+      },
+      {
+        "guess": "kernel/sched/fair.c",
+        "left": "asym_fits_cpu.constprop.0",
+        "method": "neighbors",
+        "module": "",
+        "name": "housekeeping_cpu.constprop.0",
+        "right": "update_stats_wait_start_fair.part.0.isra.0",
+        "source": "include/linux/sched/isolation.h"
+      },
+      {
+        "guess": "net/ipv4/tcp_output.c",
+        "left": "__pskb_trim_head",
+        "method": "neighbors",
+        "module": "",
+        "name": "mptcp_skb_ext_copy",
+        "right": "tcp_cwnd_restart",
+        "source": "include/net/mptcp.h"
+      },
+      {
+        "guess": "lib/vsprintf.c",
+        "left": "set_precision",
+        "method": "neighbors",
+        "module": "",
+        "name": "of_node_check_flag",
+        "right": "ip4_addr_string",
+        "source": "include/linux/of.h"
+      }
+    ]
+  },
+  "frozen": "c06bb2b374f2d2978622aa918e50d970b5082d95036e937f8aaf276518bb262d",
+  "ledger": "55c3ce7c0f2ef1badece56d44dc642b60d5801e9c83792e0bf53fc03bd3757c0",
+  "new": 6014,
+  "previous": "98c552e3f27b85c60d2eb8b18571b29083e305cc18f8e12a9f1945cfd81d29a3",
+  "scores": {
+    "both": {
+      "abstained": 0,
+      "correct": 7,
+      "errors": 0,
+      "offered": 7,
+      "tested": 7
+    },
+    "built-in": {
+      "abstained": 6,
+      "correct": 15,
+      "errors": 12,
+      "offered": 27,
+      "tested": 33
+    },
+    "combined": {
+      "abstained": 6,
+      "correct": 15,
+      "errors": 12,
+      "offered": 27,
+      "tested": 33
+    },
+    "conflict": {
+      "abstained": 0,
+      "correct": 0,
+      "errors": 0,
+      "offered": 0,
+      "tested": 0
+    },
+    "family": {
+      "abstained": 0,
+      "correct": 7,
+      "errors": 0,
+      "offered": 7,
+      "tested": 7
+    },
+    "family alone": {
+      "abstained": 19,
+      "correct": 14,
+      "errors": 0,
+      "offered": 14,
+      "tested": 33
+    },
+    "neighbors": {
+      "abstained": 0,
+      "correct": 1,
+      "errors": 12,
+      "offered": 13,
+      "tested": 13
+    },
+    "neighbors alone": {
+      "abstained": 13,
+      "correct": 8,
+      "errors": 12,
+      "offered": 20,
+      "tested": 33
+    },
+    "no agreement": {
+      "abstained": 6,
+      "correct": 0,
+      "errors": 0,
+      "offered": 0,
+      "tested": 6
+    }
+  },
+  "window": 8
+}

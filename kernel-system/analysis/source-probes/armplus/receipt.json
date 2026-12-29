@@ -1,0 +1,433 @@
+{
+  "archive": "b42276cfca6b54632696b5491faf2f87efe5096382fa726deac30ede1471cd48",
+  "inputs": "9cf7796c5cd6a1cae7af5b4f9966c2831225539be10e4152463cfbc7cac57608",
+  "log": "5446b03e7f5c351bdcd1744893ef0cbf05d530f01ff80107aa2a2118d6ff2e86",
+  "source": "/workspace/scratch/kernel-system/linux-6.12.123",
+  "units": [
+    {
+      "bytes": 4123952,
+      "sha256": "fd21f6852c200cf8b859824df0fbd2efb9e008c13d8bd5b51a502cb7358e311c",
+      "target": "drivers/ata/ahci_imx.i"
+    },
+    {
+      "bytes": 4107156,
+      "sha256": "f473b072afae0d6b2895561df8eb8d34396980d9c31cc1f98b48024d3cd595d1",
+      "target": "drivers/ata/ahci_mtk.i"
+    },
+    {
+      "bytes": 2771986,
+      "sha256": "0326ac70c8e972116b38f53dd50085aace801d0d6b6afe2e2f8ffefc8b2b70ea",
+      "target": "drivers/char/ipmi/kcs_bmc_npcm7xx.i"
+    },
+    {
+      "bytes": 2692181,
+      "sha256": "acab5672662b0b0e540730b113fde68d6bb5c76e99b1dd8942f0b070efc2d3d2",
+      "target": "drivers/clk/mediatek/clk-mt7622-aud.i"
+    },
+    {
+      "bytes": 2681816,
+      "sha256": "08db900e8e20603e1eb594fdb8f15e9b66fdb77ca3cb6a8a542431f8958d2f39",
+      "target": "drivers/clk/qcom/kpss-xcc.i"
+    },
+    {
+      "bytes": 2832657,
+      "sha256": "b8568fe3011decbcd2c323dd08ce07302a27a2094f5e161fdc841df3bca51e0e",
+      "target": "drivers/clk/qcom/mmcc-sdm660.i"
+    },
+    {
+      "bytes": 2740964,
+      "sha256": "f9656a48492b52a71a8f9c7c6aded91d39068c30a9dc35a80f9e30905f30bbb3",
+      "target": "drivers/clk/qcom/turingcc-qcs404.i"
+    },
+    {
+      "bytes": 2758646,
+      "sha256": "77388c122d4b2c3325b7f510994c3e0b359aa2568c31442b183d094054f3e0f5",
+      "target": "drivers/clk/qcom/videocc-sm8150.i"
+    },
+    {
+      "bytes": 2422526,
+      "sha256": "47e35328cc66cd6d14bee0cb174876fafc3f06790c070135cfd3e53bd1a9e187",
+      "target": "drivers/cpufreq/armada-8k-cpufreq.i"
+    },
+    {
+      "bytes": 3507801,
+      "sha256": "2ac15f8df3b2b4cac336d8c00fdebcb578581a8d2416efda2df2ffc0acab1393",
+      "target": "drivers/cpufreq/imx6q-cpufreq.i"
+    },
+    {
+      "bytes": 3276471,
+      "sha256": "a374ecc0316f8ddf86663d25e88291a5df2c1a6b2e41bdb18f8f31ef367f8119",
+      "target": "drivers/crypto/s5p-sss.i"
+    },
+    {
+      "bytes": 3404085,
+      "sha256": "00b7fa0f7d8f3e70d3233018df4dc33bc1666599fdeacc5710411c98e7cfca3f",
+      "target": "drivers/crypto/stm32/stm32-cryp.i"
+    },
+    {
+      "bytes": 3459354,
+      "sha256": "e832d8b4b2f1c282e3aa0b45b4c962cf965102e4971d50db6d30dde196dbb743",
+      "target": "drivers/devfreq/rk3399_dmc.i"
+    },
+    {
+      "bytes": 2703396,
+      "sha256": "c795f0c10b2599f55a94f12d91d3298002b221015492147cc937d1a5f1d6cbb2",
+      "target": "drivers/devfreq/sun8i-a33-mbus.i"
+    },
+    {
+      "bytes": 3146421,
+      "sha256": "890e3f0454808667d508e0b0951ac36d56522302de7bb103cb89c05a710cd7bd",
+      "target": "drivers/dma/dma-axi-dmac.i"
+    },
+    {
+      "bytes": 3098881,
+      "sha256": "7896efc45927581d6abe0ef68e548854376764558ff63c4a7eddce3523b24eac",
+      "target": "drivers/dma/fsl-qdma.i"
+    },
+    {
+      "bytes": 3086091,
+      "sha256": "c200ef76aa37b5153c4fcf3447e29debca8c1bdd65829d049ea7882a8933edc9",
+      "target": "drivers/dma/mediatek/mtk-uart-apdma.i"
+    },
+    {
+      "bytes": 3480670,
+      "sha256": "371812c85a06d2db7e782a947c154eb1d06275bae3fda179963d7a2ee9250e8e",
+      "target": "drivers/dma/stm32/stm32-dma3.i"
+    },
+    {
+      "bytes": 3075095,
+      "sha256": "bb8ec8abc8400f6608186a195b78e99114c681763d1bc7e9902291a6eff83c69",
+      "target": "drivers/dma/uniphier-xdmac.i"
+    },
+    {
+      "bytes": 3100841,
+      "sha256": "540e08ee4d6ac0ca1a8d892be8cae8b968deebe2c63bd3e5207df28a83af67d9",
+      "target": "drivers/dma/xilinx/zynqmp_dma.i"
+    },
+    {
+      "bytes": 3505760,
+      "sha256": "551d906d3b84e2e3879382753e3165c7dbb359f844df9e868c609bf9c1c8a20b",
+      "target": "drivers/edac/thunderx_edac.i"
+    },
+    {
+      "bytes": 2991567,
+      "sha256": "79d6ccea509d2ec3ffdb7b23a6f2fe1784827433a8148d53a22aba05cbaa242a",
+      "target": "drivers/firmware/arm_scmi/transports/virtio.i"
+    },
+    {
+      "bytes": 3384708,
+      "sha256": "d3aca443fe1e8ed2596e1089396a5b84ef5671832f09b974a4dbd3fa2fb53773",
+      "target": "drivers/firmware/turris-mox-rwtm.i"
+    },
+    {
+      "bytes": 3450522,
+      "sha256": "6b9cb574dccf8482924c8ccbe0023b48cf63dbf13ae70bd80e6473068ae21ecb",
+      "target": "drivers/gpu/drm/bridge/synopsys/dw-hdmi-gp-audio.i"
+    },
+    {
+      "bytes": 2626911,
+      "sha256": "0f8bf35375261f13bcc7c1e7cae20892888b47176c87a3858486214f8b49d9c4",
+      "target": "drivers/hwmon/sparx5-temp.i"
+    },
+    {
+      "bytes": 2675587,
+      "sha256": "92801e66f3533c604d2fb90ca4378cecfc3e01642977744157e5435dc6ad3f79",
+      "target": "drivers/hwspinlock/sprd_hwspinlock.i"
+    },
+    {
+      "bytes": 2716722,
+      "sha256": "02e1256ea4be21a024755a6a27e6f1d6f01e280b3ed6e1854278ce8effea3b19",
+      "target": "drivers/hwspinlock/sun6i_hwspinlock.i"
+    },
+    {
+      "bytes": 3940427,
+      "sha256": "68528b60c28e6b676935661fa4f210956203e622f1c01dcef0e13a1b87fade4f",
+      "target": "drivers/hwtracing/ptt/hisi_ptt.i"
+    },
+    {
+      "bytes": 3427650,
+      "sha256": "8f4522028ebc037316ffc4e79ed6f0a61de5ec0b5496fe56885f093b80e12597",
+      "target": "drivers/iio/adc/npcm_adc.i"
+    },
+    {
+      "bytes": 2667287,
+      "sha256": "dd2cffb90fa83229198403f201613b08c288bc5e0ac8c7c67812584e3d1cddaa",
+      "target": "drivers/interconnect/qcom/sdm670.i"
+    },
+    {
+      "bytes": 2653566,
+      "sha256": "81f6fe5fd73310f1fef597e0ec04221b5f02a5cef462a284eb23073cc9cd3a7b",
+      "target": "drivers/interconnect/qcom/sdx55.i"
+    },
+    {
+      "bytes": 2653359,
+      "sha256": "71c851546f419618627d9883920e040f0a9529e3803a7fb648ee4986d62b5397",
+      "target": "drivers/interconnect/qcom/sdx65.i"
+    },
+    {
+      "bytes": 2670802,
+      "sha256": "710de4a3336206acfba2c83109ca3187ca8e1f77888e97db79a5e6c56840c22f",
+      "target": "drivers/interconnect/qcom/sm6350.i"
+    },
+    {
+      "bytes": 3020031,
+      "sha256": "4c7a224209b70bd136e1fab9cac577c73c1013f70ef57e0d1f4d9deebef1c448",
+      "target": "drivers/iommu/sprd-iommu.i"
+    },
+    {
+      "bytes": 2872360,
+      "sha256": "8796181fc1d25da2f823cee3e6be9380453cc1dbb222143028cb510421a30b99",
+      "target": "drivers/mailbox/arm_mhuv3.i"
+    },
+    {
+      "bytes": 3068160,
+      "sha256": "0b9c596b9845853c06baae8c4f2b3b549da830c265f93d926a0fa89d0362938c",
+      "target": "drivers/media/platform/mediatek/vpu/mtk_vpu.i"
+    },
+    {
+      "bytes": 4185097,
+      "sha256": "2dcbad392026cd702ee896d91a2cdd918399b18b2d88e5d266ee058f49f895ef",
+      "target": "drivers/media/platform/nxp/dw100/dw100.i"
+    },
+    {
+      "bytes": 2805821,
+      "sha256": "27ae917a98978348857c24f56ffe3dc1d5489a7fafd1741c3214aa903565cf5f",
+      "target": "drivers/media/rc/meson-ir-tx.i"
+    },
+    {
+      "bytes": 2807172,
+      "sha256": "761303194fad1684e8101d052b3ee977696f9235d7af079bee6294b6bd178f7d",
+      "target": "drivers/media/rc/mtk-cir.i"
+    },
+    {
+      "bytes": 2884178,
+      "sha256": "313dfe3f79ecced1d401ff940eb3825351421e0385cb33615401bf5cd12cff15",
+      "target": "drivers/memory/omap-gpmc.i"
+    },
+    {
+      "bytes": 2770802,
+      "sha256": "038759c900201d44345d92b76582f555be2cac6a209f929a41e826020662c98e",
+      "target": "drivers/mfd/ac100.i"
+    },
+    {
+      "bytes": 3326892,
+      "sha256": "4f499ed2739a5d4dd154d2ae6721c26c09b69a30d54f1aea397c4fa26006dfce",
+      "target": "drivers/mfd/sprd-sc27xx-spi.i"
+    },
+    {
+      "bytes": 2957063,
+      "sha256": "f002e9385e9df7b41015fa72af37263261b216e706fbe47cf41534aa467f0373",
+      "target": "drivers/mfd/stm32-timers.i"
+    },
+    {
+      "bytes": 3576289,
+      "sha256": "e7fb8b9801f6e1ddceb00ca28967ef4a3da6a0e08b590bcf60df678a30fce319",
+      "target": "drivers/mmc/host/mxcmmc.i"
+    },
+    {
+      "bytes": 3313020,
+      "sha256": "5195b42574fe3472492a18eea2260477d492de050800a2063f04d048180a3044",
+      "target": "drivers/mmc/host/sdhci-pxav3.i"
+    },
+    {
+      "bytes": 3573695,
+      "sha256": "a6735225c2e5b74957f544ba8c43bb9d52edf0b58de85222358c6c790f56c094",
+      "target": "drivers/mmc/host/sdhci-sprd.i"
+    },
+    {
+      "bytes": 3088343,
+      "sha256": "4bc3d547070822866901d8aa6865c5c6b88cca03349c70ce62185c8fe64a0139",
+      "target": "drivers/mtd/nand/raw/hisi504_nand.i"
+    },
+    {
+      "bytes": 2899718,
+      "sha256": "efe8909a4909cdf69b7dd1b57c145f5b6addd20d82ba0d40faed91862860ad9a",
+      "target": "drivers/mtd/nand/raw/mxc_nand.i"
+    },
+    {
+      "bytes": 3491683,
+      "sha256": "370cff51a72de351a8ce04ea05321554cb4bf6921297e27fbe9bc02dcb290f20",
+      "target": "drivers/mtd/nand/raw/stm32_fmc2_nand.i"
+    },
+    {
+      "bytes": 2414004,
+      "sha256": "a492ba369e5f71e908a68a6cdb0de4b49cb40336a3e9ff4255d6bb8666ded479",
+      "target": "drivers/mtd/parsers/parser_trx.i"
+    },
+    {
+      "bytes": 4405359,
+      "sha256": "5b385ee4951c829fe66e2ae410635a8f9e5e179525fcd550e116a85a0c374b44",
+      "target": "drivers/net/ethernet/hisilicon/hip04_eth.i"
+    },
+    {
+      "bytes": 2673422,
+      "sha256": "c0b7aacfad41eae5f3ec65e4976f9967c237fb7ef101f552603770ab64a50f1a",
+      "target": "drivers/nvmem/imx-iim.i"
+    },
+    {
+      "bytes": 3750541,
+      "sha256": "1cf3b8858b59c52d329b91fd6140a3e8bffc17ab22cdb89a1ef69072cfaf74bf",
+      "target": "drivers/perf/fsl_imx9_ddr_perf.i"
+    },
+    {
+      "bytes": 4208507,
+      "sha256": "36de4b0695295873a1007d6d3c8d92442a54de0dfaaf4dc999166af4c740a6be",
+      "target": "drivers/phy/broadcom/phy-bcm-ns-usb3.i"
+    },
+    {
+      "bytes": 3466497,
+      "sha256": "61735fbddbb7314aa64a7e240369a79b76b1bc778ccb937401ff84f6c0809b36",
+      "target": "drivers/phy/freescale/phy-fsl-imx8qm-hsio.i"
+    },
+    {
+      "bytes": 5367430,
+      "sha256": "183281a92b1e90b0dc00f2cc714338f3930e9fb48c5f93b70c03fee62c4f6b96",
+      "target": "drivers/phy/microchip/sparx5_serdes.i"
+    },
+    {
+      "bytes": 3407602,
+      "sha256": "94e84015c20f4519a18ce76b273d9a9406d19cbf21321a84e272cf3db0da6e13",
+      "target": "drivers/phy/qualcomm/phy-qcom-apq8064-sata.i"
+    },
+    {
+      "bytes": 3417257,
+      "sha256": "977011293eec4d2e05cbf59e97c24e41931a3ef812dae7db5701abbf53b42467",
+      "target": "drivers/phy/qualcomm/phy-qcom-ipq4019-usb.i"
+    },
+    {
+      "bytes": 3514192,
+      "sha256": "0237d6973a2f4a11ede88ac68f34218d846f4bb5d281aaf8d5944725cfe53948",
+      "target": "drivers/phy/realtek/phy-rtk-usb2.i"
+    },
+    {
+      "bytes": 3500215,
+      "sha256": "8a80346a00667ec4986086fbfeb44f245777f0b513310c2ca3b135759397dd2a",
+      "target": "drivers/phy/realtek/phy-rtk-usb3.i"
+    },
+    {
+      "bytes": 2826017,
+      "sha256": "9187fc065536f2c2a8c6d95e0b3f9b2574453100e13b6a141e9153b65fcc49d9",
+      "target": "drivers/power/supply/qcom_smbx.i"
+    },
+    {
+      "bytes": 2674675,
+      "sha256": "15c222d6305cb988bca63ed26c6555677c618e8710e210e4e68521b5a92894fa",
+      "target": "drivers/pwm/pwm-imx1.i"
+    },
+    {
+      "bytes": 2728503,
+      "sha256": "3ef2187715d65ed106beb0e6c248cdf4a9389764e53391cd07b70b85072df0cc",
+      "target": "drivers/pwm/pwm-keembay.i"
+    },
+    {
+      "bytes": 3534630,
+      "sha256": "71456b31e4ad342b8572cf05dd31ccae07641fddfeecc666fc200490c44536c2",
+      "target": "drivers/remoteproc/qcom_q6v5_wcss.i"
+    },
+    {
+      "bytes": 2807473,
+      "sha256": "306ddfe75f302bb5a9522f2f3a45f4e20c0c8de8a9a623331d83756dce2090de",
+      "target": "drivers/rtc/rtc-imxdi.i"
+    },
+    {
+      "bytes": 2795757,
+      "sha256": "74ede92454816b9490b49b9fc7a416063841723f97ccd1c5756126851cfa588d",
+      "target": "drivers/rtc/rtc-mxc.i"
+    },
+    {
+      "bytes": 2903641,
+      "sha256": "601892ba90d21b238ec8fef2d5f5bd88f018cd3d945bc9aaa9fae87cd81982e0",
+      "target": "drivers/rtc/rtc-stm32.i"
+    },
+    {
+      "bytes": 2696485,
+      "sha256": "48760fe230e0b3d73bbdbbc2299fd7636f4b18315fa73aca018d7094dce5d8b5",
+      "target": "drivers/soc/qcom/qcom_gsbi.i"
+    },
+    {
+      "bytes": 2677179,
+      "sha256": "b7a45ab88a95bdc2dc4ebcefff731aa712c53f9445aaa4f2178b010c0450ecc0",
+      "target": "drivers/soc/qcom/rpm_master_stats.i"
+    },
+    {
+      "bytes": 3447351,
+      "sha256": "b8360a1151be6fbace740a95848835433ee16e0dc04a2145da6e51212c400fea",
+      "target": "drivers/spi/spi-tegra20-slink.i"
+    },
+    {
+      "bytes": 4225554,
+      "sha256": "5db73ce73d6468bcdf2fc999118d4d4c93ccc601f0a489fc51bc1131162bcccd",
+      "target": "drivers/ufs/host/ufs-mediatek.i"
+    },
+    {
+      "bytes": 2783264,
+      "sha256": "4401d92b66654073a2e3980d867b19d7671be454b00fab3ae6e1559e93df0084",
+      "target": "drivers/watchdog/rzn1_wdt.i"
+    },
+    {
+      "bytes": 2714376,
+      "sha256": "f148f956da59339743951876b0471f87f7ddc597bb2e876d29d251a0278291c4",
+      "target": "drivers/watchdog/rzv2h_wdt.i"
+    },
+    {
+      "bytes": 4749652,
+      "sha256": "44ccc1e75febd1b428c0176f7a6d41814948bdeea364279d002f6e27e51783a1",
+      "target": "drivers/xen/pvcalls-back.i"
+    },
+    {
+      "bytes": 4518541,
+      "sha256": "71a001b5989f05b065557132f9549690328c81253aab0a2030433b413a4ea6f0",
+      "target": "drivers/xen/pvcalls-front.i"
+    },
+    {
+      "bytes": 3276409,
+      "sha256": "00846199bcb5d18a50eeb60fc0ade3e3a086458d8be4b2c48c5d1dfd9c1d410e",
+      "target": "sound/soc/codecs/mt6359-accdet.i"
+    },
+    {
+      "bytes": 4514888,
+      "sha256": "571acafc05c21cd268678663b0c5df8877680fb341de267e469dac4ee9b6311d",
+      "target": "sound/soc/codecs/rt5677.i"
+    },
+    {
+      "bytes": 4016413,
+      "sha256": "981dd56bba2f443f23a08c83de7c03fd256e27e2ae25b1c4b6a9d26c1b5d609a",
+      "target": "sound/soc/fsl/imx-rpmsg.i"
+    },
+    {
+      "bytes": 3197554,
+      "sha256": "e6caff8d5f62ae2075d3c35bedf34f83a47bd2b0f6954e0922a350b53d31c49e",
+      "target": "sound/soc/kirkwood/armada-370-db.i"
+    },
+    {
+      "bytes": 3214900,
+      "sha256": "fa339513d632bdac95717fa536fa17edcb7c8afada86d35fa73b11967c63047d",
+      "target": "sound/soc/mediatek/mt2701/mt2701-wm8960.i"
+    },
+    {
+      "bytes": 3202935,
+      "sha256": "30a44a6ea053cea0c487f12b7854809f39de7963afe782efe4e40da9678d2f13",
+      "target": "sound/soc/mediatek/mt8173/mt8173-max98090.i"
+    },
+    {
+      "bytes": 3818306,
+      "sha256": "de42e94ccd4e3cf6c5e733ff59553bb9b4d7406f1698a307c5592e44c48bde5c",
+      "target": "sound/soc/mediatek/mt8186/mt8186-mt6366.i"
+    },
+    {
+      "bytes": 3221387,
+      "sha256": "ae6a5a2ab29f81e7b4de7117c605e2689e60c0ba7bd9639f9866c80018c84c71",
+      "target": "sound/soc/rockchip/rk3288_hdmi_analog.i"
+    },
+    {
+      "bytes": 3256650,
+      "sha256": "7fbe0f7d5cb9f27725dae4adc5ac1b65557bc941cb8334b27bd17ac0c63159c8",
+      "target": "sound/soc/samsung/midas_wm1811.i"
+    },
+    {
+      "bytes": 2765750,
+      "sha256": "e48b8672781c6d1ef8c1c0c0452dbd7c5a4c652178d9434d2b6dc87f21379deb",
+      "target": "sound/soc/sprd/sprd-mcdt.i"
+    }
+  ]
+}

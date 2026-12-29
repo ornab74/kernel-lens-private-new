@@ -1,0 +1,870 @@
+{
+  "build": "coverage",
+  "dropped": 1936,
+  "duplicate_records": 7341,
+  "identities_after": 68917,
+  "index": "589ad9346f4ea611e909c9e0f5dd86ecf0bc485586f47311b11fe673e5a66845",
+  "ledger": "fee8eb183c11cabc211cdc76807573d7100f71325f389bb454ee828d756bec03",
+  "model_delta": "73e92c31bd7b4da7801c875a146ca82b3414b81ceee57caf17c3d6238a76d194",
+  "model_file": "42e9394e438990852bcaf95c36f4e321190d444ea973a4adb3c62d90ca304f97",
+  "no_target": 2916,
+  "predictions": "9a4a309891a1d86419a2e99bfb1035eaeca2d81a151eb3a73bc289786cd97bfe",
+  "previous": "9bb4a03f22351d8061b5e1a8cee25f0e04b430f7e5d507b862fe8391f05302b7",
+  "rows": 77238,
+  "scores": {
+    "all": {
+      "abstained": 4581,
+      "correct": 62305,
+      "errors": 95,
+      "guessed": 62400,
+      "previous": 62399,
+      "previous_correct": 62304,
+      "resolved": 66981
+    },
+    "conflict": {
+      "abstained": 0,
+      "correct": 0,
+      "errors": 0,
+      "guessed": 0,
+      "previous": 0,
+      "previous_correct": 0,
+      "resolved": 0
+    },
+    "edited": {
+      "abstained": 0,
+      "correct": 0,
+      "errors": 0,
+      "guessed": 0,
+      "previous": 0,
+      "previous_correct": 0,
+      "resolved": 0
+    },
+    "edited_and_new_size": {
+      "abstained": 0,
+      "correct": 0,
+      "errors": 0,
+      "guessed": 0,
+      "previous": 0,
+      "previous_correct": 0,
+      "resolved": 0
+    },
+    "new": {
+      "abstained": 4581,
+      "correct": 0,
+      "errors": 0,
+      "guessed": 0,
+      "previous": 0,
+      "previous_correct": 0,
+      "resolved": 4581
+    },
+    "other_arch": {
+      "abstained": 0,
+      "correct": 0,
+      "errors": 0,
+      "guessed": 0,
+      "previous": 0,
+      "previous_correct": 0,
+      "resolved": 0
+    },
+    "other_config": {
+      "abstained": 0,
+      "correct": 62305,
+      "errors": 95,
+      "guessed": 62400,
+      "previous": 62399,
+      "previous_correct": 62304,
+      "resolved": 62400
+    },
+    "same_config": {
+      "abstained": 0,
+      "correct": 0,
+      "errors": 0,
+      "guessed": 0,
+      "previous": 0,
+      "previous_correct": 0,
+      "resolved": 0
+    },
+    "same_shape": {
+      "abstained": 0,
+      "correct": 0,
+      "errors": 0,
+      "guessed": 0,
+      "previous": 0,
+      "previous_correct": 0,
+      "resolved": 0
+    },
+    "size_transition": {
+      "abstained": 0,
+      "correct": 62082,
+      "errors": 95,
+      "guessed": 62177,
+      "previous": 62177,
+      "previous_correct": 62082,
+      "resolved": 62177
+    }
+  },
+  "training_rows": 66981,
+  "updated": 66759,
+  "wrong_paths": [
+    [
+      "",
+      "__bitmap_unplug.cold",
+      "drivers/md/md-bitmap.c",
+      "drivers/md/md.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "__dev_queue_xmit.cold",
+      "net/core/dev.c",
+      "include/linux/netdevice.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "__devm_drm_panel_alloc.cold",
+      "drivers/gpu/drm/drm_panel.c",
+      "include/linux/device.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "__do_sys_flock.cold",
+      "fs/locks.c",
+      "include/linux/slab.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "__e1000e_disable_aspm.cold",
+      "drivers/net/ethernet/intel/e1000e/netdev.c",
+      "include/linux/pci.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "__efi_mem_desc_lookup.cold",
+      "drivers/firmware/efi/efi.c",
+      "include/linux/platform_device.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "__handle_irq_event_percpu.cold",
+      "kernel/irq/handle.c",
+      "kernel/irq/debug.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "__iommu_dma_alloc_noncontiguous.cold",
+      "drivers/iommu/dma-iommu.c",
+      "include/linux/log2.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "__ip_do_redirect.cold",
+      "net/ipv4/route.c",
+      "include/net/route.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "__trace_kprobe_create.cold",
+      "kernel/trace/trace_kprobe.c",
+      "include/linux/trace_events.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "__trace_uprobe_create.cold",
+      "kernel/trace/trace_uprobe.c",
+      "include/linux/gfp.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "assert_dp_port.constprop.0.cold",
+      "drivers/gpu/drm/i915/display/g4x_dp.c",
+      "include/linux/string_choices.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "assert_fdi_rx_pll.cold",
+      "drivers/gpu/drm/i915/display/intel_fdi.c",
+      "include/linux/string_choices.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "assert_fdi_tx.cold",
+      "drivers/gpu/drm/i915/display/intel_fdi.c",
+      "include/linux/string_choices.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "assert_transcoder.cold",
+      "drivers/gpu/drm/i915/display/intel_display.c",
+      "include/linux/string_choices.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "ata_scsi_slave_alloc.cold",
+      "drivers/ata/libata-scsi.c",
+      "include/linux/device.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "ata_scsi_zbc_in_xlat.cold",
+      "drivers/ata/libata-scsi.c",
+      "include/linux/device.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "blk_mq_alloc_tag_set.cold",
+      "block/blk-mq.c",
+      "include/linux/gfp.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "bus_add_driver.cold",
+      "drivers/base/bus.c",
+      "include/linux/device.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "control_work_handler.cold",
+      "drivers/char/virtio_console.c",
+      "include/linux/fs.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "device_shutdown.cold",
+      "drivers/base/core.c",
+      "include/linux/device.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "dm_set_target_max_io_len.cold",
+      "drivers/md/dm.c",
+      "arch/x86/include/asm/bitops.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "dma_direct_map_resource.cold",
+      "kernel/dma/direct.c",
+      "include/linux/gfp.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "dmar_disable_qi.cold",
+      "drivers/iommu/intel/dmar.c",
+      "drivers/iommu/intel/iommu.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "dw_dma_tasklet.cold",
+      "drivers/dma/dw/core.c",
+      "include/linux/spinlock.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "dwc_dostart.cold",
+      "drivers/dma/dw/core.c",
+      "arch/x86/include/asm/io.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "early_enable_iommus.cold",
+      "drivers/iommu/amd/init.c",
+      "include/linux/slab.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "ehci_handle_controller_death.cold",
+      "drivers/usb/host/ehci-timer.c",
+      "drivers/usb/host/ehci-hcd.c",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "ehci_handle_intr_unlinks.cold",
+      "drivers/usb/host/ehci-timer.c",
+      "drivers/usb/host/ehci-q.c",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "ehci_hub_control.cold",
+      "drivers/usb/host/ehci-hub.c",
+      "drivers/usb/host/ehci-sysfs.c",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "ehci_irq.cold",
+      "drivers/usb/host/ehci-hcd.c",
+      "drivers/usb/host/ehci-timer.c",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "ene_tune_bridge.cold",
+      "drivers/pcmcia/ti113x.h",
+      "drivers/pcmcia/ricoh.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "hid_open_report.cold",
+      "drivers/hid/hid-core.c",
+      "include/linux/hid.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "i8042_probe.cold",
+      "drivers/input/serio/i8042.c",
+      "drivers/input/serio/i8042-acpipnpio.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "i915_gpu_error_sysfs_setup.cold",
+      "drivers/gpu/drm/i915/i915_gpu_error.c",
+      "include/linux/refcount.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "intel_cpufreq_cpu_init.cold",
+      "drivers/cpufreq/intel_pstate.c",
+      "include/linux/find.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "intel_psr2_sel_fetch_update.cold",
+      "drivers/gpu/drm/i915/display/intel_psr.c",
+      "include/linux/workqueue.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "intel_shared_dpll_state_verify.cold",
+      "drivers/gpu/drm/i915/display/intel_dpll_mgr.c",
+      "include/linux/string_choices.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "intel_uncore_setup_mmio.cold",
+      "drivers/gpu/drm/i915/intel_uncore.c",
+      "include/linux/device.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "intel_vblank_evade.cold",
+      "drivers/gpu/drm/i915/display/intel_vblank.c",
+      "include/linux/string_choices.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "iommu_dma_map_page.cold",
+      "drivers/iommu/dma-iommu.c",
+      "include/linux/gfp.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "iommu_setup_dma_ops.cold",
+      "drivers/iommu/dma-iommu.c",
+      "include/linux/gfp.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "iommu_v1_map_pages.cold",
+      "drivers/iommu/amd/io_pgtable.c",
+      "include/linux/gfp.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "ip_rt_send_redirect.cold",
+      "net/ipv4/route.c",
+      "include/net/dst_ops.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "mark_tsc_async_resets.cold",
+      "arch/x86/kernel/tsc_sync.c",
+      "include/linux/workqueue.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "md_check_no_bitmap.cold",
+      "drivers/md/md.c",
+      "drivers/md/md.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "md_setup_cluster.cold",
+      "drivers/md/md.c",
+      "drivers/md/md.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "md_start_sync.cold",
+      "drivers/md/md.c",
+      "drivers/md/md.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "mei_timer.cold",
+      "drivers/misc/mei/interrupt.c",
+      "drivers/misc/mei/client.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "mls_read_level.cold",
+      "security/selinux/ss/policydb.c",
+      "security/selinux/ss/ebitmap.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "nv_open.cold",
+      "drivers/net/ethernet/nvidia/forcedeth.c",
+      "include/linux/device.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "nv_set_pauseparam.cold",
+      "drivers/net/ethernet/nvidia/forcedeth.c",
+      "arch/x86/include/asm/io.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "nvmem_register.cold",
+      "drivers/nvmem/core.c",
+      "include/linux/device.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "ohci_irq.cold",
+      "drivers/usb/host/ohci-hcd.c",
+      "drivers/usb/host/ohci-hub.c",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "ohci_rh_resume.cold",
+      "drivers/usb/host/ohci-hub.c",
+      "drivers/usb/host/ohci-hcd.c",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "pci_bus_generic_read_dev_vendor_id.cold",
+      "drivers/pci/probe.c",
+      "include/linux/pci.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "pci_serr_error.cold",
+      "arch/x86/kernel/nmi.c",
+      "arch/x86/include/asm/shared/io.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "pci_setup_bridge_mmio_pref.cold",
+      "drivers/pci/setup-bus.c",
+      "include/linux/device.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "pcibios_lookup_irq.cold",
+      "arch/x86/pci/irq.c",
+      "arch/x86/include/asm/shared/io.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "pcie_failed_link_retrain.cold",
+      "drivers/pci/quirks.c",
+      "include/linux/device.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "pcpu_alloc_noprof.cold",
+      "mm/percpu.c",
+      "include/linux/gfp.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "pirq_enable_irq.cold",
+      "arch/x86/pci/irq.c",
+      "include/linux/device.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "pnp_add_resource.cold",
+      "drivers/pnp/resource.c",
+      "include/linux/device.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "print_cpu_stall_info.cold",
+      "kernel/rcu/tree_stall.h",
+      "kernel/rcu/tree_plugin.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "qi_submit_sync.cold",
+      "drivers/iommu/intel/dmar.c",
+      "include/linux/device.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "quirk_ad1815_mpu_resources.cold",
+      "drivers/pnp/quirks.c",
+      "include/linux/device.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "quirk_amd_mmconfig_area.cold",
+      "drivers/pnp/quirks.c",
+      "include/linux/device.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "quirk_intel_mc_errata.cold",
+      "drivers/pci/quirks.c",
+      "arch/x86/include/asm/io.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "quirk_passive_release.cold",
+      "drivers/pci/quirks.c",
+      "arch/x86/include/asm/shared/io.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "rb_allocate_cpu_buffer.cold",
+      "kernel/trace/ring_buffer.c",
+      "include/linux/gfp.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "rcu_exp_wait_wake.cold",
+      "kernel/rcu/tree.c",
+      "kernel/rcu/tree_exp.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "rcu_init_geometry.cold",
+      "kernel/rcu/tree.c",
+      "kernel/rcu/tree_exp.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "rcu_watching_snap_recheck.cold",
+      "kernel/rcu/tree.c",
+      "kernel/rcu/tree_stall.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "ricoh_set_clkrun.cold",
+      "drivers/pcmcia/ricoh.h",
+      "drivers/pcmcia/o2micro.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "rtl_task.cold",
+      "drivers/net/ethernet/realtek/r8169_main.c",
+      "include/linux/gfp.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "safe_delay_store.cold",
+      "drivers/md/md.c",
+      "drivers/md/md.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "sch_direct_xmit.cold",
+      "net/sched/sch_generic.c",
+      "include/linux/netdevice.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "sched_init_numa.cold",
+      "kernel/sched/topology.c",
+      "include/linux/bitmap.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "serial_core_unregister_port.cold",
+      "drivers/tty/serial/serial_core.c",
+      "include/linux/serial_core.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "serialize_policy_store.cold",
+      "drivers/md/md.c",
+      "drivers/md/md.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "snd_ctl_new1.cold",
+      "sound/core/control.c",
+      "sound/core/control_compat.c",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "sony_probe.cold",
+      "drivers/hid/hid-sony.c",
+      "include/linux/hid.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "sugov_init.cold",
+      "kernel/sched/cpufreq_schedutil.c",
+      "kernel/sched/clock.c",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "super_1_validate.cold",
+      "drivers/md/md.c",
+      "drivers/md/md.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "sync_rcu_do_polled_gp.cold",
+      "kernel/rcu/tree_exp.h",
+      "arch/x86/include/asm/bitops.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "tcp_parse_options.cold",
+      "net/ipv4/tcp_input.c",
+      "include/linux/ipv6.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "try_to_bring_up_aggregate_device.cold",
+      "drivers/base/component.c",
+      "include/linux/device.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "uncore_mmio_read_counter.cold",
+      "arch/x86/events/intel/uncore.c",
+      "include/linux/slab.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "update_array_info.cold",
+      "drivers/md/md.c",
+      "drivers/md/md.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "usb_authorize_device.cold",
+      "drivers/usb/core/hub.c",
+      "include/linux/pm_runtime.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "usb_hub_init.cold",
+      "drivers/usb/core/hub.c",
+      "drivers/usb/core/hub.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "usb_new_device.cold",
+      "drivers/usb/core/hub.c",
+      "include/linux/device.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "usb_reset_configuration.cold",
+      "drivers/usb/core/message.c",
+      "include/linux/device.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "virtnet_vlan_rx_kill_vid.cold",
+      "drivers/net/virtio_net.c",
+      "include/linux/err.h",
+      "other_config",
+      7
+    ],
+    [
+      "",
+      "x509_note_signature.cold",
+      "crypto/asymmetric_keys/x509_cert_parser.c",
+      "include/linux/err.h",
+      "other_config",
+      7
+    ]
+  ]
+}

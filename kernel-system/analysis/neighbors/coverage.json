@@ -1,0 +1,250 @@
+{
+  "build": "coverage",
+  "examples": {
+    "conflict": [
+      {
+        "guess": null,
+        "left": "intel_dsb_wait_dsl",
+        "method": "conflict",
+        "module": "",
+        "name": "__intel_de_read_fw",
+        "right": "intel_dsb_reg_write",
+        "source": "drivers/gpu/drm/i915/display/intel_de.h"
+      },
+      {
+        "guess": null,
+        "left": "vring_transport_features",
+        "method": "conflict",
+        "module": "",
+        "name": "dma_map_single_attrs",
+        "right": "virtqueue_dma_map_single_attrs",
+        "source": "include/linux/dma-mapping.h"
+      },
+      {
+        "guess": null,
+        "left": "run_again",
+        "method": "conflict",
+        "module": "",
+        "name": "drv_can_neg_ttlm",
+        "right": "ieee80211_disable_rssi_reports",
+        "source": "net/mac80211/driver-ops.h"
+      },
+      {
+        "guess": null,
+        "left": "ieee80211_sta_active_ibss",
+        "method": "conflict",
+        "module": "",
+        "name": "drv_leave_ibss",
+        "right": "ieee80211_ibss_disconnect",
+        "source": "net/mac80211/driver-ops.h"
+      },
+      {
+        "guess": null,
+        "left": "no_page_table",
+        "method": "conflict",
+        "module": "",
+        "name": "gup_must_unshare",
+        "right": "check_vma_flags",
+        "source": "mm/internal.h"
+      },
+      {
+        "guess": null,
+        "left": "alloc_cpu_rmap",
+        "method": "conflict",
+        "module": "",
+        "name": "kref_put.constprop.0",
+        "right": "cpu_rmap_put",
+        "source": "include/linux/kref.h"
+      }
+    ],
+    "correct": [
+      {
+        "guess": "lib/zstd/decompress/huf_decompress.c",
+        "left": "HUF_decompress1X1_usingDTable_internal_bmi2",
+        "method": "neighbors",
+        "module": "",
+        "name": "HUF_decompress1X1_usingDTable_internal",
+        "right": "HUF_decompress1X2_usingDTable_internal_bmi2",
+        "source": "lib/zstd/decompress/huf_decompress.c"
+      },
+      {
+        "guess": "lib/zstd/decompress/huf_decompress.c",
+        "left": "HUF_readDTableX1_wksp_bmi2",
+        "method": "neighbors",
+        "module": "",
+        "name": "HUF_decompress4X1_DCtx_wksp_bmi2",
+        "right": "HUF_readDTableX1_wksp",
+        "source": "lib/zstd/decompress/huf_decompress.c"
+      },
+      {
+        "guess": "lib/zstd/decompress/huf_decompress.c",
+        "left": "HUF_decompress4X1_usingDTable_internal_bmi2",
+        "method": "neighbors",
+        "module": "",
+        "name": "HUF_decompress4X1_usingDTable_internal",
+        "right": "HUF_decompress4X2_usingDTable_internal_default",
+        "source": "lib/zstd/decompress/huf_decompress.c"
+      },
+      {
+        "guess": "lib/zstd/decompress/huf_decompress.c",
+        "left": "HUF_readDTableX2_wksp_bmi2",
+        "method": "neighbors",
+        "module": "",
+        "name": "HUF_decompress4X2_DCtx_wksp_bmi2",
+        "right": "HUF_readDTableX2_wksp",
+        "source": "lib/zstd/decompress/huf_decompress.c"
+      },
+      {
+        "guess": "lib/zstd/decompress/huf_decompress.c",
+        "left": "HUF_decompress4X2_usingDTable_internal_bmi2",
+        "method": "neighbors",
+        "module": "",
+        "name": "HUF_decompress4X2_usingDTable_internal",
+        "right": "HUF_readDTableX1_wksp_bmi2",
+        "source": "lib/zstd/decompress/huf_decompress.c"
+      },
+      {
+        "guess": "drivers/gpu/drm/i915/gt/intel_gt_sysfs_pm.c",
+        "left": "RP1_freq_mhz_show",
+        "method": "neighbors",
+        "module": "",
+        "name": "RP0_freq_mhz_show_common",
+        "right": "RP0_freq_mhz_dev_show",
+        "source": "drivers/gpu/drm/i915/gt/intel_gt_sysfs_pm.c"
+      }
+    ],
+    "wrong": [
+      {
+        "guess": "lib/zstd/common/fse_decompress.c",
+        "left": "FSE_buildDTable_internal",
+        "method": "neighbors",
+        "module": "",
+        "name": "FSE_initDState",
+        "right": "FSE_decompress_wksp_body_bmi2",
+        "source": "lib/zstd/common/fse.h"
+      },
+      {
+        "guess": "net/wireless/nl80211.c",
+        "left": "nl80211_del_station",
+        "method": "neighbors",
+        "module": "",
+        "name": "WARN_INVALID_LINK_ID",
+        "right": "nl80211_send_chandef",
+        "source": "include/net/cfg80211.h"
+      },
+      {
+        "guess": "drivers/base/core.c",
+        "left": "fw_devlink_dev_sync_state",
+        "method": "neighbors",
+        "module": "",
+        "name": "__free_kfree",
+        "right": "device_link_put_kref",
+        "source": "include/linux/slab.h"
+      },
+      {
+        "guess": "mm/hugetlb_vmemmap.c",
+        "left": "hugetlb_fault.cold",
+        "method": "family",
+        "module": "",
+        "name": "__hugetlb_vmemmap_restore_folio.cold",
+        "right": "next_present_section_nr",
+        "source": "include/linux/gfp.h"
+      },
+      {
+        "guess": "drivers/iommu/intel/nested.c",
+        "left": "intel_nested_attach_dev",
+        "method": "neighbors",
+        "module": "",
+        "name": "__iommu_copy_struct_from_user.constprop.0",
+        "right": "intel_nested_cache_invalidate_user",
+        "source": "include/linux/iommu.h"
+      },
+      {
+        "guess": "net/core/filter.c",
+        "left": "bpf_sk_setsockopt",
+        "method": "neighbors",
+        "module": "",
+        "name": "__ipv6_neigh_lookup_noref_stub",
+        "right": "bpf_ipv6_fib_lookup",
+        "source": "include/net/ndisc.h"
+      }
+    ]
+  },
+  "frozen": "891154b2484dd5bdf739ec70509589a57197ebf0ab57a26009c42bd33b62f6b2",
+  "ledger": "fee8eb183c11cabc211cdc76807573d7100f71325f389bb454ee828d756bec03",
+  "new": 6774,
+  "previous": "9bb4a03f22351d8061b5e1a8cee25f0e04b430f7e5d507b862fe8391f05302b7",
+  "scores": {
+    "both": {
+      "abstained": 0,
+      "correct": 521,
+      "errors": 4,
+      "offered": 525,
+      "tested": 525
+    },
+    "built-in": {
+      "abstained": 631,
+      "correct": 3651,
+      "errors": 278,
+      "offered": 3929,
+      "tested": 4560
+    },
+    "combined": {
+      "abstained": 649,
+      "correct": 3654,
+      "errors": 278,
+      "offered": 3932,
+      "tested": 4581
+    },
+    "conflict": {
+      "abstained": 8,
+      "correct": 0,
+      "errors": 0,
+      "offered": 0,
+      "tested": 8
+    },
+    "family": {
+      "abstained": 0,
+      "correct": 84,
+      "errors": 6,
+      "offered": 90,
+      "tested": 90
+    },
+    "family alone": {
+      "abstained": 3958,
+      "correct": 612,
+      "errors": 11,
+      "offered": 623,
+      "tested": 4581
+    },
+    "modules": {
+      "abstained": 18,
+      "correct": 3,
+      "errors": 0,
+      "offered": 3,
+      "tested": 21
+    },
+    "neighbors": {
+      "abstained": 0,
+      "correct": 3049,
+      "errors": 268,
+      "offered": 3317,
+      "tested": 3317
+    },
+    "neighbors alone": {
+      "abstained": 731,
+      "correct": 3571,
+      "errors": 279,
+      "offered": 3850,
+      "tested": 4581
+    },
+    "no agreement": {
+      "abstained": 641,
+      "correct": 0,
+      "errors": 0,
+      "offered": 0,
+      "tested": 641
+    }
+  },
+  "window": 8
+}
