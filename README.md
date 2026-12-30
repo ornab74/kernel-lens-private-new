@@ -136,6 +136,153 @@ $$
 
 subject to the fail-closed safety constraints above. Binary execution fields can make repair evidence more searchable and experiments more selective, but they do not replace engineering judgment or independent verification.
 
+## A clearer theory of binary execution fields
+
+### The motivating change in viewpoint
+
+A conventional binary view is a file-centric view: bytes are decoded into instructions, instructions are grouped into basic blocks, and blocks are connected into a control-flow graph. That representation is indispensable, but it answers only a narrow question: *what could execute according to the static artifact?* Kernel security work asks a different question: *what behavior can the machine exhibit when this artifact interacts with memory allocators, interrupts, concurrency, user input, hardware, and other kernel subsystems?*
+
+Binary execution field theory is a proposal for representing that larger object. It does not claim that a binary has a single deterministic meaning independent of context. Instead, it models a family of context-indexed behaviors. For an executable object $B$, input $x$, environment $e$, scheduler trace $s$, and machine state $m$, define the observable behavior
+
+$$
+\mathcal{B}(B,x,e,s,m) = (\text{control},\text{memory},\text{effects},\text{outputs},\text{faults}).
+$$
+
+The **field** is the structured collection of these behaviors, their dependencies, and their provenance. A field is therefore closer to a physical field than to a list: a local change can propagate along dependency edges, and the effect of that change depends on the point at which the field is sampled.
+
+### What is inside a field?
+
+The implementation treats the field as several synchronized layers:
+
+| Layer | Question | Typical evidence |
+|---|---|---|
+| Control | Which paths can execute? | CFGs, call graphs, branch predicates, reachability traces |
+| Data | Which values depend on which inputs? | SSA-like dependencies, taint, range facts |
+| Memory | Which objects are read, written, freed, or aliased? | allocator events, object bounds, lifetime edges |
+| Synchronization | Which orderings are required? | locks, atomics, interrupts, scheduler interleavings |
+| Privilege | Which authority crosses the boundary? | credentials, namespaces, ioctl/syscall transitions |
+| Protocol | Which state machine is being implemented? | packet fields, parser states, rejection states |
+| Observable effect | What can a user or device observe? | return codes, files, sockets, timing, counters |
+| Provenance | What exact artifact produced the observation? | source hashes, object hashes, build IDs, configs |
+
+These layers are linked. A length field in a packet may influence a branch, a pointer arithmetic expression, an allocation size, a read, and a later user-visible response. A binary field stores those links so a repair can be inspected as a change to a causal neighborhood rather than as an unexplained instruction delta.
+
+### A formal field representation
+
+Let $V$ be the set of instructions and basic blocks, and let $E$ be typed dependency edges. We represent a field as a labelled graph
+
+$$
+\Phi(B,e)=\big(V,E,X,W,H\big),
+$$
+
+where $X$ contains input and state variables, $W$ contains observed weights such as frequencies or costs, and $H$ contains provenance hashes. Each node has a feature vector
+
+$$
+z_v = [\text{opcode},\text{source},\text{types},\text{ranges},\text{privilege},\text{lifetime}].
+$$
+
+Each edge has a relation label such as `control`, `data`, `memory`, `lock`, `protocol`, or `source-maps-to`. A trace samples a path through this graph. A campaign samples many paths and accumulates a distribution rather than a single trace.
+
+For a proposed repair $r$, the field delta is
+
+$$
+\Delta_r = \Phi(B_r,e)-\Phi(B_0,e).
+$$
+
+The delta is useful only when accompanied by a coverage set $\mathcal{C}$. A claim about behavior outside $\mathcal{C}$ is an extrapolation, not an observation.
+
+### Why inference surfaces are needed
+
+Suppose there are $N$ candidate vulnerabilities, $M$ possible tests, and $K$ plausible environments. Exhaustive execution has rough cost
+
+$$
+T_{\mathrm{exhaustive}} = O(NMK).
+$$
+
+For a kernel, $K$ is effectively unbounded because it includes packet shapes, allocator histories, CPU counts, timing, device responses, and concurrent schedules. The inference surface reduces the first pass to a selective problem. It estimates which tests distinguish candidate explanations, then sends only high-value tests to execution.
+
+The selection policy can be written as
+
+$$
+q^* = \arg\max_{q \in \mathcal{Q}} \frac{\mathbb{E}[\Delta \text{risk}(q)]}{\text{compile}(q)+\text{run}(q)+\text{review}(q)}.
+$$
+
+The numerator is not “how many tests pass.” It is how much the test separates a safe repair from a plausible regression. This is why a single boundary state can be more valuable than thousands of ordinary inputs.
+
+### The reverse direction
+
+Forward inference asks: “Given this test, what might happen?” Reverse inference asks: “Given the uncertainty we still have, which test or engineer question should happen next?” The reverse surface consumes:
+
+* unresolved field differences;
+* competing oracle hypotheses;
+* transfer uncertainty between repair families;
+* historical regression patterns;
+* execution cost and availability;
+* the blast radius if a wrong answer is generalized.
+
+For each possible query $q$, the system estimates a posterior over outcomes. It chooses a query when the expected posterior contraction is larger than its cost. If the posterior remains broad after cheap tests, the system escalates to a more expensive sanitizer run, a kernel boot, or an engineer question. The process is therefore a controlled sequence of experiments rather than a single model prediction.
+
+### Learning invariants without confusing bugs with intent
+
+The hardest problem is oracle generation. A behavior that changes after a patch may be the intended fix, an unintended regression, or an unobserved consequence. The system classifies candidate invariants by origin:
+
+1. **Specification invariants** come from documented interfaces, source comments, protocol standards, or explicit reviewer decisions.
+2. **Mechanically derived invariants** come from object bounds, type constraints, lock rules, and source-to-binary correspondence.
+3. **Empirical invariants** are repeated observations across validated repairs and workloads.
+4. **Hypothesized invariants** are model suggestions that still require human confirmation.
+
+Only the first three classes can gate a repair automatically. A hypothesized invariant can generate a test, but it cannot authorize a release. This distinction is the practical answer to the question “How does the model know what should remain invariant?” It does not know by intuition; it learns candidates from evidence, labels their provenance, and waits for validation.
+
+### Guarding against confident errors
+
+Confidence is tracked as a vector rather than a scalar:
+
+$$
+\mathbf{c} = (c_{\mathrm{calibration}},c_{\mathrm{coverage}},c_{\mathrm{transfer}},c_{\mathrm{provenance}}).
+$$
+
+The release gate uses the weakest component:
+
+$$
+c_{\mathrm{gate}} = \min(\mathbf{c}).
+$$
+
+This prevents a highly calibrated model on familiar fixtures from hiding zero transfer confidence on a novel subsystem. The system also maintains a disagreement score across models, source rules, and replay results. High confidence plus high disagreement is treated as an escalation signal, not a green light.
+
+### Engineering innovations from the experiments
+
+The experiments produced several reusable ideas:
+
+* **Meta-dispatch mutation:** compile one sanitizer-enabled dispatcher and vary literals at runtime, while retaining exact candidate identities and replay records.
+* **Boundary-first refinement:** generate tests around the smallest unresolved range, length, lifetime, or state transition rather than sampling uniformly.
+* **Evidence routing:** reuse evidence only when family identity, contracts, and fault signatures agree; otherwise abstain.
+* **Source-to-binary gates:** pause execution until source hashes, object hashes, build IDs, configuration, and ELF bounds match the reviewed record.
+* **Performance skepticism:** require stable controls, reserved workloads, and paired layouts before calling an instruction-count change a speedup.
+* **Negative-result preservation:** store rejected optimizations and failed transfers as first-class training evidence so the system learns where not to generalize.
+
+### Interpreting the Linux results
+
+The project should be read as a rigorous research instrument, not as an autonomous vulnerability factory. Fourteen documented upstream repair cases provided a grounded baseline. The mutation study demonstrated high throughput but also showed that many textual candidates collapse into the same behavioral outcome. The generated boundary tests were more important than the raw candidate count because they found the cases that looked safe under the initial fixture set. The optimization study demonstrated that functional equivalence and a promising model score are insufficient to establish a real performance improvement.
+
+The result is a disciplined division of labor. Machines explore, cluster, rank, replay, and measure. Engineers define intent, review contracts, interpret novel behavior, and decide whether evidence is sufficient for a release. The inference surface makes that collaboration faster by identifying the next most informative action, not by replacing the person responsible for the kernel.
+
+### Reproducibility checklist
+
+For every reported repair or optimization, the repository should contain:
+
+1. the exact source revision and configuration;
+2. the patch or transformation in reviewable form;
+3. source and binary hashes;
+4. the generated fixture and oracle definitions;
+5. sanitizer, KUnit, and source-contract results;
+6. negative controls and rejected candidates;
+7. performance controls, workloads, and raw measurements;
+8. model version, feature schema, and calibration data;
+9. independent replay records;
+10. a clear statement of what was *not* proven.
+
+This final item is part of the science. A binary execution field can make uncertainty explicit and actionable, but it cannot make finite experiments infinite. The trustworthy output of the system is therefore a bounded claim with a reproducible path to the evidence that supports it.
+
 ### Extended research note: from traces to a scientific operating system for repair
 
 #### Why “binary behavior” needs a field model
