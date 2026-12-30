@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "baseline": "The exact fourteen-repair Linux6.12.122 image51e141fe014b14f808d7817b0ec100f9898ae995a413012a736a6101e3afc7b8, full ELF2617215d0d128b4621f7945bde7cdf4b8b953d93673ffb81f3867cac81662cb3 and config7d67567e6a6ce3b7281956a318fad9700e22413700ca3e02c49426164e2c8780 must reproduce before optimization",
+  "selection": "One frozen selected.patch and SELECTION.json from the separate native scalar candidate screen, bound before optimized compilation and all new VM measurements",
+  "source_paths": ["fs/proc/task_mmu.c", "fs/seq_file.c", "net/ipv4/proc.c"],
+  "kernel_changes": "Only these three source files. No PGO, cryptographic code, configuration or module changes. The fourteen documented repair sources and forty authored local-state source contracts remain unchanged.",
+  "pairs": 7,
+  "successful_measurement_boots": 14,
+  "jobs": 35,
+  "design": "Seven fresh matched before/after guest pairs, with both roles launched concurrently. Two pairs per batch, maximum four measured guests. Alternate role submission order by block index. No old workload observations are reused.",
+  "kunit": "Both images receive fresh instruction-clock KUnit boots before performance execution; require176 individual passes,24 summaries and1 expected skip each",
+  "primary": "Median across seven matched blocks of weighted summed kernel instructions for all35 jobs. Percent changes computed within each pair before taking the median.",
+  "secondary": "Total kernel+userspace instruction changes, every perjob mean/median/range and the predeclared14 reporting-job subgroup. No native latency, throughput, energy or whole-kernel generalization claim.",
+  "reporting_jobs": ["memstat", "procstat", "smaps", "netstat", "snmp", "interfaces", "sysstat", "free", "ps", "pidstat", "iostat", "nettools", "netdev", "collector"],
+  "review": "Every job whose median kernel or total instruction count increases above2percent requires review. All legitimate output checks must match within every pair; all raw serial/counter intervals are revalidated.",
+  "forecast": "A null zero-change kernel/total forecast is frozen before execution. It is a control, not a trained causal prediction. Recorded measured posteriors and compiler-labelled source memory update only after data collection.",
+  "artifacts": "Snapshot exact executing programs; verify source/object/config/image/full-ELF/build-ID/payload/text/symbol/module identity. Baseline binary hardlinks allowed only after full reproduction and hash checks.",
+  "resumption": "Completed valid checkpoints compare before reuse. Incomplete or failed guest directories are preserved and require inspection rather than automatic retries. One evaluator and builder lock each.",
+  "scope": "Known upstream repairs retained plus one experimental optimization; local sanitizer contracts and isolated QEMU instruction events, not production certification or new vulnerability discovery"
+}

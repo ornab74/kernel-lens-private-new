@@ -1,0 +1,104 @@
+{
+  "name": "master",
+  "commit": {
+    "sha": "f69035c81d74357401522b7e4275fa6d7f482a85",
+    "node_id": "C_kwDOACN7MtoAKGY2OTAzNWM4MWQ3NDM1NzQwMTUyMmI3ZTQyNzVmYTZkN2Y0ODJhODU",
+    "commit": {
+      "author": {
+        "name": "Linus Torvalds",
+        "email": "torvalds@linux-foundation.org",
+        "date": "2026-12-30T01:10:42Z"
+      },
+      "committer": {
+        "name": "Linus Torvalds",
+        "email": "torvalds@linux-foundation.org",
+        "date": "2026-12-30T01:10:42Z"
+      },
+      "message": "Merge tag 'kgdb-7.5-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/danielt/linux\n\nPull kgdb updates from Daniel Thompson:\n \"Another small but useful set of kgdb improvements this cycle.\n\n   - Fix an overflow during CPU enumeration with high core counts (109+)\n     by introducing paged replies (Christian Aurich Zanettini Martins)\n   - Add sanity checks when choosing the number of BYTESPERWORD to be\n     included in memory dump (Alex Kazinsky)\n   - Improve protocol conformance by permitting zero-length packets\n     which gdb uses to probe feature support. This work also includes\n     work to suppress calling of cache maintenance functions for\n     zero-length blocks of memory (Fang Xieyan)\n   - Fix a use-after-free when a task is in the late stages of cleanup\n     and no longer has a parent (Chris Mason)\n   - Improve the comments that better describe the known limitations of\n     a debug-the-debugger option called nokgdbroundup (Xionggui Chen)\"\n\n* tag 'kgdb-7.5-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/danielt/linux:\n  kgdb: Warn against sharing the console UART with nokgdbroundup\n  kdb: don't read the parent of a reaped task\n  kgdb: Fix rejection of zero-length 'M' and 'X' packets\n  kgdb: Skip cache maintenance for a zero-length memory write\n  kdb: Reject non-positive BYTESPERWORD before division\n  kgdb: Fix buffer overflow in the qfThreadInfo packet handler",
+      "tree": {
+        "sha": "2e84e3d9971adebcd2ca590b96b2e6c75f097856",
+        "url": "https://api.github.com/repos/torvalds/linux/git/trees/2e84e3d9971adebcd2ca590b96b2e6c75f097856"
+      },
+      "url": "https://api.github.com/repos/torvalds/linux/git/commits/f69035c81d74357401522b7e4275fa6d7f482a85",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/torvalds/linux/commits/f69035c81d74357401522b7e4275fa6d7f482a85",
+    "html_url": "https://github.com/torvalds/linux/commit/f69035c81d74357401522b7e4275fa6d7f482a85",
+    "comments_url": "https://api.github.com/repos/torvalds/linux/commits/f69035c81d74357401522b7e4275fa6d7f482a85/comments",
+    "author": {
+      "login": "torvalds",
+      "id": 1024025,
+      "node_id": "MDQ6VXNlcjEwMjQwMjU=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1024025?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/torvalds",
+      "html_url": "https://github.com/torvalds",
+      "followers_url": "https://api.github.com/users/torvalds/followers",
+      "following_url": "https://api.github.com/users/torvalds/following{/other_user}",
+      "gists_url": "https://api.github.com/users/torvalds/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/torvalds/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/torvalds/subscriptions",
+      "organizations_url": "https://api.github.com/users/torvalds/orgs",
+      "repos_url": "https://api.github.com/users/torvalds/repos",
+      "events_url": "https://api.github.com/users/torvalds/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/torvalds/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "torvalds",
+      "id": 1024025,
+      "node_id": "MDQ6VXNlcjEwMjQwMjU=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1024025?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/torvalds",
+      "html_url": "https://github.com/torvalds",
+      "followers_url": "https://api.github.com/users/torvalds/followers",
+      "following_url": "https://api.github.com/users/torvalds/following{/other_user}",
+      "gists_url": "https://api.github.com/users/torvalds/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/torvalds/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/torvalds/subscriptions",
+      "organizations_url": "https://api.github.com/users/torvalds/orgs",
+      "repos_url": "https://api.github.com/users/torvalds/repos",
+      "events_url": "https://api.github.com/users/torvalds/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/torvalds/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "e182ec0160947099e3c446eddca3776cc6583c79",
+        "url": "https://api.github.com/repos/torvalds/linux/commits/e182ec0160947099e3c446eddca3776cc6583c79",
+        "html_url": "https://github.com/torvalds/linux/commit/e182ec0160947099e3c446eddca3776cc6583c79"
+      },
+      {
+        "sha": "2a76ad66546fd370d22792de7958064bc92b5991",
+        "url": "https://api.github.com/repos/torvalds/linux/commits/2a76ad66546fd370d22792de7958064bc92b5991",
+        "html_url": "https://github.com/torvalds/linux/commit/2a76ad66546fd370d22792de7958064bc92b5991"
+      }
+    ]
+  },
+  "_links": {
+    "self": "https://api.github.com/repos/torvalds/linux/branches/master",
+    "html": "https://github.com/torvalds/linux/tree/master"
+  },
+  "protected": false,
+  "protection": {
+    "enabled": false,
+    "required_status_checks": {
+      "enforcement_level": "off",
+      "contexts": [],
+      "checks": []
+    }
+  },
+  "protection_url": "https://api.github.com/repos/torvalds/linux/branches/master/protection"
+}

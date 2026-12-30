@@ -1,0 +1,15 @@
+# Bounded mutation candidate experiment
+
+Run `python3 -B run.py freeze`, `pilot`, `full`, `fit`, then `finish` in order. The output root is `/workspace/output/kernel-system/hyperscale/mutations`; existing source and evidence are read-only. A 100 MiB ceiling applies to the new outputs.
+
+Twelve reviewed expression operators generate 3,072 unique concrete source hashes across six earlier exact-source fixture families. All changes target copy capacities, headroom requirements, GUE ownership/lengths, TIPC bounds, RPL length/headroom or MPT request guards. The oracle CHECK statements, setup and simulated helper behaviors are inherited unchanged. There are no live packets, kernel boots, exploitation or cryptographic tasks. These are source candidates, not new CVEs, independent behaviors or novel repairs.
+
+One ASAN/UBSAN compiled meta-mutant exercises all parameter configurations. The concrete source changes and hashes are retained so candidates can be materialized without relying on IDs. The pilot separately compiles both argument edges for every operator:24 literal sources. Their complete own-family outcome masks must equal meta-dispatch masks. Original retained canonical and zero-operator baselines must pass all24,576 v2/v3 inputs. Sampled compilation does not imply3,072 independently compiled binaries. Literal pilot binaries are temporary; source recipes, source/binary hashes and matching masks are retained.
+
+Every candidate runs on4,096 canonical inputs of its family, including the finite v2 MPT positive and TIPC valid-acceptance grids. Some zero-length MPT fragment states may be unreachable in full paths. Different literal values often share outcome vectors. Only prespecified algebraic/domain equivalences are marked proven; other zero-violation candidates survive without proof.
+
+Repair applications compare unchanged mutant source, the known reviewed canonical reversal, and one neighboring literal. Identical sources reuse already executed outcomes and are not counted as new execution. No text change, no observed defect, residual property violations or legitimate-control failures prevent scoped acceptance. A passing candidate is never a production approval or a newly discovered upstream repair.
+
+The fixed classifier uses ten static features from changed kernel expressions only, excluding oracle code, IDs, hashes, family/operator/argument metadata, expected equivalence and outcome labels. Numeric features describe source literals, not expected correct values. Six family holdouts,12 operator holdouts and one fixed source-digest holdout compare CART(depth6,minleaf8,balanced,seed20261231) to always no change and training-only majority. Parameters and folds freeze before the24-case pilot and full outcomes. All transfer failures remain visible; neighboring literals remain in the digest training split. No model output replaces the compiled oracle.
+
+Throughput reports allocated-state native fixture evaluations, excluding compile/pilot/model/serialization phases. It does not measure application or kernel throughput. The existing kernel source, old artifacts and fixed oracles are never edited.

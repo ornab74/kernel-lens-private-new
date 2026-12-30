@@ -1,0 +1,127 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
+#include <stdlib.h>
+#include <time.h>
+#include <sys/resource.h>
+
+static unsigned pair_mask __attribute__((unused)), digit_mask __attribute__((unused));
+#define LAYOUT_REVERSE @LAYOUT@
+@FUNCTIONS@
+static printer const variants[] = { @TABLE@ };
+static const unsigned masks[][2] = { @MASKS@ };
+
+struct input { uint64_t number; uint32_t width; char prefix[36]; };
+_Static_assert(sizeof(struct input) == 48, "input layout");
+struct test { uint64_t value; unsigned width; const char *prefix;
+ size_t size, start, count; unsigned char expected[128]; };
+static struct test tests[4096];
+static uint64_t random_state = 20261231;
+static uint64_t random64(void) {
+ random_state ^= random_state << 13; random_state ^= random_state >> 7;
+ return random_state ^= random_state << 17;
+}
+static void prepare_checks(void) {
+ const char *p[] = {NULL,""," ","\t","x: ","Rss:           "," kB\nPrivate_Hugetlb: "};
+ const unsigned w[] = {0,1,8,UINT_MAX};
+ const size_t z[] = {0,1,2,3,8,96};
+ for (unsigned k=0; k<4096; k++) {
+  struct test *t=&tests[k]; unsigned v=k;
+  if (k<2880) {
+   unsigned position=v%3;v/=3;t->size=z[v%6];v/=6;
+   t->prefix=p[(unsigned[]){0,1,2,4}[v%4]];v/=4;
+   t->width=w[v%4];v/=4;t->value=v%10;
+   t->start=position==0?0:position==1?(t->size?t->size-1:0):t->size;
+  } else {
+   t->value=random64(); if(k%4==0)t->value%=12;
+   if(k%31==0)t->value=ULLONG_MAX;
+   t->width=(unsigned[]){0,1,2,8,19,20,21,32,UINT_MAX}[random64()%9];
+   t->prefix=p[random64()%7];t->size=random64()%97;
+   t->start=random64()%(t->size+1);
+  }
+  memset(t->expected,0xa5,sizeof(t->expected));
+  struct seq_file m={(char *)t->expected,t->size,t->start};
+  original(&m,t->prefix,t->value,t->width);t->count=m.count;
+  if(m.count<m.size) {
+   char expected[512];assert(t->width<=64);
+   int n=snprintf(expected,sizeof(expected),"%s%*llu",t->prefix?t->prefix:"",
+       (int)t->width,(unsigned long long)t->value);
+   assert(n>=0 && (size_t)n==m.count-t->start);
+   assert(!memcmp(t->expected+t->start,expected,n));
+  }
+ }
+}
+static void checks(void) {
+ prepare_checks();uint64_t count=0;
+ for(unsigned i=0;i<=4096;i++) {
+  if(i<4096){pair_mask=masks[i][0];digit_mask=masks[i][1];}
+  printer subject=i==4096?canonical:variants[i];
+  for(unsigned k=0;k<4096;k++) {
+   struct test *t=&tests[k];unsigned char actual[128];memset(actual,0xa5,sizeof(actual));
+   struct seq_file m={(char *)actual,t->size,t->start};
+   subject(&m,t->prefix,t->value,t->width);
+   if(m.count!=t->count || memcmp(actual,t->expected,sizeof(actual))) {
+    fprintf(stderr,"semantic mismatch candidate=%u test=%u\n",i,k);exit(2);
+   }
+   count++;
+  }
+ }
+ printf("{\"candidates\":4096,\"canonical_reference\":1,\"states_per_candidate\":4096,\"evaluations\":%llu,\"passed\":true}\n",(unsigned long long)count);
+}
+static struct input inputs[8192];
+static char output[8192*64], expected_output[8192*64];
+static size_t input_count,expected_size;
+static uint64_t nanos(void) {
+ struct timespec t;assert(!clock_gettime(CLOCK_THREAD_CPUTIME_ID,&t));
+ return (uint64_t)t.tv_sec*1000000000ULL+t.tv_nsec;
+}
+static __attribute__((noinline,noclone)) void exercise(printer f,unsigned rounds) {
+ struct seq_file m={output,sizeof(output),0};
+ while(rounds--) {
+  m.count=0;
+  for(size_t i=0;i<input_count;i++)f(&m,inputs[i].prefix,inputs[i].number,inputs[i].width);
+  asm volatile("" : : "r"(m.count),"r"(m.buf) : "memory");
+ }
+ assert(m.count==expected_size && !memcmp(output,expected_output,expected_size));
+}
+static void read_inputs(void) {
+ size_t n=fread(inputs,1,sizeof(inputs),stdin);assert(!ferror(stdin)&&n&&n%48==0);
+ assert(fgetc(stdin)==EOF);input_count=n/48;
+ struct seq_file m={expected_output,sizeof(expected_output),0};
+ for(size_t i=0;i<input_count;i++) {
+  assert(inputs[i].prefix[35]==0 && inputs[i].width<=24);
+  original(&m,inputs[i].prefix,inputs[i].number,inputs[i].width);
+ }
+ expected_size=m.count;assert(expected_size<sizeof(expected_output));
+}
+static uint64_t timed(printer f,unsigned calls,long *switches) {
+ unsigned rounds=(calls+input_count-1)/input_count;
+ exercise(f,2);struct rusage a,b;assert(!getrusage(RUSAGE_SELF,&a));
+ uint64_t start=nanos();exercise(f,rounds);uint64_t finish=nanos();
+ assert(!getrusage(RUSAGE_SELF,&b));*switches=b.ru_nivcsw-a.ru_nivcsw;
+ assert(finish>start);return finish-start;
+}
+int main(int argc,char **argv) {
+ assert(sizeof(size_t)==8 && argc>=2);
+ if(!strcmp(argv[1],"check")){checks();return 0;}
+ read_inputs();assert(argc>=4);unsigned calls=strtoul(argv[2],NULL,10),groups=strtoul(argv[3],NULL,10);
+ assert(calls>=10000&&calls<=4000000&&groups&&groups<=16);
+ if(!strcmp(argv[1],"train")) {
+  for(unsigned g=0;g<groups;g++)for(unsigned j=0;j<4096;j++) {
+   unsigned i=((j*4051U)^(g*1777U))&4095;uint64_t a,b;long sa,sb;
+   unsigned original_first=(i+g+LAYOUT_REVERSE)&1;
+   if(original_first){a=timed(original,calls,&sa);b=timed(variants[i],calls,&sb);}
+   else{b=timed(variants[i],calls,&sb);a=timed(original,calls,&sa);}
+   printf("%u,%u,%llu,%llu,%u,%ld,%ld,%u\n",i,g,(unsigned long long)a,(unsigned long long)b,
+     (unsigned)((calls+input_count-1)/input_count*input_count),sa,sb,original_first);
+  }
+ } else {
+  assert(!strcmp(argv[1],"holdout") && argc==5);unsigned selected=strtoul(argv[4],NULL,10);assert(selected<4096);
+  const printer code[]={original,control,canonical,variants[selected]};
+  const unsigned schedule[4][4]={{0,1,3,2},{1,2,0,3},{2,3,1,0},{3,0,2,1}};
+  for(unsigned g=0;g<groups;g++)for(unsigned j=0;j<4;j++) {
+   unsigned i=schedule[g%4][j];long switched;uint64_t t=timed(code[i],calls,&switched);
+   printf("%u,%u,%llu,%u,%ld\n",g,i,(unsigned long long)t,
+      (unsigned)((calls+input_count-1)/input_count*input_count),switched);
+  }
+ }
+ return 0;
+}

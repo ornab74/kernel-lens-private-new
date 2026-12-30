@@ -1,0 +1,78 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+/* Exact kernel slices below; surrounding allocation/ownership state is modeled. */
+#include <assert.h>
+#include <stdbool.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <errno.h>
+typedef uint8_t u8; typedef uint16_t u16; typedef int gfp_t;
+#define GFP_KERNEL 0
+#define DUMP_PREFIX_OFFSET 0
+#define pr_debug(...) ((void)0)
+#define pr_err(...) ((void)0)
+#define print_hex_dump_debug(...) ((void)0)
+/* @definitions@ */
+struct sk_buff { u8 *base,*data,*fragment; unsigned int len,linear,capacity,fragment_length; };
+struct sock { int sk_err,sk_state; bool hashed; void (*sk_state_change)(struct sock *); };
+struct nfc_llcp_sock { struct sock sk; };
+struct nfc_llcp_local { struct sk_buff *rx_pending; int link_timer,rx_work,connecting_sockets; };
+static struct nfc_llcp_sock socket_state;
+static bool socket_present,padded;
+static int tail_byte,live_buffers,locks,lookups,connecting_lookups,normal_lookups,unlinks,reference_puts,callbacks,scheduled,guard2,guard3,linearizations,other_handlers;
+static struct sk_buff *alloc_skb(unsigned int size,gfp_t gfp) {
+ (void)gfp; struct sk_buff *s=calloc(1,sizeof(*s)); assert(s);s->capacity=size+(padded?32:0);s->base=malloc(s->capacity?s->capacity:1);assert(s->base);memset(s->base,tail_byte,s->capacity);s->data=s->base;live_buffers++;return s;
+}
+static void skb_reserve(struct sk_buff *s,unsigned int n) { assert(!s->len && n<=s->capacity);s->data+=n; }
+static void skb_put_data(struct sk_buff *s,const void *data,unsigned int n) { assert((unsigned int)(s->data-s->base)+s->linear+n<=s->capacity);memcpy(s->data+s->linear,data,n);s->linear+=n;s->len+=n; }
+static void kfree_skb(struct sk_buff *s) { if(!s)return;free(s->base);free(s->fragment);free(s);live_buffers--; }
+static void skb_pull(struct sk_buff *s,unsigned int n) { assert(n<=s->len && n<=s->linear);s->data+=n;s->len-=n;s->linear-=n; }
+static bool pskb_may_pull(struct sk_buff *s,unsigned int n) {
+ guard2+=n==2;guard3+=n==3;if(n>s->len)return false;if(n<=s->linear)return true;
+ assert(s->fragment && s->linear+s->fragment_length==s->len);
+ unsigned int capacity=1+s->len+(padded?32:0);u8 *base=malloc(capacity);assert(base);memset(base,tail_byte,capacity);memcpy(base+1,s->data,s->linear);memcpy(base+1+s->linear,s->fragment,s->fragment_length);
+ free(s->base);free(s->fragment);s->base=base;s->data=base+1;s->capacity=capacity;s->linear=s->len;s->fragment=NULL;s->fragment_length=0;linearizations++;return true;
+}
+static void del_timer(int *timer) { (void)timer; }
+static void timer_delete(int *timer) { (void)timer; }
+static void schedule_work(int *work) { (void)work;scheduled++; }
+static struct nfc_llcp_sock *nfc_llcp_connecting_sock_get(struct nfc_llcp_local *l,u8 sap) { (void)l;(void)sap;lookups++;connecting_lookups++;return socket_present?&socket_state:NULL; }
+static struct nfc_llcp_sock *nfc_llcp_sock_get(struct nfc_llcp_local *l,u8 a,u8 b) { (void)l;(void)a;(void)b;lookups++;normal_lookups++;return socket_present?&socket_state:NULL; }
+static void nfc_llcp_sock_put(struct nfc_llcp_sock *s) { assert(s==&socket_state);reference_puts++; }
+static void lock_sock(struct sock *s) { assert(s==&socket_state.sk && !locks);locks++; }
+static void release_sock(struct sock *s) { assert(s==&socket_state.sk && locks==1);locks--; }
+static bool sk_hashed(struct sock *s) { return s->hashed; }
+static void nfc_llcp_sock_unlink(int *list,struct sock *s) { assert(list && s==&socket_state.sk && locks==1);unlinks++; }
+static void state_change(struct sock *s) { assert(s==&socket_state.sk && locks==1);callbacks++; }
+#define STUB_HANDLER(name) static void name(struct nfc_llcp_local*l,struct sk_buff*s) { (void)l;(void)s;other_handlers++; }
+STUB_HANDLER(nfc_llcp_recv_ui)
+STUB_HANDLER(nfc_llcp_recv_connect)
+STUB_HANDLER(nfc_llcp_recv_disc)
+STUB_HANDLER(nfc_llcp_recv_cc)
+STUB_HANDLER(nfc_llcp_recv_snl)
+STUB_HANDLER(nfc_llcp_recv_hdlc)
+static void nfc_llcp_rx_skb(struct nfc_llcp_local *,struct sk_buff *);
+/* @allocator@ */
+/* @dsap@ */
+/* @ptype@ */
+/* @ssap@ */
+/* @dm@ */
+/* @agf@ */
+/* @dispatch@ */
+/* @entry@ */
+int main(int argc,char **argv) {
+ assert(argc==10);int form=atoi(argv[1]),length=atoi(argv[2]),linear=atoi(argv[3]);padded=atoi(argv[4]);tail_byte=atoi(argv[5]);socket_present=atoi(argv[6]);socket_state.sk.hashed=atoi(argv[7]);int reason=atoi(argv[8]),declared=atoi(argv[9]);
+ assert(length>=0 && length<=8 && reason>=0 && reason<=255);u8 dm[16]={0},body[32]={0};dm[0]=(1<<2)|(LLCP_PDU_DM>>2);dm[1]=(u8)((LLCP_PDU_DM<<6)|2);dm[2]=reason;
+ int total=length;
+ if(form) { body[0]=(1<<2)|(LLCP_PDU_AGF>>2);body[1]=(LLCP_PDU_AGF<<6)|2;int n=declared<0?length:declared;body[2]=n>>8;body[3]=n;memcpy(body+4,dm,length);total=length+4; }
+ else memcpy(body,dm,length);
+ if(linear<0)linear=total;assert(linear>=0 && linear<=total);struct sk_buff *s=nfc_alloc_recv_skb(linear,GFP_KERNEL);assert(s);skb_put_data(s,body,linear);
+ if(linear<total) { s->fragment_length=total-linear;s->fragment=malloc(s->fragment_length);assert(s->fragment);memcpy(s->fragment,body+linear,s->fragment_length);s->len=total; }
+ socket_state.sk.sk_state=(reason==LLCP_DM_NOBOUND || reason==LLCP_DM_REJ)?LLCP_CONNECTING:LLCP_CONNECTED;socket_state.sk.sk_state_change=state_change;
+ struct nfc_llcp_local local={0};__nfc_llcp_recv(&local,s);
+ if(local.rx_pending) { nfc_llcp_rx_skb(&local,local.rx_pending);kfree_skb(local.rx_pending);local.rx_pending=NULL; }
+ assert(!live_buffers && !locks && !other_handlers);
+ printf("{\"lookups\":%d,\"connecting_lookups\":%d,\"normal_lookups\":%d,\"unlinks\":%d,\"puts\":%d,\"callbacks\":%d,\"state\":%d,\"error\":%d,\"guard2\":%d,\"guard3\":%d,\"linearizations\":%d,\"scheduled\":%d}\n",lookups,connecting_lookups,normal_lookups,unlinks,reference_puts,callbacks,socket_state.sk.sk_state,socket_state.sk.sk_err,guard2,guard3,linearizations,scheduled);
+ return 0;
+}

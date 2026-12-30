@@ -1,0 +1,19 @@
+--- a/net/nfc/llcp_core.c
++++ b/net/nfc/llcp_core.c
+@@ -1274,12 +1274,15 @@
+ }
+ 
+ static void nfc_llcp_recv_dm(struct nfc_llcp_local *local,
+-			     const struct sk_buff *skb)
++			     struct sk_buff *skb)
+ {
+ 	struct nfc_llcp_sock *llcp_sock;
+ 	struct sock *sk;
+ 	u8 dsap, ssap, reason;
+ 	bool connecting = false;
++
++	if (!pskb_may_pull(skb, LLCP_HEADER_SIZE + sizeof(reason)))
++		return;
+ 
+ 	dsap = nfc_llcp_dsap(skb);
+ 	ssap = nfc_llcp_ssap(skb);

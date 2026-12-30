@@ -1,0 +1,33 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
+/* Only command parsing and result aggregation; reviewed test functions unchanged. */
+struct scenario_input { unsigned id,family; long values[10]; };
+int main(void) {
+ unsigned count,id,family,op;unsigned long argument;int status;
+ if(scanf("%u",&count)!=1||count!=24576)return 2;
+ struct scenario_input *rows=calloc(count,sizeof(*rows));
+ if(!rows)return 3;
+ for(unsigned i=0;i<count;i++){
+  struct scenario_input *r=rows+i;
+  if(scanf("%u %u %ld %ld %ld %ld %ld %ld %ld %ld %ld %ld",&r->id,&r->family,
+   &r->values[0],&r->values[1],&r->values[2],&r->values[3],&r->values[4],
+   &r->values[5],&r->values[6],&r->values[7],&r->values[8],&r->values[9])!=12){free(rows);return 2;}
+  memcpy(params,r->values,sizeof(params));
+  if(r->id!=i||!valid_input(r->family)){free(rows);return 2;}
+ }
+ while((status=scanf("%u %u %u %lu",&id,&family,&op,&argument))!=EOF){
+  if(status!=4||family>5||op>12||argument>256||(op&&(op-1)/2!=family)){free(rows);return 2;}
+  mutation_operator=op;mutation_argument=argument;
+  unsigned n=0;unsigned char mask[512]={0};
+  for(unsigned i=0;i<count;i++)if(rows[i].family==family){
+   memcpy(params,rows[i].values,sizeof(params));unsigned long long failed=0;
+   switch(family){case 0:failed=devlink_test();break;case 1:failed=segment_test();break;
+    case 2:failed=fou_test();break;case 3:failed=tipc_test();break;case 4:failed=rpl_test();break;case 5:failed=mpt_test();break;}
+   if(n>=4096){free(rows);return 2;}if(failed)mask[n/8]|=1u<<(n%8);n++;
+  }
+  if(n!=4096){free(rows);return 2;}
+  printf("%u %u %u ",id,family,n);
+  for(unsigned i=0;i<512;i++)printf("%02x",mask[i]);
+  printf("\n");fflush(stdout);
+ }
+ free(rows);return 0;
+}

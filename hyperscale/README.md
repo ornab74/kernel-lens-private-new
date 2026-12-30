@@ -1,0 +1,11 @@
+This phase extends the verified fourteen-repair lab. Each component requires its generated report and hashes.
+
+`research/nfc` records an LLCP DM parser audit candidate, local patch, source tests and separate real-object build. It has no assigned CVE. Strict-payload ASAN is distinct from a physical skb allocation overrun. Pre-handler debug/AGF reads and full-stack nonlinear reachability remain outside the proof. Its configuration is separate from the performance baseline.
+
+`mutations` tests 3,072 generated source mutations with unchanged reviewed oracles. Source hashes, observed faults, bounded equivalences, survivors and canonical repair reuse have separate counts. Family/operator transfer failures remain visible. The routing and active-test-refinement siblings preserve the original results and record later evidence separately.
+
+`optimization` screens 4,096 source specializations with literal builds, a sanitized dispatcher and complete byte/count comparison. Exact canonical and literal implementations remain distinct. Counterbalanced timings validate a training winner on reserved mixes. The fixed cost tree predicts extracted-helper CPU cost within this family.
+
+`kernel` reproduces the fourteen-repair image, ELF and configuration exactly. One selected three-file stack receives fresh KUnit and seven fresh paired 35-job comparisons. Generated candidates, helper speed and accepted kernel improvements remain separate counts. QEMU instructions and host helper CPU time have different meanings.
+
+Artifacts: `/workspace/output/kernel-system/hyperscale`. Scratch: `/workspace/scratch/kernel-system/hyperscale`. Earlier accepted artifacts remain immutable.

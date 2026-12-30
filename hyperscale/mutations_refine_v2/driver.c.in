@@ -1,0 +1,22 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
+/* Variable-size local test driver; existing input validator and oracles unchanged. */
+struct refine_input {unsigned id,family;long values[10];};
+int main(void){
+ unsigned count,id,op;unsigned long argument;int status;
+ if(scanf("%u",&count)!=1||!count||count>1024)return 2;
+ struct refine_input *rows=calloc(count,sizeof(*rows));if(!rows)return 3;
+ for(unsigned i=0;i<count;i++){
+  struct refine_input *r=rows+i;
+  if(scanf("%u %u %ld %ld %ld %ld %ld %ld %ld %ld %ld %ld",&r->id,&r->family,
+   &r->values[0],&r->values[1],&r->values[2],&r->values[3],&r->values[4],
+   &r->values[5],&r->values[6],&r->values[7],&r->values[8],&r->values[9])!=12){free(rows);return 2;}
+  memcpy(params,r->values,sizeof(params));if(r->id!=i||r->family!=3||!valid_input(r->family)){free(rows);return 2;}
+ }
+ while((status=scanf("%u %u %lu",&id,&op,&argument))!=EOF){
+  if(status!=3||(op!=0&&op!=8)||argument>256){free(rows);return 2;}
+  mutation_operator=op;mutation_argument=argument;unsigned char mask[128]={0};
+  for(unsigned i=0;i<count;i++){memcpy(params,rows[i].values,sizeof(params));if(tipc_test())mask[i/8]|=1u<<(i%8);}
+  printf("%u %u ",id,count);for(unsigned i=0;i<(count+7)/8;i++)printf("%02x",mask[i]);printf("\n");fflush(stdout);
+ }
+ free(rows);return 0;
+}
