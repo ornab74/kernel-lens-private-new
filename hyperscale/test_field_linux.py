@@ -6,13 +6,39 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from hyperscale.linux_field.audit import counts, pairing_sensitivity
+from hyperscale.linux_field.catalog import registered, select
 from hyperscale.linux_field.compare import compare, identify, measured_change
-from hyperscale.linux_field.extract import SYSTEM, bin_calls, checked_trial, image_record, read
+from hyperscale.linux_field.extract import (SYSTEM, bin_calls, checked_trial, fingerprint,
+                                            image_record, read)
+from hyperscale.linux_field.forecast import forecast
 from hyperscale.linux_field.model import SCALE, fit, overlap, profile_changes, score
-from hyperscale.linux_field.study import HERE
+from hyperscale.linux_field.study import HERE, rounded
+from hyperscale.linux_field.transfer import panels
 
 
 class LinuxExtractionTests(unittest.TestCase):
+    def test_registered_images_and_profile_fields(self):
+        images = registered()
+        saved = read(HERE / "results/catalog.json")
+        self.assertEqual(set(images.values()), set(saved["fields"]))
+        self.assertEqual(fingerprint(saved["fields"]), saved["fields_sha256"])
+        self.assertEqual(profile_changes(saved["fields"]), saved["profiles"])
+        self.assertEqual(select(images, [SYSTEM / "builds/digits/bzImage"]), ["base", "digits"])
+        with self.assertRaisesRegex(ValueError, "no matching kernel"):
+            select(images, [SYSTEM / "config/linux.config"])
+
+    def test_cross_build_counts_are_aligned(self):
+        fields = read(HERE / "results/catalog.json")["fields"]
+        comparisons, records = panels(fields)
+        self.assertEqual(len(records), 84)
+        self.assertEqual(len(set(records.values())), len(records))
+        self.assertEqual(sum(len(v)-1 for v in comparisons.values()), 9)
+        for groups in comparisons.values():
+            for samples in groups.values():
+                self.assertEqual(len(samples), 7)
+                for row in samples:
+                    self.assertEqual(row.keys(), fields["base"]["hits"].keys())
+
     def test_payload_and_manifest_are_both_required(self):
         root = SYSTEM / "builds/base"
         meta = read(root / "build.json")
@@ -46,6 +72,22 @@ class LinuxExtractionTests(unittest.TestCase):
 
 
 class WorkloadChangeTests(unittest.TestCase):
+    def test_single_guest_forecast_matches_the_locked_study(self):
+        root = HERE / "results"
+        image = SYSTEM / "builds/tuned/bzImage"
+        result = forecast(image, root / "base/01", "tuned")
+        frozen = read(root / "predictions.json")
+        first = frozen["forecasts"][0]
+        self.assertEqual(result["base_trial"], frozen["base_trials"][0])
+        self.assertEqual(rounded(result["predicted_instructions"]), first["estimated"])
+        self.assertEqual(result["next_job"], first["selected"])
+        self.assertAlmostEqual(result["predicted_change_pct"],
+                               100 * (first["total"]/first["reference"] - 1), places=10)
+        with self.assertRaisesRegex(ValueError, "outside the archive"):
+            forecast(image, SYSTEM / "logs/tuned/p01-base", "tuned")
+        with self.assertRaisesRegex(ValueError, "no matched training groups"):
+            forecast(image, root / "base/01", "formatter-transfer")
+
     def test_independent_counter_reader(self):
         root = SYSTEM / "logs/tuned/p01-base"
         expected = read(root / "trial.json")["cases"]
