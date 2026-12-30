@@ -9,6 +9,7 @@ This project measures Linux 6.12.123 changes in isolated QEMU guests and traces 
 1. Open [Workload-Results.html](kernel-system/Workload-Results.html) locally in a desktop browser. Select a workload and compare its paired instruction counts. The page works offline.
 2. To try the smaller end-to-end example, open [Kernel-Lens.html](kernel-lab/Kernel-Lens.html) and choose [the targeted kernel](kernel-lab/bin/targeted/bzImage) in **Identify binary**. No installation, boot or module loading is required.
 3. For the wider experiment, read the [kernel guide](kernel-system/README.md). The [handoff](HANDOFF.md) records which builds have been measured, which reports have been regenerated and which work remains.
+4. Try the [executable field calculus](hyperscale/FIELD_CALCULUS.md). It propagates simultaneous changes, measures how much each input affects an output, and checks its predictions against two compiled filters and recorded Linux workloads.
 
 The tool matches recorded hashes, uses compiler location records and ranks possible source locations when a prior label is missing. It can abstain. It cannot recover the original source of an arbitrary binary. Only verified locations become navigation links.
 
@@ -71,13 +72,13 @@ $$
 where $c$ is control flow, $m$ memory events, $s$ synchronization, $p$ privilege and externally visible effects, and $o$ outputs. The execution field is
 
 $$
-\Phi$B$=\{G_c,G_d,G_m,G_s,G_p,H\},
+\Phi(B)=\{G_c,G_d,G_m,G_s,G_p,H\},
 $$
 
 with attributed graphs and provenance hash set $H$. A repair $r$ maps $B_0$ to $B_r$. Acceptance is fail-closed:
 
 $$
-\mathrm{accept}$r$=1 \iff V_{sec}$B_r$\land V_{inv}$B_r$\land V_{prov}$B_r$.
+\mathrm{accept}(r)=1 \iff V_{sec}(B_r)\land V_{inv}(B_r)\land V_{prov}(B_r).
 $$
 
 The three predicates respectively establish removal of the targeted fault, preservation of legitimate behavior, and correspondence between reviewed source, configuration, and tested binary.
@@ -85,7 +86,7 @@ The three predicates respectively establish removal of the targeted fault, prese
 An inference surface models field differences:
 
 $$
-\Delta\Phi=F_\theta(\Phi$B_0$,\Phi$B_r$,x,e),
+\Delta\Phi=F_\theta(\Phi(B_0),\Phi(B_r),x,e),
 $$
 
 with uncertainty $u_\theta$. Running it backwards selects the next query by expected information gain per cost:
@@ -152,7 +153,7 @@ The **field** is the structured collection of these behaviors, their dependencie
 
 ### What is inside a field?
 
-The implementation treats the field as several synchronized layers:
+The proposed representation organizes evidence into these layers.
 
 | Layer | Question | Typical evidence |
 |---|---|---|
@@ -190,6 +191,24 @@ $$
 $$
 
 The delta is useful only when accompanied by a coverage set $\mathcal{C}$. A claim about behavior outside $\mathcal{C}$ is an extrapolation, not an observation.
+
+### Computing a perturbation
+
+Subtraction above is shorthand. First match quantities with the same meaning and units across builds. An instruction address alone can move when the compiler changes layout. In the [executable calculus](hyperscale/FIELD_CALCULUS.md), the model author supplies aligned nodes and signed coefficients. The Linux replay aligns workload identities and checks image and trial records.
+
+For an additive quantity, let $x=b+Ax$ describe how inputs $b$ and transfers $A$ determine the result. If the change affects both, its local effect is $\Delta b+\Delta A x_0$. The revised graph carries that effect to the outputs.
+
+$$
+\Delta x=(I-A_1)^{-1}(\Delta b+\Delta A x_0)
+$$
+
+We can also start from a specific output $w^T x$ and ask how strongly each input affects it. One reverse solve gives the sensitivity vector $\lambda$.
+
+$$
+(I-A^T)\lambda=w
+$$
+
+The [compiled filter example](hyperscale/field_binary.py) tests this calculation on 10,000 input pairs. The [Linux replay](hyperscale/field_replay.py) uses the reverse solve to choose one workload to measure. It also shows a limitation. Across 35 overlapping splits of seven archived groups, the selected measurement beat the historical median in 14 splits. A large sensitivity alone does not establish which measurement will best predict a repeat run.
 
 ### Why inference surfaces are needed
 
@@ -289,13 +308,13 @@ This final item is part of the science. A binary execution field can make uncert
 
 Traditional binary analysis asks what instructions exist. Security repair asks a harder question: what changes in the machine's behavior if one instruction, predicate, length check, or memory transition is changed? The answer depends on path reachability, allocator state, packet shape, concurrency, privilege, compiler lowering, and the environment in which the binary executes. A flat disassembly cannot preserve all of those dependencies.
 
-We therefore treat a binary as a field over several coupled spaces. Let (v) be an instruction or basic block, $e$ an environment, and $x$ an input. A field value can be written as
+We therefore treat a binary as a field over several coupled spaces. Let $v$ be an instruction or basic block, $e$ an environment, and $x$ an input. A field value can be written as
 
 $$
 \mathcal{F}(v,x,e)=\big(\rho_v,\mu_v,\chi_v,\pi_v,\omega_v\big),
 $$
 
-where (\rho_v) is reachability, (\mu_v) memory behavior, (\chi_v) control and data dependencies, (\pi_v) privilege/system effects, and (\omega_v) externally observable output. The field is not a single tensor; it is a typed, versioned collection whose edges preserve causal explanations.
+where $\rho_v$ describes reachability, $\mu_v$ memory behavior, $\chi_v$ control and data dependencies, $\pi_v$ system effects, and $\omega_v$ externally observable output. Each observation belongs to a specific build and execution context.
 
 This representation makes a repair a field perturbation rather than a textual diff:
 
@@ -306,9 +325,7 @@ $$
 The desired perturbation is sparse: it should remove the vulnerable behavior while preserving unrelated behavior. A useful objective is therefore
 
 $$
-J$r$=\underbrace{L_{\mathrm{fault}}$r$}_{\text{remove violation}}
-+\lambda\underbrace{L_{\mathrm{drift}}$r$}_{\text{preserve invariants}}
-+\gamma\underbrace{L_{\mathrm{uncertainty}}$r$}_{\text{avoid unsupported claims}}.
+J(r)=L_{\mathrm{fault}}(r)+\lambda L_{\mathrm{drift}}(r)+\gamma L_{\mathrm{uncertainty}}(r).
 $$
 
 The third term is essential. A system that is uncertain but explicit is safer than one that silently converts missing coverage into confidence.
@@ -318,12 +335,12 @@ The third term is essential. A system that is uncertain but explicit is safer th
 Directly executing every kernel candidate over every possible input is impossible. The inference surface approximates the relationship between source transformation, binary field, and test outcome:
 
 $$
-P(Y\mid B_0,B_r,x,e,D)=F_\theta\big(\Phi$B_0$,\Phi$B_r$,x,e,D\big),
+P(Y\mid B_0,B_r,x,e,D)=F_\theta\big(\Phi(B_0),\Phi(B_r),x,e,D\big),
 $$
 
 where $D$ is the accumulated evidence set and $Y$ includes security, compatibility, and performance outcomes. The system never treats $P(Y\mid\cdot)$ as proof. It uses it to decide which measurement is most valuable next.
 
-For a candidate query (q), define the value of information:
+For a candidate query $q$, we can express the value of information as
 
 $$
 \mathrm{VOI}(q)=\mathbb{E}_{a\sim P(a\mid q,D)}
@@ -353,7 +370,7 @@ Random fuzzing is useful for discovery, but the strongest regression tests in th
 
 $$
 x^*=\arg\max_x \mathrm{Var}_{k\in\mathcal{E}}
-\left[F_{\theta_k}$x$\right],
+\left[F_{\theta_k}(x)\right],
 $$
 
 where $\mathcal{E}$ is an ensemble of field models. The generated test is then promoted only if it is reproducible, minimized, and tied to a source-level explanation. In the refinement experiment, 115 new boundary states exposed all 27 apparent TIPC survivors. That outcome is stronger than a large count of random tests because it demonstrates targeted coverage of the uncertainty region.

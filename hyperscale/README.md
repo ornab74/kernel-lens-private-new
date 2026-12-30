@@ -1,3 +1,12 @@
+# Hyperscale experiments
+
+The [field calculus guide](FIELD_CALCULUS.md) covers path ranking, exact signed
+feedback, reverse sensitivity and measurement selection. From the repository
+root, run `python3 -m hyperscale.field_replay --all-splits` to reproduce the
+Linux workload experiment from the checked-in counts.
+
+## Earlier work
+
 This phase extends the verified fourteen-repair lab. Each component requires its generated report and hashes.
 
 `research/nfc` records an LLCP DM parser audit candidate, local patch, source tests and separate real-object build. It has no assigned CVE. Strict-payload ASAN is distinct from a physical skb allocation overrun. Pre-handler debug/AGF reads and full-stack nonlinear reachability remain outside the proof. Its configuration is separate from the performance baseline.
