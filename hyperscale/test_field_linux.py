@@ -1,10 +1,15 @@
 import unittest
 from copy import deepcopy
+from decimal import Decimal as D
 from fractions import Fraction as Q
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
+from hyperscale.linux_field.audit import counts, pairing_sensitivity
+from hyperscale.linux_field.compare import compare, identify, measured_change
 from hyperscale.linux_field.extract import SYSTEM, bin_calls, checked_trial, image_record, read
 from hyperscale.linux_field.model import SCALE, fit, overlap, profile_changes, score
+from hyperscale.linux_field.study import HERE
 
 
 class LinuxExtractionTests(unittest.TestCase):
@@ -38,6 +43,64 @@ class LinuxExtractionTests(unittest.TestCase):
         counts = {"job": {"one": 3, "two": 2, "ambiguous": 11, "mod": 9, "missing": 1}}
         bins = bin_calls(symbols, counts, {"job": {"prefix": 17}})
         self.assertEqual(bins, {"job": {"fs/le64": 3, "mm/le256": 2, "unknown": 38}})
+
+
+class WorkloadChangeTests(unittest.TestCase):
+    def test_independent_counter_reader(self):
+        root = SYSTEM / "logs/tuned/p01-base"
+        expected = read(root / "trial.json")["cases"]
+        self.assertEqual(counts(root), {k: v["kernel"] for k, v in expected.items() if k != "noop"})
+
+    def test_pairing_sensitivity_counts_each_assignment_once(self):
+        baseline = [D(100), D(110)]
+        report = pairing_sensitivity(baseline, baseline, baseline, D(-5))
+        self.assertEqual(report["assignments"], 2)
+        self.assertEqual(report["assignments_favoring_field"], 1)
+        self.assertEqual(report["omit_one_pair_gap_range_pp"], [5, 5])
+        self.assertEqual([round(x, 12) for x in report["assignment_gap_range_pp"]], [0, 5])
+
+    def test_simultaneous_change_in_build_and_work(self):
+        before = {"a": 3, "b": 1}
+        after = {"a": 1, "b": 0}
+        result = measured_change({"a": 10, "b": 20}, {"a": 12, "b": 13}, before, after)
+        self.assertEqual(result["reference"], 50)
+        self.assertEqual(result["candidate"], 12)
+        self.assertEqual(result["by_job"], {"a": 6, "b": -7})
+        self.assertEqual(result["by_repeat"], {"a": -24, "b": -13})
+        self.assertEqual(result["build_delta"], -1)
+        self.assertEqual(result["mix_delta"], -37)
+        self.assertEqual(result["change_pct"], -76)
+
+    def test_panel_alignment_and_units(self):
+        one = {"a": 1}
+        for bad in ({}, {"a": 2, "b": 0}, {"a": -1}, {"a": True}, {"a": 1.5}):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                measured_change(one, one, one, bad)
+        with self.assertRaises(ValueError):
+            measured_change(one, one, {"a": 0}, one)
+        self.assertEqual(measured_change(one, one, one, {"a": 0})["change_pct"], -100)
+
+    def test_recognize_by_bytes_only(self):
+        root = HERE / "results"
+        fields = read(root / "fields.json")
+        with TemporaryDirectory() as directory:
+            other = Path(directory) / "different-name"
+            other.symlink_to(SYSTEM / "builds/stack/bzImage")
+            self.assertEqual(identify(other, fields), "stack")
+        with self.assertRaisesRegex(ValueError, "no unique measured profile"):
+            identify(root / "fields.json", fields)
+
+    def test_archive_reconciles_per_job_and_profiles(self):
+        paths = [SYSTEM / "builds" / key / "bzImage" for key in ("base", "tuned")]
+        result = compare(*paths, {"cc": 2})
+        self.assertEqual(result["mix"], "linear projection")
+        self.assertEqual(len(result["kernel_instruction_pairs"]), 7)
+        for row in result["kernel_instruction_pairs"]:
+            self.assertEqual(row["candidate"], row["reference"] + sum(row["by_job"].values())
+                             + row["by_repeat"]["cc"])
+        profiles = read(HERE / "results/profiles.json")["tuned"]
+        self.assertEqual(result["archived_profile_entry_delta"],
+                         profiles["change_in_entries"] + profiles["entries_per_workload"]["cc"])
 
 
 class CountModelTests(unittest.TestCase):
