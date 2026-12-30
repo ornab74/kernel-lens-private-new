@@ -10,8 +10,15 @@ This project measures Linux 6.12.123 changes in isolated QEMU guests and traces 
 2. To try the smaller end-to-end example, open [Kernel-Lens.html](kernel-lab/Kernel-Lens.html) and choose [the targeted kernel](kernel-lab/bin/targeted/bzImage) in **Identify binary**. No installation, boot or module loading is required.
 3. For the wider experiment, read the [kernel guide](kernel-system/README.md). The [handoff](HANDOFF.md) records which builds have been measured, which reports have been regenerated and which work remains.
 4. Try the [executable field calculus](hyperscale/FIELD_CALCULUS.md). It propagates simultaneous changes, measures how much each input affects an output, and checks its predictions against two compiled filters and recorded Linux workloads.
+5. [Extract a Linux execution field](hyperscale/linux_field/README.md) or forecast a candidate run from one new reference measurement. The study links 14 verified boot images to 35 workloads each and checks its predictions on fresh QEMU guests.
 
 The tool matches recorded hashes, uses compiler location records and ranks possible source locations when a prior label is missing. It can abstain. It cannot recover the original source of an arbitrary binary. Only verified locations become navigation links.
+
+## Predicting a repeat run
+
+The [Linux field study](hyperscale/linux_field/README.md) froze 280 workload predictions before starting eight candidate boots. The field beat the historical median on five of eight pairs, reducing mean absolute error by **17.44%** from 0.105648 to 0.087222 percentage points. A simpler forecast using the new reference total and the historical mean candidate count reached 0.088175. Most of the gain came from having the new reference measurement.
+
+The measured `tuned` kernel used a median **7.307677% fewer guest kernel instructions** than `base` across these eight pairs. Both were existing x86-64 builds. See [the per-pair chart](hyperscale/linux_field/results/forecasts.svg) and [the raw counts and verification commands](hyperscale/linux_field/README.md#reproduce-the-results). The new comparison measures instruction counts under QEMU and forecasting accuracy for these builds.
 
 ## What the wider experiment measured
 
@@ -31,6 +38,7 @@ The wider x86-64 comparison pairs `broadopt` with `broadbase`. It combines three
 | Directory | What to open |
 |---|---|
 | [kernel-system](kernel-system/README.md) | Workload harnesses, versioned models, source patches, tests and evidence |
+| [hyperscale/linux_field](hyperscale/linux_field/README.md) | Linux image extraction, measured fields, repeat-run forecasts and independent checks |
 | [kernel-lab](kernel-lab/README.md) | Original nine-build sorting study, [methods](kernel-lab/METHODS.md) and [change log](kernel-lab/CHANGES.md) |
 | [docs](docs/README.md) | Research notes, PDFs, interactive explanations and the sequence of synthetic experiments |
 | [exports](exports) | Row-level example outputs and generated Python examples |
@@ -209,6 +217,8 @@ $$
 $$
 
 The [compiled filter example](hyperscale/field_binary.py) tests this calculation on 10,000 input pairs. The [Linux replay](hyperscale/field_replay.py) uses the reverse solve to choose one workload to measure. It also shows a limitation. Across 35 overlapping splits of seven archived groups, the selected measurement beat the historical median in 14 splits. A large sensitivity alone does not establish which measurement will best predict a repeat run.
+
+The [follow-up experiment](hyperscale/linux_field/README.md) uses matched profiles to learn how deviations in a new reference run propagate to estimated candidate counts. On the original `base` versus `tuned` archive this reduced mean absolute error from 0.114704 percentage points for the historical median to 0.037246, beating the median on all 35 splits. Using the historical mean candidate count and the new reference total alone scored 0.039555. That comparison separates the value of a new reference measurement from the extra gain due to the learned coefficients. The guide reports the broader archive replay and the separately frozen predictions for eight new pairs.
 
 ### Why inference surfaces are needed
 

@@ -1,15 +1,16 @@
 import unittest
 from copy import deepcopy
-from decimal import Decimal as D
+from decimal import Decimal as D, localcontext
 from fractions import Fraction as Q
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from hyperscale.linux_field.audit import counts, pairing_sensitivity
+from hyperscale.linux_field.audit import counts, evaluate, pairing_sensitivity
 from hyperscale.linux_field.catalog import registered, select
 from hyperscale.linux_field.compare import compare, identify, measured_change
 from hyperscale.linux_field.extract import (SYSTEM, bin_calls, checked_trial, fingerprint,
                                             image_record, read)
+from hyperscale.linux_field.figure import chart
 from hyperscale.linux_field.forecast import forecast
 from hyperscale.linux_field.model import SCALE, fit, overlap, profile_changes, score
 from hyperscale.linux_field.study import HERE, rounded
@@ -72,6 +73,26 @@ class LinuxExtractionTests(unittest.TestCase):
 
 
 class WorkloadChangeTests(unittest.TestCase):
+    def test_fresh_measurements_reconcile_with_score_records(self):
+        paths = [SYSTEM / "builds" / name / "bzImage" for name in ("base", "tuned")]
+        root = HERE / "results"
+        fresh = rounded(compare(*paths, {}, fresh=True))
+        self.assertEqual(fresh, read(root / "fresh-comparison.json"))
+        self.assertEqual(fresh["mix"], "measured")
+        scores = read(root / "scores.json")
+        for report, row in zip(fresh["kernel_instruction_pairs"], scores["rows"], strict=True):
+            self.assertEqual(report["change_pct"], row["observed_pct"])
+            self.assertEqual(report["mix_delta"], 0)
+        self.assertEqual(chart(scores), (root / "forecasts.svg").read_text())
+
+    def test_raw_counter_audit(self):
+        with localcontext(prec=50):
+            report = evaluate(HERE / "results")
+        self.assertEqual(report["workload_forecasts_checked"], 280)
+        self.assertEqual(report["assignments"], 40320)
+        self.assertLess(report["mae_pp"]["field"], report["mae_pp"]["historical_median"])
+        self.assertGreater(report["omit_one_pair_gap_range_pp"][0], 0)
+
     def test_single_guest_forecast_matches_the_locked_study(self):
         root = HERE / "results"
         image = SYSTEM / "builds/tuned/bzImage"

@@ -5,6 +5,12 @@ feedback, reverse sensitivity and measurement selection. From the repository
 root, run `python3 -m hyperscale.field_replay --all-splits` to reproduce the
 Linux workload experiment from the checked-in counts.
 
+The [Linux field study](linux_field/README.md) builds workload graphs
+automatically from registered kernel images, compiler indexes and matching
+profile boots. It tests repeat-run predictions on archived comparisons and
+fresh QEMU guests. Run `python3 -B -m hyperscale.linux_field.study verify`
+from the repository root to replay the primary experiment offline.
+
 ## Earlier work
 
 This phase extends the verified fourteen-repair lab. Each component requires its generated report and hashes.

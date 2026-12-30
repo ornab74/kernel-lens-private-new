@@ -1,6 +1,23 @@
 # Project handoff
 
-**Checkpoint on 29 December 2026 at 09:54 UTC.** This file is the starting point for another session. Use the measured files and the journal to check later progress.
+## Linux execution fields, 30 December 2026
+
+Start with the [Linux field study](hyperscale/linux_field/README.md). It
+adds measured workload fields for 14 existing x86-64 builds, nine historical
+comparisons and eight new `base` and `tuned` pairs. The earlier systems
+journal still tracks the same builds. New evidence for this study lives in
+[its own results directory](hyperscale/linux_field/results).
+
+From the repository root, run `python3 -B -m hyperscale.linux_field.study verify`
+and `python3 -B -m hyperscale.linux_field.audit`. The first command checks
+the original model, trial identities and results. The second independently
+recalculates the forecasts from the raw counters and profile tables.
+For a changed model, preserve the original hashes and use a new study
+directory. Test future generalization with separately collected boots.
+
+## Systems checkpoint on 29 December 2026 at 09:54 UTC
+
+Use the measured files and the journal to check later progress.
 
 ## What is complete
 

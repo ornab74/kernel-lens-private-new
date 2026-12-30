@@ -14,6 +14,11 @@ a channel value, a workload's instruction count change, or the cost of an
 entire suite. The author supplies the units, signs, and coefficients. The code
 does not infer a graph from an arbitrary executable.
 
+For measured Linux kernels, the [automatic extractor](linux_field/README.md)
+constructs the workload graph from the boot image, matched compiler index
+and actual profiler counts. The same solver handles both the measured graph
+and a learned graph for predicting guest instructions.
+
 | Question | Operation | Result |
 |---|---|---|
 | What path explains a large impact? | `field.propagate(seed)` | One witness per node |
@@ -29,7 +34,7 @@ units. A path score and a physical transfer coefficient have different meanings.
 
 ## Run the examples
 
-From the repository root, use Python 3.10 or newer. The solver and Linux replay
+From the repository root, use Python 3.11 or newer for the full test suite. The solver and Linux replay
 use the standard library. The filter experiment also needs `cc` and a writable
 checkout for two temporary executables. Its test skips when `cc` is unavailable.
 
@@ -42,6 +47,11 @@ python3 -B -m hyperscale.field_replay --all-splits
 The last command reads the archived Linux guest measurements. Add `--json` for
 individual forecasts, error ranges, and aggregate scores. The replay runs
 offline without booting a kernel.
+
+To replay the later Linux study, use Python 3.11 or newer and run
+`python3 -B -m hyperscale.linux_field.study verify`. This also reads the
+four original kernel images, validates the historical profiles and checks
+the new forecasts against 16 separate guest runs.
 
 ## 1. A path carries evidence
 
