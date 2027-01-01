@@ -1,0 +1,295 @@
+{
+  "calibration": {
+    "092826fdd8a443b460aa6604d23187e72785f69baa3e31991b59c90db3807246": "114643cb7374f894b23e43f454b4063afdc5ef8333549025ffb44cddf279eb71",
+    "2a1d52ddd17da61bc7486ed3af31f07983db55a3da7954adaf7ab04fc9aa1151": "498e5351f36fc53e41f0b1b548673be75147ea2207dbf13a4db73b5088438d7a",
+    "5d0cd8e17e6ac000d6308e38aec6e7808fb22c871fdd5723f62eebb54cbba8a7": "2d8932412542894569458201ddf5177cdd63f3f3c142ecf07def62fd4ffcdb04",
+    "69c2a1698dcfc84142dc53d46f66f7087b5d11b1f82b4eec08210758b4ee136d": "0f8f55d5560e2586ed59fc95702c38e7ed8cb458c542985c8e5a3bcf4eb2777b",
+    "9649fe3f7d20f807116807624bb94eee3253ac374ac8128006423b1f72694e11": "441605f379fdd256ea80204ca6043a7fff021f4904eb61beaca12f9d391a9d55",
+    "9be95b5b129c8b0645b34bf42ac180ab94ed5228e7362d13b7b4adbf328fdb42": "332c823f14799e8073413d9e954d92ed3bc76efbb1e16458116bf48949ce2f21",
+    "af067f419bbc79422d2dadfd2ada4247b6d25d59dfa5c3ada27384ef7346c004": "3eeefdbb719124c81f9ec31fd3c817be7098df8bec94877e7da4a1a0d75cc881",
+    "be86ba4c398d84db11fd5b1d4070a58f7fbc073ad06d7ca92ae0918282aeb9b7": "02ee1853e380fa16af9c7ffc20ab74479f5ce8b3e0964ea6cd9070fcdc47a6bc"
+  },
+  "cold_lock": "038093390f53f6f7e1ae1e9a108ab7d48f7313a42b43705fc6ea4f53072dcc8a",
+  "forecasts": "af84fbc787c55f8755aa4c24b2017c08ad78bd1790cb6ef6966119df11cfccf9",
+  "observation": [
+    {
+      "base_count": 1990358499,
+      "block": 0,
+      "build": "mib-pair-bv",
+      "candidate": "69c2a1698dcfc84142dc53d46f66f7087b5d11b1f82b4eec08210758b4ee136d",
+      "candidate_count": 1986359066,
+      "cycle": 0,
+      "error_pp": {
+        "cold": 0.200117216181,
+        "frozen": 0.173381173985,
+        "historical": 0.092442672415,
+        "refit": 0.193353489927,
+        "reprofiled": 0.147375174992,
+        "sum": 1.233786710019,
+        "zero": 0.200940333212
+      },
+      "job_mae_pp": {
+        "cold": 0.43754201261,
+        "frozen": 0.399914506511,
+        "historical": 0.339673362994,
+        "refit": 0.416949054853,
+        "reprofiled": 0.391294134856,
+        "sum": 1.217629609385,
+        "zero": 0.529217373931
+      },
+      "job_pct": {
+        "aio": -0.254649547038,
+        "connect": -0.26206298843,
+        "kbuild": -0.296951510777,
+        "keepalive": -0.803184805007,
+        "repack": 1.092419790296,
+        "ring": -0.695403825959,
+        "threads": -0.29984915001
+      },
+      "measured_pct": -0.200940333212,
+      "memory": "bv",
+      "panel": "applications",
+      "predictions_pct": {
+        "cold": -0.401057549393,
+        "frozen": -0.374321507197,
+        "historical": -0.293383005627,
+        "refit": -0.394293823139,
+        "reprofiled": -0.348315508204,
+        "sum": -1.434727043231,
+        "zero": 0.0
+      },
+      "reference": "2a1d52ddd17da61bc7486ed3af31f07983db55a3da7954adaf7ab04fc9aa1151",
+      "report": "mib-pair"
+    },
+    {
+      "base_count": 201567393,
+      "block": 0,
+      "build": "mib-pair-bv",
+      "candidate": "9649fe3f7d20f807116807624bb94eee3253ac374ac8128006423b1f72694e11",
+      "candidate_count": 181612890,
+      "cycle": 0,
+      "error_pp": {
+        "cold": 3.653323854441,
+        "frozen": 4.021868187116,
+        "historical": 9.606285141592,
+        "refit": 3.803085432567,
+        "reprofiled": 4.381801105622,
+        "sum": 8.464941103988,
+        "zero": 9.899668147219
+      },
+      "job_mae_pp": {
+        "cold": 3.522936408513,
+        "frozen": 3.943253814278,
+        "historical": 9.611701894269,
+        "refit": 3.706594837778,
+        "reprofiled": 4.511190508278,
+        "sum": 8.470357856665,
+        "zero": 9.905084899896
+      },
+      "job_pct": {
+        "fullprobe": -1.588982537636,
+        "hostprobe": -9.342002657659,
+        "netprobe": -18.784269504392
+      },
+      "measured_pct": -9.899668147219,
+      "memory": "bv",
+      "panel": "exporter",
+      "predictions_pct": {
+        "cold": -6.246344292778,
+        "frozen": -5.877799960103,
+        "historical": -0.293383005627,
+        "refit": -6.096582714652,
+        "reprofiled": -5.517867041597,
+        "sum": -1.434727043231,
+        "zero": 0.0
+      },
+      "reference": "af067f419bbc79422d2dadfd2ada4247b6d25d59dfa5c3ada27384ef7346c004",
+      "report": "mib-pair"
+    },
+    {
+      "base_count": 546653489,
+      "block": 0,
+      "build": "mib-pair-bv",
+      "candidate": "5d0cd8e17e6ac000d6308e38aec6e7808fb22c871fdd5723f62eebb54cbba8a7",
+      "candidate_count": 544169784,
+      "cycle": 0,
+      "error_pp": {
+        "cold": 0.025199962844,
+        "frozen": 0.013467475277,
+        "historical": 0.160964227122,
+        "refit": 0.013339706967,
+        "reprofiled": 0.059471029071,
+        "sum": 0.980379810482,
+        "zero": 0.454347232749
+      },
+      "job_mae_pp": {
+        "cold": 0.588760184864,
+        "frozen": 0.596037651978,
+        "historical": 0.661547683716,
+        "refit": 0.587878621353,
+        "reprofiled": 0.591636359378,
+        "sum": 0.814659234328,
+        "zero": 0.73810805662
+      },
+      "job_pct": {
+        "pgbackup": -0.153120745809,
+        "pggroup": -1.128503942007,
+        "pgread": -1.604223886281,
+        "pgwrite": 0.066583652384
+      },
+      "measured_pct": -0.454347232749,
+      "memory": "bv",
+      "panel": "postgres",
+      "predictions_pct": {
+        "cold": -0.429147269905,
+        "frozen": -0.440879757472,
+        "historical": -0.293383005627,
+        "refit": -0.441007525782,
+        "reprofiled": -0.394876203678,
+        "sum": -1.434727043231,
+        "zero": 0.0
+      },
+      "reference": "be86ba4c398d84db11fd5b1d4070a58f7fbc073ad06d7ca92ae0918282aeb9b7",
+      "report": "mib-pair"
+    },
+    {
+      "base_count": 1817954624,
+      "block": 0,
+      "build": "mib-pair-bv",
+      "candidate": "9be95b5b129c8b0645b34bf42ac180ab94ed5228e7362d13b7b4adbf328fdb42",
+      "candidate_count": 1783861034,
+      "cycle": 0,
+      "error_pp": {
+        "cold": 0.215405183235,
+        "frozen": 0.203318102613,
+        "historical": 1.58199878608,
+        "refit": 0.242146724836,
+        "reprofiled": 0.214345584435,
+        "sum": 0.440654748476,
+        "zero": 1.875381791707
+      },
+      "job_mae_pp": {
+        "cold": 0.37917066508,
+        "frozen": 0.390079092289,
+        "historical": 2.543160100031,
+        "refit": 0.447571156805,
+        "reprofiled": 0.405192786602,
+        "sum": 0.655230958583,
+        "zero": 2.708942102223
+      },
+      "job_pct": {
+        "archive": -0.018161684295,
+        "cc": -1.071990569636,
+        "collector": -7.20991966875,
+        "copy": -0.191948167826,
+        "disk": -0.048764726502,
+        "du": -0.520289693924,
+        "fork": -0.852450751178,
+        "free": -0.754246540163,
+        "gitdiff": -1.551269196202,
+        "gitindex": -1.499009047627,
+        "grep": -0.227247106122,
+        "http": -0.377428226277,
+        "interfaces": -0.344944877642,
+        "iostat": -1.133451991777,
+        "memstat": -3.468704229653,
+        "metadata": -0.41324140724,
+        "mmap": 0.09750907522,
+        "netdev": -0.70422206676,
+        "netstat": -39.78020192947,
+        "nettools": -4.211781891368,
+        "pidstat": -1.600167449109,
+        "pipes": 0.200882585914,
+        "procstat": -0.653556564678,
+        "ps": -1.652940783296,
+        "pycompile": -0.025256560011,
+        "redis": -1.312312286124,
+        "redissync": -0.447752022127,
+        "smaps": -0.183767801141,
+        "snmp": -17.010335345647,
+        "sqlread": -1.439285769632,
+        "sqltemp": -0.264417550031,
+        "sqlwal": 0.198098241514,
+        "sysstat": -4.977176566165,
+        "udp": -0.034631905865,
+        "unix": -0.335609298934
+      },
+      "measured_pct": -1.875381791707,
+      "memory": "bv",
+      "panel": "standard",
+      "predictions_pct": {
+        "cold": -1.659976608472,
+        "frozen": -1.672063689094,
+        "historical": -0.293383005627,
+        "refit": -1.633235066871,
+        "reprofiled": -1.661036207272,
+        "sum": -1.434727043231,
+        "zero": 0.0
+      },
+      "reference": "092826fdd8a443b460aa6604d23187e72785f69baa3e31991b59c90db3807246",
+      "report": "mib-pair"
+    }
+  ],
+  "update": {
+    "applications": {
+      "calibration_residual_pp": 0.200117216181,
+      "noise_pp2": 0.001570411335,
+      "slopes": {
+        "batch": -0.159280617303,
+        "digits": -0.0,
+        "filemap": -0.0,
+        "mib": 0.0,
+        "mib*digits": 0.0,
+        "mib*pairwrite": 0.0,
+        "pairwrite": -0.000389721409,
+        "smaps": 0.0,
+        "vmlookup": -0.452930288988
+      }
+    },
+    "exporter": {
+      "calibration_residual_pp": -3.653323854441,
+      "noise_pp2": 1.728264202242,
+      "slopes": {
+        "batch": 0.002016326505,
+        "digits": 0.0,
+        "filemap": 0.0,
+        "mib": 0.264104134288,
+        "mib*digits": 0.0,
+        "mib*pairwrite": 0.022588713546,
+        "pairwrite": 0.008298592668,
+        "smaps": -0.0,
+        "vmlookup": 0.005794463097
+      }
+    },
+    "postgres": {
+      "calibration_residual_pp": -0.025199962844,
+      "noise_pp2": 0.101431698143,
+      "slopes": {
+        "batch": 0.000954170261,
+        "digits": -0.0,
+        "filemap": 0.0,
+        "mib": -0.0,
+        "mib*digits": -0.0,
+        "mib*pairwrite": -0.0,
+        "pairwrite": -0.0,
+        "smaps": -0.0,
+        "vmlookup": 0.002825311406
+      }
+    },
+    "standard": {
+      "calibration_residual_pp": -0.215405183235,
+      "noise_pp2": 0.011061794396,
+      "slopes": {
+        "batch": 0.014402196551,
+        "digits": 0.0,
+        "filemap": 0.0,
+        "mib": 0.152830347125,
+        "mib*digits": 0.0,
+        "mib*pairwrite": 0.013071514165,
+        "pairwrite": 0.043309462627,
+        "smaps": 0.0,
+        "vmlookup": 0.04180012681
+      }
+    }
+  }
+}
