@@ -1,5 +1,11 @@
 # Forecasting a Linux build before its first workload run
 
+**The standard workload forecast improved on the additive baseline.
+The release decision stayed closed.** All 444 planned evaluation guests
+and 100 quality checks produced accepted records. Four rejected attempts
+remain in the evidence. The monitoring suite missed its error threshold,
+and the attempt history failed the quality requirement.
+
 The [earlier experiment](../linux_field/README.md) predicted a repeat run
 of an image with previous measurements. Here the candidate itself has no
 history. The model starts with a profile of a stock kernel, the list of
@@ -59,18 +65,66 @@ Every candidate runs the 35 standard jobs. Six per release also run
 Node Exporter and PostgreSQL 17. Each guest has its own disk snapshot.
 Every comparison uses the reference from its preassigned block.
 
-| Planned evaluation | Candidate measurements | Controls | Jobs per guest |
+| Completed evaluation | Candidate measurements | Controls | Jobs per guest |
 |---|---:|---:|---:|
 | Standard | 240 | 60 | 35 |
 | Applications | 36 | 12 | 7 |
 | Node Exporter | 36 | 12 | 3 |
 | PostgreSQL 17 | 36 | 12 | 4 |
 
-The design calls for 444 evaluation guests plus 100 kernel unit and
+The completed design used 444 evaluation guests plus 100 kernel unit and
 two-CPU contract guests. The 11,172 evaluation intervals count repeated
 workloads, including the references. There are 49 distinct jobs. The
 study cannot establish generalization to untested software, hardware,
 traffic distributions or arbitrary changes elsewhere in Linux.
+
+## What happened on the unseen builds?
+
+The table uses a percentage for the observed change in guest kernel
+instructions. Everything to its right is mean absolute forecast error
+in **percentage points**. Lower error is better. Each suite prediction
+compares the sums over its jobs. The last column scores the individual
+jobs, which makes cancellation within a suite visible.
+
+| Suite | Median observed | Zero | Historical | Additive | Field | Field by job |
+|---|---:|---:|---:|---:|---:|---:|
+| Standard | −1.059% | 1.0590 | 0.7699 | 0.1097 | 0.0768 | 0.3196 |
+| Applications | −0.388% | 0.3953 | 0.1441 | 0.5945 | 0.1216 | 0.4284 |
+| Node Exporter | −3.531% | 3.5268 | 3.4197 | 2.8985 | 1.2220 | 2.3103 |
+| PostgreSQL 17 | −0.406% | 0.3900 | 0.2333 | 0.6364 | 0.2161 | 0.3811 |
+
+On the **240 standard comparisons** the field's MAE was 0.076849,
+down 29.92% from 0.109666 for the sum of standalone effects. The
+absolute gain was 0.032817 points, with a paired 95% bootstrap interval
+of 0.022798 to 0.042857 over the 60 measurement blocks. On 6.12.122
+the field achieved 0.071523 and on 6.12.123 it achieved 0.082175.
+The pooled 95th percentile of absolute error was 0.189432. The
+[complete scores](evidence/results.json) retain all seven methods,
+the [individual pair records](evidence/pairs.json) and the fixed checks.
+
+The historical 90% bands [covered 239 of 240](evidence/coverage.json)
+standard comparisons. Every direction was correct on that suite, where
+all the observed changes favored the modified kernel. This limited
+variation makes a sign test weak evidence of general discrimination.
+The large coverage also reflects wide bands in relation to error.
+
+Two results matter for users of these forecasts.
+
+* The Node Exporter MAE of **1.2220** exceeded the required **0.5**
+  points. Its worst error was 3.4490 points. Winning against a baseline
+  did not meet the absolute accuracy requirement.
+* In the supplementary decision analysis, **12 of 1,680** job and build
+  combinations had a mean increase above 0.5 points. The field forecast
+  a decrease or no change for all 12. See the three cases on
+  [6.12.122](../decisions/results/6.12.122.json) and the nine on
+  [6.12.123](../decisions/results/6.12.123.json). These are screening
+  flags that merit remeasurement.
+
+The [attempt record](ATTEMPTS.md) covers three rejected measurements
+and a two-CPU guest timeout. The [quality records](evidence/quality.json)
+include the completed reruns. The original attempts still count against
+the gate, and no rejected counter stream entered the fit. Continue to
+measure every change before making a release decision.
 
 ## Reproduction and review
 
