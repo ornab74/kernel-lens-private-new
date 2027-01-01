@@ -58,6 +58,26 @@ still match. The 25 KUnit invocations each reported 153 passes and
 one skip in 14 suites. The two failed attempts on this release
 remain in the experiment record.
 
+## Linux 6.12.122 standard suite, block 8, slot 4
+
+On `stock-bf` in cycle 2, the
+[guest transcript](evidence/failures/6.12.122/standard/08-4-stock-bf.json.gz.53b94d2d4954461d)
+has all 36 job results and `LENS COMPLETE`. The
+[diagnostic record](evidence/diagnostics/53b94d2d4954461dea93c2f70bff42355432485b062628e8d002e77e8f0d9076.json)
+has 36 counter rows, yet the first row contains 918,851,297 user
+instructions. The tiny BusyBox control must have between 100,000 and
+500,000. Replaying the original validator reproduces `marker interval
+does not contain the expected control`. A count of the right number of
+records is insufficient to establish correct alignment. No measurement
+from this guest enters a score, model fit or replacement record.
+
+The [pre-retry checkpoint](evidence/checkpoints/6.12.122/standard/01.json)
+identifies the 42 accepted records and 108 open slots, including this
+rejection and 107 unstarted slots. Resume with the same assignment,
+images, runtime, counter and thresholds. This is a second release with
+a rejected measurement. The failure on 6.12.123 lacked the necessary
+counter evidence to establish whether it was the same problem.
+
 ## Retaining evidence of any later measurement failure
 
 The [optional recorder](retain.py) launches the original collector in
