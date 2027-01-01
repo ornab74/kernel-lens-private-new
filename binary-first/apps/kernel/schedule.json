@@ -1,0 +1,427 @@
+{
+  "append": "console=ttyS0,115200 panic=1 loglevel=4 kunit.enable=0 -- ",
+  "artifacts": "bb8119c5c6c6ae8a9cc7a88e7822daee6174b2f4",
+  "counter": "32ccb4e1f988824170e2f27643f51b6788d073f5258fa7dd435e6e523b1e931e",
+  "files": {
+    "expected-0": [
+      "3431383721510cf1c211de027cf958c183e16db5fabb6b230eb284c85e196aa9",
+      4096
+    ],
+    "expected-1": [
+      "2895460bc79aade032b3dc7f01c619a3e95aca2ae9fb0bb8aa14f9ca84a8a4f1",
+      4096
+    ],
+    "expected-2": [
+      "1ecca9fd4d5721893750921c1b06256769bd21edc92e385eec5fcca50276addd",
+      4096
+    ],
+    "expected-3": [
+      "614e145431138f9a72296c715cd4fdef51eeedd8db7d9755da13a21ebb8a89c9",
+      4096
+    ],
+    "expected-4": [
+      "13502be0d2e603bee9d93d668f16d831057553c39ed44b5415b4c9a8b6e0d14a",
+      4096
+    ],
+    "expected-5": [
+      "531811890391873fe4365571e831d19de0943ea02b8904bf582115baed83457c",
+      4096
+    ],
+    "expected-6": [
+      "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+      4096
+    ],
+    "find-0": [
+      "63ea95415ae805d03a65f025dcaf649464762f7b3ad88e0749bbf98da5d3ba6f",
+      4608
+    ],
+    "find-1": [
+      "4b251b9c052ad764bb00e297ddc469f69aeba4e05b406e8016c7a7364fa632c5",
+      4608
+    ],
+    "find.in": [
+      "adea8d8051f2b7802f0bada346dffa65565522e7dcf3fd45749f8f84fc725a76",
+      1011137
+    ],
+    "find.out": [
+      "64aeb9975f234becd55bb4635e6e2f2da7a6b7bf0a896f0c07763bdfbfb31420",
+      3
+    ],
+    "frames-0": [
+      "de1c8c9cfc947de85886df35975444206e4f06ed4cbc73b8aa1aad8b3ae97c9e",
+      1048576
+    ],
+    "frames-1": [
+      "8033cfb1f80920105b0b8c78d39d30c57a02331381b32b0d22c96254bb17e8fb",
+      1048576
+    ],
+    "frames-2": [
+      "5a522d31adee8c4c67735df50cc8c9efe5d41329ff51fd4bd0a1e996b2bf8c98",
+      1048576
+    ],
+    "frames-3": [
+      "702d9a277e2b3765dc4aa014d9a3e5d477194ff7f0f6005f26d0cb3376a64a35",
+      1048576
+    ],
+    "frames-4": [
+      "9fd3f6cbc9dec3dd95429b3663c3caf58ddaa79480f5311990efa708c90f21e5",
+      1048576
+    ],
+    "frames-5": [
+      "b706a9f25355ac1c50d891e8d887d8f2b58d039d08e02d500c56b9dcd3e59580",
+      1048576
+    ],
+    "frames-6": [
+      "edc1404dfc2cd3fcf892676ae0c4197e9d8d5269ba4af724b964c955dd3728f5",
+      1048576
+    ],
+    "gate.cbpf": [
+      "04754cee6141d21b242e4e36d82481266dab60b0b3aa3bf2b7f687a495e382ac",
+      152
+    ],
+    "http-0": [
+      "f002c025216c09036fbd684290d1259047fb1a4a3f5475f4c8038998d95f5bdb",
+      4608
+    ],
+    "http-1": [
+      "6055975e697a9fc7bc54c92b9968b3da526fe9c100fb2d7b47a8182798257f40",
+      4608
+    ],
+    "http.in": [
+      "d5ec36b37a3085b92d8489fe78367c707c0c4618913a4eb345c3518154851aca",
+      1098088
+    ],
+    "http.out": [
+      "ddfd561b370df9dcc1bfd8af47e5ae25cb7d63627f9147d0b6c3a213fd74d4c7",
+      136
+    ],
+    "png-0": [
+      "bc58d27696ce520ac4cf5e707bfbaf1962aa66dfe383e91f39c34a37b29035e0",
+      4608
+    ],
+    "png-1": [
+      "b536707903ed72581c34d0c57145f44da6e7b149277055ff51600a71c677aa60",
+      4608
+    ],
+    "png.in": [
+      "f2536be114e4ebd38664ee22e26c1e61858fc5d6f4a590dcbccad9e5f8b16d0f",
+      1299615
+    ],
+    "png.out": [
+      "b949000706b94ff47a67ffdb7a36b6797847059556c8e3442b3ec74cb4b2bd31",
+      436683
+    ],
+    "requests-1": [
+      "fa8901e0d85c48355fa337ad9c1f0191e9617865bce2c1a1708c5e76d5eec506",
+      4608
+    ],
+    "requests.in": [
+      "682e6fd77a7b696a0ceb5b90131cbe38f739dd0fcab0fa949dc941849261b905",
+      377192
+    ],
+    "requests.out": [
+      "25ac87b7309b7946b51c32e824793ff48b56b735efa16875cf33e4ba67523d91",
+      5
+    ],
+    "sort-0": [
+      "a28503e18b1bf772d78f9ec8680e5d4bcac60e4af678a21b554987beab688ff9",
+      4608
+    ],
+    "sort-1": [
+      "753dcea4b089265eaea3261da31ef5e607657532dd3089d98975399fcb0e1bc6",
+      4608
+    ],
+    "sort.in": [
+      "62858fbd7f55d69b22af2455709041eced87df5ff7d92f380796bd9e9d4b6c6d",
+      238609
+    ],
+    "sort.out": [
+      "27242c7e638bd594d07f4a76d75386208a234512c2827e97dac03b7a28b9291b",
+      21686
+    ],
+    "symbols-1": [
+      "00d0d1fe6235cfa1f40892eab369b860dd37b040afd8eb1237585bbeeb595d37",
+      4608
+    ],
+    "symbols.in": [
+      "d870c0383fb1ea29b9adfb1c3ffd8222f080a66e392ad71127ea57d17ae85f17",
+      3682454
+    ],
+    "symbols.out": [
+      "87a692cef2a8a9c02e940f2a58785d56f34121d5ca26538c46fc4f0bcb1c4355",
+      1773056
+    ],
+    "worker.cbpf": [
+      "e809e275e6118a366e4a2c5bde5a6ece47db561712d971b5d065ff279cb40650",
+      120
+    ]
+  },
+  "header": "ceca12f3ba448340b38223617b1c66d7b92e0e0d78687d1e108c42287542836e",
+  "kernels": {
+    "6.12.100": "6fb074f86e47bf03c8bef61c09e4dc8a8bf9bd1b80c872ec6d870bb5c8346dcd",
+    "6.12.122": "48ac7f3c21945fdb04ca6b13215dc0778b7142312a102bbf149842e105f510e5",
+    "6.12.123": "bd6b6a3e55bcdd17ea78d6d7b1ac545dff0ea86250a752bf78f5cc8fce7a2be3",
+    "6.12.124": "0329168671421daa799cdb066e967ac77d0fbc1993ddd063f53634044c91b413",
+    "6.13.12": "40fc3f62785b2a8b6b9cfbc7597c3592f301db21c0c51e3b5625809a857c8596",
+    "6.14.11": "ca37a982a989a516060ff0f52c1fb5e634aaa61be6f420fbd049b1ac440ba29a"
+  },
+  "qemu": [
+    "-nodefaults",
+    "-no-user-config",
+    "-display",
+    "none",
+    "-monitor",
+    "none",
+    "-serial",
+    "stdio",
+    "-nic",
+    "none",
+    "-no-reboot",
+    "-machine",
+    "pc,accel=tcg",
+    "-cpu",
+    "max",
+    "-smp",
+    "1",
+    "-m",
+    "768M",
+    "-rtc",
+    "base=2027-01-01T00:00:00,clock=vm",
+    "-icount",
+    "shift=1,align=off,sleep=off"
+  ],
+  "sources": {
+    "chain_cases.py": "7b4632e6e24dbc8562a67aa55f4714905817897b70f9a9f3ef33f90e8d8e6236",
+    "chain_truth.py": "3726170208591cf96bf58c24968c3847efe2cb08a0762bab309a216fd07abb72",
+    "chains.json": "e697f4a39007f1588ee91ba55f86ed147fa3c453610b4892a98096c4a3ed9342",
+    "datasets.py": "a0fc6c8da8a45b391294803358915403b7d714933e8d24603dcf0639da15a6d6",
+    "evidence.py": "b4d40efa96305b99c3750ff9a7b3c8392aa463c0b9f6ca4d865c5375d61f06ff",
+    "guest_images.py": "c2fc503464efa90c2949a634ddadb04abdc41a9c30ad48e6ce0f3cb4d7e78266",
+    "inputs/manifest.json": "d9615eea58ea990664e1430331159a51d51d1ca83d79aa122c7b21f5e418a107",
+    "inputs/tables.json": "8fc34215af89983b04c18cea9d8e54bc65f3032945a8ba1fd5cd162a3b9ea83f",
+    "kernel/PLAN.md": "5d2a34fca5516f2af18f79ddf4eda0d5587ac34f0e88ab596fd8759c487e9207",
+    "kernel/measure.c": "7722790ede110826bd8d4c37f695225d479fbab595f25690cb6daea8ca240420",
+    "kernel_prep.py": "9958a0f5673463472cb2ffd2a87646aa6630e5836981c8cb3a529e80fbb09493",
+    "kernel_run.py": "b83c1550142d798a22e627a74205ce776e3106c1a1941b0b8a27d31aa0194c1a",
+    "local_gate.py": "5f5d5e9ae06ff380aea13e6d1a997be6260e320bd96ab227e57f2010096af3de",
+    "oracles.py": "7dd3b998f4a395faaa53c5be04ddb9889ac3cedea884735a02f3526867a25c8a",
+    "predictions.json": "024b484a5465c3528326364e89fb683da31834b1544b02e0ae2ffe40391226c2",
+    "proof-apps": "850b0f256882494fe779e75c31b50134cc29b1dcbc732c4d7debfa5aa7152b43",
+    "proof-pipe": "0b64577730c722f88f6cb7b07b5d4852abe87179e86306fca26751a3d1e058ca"
+  },
+  "version": 1,
+  "workload": {
+    "arms": [
+      "single",
+      "single-filter",
+      "batch",
+      "batch-filter"
+    ],
+    "guest": [
+      [
+        "6.12.100",
+        0
+      ],
+      [
+        "6.12.122",
+        0
+      ],
+      [
+        "6.12.123",
+        0
+      ],
+      [
+        "6.12.124",
+        0
+      ],
+      [
+        "6.13.12",
+        0
+      ],
+      [
+        "6.14.11",
+        0
+      ],
+      [
+        "6.12.122",
+        1
+      ],
+      [
+        "6.12.123",
+        1
+      ],
+      [
+        "6.12.124",
+        1
+      ],
+      [
+        "6.13.12",
+        1
+      ],
+      [
+        "6.14.11",
+        1
+      ],
+      [
+        "6.12.100",
+        1
+      ],
+      [
+        "6.12.123",
+        2
+      ],
+      [
+        "6.12.124",
+        2
+      ],
+      [
+        "6.13.12",
+        2
+      ],
+      [
+        "6.14.11",
+        2
+      ],
+      [
+        "6.12.100",
+        2
+      ],
+      [
+        "6.12.122",
+        2
+      ],
+      [
+        "6.12.124",
+        3
+      ],
+      [
+        "6.13.12",
+        3
+      ],
+      [
+        "6.14.11",
+        3
+      ],
+      [
+        "6.12.100",
+        3
+      ],
+      [
+        "6.12.122",
+        3
+      ],
+      [
+        "6.12.123",
+        3
+      ],
+      [
+        "6.13.12",
+        4
+      ],
+      [
+        "6.14.11",
+        4
+      ],
+      [
+        "6.12.100",
+        4
+      ],
+      [
+        "6.12.122",
+        4
+      ],
+      [
+        "6.12.123",
+        4
+      ],
+      [
+        "6.12.124",
+        4
+      ],
+      [
+        "6.14.11",
+        5
+      ],
+      [
+        "6.12.100",
+        5
+      ],
+      [
+        "6.12.122",
+        5
+      ],
+      [
+        "6.12.123",
+        5
+      ],
+      [
+        "6.12.124",
+        5
+      ],
+      [
+        "6.13.12",
+        5
+      ],
+      [
+        "6.12.100",
+        6
+      ],
+      [
+        "6.12.122",
+        6
+      ],
+      [
+        "6.12.123",
+        6
+      ],
+      [
+        "6.12.124",
+        6
+      ],
+      [
+        "6.13.12",
+        6
+      ],
+      [
+        "6.14.11",
+        6
+      ],
+      [
+        "6.12.122",
+        7
+      ],
+      [
+        "6.12.123",
+        7
+      ],
+      [
+        "6.12.124",
+        7
+      ],
+      [
+        "6.13.12",
+        7
+      ],
+      [
+        "6.14.11",
+        7
+      ],
+      [
+        "6.12.100",
+        7
+      ]
+    ],
+    "host": 40,
+    "n": 4096,
+    "rates": [
+      0,
+      10,
+      25,
+      50,
+      75,
+      90,
+      100
+    ],
+    "warm": 4
+  }
+}
