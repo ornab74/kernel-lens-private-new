@@ -15,6 +15,7 @@ import restore
 from .crossseries import audit as new_audit, design as crossseries, study as new_study
 from .decisions import figures, study as decisions, view
 from .forward import design as forward
+from .measurement import replay as measured
 from .shadow import drill, package
 from .transport import design as transport
 from .unseen import design as first, images, protocol, quality, retain, runtime
@@ -140,6 +141,13 @@ def attempts(root, rows, checks=()):
         require(log.stat().st_size < LIMIT, "oversize failed attempt")
         folder = log.relative_to(root/"failures")
         require(len(folder.parts) == 3, "wrong failure path")
+        if folder.parts[0] == "setup":
+            token = digest(log)
+            require(root in (transport.DATA, forward.DATA) and folder.parts[1] in PANELS
+                    and re.fullmatch(r"(stock-[123]|profile)-"+token[:16]+r"\.txt", log.name),
+                    "unregistered setup failure")
+            rejected[str(log.relative_to(root))] = token
+            continue
         name, _, token = log.name.rpartition(".")
         assignment = slots.get((*folder.parts[:2], name))
         require(assignment is not None, "unregistered failed attempt")
@@ -190,7 +198,8 @@ def inventory():
     """Cover the published evidence and its implementation, excluding local caches."""
     selected = {ROOT/"release.py", ROOT/"field_response.py", ROOT.parent/"restore.py"}
     selected.update(ROOT.glob("test_field*.py"))
-    for directory in ("unseen", "transport", "forward", "crossseries", "decisions", "shadow"):
+    for directory in ("unseen", "transport", "forward", "crossseries", "decisions", "shadow",
+                      "measurement"):
         root = ROOT/directory
         selected.update(root.glob("*.py"))
         for name in ("PLAN.md", "UNCERTAINTY.md", "DRILL.md", "FORWARD.md", "METHODS.md",
@@ -230,6 +239,7 @@ def replay():
     timing(manifest)
     extra = new_study.score(crossseries.DATA, True)
     new_audit.run(crossseries.DATA, scores=True)
+    intervals = measured.run(True)
     catalog = {v: objects(v) for v in SUBJECTS}
     for v, folder in drill.COHORTS.items():
         doc = rounded(decisions.process(folder, v))
@@ -256,10 +266,14 @@ def replay():
     history["crossseries"] = {"rejected": len(extra["failed_attempts"]),
                               "files": extra["failed_attempts"]}
     totals["archived_rejections"] = sum(doc["rejected"] for doc in history.values())
+    require(intervals["counts"]["comparisons"] == totals["pairs"]
+            and intervals["counts"]["intervals"] == totals["job_intervals"]+totals["evaluation_guests"],
+            "interval and guest totals disagree")
     missed = sorted(k for k, passed in extra["checks"].items() if not passed)
     return {"schema": 1, "scope": "Linux x86-64 QEMU TCG", "builds": catalog,
             "runtime_entries": runtime_receipts(), "counts": totals, "reader": manifest,
             "attempts": history, "inventory": inventory(), "cross_series_failed_checks": missed,
+            "userspace_review_flags": intervals["review_intervals"],
             "production_authorized": False}
 
 
