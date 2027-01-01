@@ -7,6 +7,64 @@ counters to make that forecast. The kernel image is never unpacked or
 executed. Python 3.12 with its standard library is sufficient for the
 portable reader. Packaging and evidence replay also need NumPy.
 
+## What the published reader does
+
+The [97,838-byte archive](lens.pyz) covers 116 changed Linux 6.12
+images, 188 verified combinations of image and suite, and 4,396 job
+estimates. The [manifest](lens.json) records the failed study checks.
+**All 188 default requests returned an abstention.** A user can
+explicitly request research values. None of these results authorizes
+a rollout.
+
+The [qualification record](timing.json) checks withdrawal, restored
+access, detection of a changed image, a suite without measurements
+and deterministic repeat answers. For a quick check from a trusted
+repository root, run
+
+```sh
+python3 -I -S hyperscale/shadow/lens.pyz --self-test
+```
+
+### Cost of requesting a research value
+
+| Measurement | Observations | Median elapsed | p95 elapsed |
+|---|---:|---:|---:|
+| Detailed projection given an image digest | 5,640 | 0.826 ms | 2.990 ms |
+| Hashing one cached 14,419,456-byte image | 30 | 18.150 ms | 20.937 ms |
+| Fresh Python process with the cached image | 30 | 108.626 ms | 156.431 ms |
+
+These are separate local measurements. The last row includes loading
+the reader and checking the file. The first row assumes the caller
+already has a trustworthy image identity. Neither the times nor the
+identity check quantify forecast accuracy.
+
+### What happened on fresh inputs
+
+We [locked the responses](exercise/lock.json) before running 32 new
+guests. Each of the 16 comparisons has its own newly measured control.
+All 16 escalated for review because their study had missed its targets.
+The monitor detected both individual suite misses above 0.50 points
+and one wrong direction. The [results](exercise/results.json) include
+the image and trial identities, forecasts and measured outcomes.
+There were no rejected attempts or reused evaluation records.
+
+| Linux and change | Standard | Applications | Node Exporter | PostgreSQL |
+|---|---:|---:|---:|---:|
+| 6.12.123 `stock-sf` | 0.1330 | 0.0532 | 0.0041 | 0.2687 |
+| 6.12.122 `digits-bv` | 0.1096 | 0.1349 | 0.0520 | 0.2843 |
+| 6.12.100 `pair-sfv` | 0.0312 | 0.0134 | **2.1551** | 0.1574 |
+| 6.12.124 `mib-sbv` | 0.0139 | 0.0247 | **0.6164** | 0.0910 |
+
+The entries are absolute suite errors in percentage points. On
+6.12.100 the Node Exporter forecast was −0.3148% and the measured
+change was +1.8403%. A different risk appears in the top row. The
+6.12.123 Node Exporter suite error was just 0.0041 points, yet its
+`netprobe` job missed by 5.4250 points. In 15 of the 16 comparisons,
+at least one job missed by more than 0.50 points. This last count is
+descriptive and does not change the [registered alert rules](DRILL.md).
+This exercise validates the local review path. It provides no
+evidence of recovery from a failed live deployment.
+
 ## Build and verify
 
 Use a trusted checkout and the [replay environment](../unseen/REPRODUCE.md).
