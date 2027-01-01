@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import patch
 
 import restore
-from hyperscale.unseen import archive
+from hyperscale.unseen import archive, runtime
 
 
 class ArtifactTests(unittest.TestCase):
@@ -48,6 +48,22 @@ class ArtifactTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unverified"):
             archive.parts(self.root, *self.entry[1:])
         self.assertFalse((self.root / "parts").exists())
+
+    def test_normalize_only_verified_build_paths(self):
+        src, obj = self.root/"src", self.root/"obj"
+        expected = f"tool {runtime.FIXTURE_SOURCE}/a {runtime.FIXTURE_OBJECTS}/b"
+        command = f"tool {src}/a {obj}/b"
+        record = self.root/".test.cmd"
+        record.write_text(command)
+        hashes = {"linux/.test.cmd": ["0o100644", len(expected), sha256(expected.encode()).hexdigest()]}
+        self.assertEqual(runtime.normalize_commands(self.root, src, obj, hashes), ["linux/.test.cmd"])
+        self.assertEqual(record.read_text(), expected)
+        self.assertEqual(runtime.normalize_commands(self.root, src, obj, hashes), [])
+        other = command.replace("tool", "other")
+        record.write_text(other)
+        with self.assertRaisesRegex(ValueError, "content differs"):
+            runtime.normalize_commands(self.root, src, obj, hashes)
+        self.assertEqual(record.read_text(), other)
 
 
 if __name__ == "__main__":

@@ -114,6 +114,14 @@ when the booted kernel has a different release. Those fixture modules
 are never loaded. Each kernel build runs `make bzImage modules` and
 compares the boot image’s executable section with the just-linked ELF.
 
+The application fixture includes Kbuild’s generated command records
+and its host executable `objtool`. These retain absolute paths. The
+runtime builder makes a disposable copy of the headers, substitutes
+the recorded source and object roots in generated `.cmd` files, and
+rebuilds the tool with GCC’s `-ffile-prefix-map` when necessary. It
+requires the exact historical hashes of each changed record, the
+executable and the final guest image. The kernel object tree is untouched.
+
 ```sh
 run="$work/repetition"
 b="$work/build-6.12.123"

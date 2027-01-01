@@ -1,10 +1,14 @@
 """Rebuild a pinned workload input without modifying the original lab."""
 
 import argparse
+from hashlib import sha256
+import os
 from pathlib import Path
 import platform
+import shutil
 import subprocess
 import sys
+import tempfile
 
 from .design import LAB, require
 from .records import PANELS, digest, read, write_or_verify
@@ -13,6 +17,64 @@ from .records import PANELS, digest, read, write_or_verify
 PACKAGES = {"host": "debian-host", "extras": "debian-extras", "exporter": "exporter-packages",
             "services": "application-packages", "pg-tools": "debian-postgres"}
 ROLES = (*PANELS, "audit")
+FIXTURE_SOURCE = "/workspace/scratch/kernel-system/linux-6.12.123"
+FIXTURE_OBJECTS = "/workspace/scratch/kernel-system/build"
+FIXTURE_HEADERS = "/workspace/scratch/kernel/local/usr/include"
+
+
+def normalize_commands(paths, source, objects, manifest):
+    """Normalize only generated Kbuild path records in the disposable copy."""
+    changed = []
+    for path in sorted(paths.rglob(".*.cmd")):
+        key = "linux/" + path.relative_to(paths).as_posix()
+        expected = manifest[key][2]
+        before = path.read_bytes()
+        if sha256(before).hexdigest() == expected:
+            continue
+        updated = before.replace(os.fsencode(source.resolve()), FIXTURE_SOURCE.encode())
+        updated = updated.replace(os.fsencode(objects.resolve()), FIXTURE_OBJECTS.encode())
+        require(sha256(updated).hexdigest() == expected, "content differs beyond paths in "+key)
+        path.write_bytes(updated)
+        changed.append(key)
+    return changed
+
+
+def fixture_objects(temp, source, objects, packages):
+    """Rebuild the historical fixture without modifying the kernel objects."""
+    manifest = read(LAB / "config/applications-manifest.json")
+    require(digest(objects/".config") == digest(LAB/"config/linux.config"),
+            "expected standard 6.12.123 object directory")
+    paths = temp/"objects"
+    for directory in ("include/generated", "arch/x86/include/generated"):
+        shutil.copytree(objects/directory, paths/directory)
+    for name in (".config", "Module.symvers", "include/config/auto.conf", "include/config/kernel.release",
+                 "scripts/module.lds", "scripts/basic/fixdep", "scripts/mod/modpost"):
+        (paths/name).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(objects/name, paths/name)
+    changed = normalize_commands(paths, source, objects, manifest)
+    tool = "tools/objtool/objtool"
+    expected = manifest["linux/"+tool][2]
+    binary = objects/tool
+    remap = digest(binary) != expected
+    if remap:
+        # GCC records source, output and include locations in host-tool DWARF.
+        # Use the original names for this copy of the fixture only.
+        output = temp/"tool-build"
+        output.mkdir()
+        shutil.copy2(objects/".config", output/".config")
+        prefixes = [(source.absolute(), FIXTURE_SOURCE), (output.absolute(), FIXTURE_OBJECTS),
+                    (packages/"host/local/usr/include", FIXTURE_HEADERS)]
+        maps = sorted({(str(prefix), old) for path, old in prefixes
+                       for prefix in (path.absolute(), path.resolve())})
+        options = " ".join(f"-ffile-prefix-map={old}={new}" for old, new in maps)
+        subprocess.run(["make", "-s", "-C", source.resolve(), "ARCH=x86_64", "-j2",
+                        "O="+str(output.resolve()), "HOSTCFLAGS="+options, "tools/objtool"],
+                       check=True, env=dict(os.environ, LC_ALL="C"))
+        binary = output/tool
+        require(digest(binary) == expected, "objtool differs after path mapping")
+    (paths/tool).parent.mkdir(parents=True)
+    shutil.copy2(binary, paths/tool)
+    return paths, {"normalized_command_records": changed, "rebuilt_objtool": remap}
 
 
 def verify(root, role):
@@ -36,10 +98,16 @@ def build(out, role, source, packages, objects=None):
             "applications": ("--applications", packages/"services/local", "--headers", objects)}
     require(role != "applications" or objects is not None,
             "applications requires the 6.12.123 build objects")
-    subprocess.run([sys.executable, "-B", LAB/"tools/guest.py", source, out, "--prefix",
-                    packages/"extras/local", "--busybox", packages/"host/local/usr/bin/busybox",
-                    *need[role]], check=True)
+    with tempfile.TemporaryDirectory(dir=out.parent) as temporary:
+        if role == "applications":
+            headers, mapping = fixture_objects(Path(temporary), source, objects, packages)
+            need[role] = (*need[role][:-1], headers)
+        subprocess.run([sys.executable, "-B", LAB/"tools/guest.py", source, out, "--prefix",
+                        packages/"extras/local", "--busybox", packages/"host/local/usr/bin/busybox",
+                        *need[role]], check=True)
     info = verify(out, role)
+    if role == "applications":
+        info["fixture_paths"] = mapping
     info["builder"] = {k: digest(LAB/"tools"/k) for k in ("guest.py", "counter.c",
                                                         "appuser.py", "pguser.py")}
     info["compiler"] = subprocess.check_output(["gcc", "--version"], text=True).splitlines()[0]
