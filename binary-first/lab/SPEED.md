@@ -175,6 +175,19 @@ and process validation, so it cannot be compared with the total column.
 [Plan](TIMING.md) · [Code](bench.py) ·
 [Every observation](results/timings.json) · [Results](results/speed.json)
 
+## Follow-up with the same 16-pixel interface on both sides
+
+In [a subsequent timing study](../lanes/README.md#is-creating-the-second-executable-worth-it)
+we gave GCC explicit vector C and a 16-pixel loop. A second native
+writer learned to produce the vector body from a scalar program.
+Execution times for the two vector implementations were close. Against
+the original scalar writer, the native pair used about 62% less time
+from a prompt and 65% less time from a curve on the largest
+input, counting creation, a 271-byte check and one subsequent run.
+At 4,096 bytes neither comparison was decisive. The follow-up uses
+256 other functions and a new validation protocol. Its 5,120 builds
+are counted separately from the four experiments above.
+
 ## Recheck the calculations
 
 ```sh

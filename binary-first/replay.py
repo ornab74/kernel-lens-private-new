@@ -28,13 +28,14 @@ def check(folder, *args):
 
 
 def validate_files():
-    for path in ("SHA256SUMS", "lab/PROGRAMS.sha256", "words/SHA256SUMS"):
+    for path in ("SHA256SUMS", "lab/PROGRAMS.sha256", "words/SHA256SUMS", "lanes/SHA256SUMS"):
         manifest = HERE/path
         for line in manifest.read_text().splitlines():
             expected, name = line.split()
             target = manifest.parent/name
             require(sha256(target.read_bytes()).hexdigest() == expected, f"changed {target}")
-    for path, key in (("words/evidence.json", "sources"), ("streams/certificate.json", "code")):
+    for path, key in (("words/evidence.json", "sources"), ("lanes/evidence.json", "sources"),
+                      ("streams/certificate.json", "code")):
         record = HERE/path
         doc = json.loads(record.read_bytes())
         for filename, expected in doc[key].items():
@@ -61,6 +62,11 @@ def chronology():
              ["words/PLAN.md", "words/model.json", "words/evidence.json", "words/TIMING.md"],
              ["words/PLAN.md", "words/proof-words", "words/evidence.json"],
              ["words/PLAN.md", "words/validate_words.py", "words/evidence.json"]]
+    for f in ("pairs.txt", "lanes.py", "model.json", "machine.py", "proof-lanes",
+              "validate_lanes.py", "review.py"):
+        paths.append(["lanes/PLAN.md", "lanes/"+f, "lanes/evidence.json", "lanes/TIMING.md"])
+    for f in ("TIMING.md", "measure.py"):
+        paths.append(["lanes/"+f, "lanes/observations.json.gz"])
     if (HERE/"words/observations.json").exists():
         paths.append(["words/TIMING.md", "words/observations.json"])
     if (HERE/"streams/results/transport.json").exists():
@@ -81,7 +87,7 @@ def chronology():
     for sequence in paths:
         require(all(commit[a] < commit[b] for a, b in zip(sequence, sequence[1:])),
                 "wrong publication order "+str(sequence))
-    print("Confirmed first-parent publication order for the stream and prompt studies.", flush=True)
+    print("Confirmed publication order for the stream, prompt and vector studies.", flush=True)
 
 
 def run(args):
@@ -100,6 +106,9 @@ def run(args):
     check("streams", "-m", "unittest", "test_streams")
     check("words", "emit.py")
     check("words", "-m", "unittest", "test_words")
+    check("lanes", "machine.py")
+    check("lanes", "-m", "unittest", "test_lanes")
+    check("lanes", "measure.py", "verify")
     check("studio", "wordpage.py", "--verify")
     if (HERE/"words/observations.json").exists() or (HERE/"words/speed.json").exists():
         check("words", "timing.py", "verify")
@@ -111,6 +120,7 @@ def run(args):
     if args.full:
         check("streams", "verify.py", "--verify")
         check("words", "validate_words.py")
+        check("lanes", "validate_lanes.py")
     if args.browser:
         check("studio", "check_words.py", *(["--full"] if args.full else []))
     print("All selected Proof replays passed.", flush=True)

@@ -2,6 +2,7 @@
 
 **[Twenty ways to write a program before its source exists](INNOVATIONS.md)**
 · **[Read four measured speed comparisons](lab/SPEED.md)**
+· **[Learn a 16-pixel vector program from paired binaries](lanes/README.md)**
 · **[Turn a short text prompt into a Linux program](words/README.md)**
 · **[Edit a prompt and its bits offline](studio/Word-Writer.html)**
 · **[Run the standalone neural writer](lab/README.md)**
@@ -19,6 +20,7 @@ an assembler, a linker or a compiler.
 | Your input | Start here | Output |
 |---|---|---|
 | `halve the brightness then add 37 then invert` | [Word Writer](studio/Word-Writer.html) or `cd words && sh demo.sh` | 525-byte Linux filter with a readable C function |
+| A scalar filter from Word Writer or the exact curve writer | [Vector walkthrough](lanes/README.md) or `cd lanes && sh demo.sh` | Native 16-pixel program, scalar tail and optional C readback |
 | A requested value for every shade of gray | [Bit Writer](studio/Bit-Writer.html) or `cd lab && sh demo.sh` | Neural attempt, exact search and a table alternative |
 | A curve drawn by hand | [Proof Studio](studio/Proof-Studio.html) | Linux filters for x86-64, ARM64 and RISC-V 64 |
 | A stream of text examples | [Learned state transitions](streams/README.md) | Three native text filters with C readback |

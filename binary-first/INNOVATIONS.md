@@ -34,7 +34,7 @@ for this particular problem.
 
 [Start from a text prompt](words/README.md) · [Inspect the predicted bits](studio/Bit-Writer.html) · [Draw a new curve](studio/README.md) · [Run the native tests](lab/README.md) ·
 [See the GUI](README.md) · [Inspect a predicted program](lab/example/README.md)
-· [Read all four speed comparisons](lab/SPEED.md)
+· [Compare creation costs](lab/SPEED.md) · [Learn a faster loop](lanes/README.md)
 
 ## What makes this a fair place to start?
 
@@ -336,6 +336,23 @@ partial vector. The [native validation](lab/results/native.json) ran
 and a real raster. It checked 431,652,330 output bytes. Correctness and
 throughput are separate outcomes.
 
+Can a writer **learn the change directly from pairs of binaries**?
+I gave [the second writer](lanes/README.md) 19 pairs of scalar and
+vector arithmetic byte strings. It learned which part of the input
+varied and predicted where each bit goes in the replacement. Changing
+`add 37` to `add 165` flips one bit in a scalar program. In the
+vector program that change has five locations, one in the tail and
+four in the packed constant. You can verify every position using
+[the runnable example](lanes/demo.sh) and [test](lanes/test_lanes.py).
+
+This 7,072-byte writer accepted the outputs of the earlier text and
+curve experiments and handled 4,096 additional functions. In all,
+26,476 accepted requests matched the requested behavior. It recognizes
+two small arithmetic layouts through a separate reader. The writer
+itself takes only the scalar layout. This makes a deliberately small,
+testable example of going from one binary to an improved version,
+then recovering the source for review.
+
 ### 19. Generate data-specialized programs in batches and across architectures
 
 Any function on a byte can be stored in 256 bytes. The [native
@@ -427,6 +444,14 @@ given prepared C. The neural curve writer with an exact fallback took
 On 127 of those 128 tasks the direct exact solution got to a checked
 program faster. A count of candidates eliminated cannot replace elapsed
 time.
+
+The [fifth experiment](lanes/README.md#is-creating-the-second-executable-worth-it)
+asked when the extra model in method 18 paid for itself. We checked
+5,120 creations and 20,480 subsequent runs on 256 other functions.
+At 3,465,600 bytes, the median paired speedup for creation, validation
+and one use was 2.65× from a sentence and 2.84× from a curve. At 4 KiB
+neither comparison showed a clear advantage. These are results for a
+small grayscale language on one machine.
 
 The [Linux workload research](../hyperscale/README.md) is a different
 experiment. Those kernels underwent conventional source builds. Their
