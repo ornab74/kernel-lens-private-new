@@ -82,6 +82,7 @@ python3 -m hyperscale.workloads.study verify
 python3 -m hyperscale.workloads.portable --verify
 python3 -m hyperscale.repeatability.study verify
 python3 -m hyperscale.measurement.replay --verify
+python3 -m hyperscale.measurement.markers verify
 python3 -m hyperscale.decisions.study verify
 python3 -m hyperscale.decisions.view --verify
 python3 -m hyperscale.decisions.figures --verify
@@ -443,6 +444,37 @@ run_workload_guests quality 2
 python3 -m hyperscale.workloads.study score --dest "$wf"
 python3 -m hyperscale.workloads.study verify --dest "$wf"
 python3 -m hyperscale.workloads.portable --dest "$wf" --images "$images" --verify
+```
+
+### Compare cumulative and reset counters
+
+The [diagnostic](../measurement/MARKERS.md) uses the restored 6.12.122
+reference with the original four measurement suites. Compile the extra
+plugin using the GLib headers from the unpacked Debian packages. Launch
+it alongside the original plugin in the same guest. The experiment
+does not change any historical counter or accepted observation.
+
+```sh
+gcc -O2 -Wall -Wextra -Werror -fPIC -shared -fvisibility=hidden \
+    -I kernel-system/vendor -I "$host/include/glib-2.0" \
+    -I "$host/lib/x86_64-linux-gnu/glib-2.0/include" \
+    hyperscale/measurement/markers.c -o "$work/markers.so"
+check_markers() {
+    python3 -m hyperscale.measurement.markers "$1" --dest "$work/dual" \
+        --image "$work/images-6.12.122/reference" --plugin "$work/markers.so" \
+        --scratch "$work" --standard "$work/standard" --applications "$work/applications" \
+        --exporter "$work/exporter" --postgres "$work/postgres"
+}
+check_markers freeze
+```
+
+After publishing the lock, run the four cycles. Every attempt enters
+the report. A failed stream remains failed.
+
+```sh
+check_markers collect
+python3 -m hyperscale.measurement.markers score --dest "$work/dual"
+python3 -m hyperscale.measurement.markers verify --dest "$work/dual"
 ```
 
 ### Repeat the post-incident boot study

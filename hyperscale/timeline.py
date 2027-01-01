@@ -8,6 +8,7 @@ import subprocess
 
 from .crossseries import design as cross
 from .forward import design as forward
+from .measurement import markers
 from .repeatability import study as repeats
 from .shadow import drill
 from .transport import design as second
@@ -128,6 +129,10 @@ def inspect():
                               [str(path_for(Path(prefix), r)) for pair in drill.pairs() for r in pair],
                               prefix+"results.json")
     original = "hyperscale/unseen/evidence/"
+    counted = "hyperscale/measurement/evidence/"
+    report["parallel_counting"] = phase(
+        order, changes, "hyperscale/measurement/MARKERS.md", counted+"lock.json", [],
+        [str(markers.path(Path(counted), r)) for r in markers.schedule()], counted+"results.json")
     repeated = "hyperscale/repeatability/evidence/"
     registration = "hyperscale/repeatability/PLAN.md"
     report["boot_repetition"] = phase(order, changes, registration, repeated+"lock.json",
@@ -139,7 +144,7 @@ def inspect():
     saved = immutable(changes, original+"pre-retry-6.12.123-applications.json")
     require(saved < immutable(changes, original+"trials/6.12.123/applications/04-4-pair-sv.json.gz"),
             "recovery appeared before checkpoint")
-    proof = [f"hyperscale/{d}/evidence/" for d in dirs]+[prefix, repeated]
+    proof = [f"hyperscale/{d}/evidence/" for d in dirs]+[prefix, repeated, counted]
     files = [f for f in changes if f.startswith(tuple(proof))]
     checkpoints = {}
     for f in files:

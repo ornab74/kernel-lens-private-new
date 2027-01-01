@@ -4,17 +4,47 @@ from collections import Counter
 import unittest
 
 from hyperscale.crossseries import design
-from hyperscale.measurement import replay
+from hyperscale.measurement import markers, replay
 from hyperscale.unseen.records import PANELS
 
 
 class MeasurementTests(unittest.TestCase):
+    def test_parallel_counter_alignment_and_single_faults(self):
+        events = markers.decode(b"1,1,11,12\n2,1,21,62\n3,1,31,73\n4,1,44,99\nend,4\n")
+        counts = [(1, 10, 50), (2, 13, 26)]
+        markers.compare(events, counts, 2)
+        self.assertEqual(markers.challenge(events, counts), 16)
+        with self.assertRaisesRegex(ValueError, "nonincreasing"):
+            markers.compare([*events[:3], (4, 1, 32, 73)], counts, 2)
+        with self.assertRaisesRegex(ValueError, "identity"):
+            markers.compare([*events[:3], (3, 1, 44, 99)], counts, 2)
+        with self.assertRaisesRegex(ValueError, "terminal"):
+            markers.decode(b"1,1,11,12\n2,1,21,62\n")
+        with self.assertRaisesRegex(ValueError, "terminal"):
+            markers.decode(b"1,1,11,12\nend,3\n")
+
+    def test_parallel_counter_schedule(self):
+        rows = markers.schedule()
+        self.assertEqual(len(rows), 16)
+        self.assertEqual(Counter(r["panel"] for r in rows), Counter(dict.fromkeys(PANELS, 4)))
+        self.assertEqual(sum(len(PANELS[r["panel"]])+1 for r in rows), 212)
+        self.assertEqual(set(r["build"] for r in rows), {"reference"})
+
     def test_reject_old_misaligned_intervals(self):
         examples = replay.rejected()
         self.assertEqual(len(examples), 2)
         for item in examples.values():
             self.assertFalse(item["initial"]["size_ok"])
             self.assertLess(item["initial"]["slack_ns"], 0)
+
+    def test_replay_invalid_new_control(self):
+        records = replay.current_rejections()
+        key = "53b94d2d4954461dea93c2f70bff42355432485b062628e8d002e77e8f0d9076"
+        row = records[key]
+        self.assertEqual(row["assignment"]["release"], "6.12.122")
+        self.assertEqual(row["initial"]["user"], 918851297)
+        self.assertFalse(row["initial"]["size_ok"])
+        self.assertLess(row["initial"]["slack_ns"], 0)
 
     @staticmethod
     def files(row):

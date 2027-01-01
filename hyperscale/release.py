@@ -17,7 +17,7 @@ from . import recovery as checkpoints
 from .crossseries import audit as new_audit, design as crossseries, portable, study as new_study
 from .decisions import figures, study as decisions, view
 from .forward import design as forward
-from .measurement import replay as measured
+from .measurement import markers, replay as measured
 from .repeatability import study as repeats
 from .shadow import drill, package
 from .signatures import verify as upstream
@@ -279,7 +279,7 @@ def inventory():
         selected.update(root.glob("*.py"))
         for name in ("PLAN.md", "UNCERTAINTY.md", "DRILL.md", "FORWARD.md", "METHODS.md", "READER.md",
                      "linux-6.12.100.config", "linux-6.14.11.config", "linux-6.13.12.config",
-                     "config.sha256", "runtime.json",
+                     "config.sha256", "runtime.json", "MARKERS.md", "markers.c",
                      "explorer.html.in", "Workload-Evidence.html",
                      "lens.pyz", "lens.json", "timing.json"):
             if (root/name).exists():
@@ -320,6 +320,7 @@ def replay():
     prospective["workloads"] = work_reader.build(workloads.DATA)
     intervals = measured.run(True)
     repeated = repeats.score(repeats.ROOT)
+    instrument = markers.score(markers.ROOT)
     catalog = {v: objects(v) for v in SUBJECTS}
     for v, folder in drill.COHORTS.items():
         doc = rounded(decisions.process(folder, v))
@@ -368,8 +369,10 @@ def replay():
             "runtime_entries": runtime_receipts(), "counts": totals, "reader": manifest,
             "attempts": history, "inventory": inventory(), "cross_series_failed_checks": missed,
             "supplemental_boot_repetitions": repeated,
+            "parallel_counter_diagnostic": instrument,
             "workload_failed_checks": sorted(k for k, v in extension["checks"].items() if not v),
-            "userspace_review_flags": intervals["review_intervals"],
+            "userspace_review_flags": intervals["review_intervals"]+
+                                      len(intervals["extended_workflows"]["review"]),
             "prospective_readers": prospective,
             "production_authorized": False}
 

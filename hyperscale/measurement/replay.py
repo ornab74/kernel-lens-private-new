@@ -1,6 +1,7 @@
 """Check measurement boundaries and estimate ordinary variation from raw guests."""
 
 import argparse
+from base64 import b64decode
 from collections import defaultdict
 import csv
 from hashlib import sha256
@@ -16,6 +17,7 @@ from ..unseen import design as first
 from ..unseen.design import LAB, fingerprint, require
 from ..unseen.records import PANELS, digest, path_for, read, unpack, write_or_verify
 from ..unseen.scoring import rounded
+from ..workloads import design as workflows
 
 
 ROOT = Path(__file__).resolve().parent
@@ -58,6 +60,31 @@ def rejected():
     return records
 
 
+def current_rejections():
+    """Replay the checks on the retained failed streams without admitting a value."""
+    records = {}
+    for study in (first, second, forward):
+        for file in sorted((study.DATA/"diagnostics").glob("*.json")):
+            record = read(file)
+            row = record["assignment"]
+            location = study.DATA/record["rejection"]
+            require(location.resolve().is_relative_to((study.DATA/"failures").resolve())
+                    and digest(location) == record["rejection_sha256"], "wrong rejected attempt")
+            serial = unpack(location.read_bytes(), row, ("serial.txt",))["serial.txt"]
+            raw = b64decode(record["counters_csv"], validate=True)
+            require(sha256(raw).hexdigest() == record["counter_sha256"] and
+                    sha256(serial).hexdigest() == record["serial_sha256"], "wrong failed stream")
+            result = {"assignment": row, "sha256": digest(file)}
+            try:
+                items = parse(serial, raw, PANELS[row["panel"]])
+                result.update(initial=items["noop"], size_flags=sum(not r["size_ok"] for r in items.values()),
+                              time_flags=sum(r["slack_ns"] < 0 for r in items.values()))
+            except (ValueError, UnicodeError, IndexError, csv.Error):
+                result["incomplete_or_invalid_stream"] = True
+            records[record["serial_sha256"]] = result
+    return records
+
+
 def magnitudes(values):
     samples = sorted(values)
     n = len(samples)
@@ -75,9 +102,10 @@ def dispersion(groups):
     return magnitudes(difference(a, b) for g in groups.values() for a, b in permutations(g, 2))
 
 
-def panel(rows, files):
+def panel(rows, files, *, jobs=None):
     row0 = rows[0]
     panel, version = row0["panel"], row0["release"]
+    jobs = PANELS[panel] if jobs is None else jobs
     work, users, ref = {}, defaultdict(dict), {}
     clean, changed, matched = defaultdict(list), defaultdict(list), []
     minimum, low, high = None, None, None
@@ -85,7 +113,7 @@ def panel(rows, files):
         require(row["panel"] == panel and row["release"] == version, "mixed measurement cohort")
         name = path_for(Path(), row).name
         serial, csv_data = files(row)
-        values = parse(serial, csv_data, PANELS[panel])
+        values = parse(serial, csv_data, jobs)
         for job, line in values.items():
             require(line["size_ok"] and line["slack_ns"] >= 0, "interval outside original limits")
             slack = (line["slack_ns"], name, job)
@@ -94,7 +122,7 @@ def panel(rows, files):
             if job == "noop":
                 low = line["user"] if low is None else min(low, line["user"])
                 high = line["user"] if high is None else max(high, line["user"])
-        total = sum(values[j]["kernel"] for j in PANELS[panel])
+        total = sum(values[j]["kernel"] for j in jobs)
         require((row["block"], row["build"]) not in work, "repeated row")
         work[row["block"], row["build"]] = total
         if row["build"] == "reference":
@@ -145,12 +173,38 @@ def analysis():
             and sizes["comparisons"] == 842 and sizes["intervals"] == 25256+1096,
             "missing evaluation evidence")
     return rounded({"schema": 1, "files_sha256": fingerprint(consumed), "counts": sizes,
-                    "historical": rejected(), "releases": reports,
+                    "historical": rejected(), "retained_rejections": current_rejections(),
+                    "releases": reports,
                     "review_intervals": sum(len(t["review"]) for t in all_panels)})
+
+
+def extended():
+    """Use the same checks on the additional workflows in a separate population."""
+    root = workflows.DATA
+    seen = set()
+    registered = read(root/"trial-hashes.json")
+
+    def load(row):
+        location = path_for(root, row)
+        raw = location.read_bytes()
+        packet = unpack(raw, row)
+        image = read(root/"builds"/row["release"]/(row["build"]+".json"))["binary"]["image"]
+        token = fingerprint([image, {k: sha256(packet[k]).hexdigest() for k in
+                                    ("counters.csv", "serial.txt")}])
+        require(token not in seen and registered[token] == sha256(raw).hexdigest(),
+                "duplicate or altered application evidence")
+        seen.add(token)
+        return packet["serial.txt"], packet["counters.csv"]
+
+    audit = panel(workflows.schedule(), load, jobs=workflows.JOBS)
+    require(len(seen) == len(registered) == 80 and audit["intervals"] == 720 and
+            audit["comparisons"] == 60, "wrong population of new jobs")
+    return rounded(audit)
 
 
 def run(verify):
     doc = analysis()
+    doc["extended_workflows"] = extended()
     write_or_verify(REPORT, doc, verify)
     print("Independent measurement replay", doc["counts"], "review flags", doc["review_intervals"])
     return doc
