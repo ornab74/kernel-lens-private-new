@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Kernel Lens · Workload evidence</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f8f5;color:#1e323c;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1150px;margin:auto;padding:32px 38px 60px}header{border-top:4px solid #173746}
+h1,h2,p{margin:0}h1,h2{line-height:1.15;letter-spacing:-.025em}h1{font:normal clamp(37px,5vw,62px)/1.1 Georgia,serif;margin:17px 0}
+h2{font-size:22px;margin-bottom:8px}.title{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid #bfc9c9}
+.eyebrow,th,label,.small{color:#485d68;font-weight:700;font-size:12px;letter-spacing:.07em;text-transform:uppercase}
+.caption{max-width:74ch;color:#495e67}.controls{display:grid;grid-template-columns:1fr 1.65fr 1.35fr;gap:16px;margin:22px 0}
+select{display:block;border-radius:4px;background:white;font:500 16px system-ui;color:inherit;border:1px solid #9aa9ab;padding:10px;width:100%;margin-top:6px}
+:focus-visible{outline:3px solid #067271;outline-offset:3px}
+.split{display:grid;grid-template-columns:1.45fr 1fr;gap:28px;align-items:start;padding:24px 0;border-top:1px solid #bbc6c6}
+.split>*{min-width:0}.rows{display:grid;gap:5px;margin:16px 0}.method{border:0;background:none;cursor:pointer;text-align:left;display:grid;gap:10px;align-items:center;
+grid-template-columns:108px 1fr 70px;padding:6px 8px;color:#1e323c;font:14px system-ui}
+.method[aria-pressed=true]{background:#d6eae7;font-weight:700}.method:hover{background:#e4eeed}
+.meter{height:9px;background:#dde4e4}.fill{height:100%;background:#6c7d8d}.method[aria-pressed=true] .fill{background:#00716b}
+.number,td{font-variant-numeric:tabular-nums;text-align:right}small,figcaption{display:block;font-size:14px;color:#475f68}
+.metric{font:36px Georgia,serif;margin:8px 0;color:#076965;font-variant-numeric:tabular-nums}
+.warning{font-size:14px;border-left:4px solid #ba6536;background:#faefe2;padding:10px 16px;margin:8px 0 25px;overflow-wrap:anywhere}
+#scatter{width:100%;display:block;margin:12px 0 4px}svg text{font:13px system-ui;fill:#405a65}
+.dot{fill:#077771;stroke:white;stroke-width:1.5;cursor:pointer}.dot:hover,.picked{fill:#b75324;stroke:#6d300e;stroke-width:2}
+.line{stroke:#86a0ae;stroke-dasharray:5 4;stroke-width:1.5}.grid{stroke:#e1e7e6}
+figure{margin:0}table{border-collapse:collapse;width:100%;font-size:15px;margin:18px 0}
+td,th{border-bottom:1px solid #d4dedd;padding:9px 6px}td:first-child,th:first-child{text-align:left}
+th:not(:first-child){text-align:right}td:first-child{font-weight:500}.adverse{color:#9d411b}
+.details{display:grid;grid-template-columns:1fr 1.5fr;gap:28px;border-top:1px solid #bbc6c6;padding:24px 0;align-items:start}
+.details>*{min-width:0}#build{margin-bottom:20px}.outcome{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.outcome strong{display:block;font:30px Georgia,serif}.foot{border-top:2px solid #173746;padding-top:20px;font-size:14px;color:#49616c}
+code{font-size:12px;overflow-wrap:anywhere}details{margin:12px 0}summary{cursor:pointer}
+@media(max-width:800px){main{padding:18px}.split,.details{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}.controls label:last-child{grid-column:1/-1}}
+@media(max-width:550px){.controls{grid-template-columns:1fr;gap:10px}td,th{padding:7px 2px;font-size:12px;letter-spacing:0}
+td:first-child{max-width:128px;overflow-wrap:anywhere}.method{grid-template-columns:96px 1fr 70px}.outcome strong{font-size:25px}}
+</style>
+<main>
+<header><div class="title eyebrow"><span>Kernel Lens &nbsp; / &nbsp; Execution fields</span><span>Linux · x86-64 · QEMU TCG</span></div>
+<h1>Predicting kernel work</h1>
+<p class="caption">Compare the change predicted before a build was tested with the instructions counted in fresh guests. Negative values mean fewer kernel instructions. Each comparison uses a reference from the same release.</p>
+</header>
+<noscript>This offline explorer needs JavaScript. The adjacent Markdown reports contain the main results.</noscript>
+<div class="controls">
+<label>Linux release<select id="release"></select></label>
+<label>Workloads<select id="panel"></select></label>
+<label>Forecast method<select id="method"></select></label>
+</div>
+<div role="status" class="warning" id="gate"></div>
+<section class="split">
+<figure><h2>Forecast against observation</h2>
+<small id="size"></small>
+<svg viewBox="0 0 540 352" id="scatter" role="img" aria-label="Predicted percentage change on the horizontal axis and measured change on the vertical axis"></svg>
+<figcaption>Each point is a build averaged over cycles. The dashed line marks perfect agreement. Select a point or use the build list below.</figcaption>
+</figure>
+<div>
+<h2>Mean absolute error</h2><p class="metric" id="mae"></p><small>Percentage points across individual paired runs. Lower is better.</small>
+<div id="bars" class="rows"></div><small id="explain"></small>
+</div>
+</section>
+<section class="details">
+<div><h2>Inside one build</h2><label>Edit combination<select id="build"></select></label>
+<div class="outcome"><div><span class="small">Forecast</span><strong id="predicted"></strong></div>
+<div><span class="small">Measured mean</span><strong id="observed"></strong></div></div>
+<table><thead><tr><th>Cycle</th><th>Measured</th><th>Abs. error</th></tr></thead><tbody id="cycles"></tbody></table>
+<small>Every cycle uses an assigned control. Multiple builds can share a control. Individual errors are in percentage points.</small>
+</div>
+<div><h2>Workload differences</h2><small>Largest absolute gaps first. The suite combines counts before taking percentages. An increase in one job can be hidden by a decrease in another.</small>
+<table><thead><tr><th>Job</th><th>Forecast</th><th>Observed</th><th>Gap (pp)</th></tr></thead><tbody id="jobs"></tbody></table></div>
+</section>
+<footer class="foot"><strong>Reading this evidence</strong>
+<p>Linux 6.12.123 and 6.12.122 are the original composition study. The separate 6.12.100 experiment tests transport to an earlier release. Its repeated combinations are shown separately. The bar chart is specific to your selected panel and release. Study decisions use the full preregistered populations.</p>
+<p>Instruction counts measure work under emulation. They do not establish native throughput, latency or production safety.</p>
+<details><summary>Forecast lock for this study</summary><code id="lock"></code></details></footer>
+</main>
+<script type="application/json" id="payload">@@DATA@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const {data,titles}=JSON.parse($("payload").textContent);
+const panels={standard:"Standard suite",applications:"Application suite",exporter:"Node Exporter",postgres:"PostgreSQL 17",anchors:"Standard · repeated recipes"};
+const methods={updated:"Updated",field:"Field",reprofiled:"Reprofiled",exposure:"Exposure",joint:"Joint",sum:"Sum",nearest:"Nearest",historical:"Historical",zero:"Zero"};
+const checks={quality:"quality evidence",positive_in_both_releases:"improvement in both releases",
+relative_gain_at_least_10_percent:"10% lower error than the standalone sum",
+positive_interval:"positive lower confidence limit",standard_mean:"mean error at most 0.20 pp",
+standard_p95:"95th percentile error at most 0.50 pp",sum_gain:"improvement over the standalone sum",
+improves_on_both_field_models:"improvement over both earlier forecasts",
+applications:"application suite",postgres:"PostgreSQL suite",exporter:"Node Exporter suite"};
+const descriptions={
+updated:"Uses earlier paired observations to update shared and job-specific rates, then applies the new reference exposures.",
+field:"Uses 14 learned channels, including four interaction terms, with the historical reference workloads.",
+reprofiled:"Keeps the original rates and replaces the reference exposures and counts with Linux 6.12.100 measurements.",
+exposure:"Fits ten event channels using only individual historical edits and the reference.",
+joint:"Corrects the standalone sum with observed historical joint effects.",
+sum:"Adds the historical cost changes of the component edits.",
+nearest:"Averages the historical edits with the fewest membership differences.",
+historical:"Uses the median of nine historical changes.",zero:"Always forecasts no change."};
+const format=x=>x.toFixed(4), pct=x=>(x>0?"+":"")+x.toFixed(3)+"%";
+function menu(id,names,labels,selected){
+  const el=$(id);el.replaceChildren();
+  names.forEach(k=>el.add(new Option(labels[k]||k,k)));
+  el.value=names.includes(selected)?selected:names[0];
+}
+function row(parent,values,increase=false){
+  const line=parent.insertRow();
+  values.forEach((v,i)=>{let cell=line.insertCell();cell.textContent=v;if(increase&&i===2)cell.className="adverse"});
+}
+function svg(tag,attrs,content){
+  const element=document.createElementNS("http://www.w3.org/2000/svg",tag);
+  for (const [k,v] of Object.entries(attrs))element.setAttribute(k,v);
+  if(content!==undefined)element.textContent=content;
+  $("scatter").appendChild(element);return element;
+}
+function draw(chart,method,active){
+  $("scatter").replaceChildren();
+  const points=chart.dots.flatMap(d=>[d.prediction[method],d.mean]);
+  const bottom=Math.min(0,...points), top=Math.max(0,...points), span=Math.max(.01,top-bottom);
+  const lo=bottom-.08*span,hi=bottom+1.08*span;
+  const X=x=>88+418*(x-lo)/(hi-lo),Y=y=>290-265*(y-lo)/(hi-lo);
+  svg("rect",{x:88,y:25,width:418,height:265,fill:"#fff"});
+  for(let i=0;i<=4;i++){
+    const tick=bottom+span*i/4, label=tick.toFixed(span<.2?3:2);
+    svg("path",{d:"M"+X(tick)+" 25V290 M88 "+Y(tick)+"H506",class:"grid"});
+    svg("text",{x:X(tick),y:310,"text-anchor":"middle"},label);
+    svg("text",{x:80,y:Y(tick)+4,"text-anchor":"end"},label);
+  }
+  svg("line",{x1:X(lo),x2:X(hi),y1:Y(lo),y2:Y(hi),class:"line"});
+  svg("text",{x:297,y:340,"text-anchor":"middle"},"Predicted change (%)");
+  svg("text",{transform:"translate(16,157) rotate(-90)","text-anchor":"middle"},"Observed change (%)");
+  for(const dot of chart.dots.slice().sort((a,b)=>(a.id===active)-(b.id===active))){
+    const x=dot.prediction[method];
+    const circle=svg("circle",{cx:X(x),cy:Y(dot.mean),r:dot.id===active?7:5,class:dot.id===active?"dot picked":"dot"});
+    const tip=document.createElementNS(circle.namespaceURI,"title");
+    tip.textContent=dot.id+" · predicted "+pct(x)+" · observed "+pct(dot.mean);circle.appendChild(tip);
+    circle.onclick=()=>{$("build").value=dot.id;render()};
+  }
+}
+function render(){
+  const release=data[$("release").value], chart=release.panels[$("panel").value], method=$("method").value;
+  const active=chart.dots.find(x=>x.id===$("build").value);
+  $("gate").textContent=release.failed.length?"Study targets missed · "+release.failed.map(x=>checks[x]||x.replaceAll("_"," ")).join(", ")+". Research use only.":"Study targets met for this lab. Production use remains unapproved.";
+  $("size").textContent=chart.dots.length+" builds · "+chart.n+" paired runs · "+chart.jobs.length+" workloads";
+  $("lock").textContent=release.lock;$("mae").textContent=format(chart.mae[method])+" pp";
+  $("bars").replaceChildren();$("explain").textContent=descriptions[method];
+  const max=Math.max(...Object.values(chart.mae),1e-10);
+  for(const [name,value] of Object.entries(chart.mae).sort((a,b)=>a[1]-b[1])){
+    const button=document.createElement("button");button.className="method";
+    button.setAttribute("aria-pressed",String(name===method));
+    const key=document.createElement("span"), num=document.createElement("span");
+    key.textContent=methods[name];num.textContent=format(value);num.className="number";
+    const meter=document.createElement("div"), fill=document.createElement("div");
+    meter.className="meter";fill.className="fill";fill.style.width=(100*value/max)+"%";meter.append(fill);
+    button.append(key,meter,num);button.onclick=()=>{$("method").value=name;render()};$("bars").append(button);
+  }
+  draw(chart,method,active.id);
+  const forecast=active.prediction[method];$("predicted").textContent=pct(forecast);$("observed").textContent=pct(active.mean);
+  $("cycles").replaceChildren();active.runs.forEach((v,i)=>row($("cycles"),[i+1,pct(v),format(Math.abs(v-forecast))]));
+  const jobs=chart.jobs.map((k,i)=>[titles[k],active.byJob[method][i],active.actual[i]]);
+  const gap=a=>Math.abs(a[1]-a[2]);jobs.sort((a,b)=>gap(b)-gap(a));
+  $("jobs").replaceChildren();for(const j of jobs)row($("jobs"),[j[0],pct(j[1]),pct(j[2]),format(gap(j))],j[2]>0);
+}
+function choosePanel(){
+  const d=data[$("release").value],selected=d.panels[$("panel").value];
+  menu("method",Object.keys(selected.mae),methods,d.method);
+  menu("build",selected.dots.map(x=>x.id),{},$("build").value);
+  render();
+}
+function chooseRelease(){
+  menu("panel",Object.keys(data[$("release").value].panels),panels,$("panel").value);
+  choosePanel();
+}
+menu("release",Object.keys(data),{},"6.12.123");
+$("release").onchange=chooseRelease;$("panel").onchange=choosePanel;
+$("method").onchange=render;$("build").onchange=render;
+chooseRelease();
+</script>
+</html>

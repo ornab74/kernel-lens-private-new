@@ -1,0 +1,98 @@
+"""Build the offline, aggregate-only workload explorer from verified measurements."""
+
+import argparse
+from collections import defaultdict
+import csv
+import json
+from pathlib import Path
+from statistics import mean
+
+from ..transport.design import ANCHORS, DATA as SECOND, RELEASE
+from ..unseen.design import DATA, LAB, RELEASES, require
+from ..unseen.records import PANELS, digest, put, read
+from ..unseen.scoring import rounded
+
+
+HERE = Path(__file__).resolve().parent
+EXTRA = {"kbuild": "Compile two external kernel modules", "repack": "Git repack and verify",
+         "aio": "Direct I/O with libaio", "ring": "Direct I/O with io_uring",
+         "keepalive": "Nginx HTTP keep-alive", "connect": "Nginx new connections",
+         "threads": "Hackbench thread scheduling", "netprobe": "Node Exporter network metrics",
+         "hostprobe": "Node Exporter host metrics", "fullprobe": "Node Exporter full scrape",
+         "pgread": "PostgreSQL 17 lookups", "pgwrite": "PostgreSQL 17 commits",
+         "pggroup": "PostgreSQL 17 aggregates", "pgbackup": "PostgreSQL 17 backup and restore"}
+
+
+def series(records, points, jobs, method):
+    """One point per build, preserving all per-run errors in the summary."""
+    cells = defaultdict(list)
+    for r in records:
+        cells[r["build"]].append(r)
+    count = len(records)
+    require(count and len(set(map(len, cells.values()))) == 1, "missing repetitions")
+    means = {m: mean(r["error_pp"][m] for r in records)
+             for m in records[0]["predictions_pct"]}
+    dots = []
+    for name, obs in sorted(cells.items()):
+        pred = points[name]
+        require(all(r["predictions_pct"] == pred["suite_pct"] for r in obs), "different forecast")
+        runs = [r["measured_pct"] for r in sorted(obs, key=lambda v: v["cycle"])]
+        by_job = [mean((r["job_pct"] if method == "updated" else
+                        r["observed_jobs_pct"])[j] for r in obs) for j in jobs]
+        dots.append({"id": name, "mean": mean(runs), "runs": runs, "actual": by_job,
+                     "prediction": pred["suite_pct"], "byJob": {
+                         m: [table[j] for j in jobs] for m, table in pred["job_pct"].items()}})
+    return {"n": count, "mae": means, "dots": dots, "jobs": jobs}
+
+
+def dataset(root=DATA, second=SECOND):
+    with (LAB/"guest/cases.tsv").open() as stream:
+        titles = {r["id"]: r["title"] for r in csv.DictReader(stream, delimiter="\t")
+                  if r["id"] != "noop"}
+    titles.update(EXTRA)
+    require(set(titles) == {j for v in PANELS.values() for j in v}, "missing job titles")
+    data = {}
+    for release in (*RELEASES, RELEASE):
+        is_new = release == RELEASE
+        path = second if is_new else root
+        report = read(path / "results.json")
+        require(all(digest(path/k) == v for k, v in report["hashes"].items()), "altered result")
+        lock = read(path/"lock.json")
+        require(digest(path/"forecasts.json") == (lock["files"]["forecasts.json"]
+                if is_new else lock["forecasts_sha256"]), "different forecast lock")
+        forecast = read(path/"forecasts.json")
+        rows = [r for r in read(path/"pairs.json") if r.get("release", RELEASE) == release]
+        panels = {}
+        method = "updated" if is_new else "field"
+        for name in [*PANELS, *(["anchors"] if is_new else [])]:
+            panel = "standard" if name == "anchors" else name
+            selected = [r for r in rows if r["panel"] == panel and
+                        (not is_new or (r["build"] in ANCHORS) == (name == "anchors"))]
+            panels[name] = series(selected, forecast[panel], PANELS[panel], method)
+        require(sum(d["n"] for d in panels.values()) == len(rows), "wrong number of comparisons")
+        data[release] = {"method": method, "panels": panels,
+                         "failed": [k for k, ok in report["checks"].items() if not ok],
+                         "lock": digest(path/"lock.json")}
+    require(sum(p["n"] for r in data.values() for p in r["panels"].values()) == 492,
+            "incomplete study")
+    return rounded({"titles": titles, "data": data})
+
+
+def render(payload):
+    template = (HERE/"explorer.html.in").read_text()
+    raw = json.dumps(payload, allow_nan=False, separators=(",", ":"), ensure_ascii=True)
+    require(template.count("@@DATA@@") == 1, "bad template")
+    return template.replace("@@DATA@@", raw.replace("<", "\\u003c")).encode()
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--out", type=Path, default=HERE/"Workload-Evidence.html")
+    cli.add_argument("--verify", action="store_true")
+    args = cli.parse_args()
+    content = render(dataset())
+    if args.verify or args.out.exists():
+        require(args.out.read_bytes() == content, "explorer differs from records")
+    else:
+        put(args.out, content)
+    print("Verified", args.out.name, len(content), "bytes")
