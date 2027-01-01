@@ -1,9 +1,9 @@
 # Proof
 
 **[Twenty ways to write a program before its source exists](INNOVATIONS.md)**
-· **[Read four measured speed comparisons](lab/SPEED.md)**
+· **[Compare creation and execution times](lab/SPEED.md)**
 · **[Learn a 16-pixel vector program from paired binaries](lanes/README.md)**
-· **[Create 256 independent programs in a single call](batch/README.md)**
+· **[Create 256 independent programs in a single call](batch/README.md)** · **[See the measured throughput](batch/README.md#what-gets-faster)**
 · **[Turn a short text prompt into a Linux program](words/README.md)**
 · **[Edit a prompt and its bits offline](studio/Word-Writer.html)**
 · **[Run the standalone neural writer](lab/README.md)**

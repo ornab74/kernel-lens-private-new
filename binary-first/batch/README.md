@@ -7,6 +7,11 @@ leftovers. There is no per-request C source, assembler, linker, Python
 runtime or network call. You can recover the C from any of the programs
 after generation.
 
+**Measured result.** One call handling 256 programs achieved a 73.08×
+paired creation speedup over 256 calls to the same writer. After we
+saved, checked and ran each program individually, the speedup was
+1.74×. [See the timing breakdown](#what-gets-faster).
+
 | Input | Output |
 |---|---|
 | [Four prompts](example.txt) | [Four executables in one archive](example.tar) |
@@ -128,6 +133,64 @@ study tests whether the composed writer preserves their meaning on new
 combinations. It says nothing about general language understanding or
 creating a complete operating system from prompts.
 
+## What gets faster?
+
+We took 32 distinct groups of 256 requests from the new sample and
+repeated them in five rounds for each of five approaches. Every
+approach had to return the **same 256 files in the same order**.
+The benchmark ran on one pinned logical CPU of an Intel Xeon Platinum
+8573C with Python 3.12.14, NumPy 2.3.5, memory-backed files and no
+system guests running.
+
+Creation ends when all executable byte strings are available in
+memory. The timer includes receiving and splitting the archive.
+Verification then checks the archive, confirms the expected bytes,
+decodes both arithmetic functions, saves each program, checks its
+contents, starts it and compares 271 output bytes. Every approach
+had the same file checks and separate program launches. In total
+we created and verified **204,800 programs** for **8,192 distinct
+functions**.
+
+| Approach | Writer launches | Create 256, median | Through verification, median | Through verification, p95 |
+|---|---:|---:|---:|---:|
+| Original text → vector pipeline | 512 | 172.45 ms | 354.37 ms | 437.32 ms |
+| Fused writer, one request per call | 256 | 128.76 ms | 316.48 ms | 362.39 ms |
+| Fused writer, 16 requests per call | 16 | 9.14 ms | 197.34 ms | 248.22 ms |
+| Fused writer, 256 requests per call | 1 | **2.10 ms** | 183.90 ms | 217.92 ms |
+| Same fused model in a resident Python process | 0 | 2.69 ms | **181.43 ms** | 218.42 ms |
+
+The main comparison changes only the number of calls to the same
+native writer. For each group and round we divided the time for
+256 calls by the time for one call. We took the median within each
+group, then the median across groups. These paired results differ
+from dividing the separate medians in the table. We resampled 32
+whole groups 40,000 times with the same draws for both endpoints.
+We used 1.25% per tail for two comparisons.
+
+| Endpoint | Median paired speedup | Interval | Required lower bound | Groups favoring one call |
+|---|---:|---:|---:|---:|
+| Creation in memory | 73.080× | [62.093, 90.644] | 10× | 32 / 32 |
+| Through verification | 1.738× | [1.678, 1.766] | 1.10× | 32 / 32 |
+
+At the median batch duration, the writer produced **122,150 programs
+per second** in memory. That is 8.19 microseconds per program when
+amortized across a full group. With verification the corresponding
+rate was **1,392 programs per second**. A user waiting for one program
+cannot assume the amortized cost of a full batch. The numbers also
+exclude disk durability, transport to a client, model preparation
+and time waiting for other requests.
+
+The resident library is an important check on the interpretation. It
+uses the same fused rules, starts no writer process and returns raw
+files without tar metadata. Its median through verification was
+slightly better than the native batch. That difference was descriptive.
+The primary test measures amortizing calls and framing. It does not
+compare the ML model with a compiler or prove learning caused the
+speedup. The archive changes the creation cost dramatically while
+individual execution and validation still dominate the full workflow.
+
+[Timing protocol](TIMING.md) · [Code](time_batch.py) · [All 800 measurements](observations.json) · [Computed statistics](speed.json)
+
 ## Verification tools
 
 Use Python 3.11 or newer, NumPy and an executable temporary directory.
@@ -137,5 +200,6 @@ results with the published measurements and refuses to replace them.
 ```sh
 python3 -B packager.py
 python3 -B -m unittest test_batch
+python3 -B time_batch.py verify
 TMPDIR=/dev/shm python3 -B validate_batch.py
 ```

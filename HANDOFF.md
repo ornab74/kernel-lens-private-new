@@ -10,7 +10,10 @@ under `binary-first/lab`. The [fifth experiment](binary-first/lanes/README.md)
 measures whether a second writer can pay for its own cost by generating
 packed arithmetic. The [batch writer](binary-first/batch/README.md)
 combines the two models in one native executable and generates up to
-256 separate programs in one call. The [offline prompt editor](binary-first/studio/Word-Writer.html)
+256 separate programs in one call. Its [sixth timing study](binary-first/batch/README.md#what-gets-faster)
+separates a 73.08× creation speedup in memory from a 1.74× speedup
+with individual file and execution checks. Both compare the same
+writer called at different batch sizes. The [offline prompt editor](binary-first/studio/Word-Writer.html)
 can download all three writers and reproduce their files in the browser.
 
 Try the [controlled prompt writer](binary-first/words/README.md),

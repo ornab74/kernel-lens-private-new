@@ -461,6 +461,16 @@ and one use was 2.65× from a sentence and 2.84× from a curve. At 4 KiB
 neither comparison showed a clear advantage. These are results for a
 small grayscale language on one machine.
 
+The [sixth experiment](batch/README.md#what-gets-faster) held the writer
+fixed and changed how many requests shared a process. Across 8,192
+functions, one call per 256 programs gave a 73.08× paired speedup
+over launching the same executable once per request. This counts
+creation in memory. Including individual file checks and execution
+reduced it to 1.74×. A resident Python library using the same learned
+rules had slightly lower median time through verification than the
+native batch writer. Starting fewer processes explains much of the
+opportunity.
+
 The [Linux workload research](../hyperscale/README.md) is a different
 experiment. Those kernels underwent conventional source builds. Their
 instruction counts cannot be reported as gains from these writers.

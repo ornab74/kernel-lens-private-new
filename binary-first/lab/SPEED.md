@@ -188,6 +188,16 @@ At 4,096 bytes neither comparison was decisive. The follow-up uses
 256 other functions and a new validation protocol. Its 5,120 builds
 are counted separately from the four experiments above.
 
+## What if many programs are needed at once?
+
+The [batch experiment](../batch/README.md#what-gets-faster) kept the
+native writer fixed and changed its launch count. It created 256 files
+in memory in a median 2.10 ms with one call. Individually writing and
+running the files brought the median to 183.90 ms. The paired speedups
+over one launch per prompt were 73.08× and 1.74× respectively. The
+experiment includes the earlier two-process pipeline and a resident
+Python implementation. It used 8,192 additional prompt tasks.
+
 ## Recheck the calculations
 
 ```sh
