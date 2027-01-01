@@ -8,7 +8,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from hyperscale import release
+from hyperscale import recovery, release
 from hyperscale.unseen import retain
 from hyperscale.unseen.design import schedule
 from hyperscale.unseen.records import digest, pack, path_for, put, read, write_or_verify
@@ -80,3 +80,41 @@ class AttemptTests(unittest.TestCase):
         paths[0].write_bytes(b"different measurement")
         with self.assertRaisesRegex(ValueError, "pre-retry record"):
             release.recovery(self.root)
+
+    def test_checkpoint_covers_only_eligible_retries(self):
+        release, panel = "6.12.123", "applications"
+        self.fake(self.root)
+        failure = self.reject(self.root)
+        missing = path_for(self.root, self.row)
+        for k in recovery.locations(self.root, release, panel):
+            if k != missing:
+                put(k, k.name.encode())
+        with redirect_stdout(StringIO()):
+            record = recovery.record(self.root, release, panel)
+        doc = read(record)
+        self.assertEqual(doc["open"], [str(missing.relative_to(self.root))])
+        self.assertEqual(len(doc["completed"]), 23)
+        with self.assertRaisesRegex(ValueError, "incomplete"):
+            recovery.verify(self.root)
+        put(missing, b"accepted")
+        self.assertEqual(len(recovery.verify(self.root)), 1)
+        with self.assertRaisesRegex(ValueError, "open slot"):
+            recovery.record(self.root, release, panel)
+        failure.write_bytes(b"changed")
+        with self.assertRaisesRegex(ValueError, "failed attempt"):
+            recovery.verify(self.root)
+
+    def test_quality_checkpoint_retains_completed_tests(self):
+        release, panel = "6.12.123", "quality"
+        slots = recovery.locations(self.root, release, panel)
+        self.assertEqual(len(slots), 50)
+        first = next(iter(slots))
+        put(self.root/"failures"/release/"kunit"/(first.name+"."+"a"*16), b"failed")
+        for p in list(slots)[1:]:
+            put(p, b"accepted")
+        with redirect_stdout(StringIO()):
+            recovery.record(self.root, release, panel)
+        self.assertEqual(len(recovery.verify(self.root, complete=False)), 1)
+        list(slots)[-1].write_bytes(b"a replacement")
+        with self.assertRaisesRegex(ValueError, "pre-retry observation"):
+            recovery.verify(self.root, complete=False)

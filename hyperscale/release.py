@@ -13,6 +13,7 @@ from tempfile import TemporaryDirectory
 
 import restore
 
+from . import recovery as checkpoints
 from .crossseries import audit as new_audit, design as crossseries, portable, study as new_study
 from .decisions import figures, study as decisions, view
 from .forward import design as forward
@@ -267,7 +268,8 @@ def attempt_history():
 def inventory():
     """Cover the published evidence and its implementation, excluding local caches."""
     selected = {ROOT/"release.py", ROOT/"field_response.py", ROOT.parent/"restore.py"}
-    selected.update(p for p in (ROOT/"timeline.py", ROOT/"timeline.json") if p.is_file())
+    selected.update(p for p in (ROOT/"timeline.py", ROOT/"timeline.json", ROOT/"recovery.py")
+                    if p.is_file())
     selected.update(p for p in (ROOT/"signatures").glob("*") if p.suffix in (".py", ".gpg", ".sign"))
     selected.update(ROOT.glob("test_field*.py"))
     for directory in ("unseen", "transport", "forward", "crossseries", "decisions", "shadow",
@@ -342,6 +344,8 @@ def replay():
                               "files": extra["failed_attempts"]}
     history["workloads"] = {"rejected": len(extension["failed_attempts"]),
                             "files": extension["failed_attempts"]}
+    for study in (first, transport, forward, crossseries, workloads):
+        history[study.HERE.name]["checkpoints"] = checkpoints.verify(study.DATA)
     totals["archived_rejections"] = sum(doc["rejected"] for doc in history.values())
     require(intervals["counts"]["comparisons"] == totals["pairs"]
             and intervals["counts"]["intervals"] == totals["job_intervals"]+totals["evaluation_guests"],

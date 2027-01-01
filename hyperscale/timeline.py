@@ -12,7 +12,7 @@ from .shadow import drill
 from .transport import design as second
 from .unseen import design as first, quality
 from .unseen.design import require
-from .unseen.records import PANELS, path_for, write_or_verify
+from .unseen.records import PANELS, path_for, read, write_or_verify
 from .workloads import design as workloads
 
 
@@ -132,10 +132,19 @@ def inspect():
             "recovery appeared before checkpoint")
     proof = [f"hyperscale/{d}/evidence/" for d in dirs]+[prefix]
     files = [f for f in changes if f.startswith(tuple(proof))]
+    checkpoints = {}
     for f in files:
-        immutable(changes, f)
+        position = immutable(changes, f)
+        if "/checkpoints/" in f:
+            path = f.split("checkpoints/", 1)[0]
+            doc = read(BASE/f)
+            require(all(immutable(changes, path+k) <= position
+                        for k in (*doc["completed"], *doc["rejected"])) and
+                    all(immutable(changes, path+k) > position for k in doc["open"]),
+                    "retry violates the checkpoint order")
+            checkpoints[f] = order[position]
     return {"schema": 1, "evidence_files_added_once": len(files),
-            "pre_retry": order[saved], "stages": report}
+            "pre_retry": order[saved], "checkpoints": checkpoints, "stages": report}
 
 
 if __name__ == "__main__":
