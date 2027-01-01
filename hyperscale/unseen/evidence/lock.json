@@ -1,0 +1,349 @@
+{
+  "calibration_blocks": 18,
+  "calibration_rows": 72,
+  "code": {
+    "hyperscale/field_response.py": "e3d74aef64dbabaf00e5d343f67557b60b720cf0b70ac4bad4f3cb2357c6091f",
+    "hyperscale/linux_field/collect.py": "5b07b911b7a3a5fd7a92b0b776b058d8afb085c81f6a9aba89a28b0848893992",
+    "hyperscale/linux_field/extract.py": "5e9f1cfd50008a515cd2ea9d5a94d28fd69a645d055eaa8e235fe486f5452d2c",
+    "hyperscale/unseen/PLAN.md": "4b77151ae2fe04e3e02e0553b6b2fccf101ee1e644017019d67af07d1d6a11eb",
+    "hyperscale/unseen/build.py": "81103a50f823e0065e2677eaf032ae2e6b6077cae52938dbf6f4194a71924a01",
+    "hyperscale/unseen/collect.py": "d0274f8ca39592924b589c3cef811ec8d136167ae689e4c6b8bb6f2231de5e79",
+    "hyperscale/unseen/design.py": "1a1172afb9bfbad52a2ce0552ca43ab6c39ae70e07f87e3dedcd05522035bb83",
+    "hyperscale/unseen/model.py": "2abeeeb4a2e1c072480888b34523723e27b9a55ebe7507725aea4b1a32fb6dbd",
+    "hyperscale/unseen/protocol.py": "9b14696b50e574fb3ffd40fe54b27b781f22ca8a988816a0a481813574faccb9",
+    "hyperscale/unseen/quality.py": "901f613e4432dd82c3a422ed3d54aa271ffa5087435df8974abb12cdca3ce6bf",
+    "hyperscale/unseen/records.py": "a3cf628e929f6ba91cf519e8548cab8c942e1fa22b5051f26242f59d10af987c",
+    "hyperscale/unseen/scoring.py": "867fb3fd526588e98dc0d427b58048f9d97e9471161989c4a3a7c60af05e496b",
+    "hyperscale/unseen/study.py": "d2604f48e624099d6745e383f0dd9301ff16a1ee6235b17209738980eaa33560",
+    "hyperscale/unseen/training.py": "4bd978cb0494c27f7d6df5778d1dac617bd46c12ddde8b67c3d8d2cfdcef8287",
+    "kernel-system/config/linux.config": "73b7233912bb339939cd3b9f83beb7c58558495019bab58bdd66285ff8a8264a",
+    "kernel-system/guest/cases.tsv": "354dcb92b1e55b584a61a9f1664132e6e01c051c049970e425328a98d6788f57",
+    "kernel-system/patches/batch.patch": "c987a3a7b64b548e438f3bb18cf671f307dc17888b2bb8f424820432fd4efb90",
+    "kernel-system/patches/digits.patch": "8abdb14f420c3d7917d3c6d04665e7ecf9125bef88280c79ed214df3d564db40",
+    "kernel-system/patches/filemap.patch": "fd0c7daa5dec0b2b7aab878fb13703fc7e95729bbca23c7760a73fa74e283050",
+    "kernel-system/patches/mib.patch": "032cf849e88d12d17f6f351b26bf8717ffd4d0de0c2c278e9efb8e9b83f02ca1",
+    "kernel-system/patches/pairwrite.patch": "c939c966526a3fc023c25a7697d1e18538a1417a2cc6f48f96a78ebde0c7a4d8",
+    "kernel-system/patches/smaps.patch": "cfbdb764705df91182e835a4bd84116a8d3151823783bb192bf2cedb8bd2554b",
+    "kernel-system/patches/vmlookup.patch": "cb07e10dd84fcef48f91f846a331d5dd32343b5eca40ccbf6c2e69b9f6f97134",
+    "kernel-system/tools/appuser.py": "8ddb658e4b33f8c8df3f697c9a2e9bbb5c474eda1f6d1a90e2ef8e92bf486a37",
+    "kernel-system/tools/counter.c": "32ccb4e1f988824170e2f27643f51b6788d073f5258fa7dd435e6e523b1e931e",
+    "kernel-system/tools/fields.py": "43a3ff91cbc6573fdb69377c6324d2c006234612de9cd5297506c51f2b32ba99",
+    "kernel-system/tools/pguser.py": "ac6fe5a5a2db33479615b2448ed294f8414ea6a74d51b8040f589cb73c2412fc",
+    "kernel-system/tools/provenance.py": "84d63e2c857c2acdcc06961c79e7fb988110844283c9b74ed1b7b597d593da57",
+    "kernel-system/tools/run.py": "78fd4b26ec00f2ff7b7b382c3f6cc80c218d6313a92f3efd11cb506544b1bb02"
+  },
+  "components": {
+    "digits-bf": [
+      "digits",
+      "batch",
+      "filemap"
+    ],
+    "digits-bv": [
+      "digits",
+      "batch",
+      "vmlookup"
+    ],
+    "digits-sf": [
+      "digits",
+      "smaps",
+      "filemap"
+    ],
+    "digits-sv": [
+      "digits",
+      "smaps",
+      "vmlookup"
+    ],
+    "mib-bf": [
+      "mib",
+      "batch",
+      "filemap"
+    ],
+    "mib-bv": [
+      "mib",
+      "batch",
+      "vmlookup"
+    ],
+    "mib-digits-bf": [
+      "mib",
+      "digits",
+      "batch",
+      "filemap"
+    ],
+    "mib-digits-bv": [
+      "mib",
+      "digits",
+      "batch",
+      "vmlookup"
+    ],
+    "mib-digits-sf": [
+      "mib",
+      "digits",
+      "smaps",
+      "filemap"
+    ],
+    "mib-digits-sv": [
+      "mib",
+      "digits",
+      "smaps",
+      "vmlookup"
+    ],
+    "mib-pair-bf": [
+      "mib",
+      "pairwrite",
+      "batch",
+      "filemap"
+    ],
+    "mib-pair-bv": [
+      "mib",
+      "pairwrite",
+      "batch",
+      "vmlookup"
+    ],
+    "mib-pair-sf": [
+      "mib",
+      "pairwrite",
+      "smaps",
+      "filemap"
+    ],
+    "mib-pair-sv": [
+      "mib",
+      "pairwrite",
+      "smaps",
+      "vmlookup"
+    ],
+    "mib-sf": [
+      "mib",
+      "smaps",
+      "filemap"
+    ],
+    "mib-sv": [
+      "mib",
+      "smaps",
+      "vmlookup"
+    ],
+    "pair-bf": [
+      "pairwrite",
+      "batch",
+      "filemap"
+    ],
+    "pair-bv": [
+      "pairwrite",
+      "batch",
+      "vmlookup"
+    ],
+    "pair-sf": [
+      "pairwrite",
+      "smaps",
+      "filemap"
+    ],
+    "pair-sv": [
+      "pairwrite",
+      "smaps",
+      "vmlookup"
+    ],
+    "stock-bf": [
+      "batch",
+      "filemap"
+    ],
+    "stock-bv": [
+      "batch",
+      "vmlookup"
+    ],
+    "stock-sf": [
+      "smaps",
+      "filemap"
+    ],
+    "stock-sv": [
+      "smaps",
+      "vmlookup"
+    ]
+  },
+  "forecasts_sha256": "047c13d34df680b27ef065d42f68ee82c41c5c92bb29133876e09f3173601832",
+  "model_sha256": "e0acc9911c7cebf29141cd7c6368a2764fafef581e10620dae17cc05460bf79d",
+  "primary": "equal-weight standard pair MAE, field vs standalone sum",
+  "reference_profiles": {
+    "applications": "9a21959d72962c3c4979a813ee14b9d26b956c88c83d191b490d241f77ff6214",
+    "exporter": "9f2e2bd641323b6f80cff7148ac26b2f5f9bf395c32de04b0bcd6cf664ee546a",
+    "postgres": "684e3586d45d53ec0a744376acb422cbb5ed3dc5389fa69dad3af81cb17b0e87",
+    "standard": "3e8095a78d46d96cfe4f5f69482f3f5fa5c970b95126479e5d6d2acea316c24d"
+  },
+  "releases": {
+    "6.12.122": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
+    "6.12.123": "392e4f76ff9c70efabf4dc6d35ed340934b8b8c58e1c02fe8e19c53d842d37d5"
+  },
+  "schedule_sha256": {
+    "6.12.122": {
+      "applications": "a19125746003498fcb89e35304667d276ad581f70e01c7d7d9aed68c09be0654",
+      "exporter": "2fcf9201b1f01e9266bbd3ee3e0e210fee93afc7350e65d3ef425da12b1d847f",
+      "postgres": "ce044a8f166ee8bc15789ac1fd6e4eed8dc476bd426f510cd2c34ab4aad96613",
+      "standard": "488526b0546096dd5bf5d879c02e5e7fafff8d777a127ad93a16fb44ea8b930e"
+    },
+    "6.12.123": {
+      "applications": "e51dc558e31c2f82b29adf5add2a6e8c211045efe62b93200bb59e57a82976d9",
+      "exporter": "81bf1bedd6bffe270e4768bca704ae268605b3ab17238e096cd86b465ca2ab5d",
+      "postgres": "913688dcd55fa35d9fad0d0e760b91a3479e95cf134bebe7e873d8d4457e71cc",
+      "standard": "d89db0f9210c25f5e47ad1da4dce241d9ddc95ae0d4425cadf49790dff069e95"
+    }
+  },
+  "schema": 1,
+  "training_images": {
+    "base": "d62656d4d1f239dbbc4e482d531147e61f7025f80e0b881c83e735274ea243d6",
+    "batch": "2cd5eb386c12af2919ca05cf6e5af0f70a009c859e3569d0bb40e38bbd0cce48",
+    "digits": "febdb9016addd884b6736137f66ce25b9ac84e5d5fd31ec1df8d011a91dcaef9",
+    "filemap": "12cae9397b0f69e661f4e302e21a0a61d420d32962a396b71972e976dac729ed",
+    "mib": "951bca72d6bbe7df48139272206adca3fdad9fe30c5b9cbffdff45e31a6368a5",
+    "pairwrite": "8bfc027e5a06cf89c9427295fec85acc931f2af75898669b891221781f29f0af",
+    "reportpair": "d0690889d2108a5e6b6c81061f51a82737592971b2f6a6f38e3d7122e5f88dd7",
+    "smaps": "0d9b48d2d3321a7fe2b44684af2bc2cf8e12e7dd08fd857f65cd223b67244c79",
+    "stack": "2dd2948a7a8675131fbe9e7421bb8b29759832fbb15ba39b05dcdf1e25023841",
+    "vmlookup": "3a8a7222471961936408bba4dce156178aa482d7b38e261b86e2baf80fca9a1c"
+  },
+  "training_observations": {
+    "applications/r1": "1e11e4160e4c1ab9174dd4a207b91d162348bbac7cd415286ffb53358816a665",
+    "applications/r2": "1630b56029aec38ae053d7ec6daaf711eded2440745d7165e0d2d37a2c4e1f6a",
+    "applications/r3": "120f24c2e2af5db9896c491920eea5a8c713a85d660ee4c60fc51d6cd3d38e99",
+    "base/m01": "5d08b351d3d2fdab99ff7cb1065b8586380035cde352998bd97b4d43cd2b1347",
+    "base/m02": "32d0922187782e67267f7ea35304dc7b1467746a600bcf5d904ed9de41861182",
+    "base/m03": "ae9930d3708292a3429f3ca5a43e9f52e13cce3c2d18dedada52f212909bc9fe",
+    "base/m04": "1b0d712c971d9442a4706e064a042e05825c18802ddc65e34ba22f1afb4bcf63",
+    "batch/m01": "973eeb8af581fa7089296c8057c0a8a955799f05035289a0ab64c480a5cc2d43",
+    "batch/m02": "6fc28668067eafdabfc4d85b3db486cba9cfa3bada3af2e816e8ac489b4e5db2",
+    "batch/m03": "2d762d013fc5d8f81ff0236d2a8c9b187e4afb03c0a71e0043aa15c0d4214fad",
+    "calibration/01-1-smaps.json.gz": "8cf0314eb7901b63e244b75d844fc567e7e13d20fcc551983443575bf8e40feb",
+    "calibration/01-2-digits.json.gz": "848e0f19c22e05f80e825a9065e9ac9ca18e76dbd10167e8aa05608de5a2aae2",
+    "calibration/01-3-base.json.gz": "c185c00b8ceda6b4058c65632560af82b8651cd040c1b522ab1706211dc5898e",
+    "calibration/01-4-filemap.json.gz": "5f51a26b5b6a101986b2f3f31007fce5ff002c446bbf421da191a9b8905d66ef",
+    "calibration/02-1-vmlookup.json.gz": "a4adc5ab011d4a4335849571d3924e9e74ffcc9b95e6886137a055231e47e957",
+    "calibration/02-2-base.json.gz": "40b54ca9220cbc5611b40b1c5a3d5e79ec37ddaffc5677b11ee24cc513a04f7c",
+    "calibration/02-3-pairwrite.json.gz": "d2e571fbac57072f4261597f3eded73f5e6ce286572f27e46fec36eaa34ad66c",
+    "calibration/02-4-mib.json.gz": "8d7aed17d72f99200186f35b738cd8694834e29837b52e8ce03616e6ee506087",
+    "calibration/03-1-base.json.gz": "f026e209f3a7542a4b4e81738d7601e043a67765203ba462c0b45a427ba96354",
+    "calibration/03-2-batch.json.gz": "281febd6f37a7e66412665ed8ba9cc7264d7605f8d5fbdeac8af21d344845acc",
+    "calibration/03-3-stack.json.gz": "1db05c0326c67a167fdc8138c4377abcb4fd6d612158f91a25ce37b8135b5f6f",
+    "calibration/03-4-reportpair.json.gz": "3e7fe90f086e6f7df8d2285fe3f7eecd7c9992f21ff0682dbbc858cc4b64018f",
+    "calibration/04-1-reportpair.json.gz": "36e81bde0fd54ea5db55babe13b66030c304b37a2512d8da6fe07e0b9a8899bd",
+    "calibration/04-2-batch.json.gz": "d179484c898ca516a30cf1b7f924805a3f29173b6d3bfc5fd8adc0b689c52e4e",
+    "calibration/04-3-base.json.gz": "6173f1f89c7da6f773fa9aacad231170398255e461538b29fc0124d85fcea5c2",
+    "calibration/04-4-pairwrite.json.gz": "e2087fc31df377ab40bc51e7d96f2532ef430092d23428f208d9eddc71fac258",
+    "calibration/05-1-base.json.gz": "c5934581cca7b55f37ecfbad3763348d6eb25986db7235702eedba5538a03431",
+    "calibration/05-2-vmlookup.json.gz": "960c36821a06238a56d40409a73a1fdad8de236205c274a9fca13f7d660fdb43",
+    "calibration/05-3-digits.json.gz": "eef69ed7b63ee54b4283ff0ed4e74a4765ec4e2330adee3ee2a1696941546f62",
+    "calibration/05-4-stack.json.gz": "14334397a525f067424bb718f6b69217b3bfc0e3a3de1cb6c613d446e52efc0f",
+    "calibration/06-1-smaps.json.gz": "bd2d03ead31eb6b660f780ae55abda89cccd162742b96176e713a9511fa8ba38",
+    "calibration/06-2-base.json.gz": "0f7840468ff9964881c5bec318241495b89d384104824fa5fb39283bf55aac87",
+    "calibration/06-3-mib.json.gz": "caffcfa3a963612cae6a39d2ec11d60e078ebd9a728adae22c6c8fe87fbcd4a7",
+    "calibration/06-4-filemap.json.gz": "9023c2cbbbf5eb4bac93e7b03c80ffa072b50047659a5b4ad2efb658e093b4e1",
+    "calibration/07-1-base.json.gz": "06f27a34a369372e33f54a8020f67e831221f4ea21427ecf608af29d9cb6116f",
+    "calibration/07-2-vmlookup.json.gz": "72b178efd89f9bafc6a875f6cd93ea7e27df0440a21bef99f0082df852c65d7a",
+    "calibration/07-3-smaps.json.gz": "5bd2c2c9b5668dc7f5dc58b9570bf885b6320638e4854d5a70418830bd3c5bb9",
+    "calibration/07-4-batch.json.gz": "a14ebaca3a1bdce297188b26e6d77c399cb30ad1619166b5263b15af3510e0d2",
+    "calibration/08-1-reportpair.json.gz": "c9921bca17e88749711e9e0a41f7421dc4be142e14b6053d54adf0d58e23881a",
+    "calibration/08-2-digits.json.gz": "870c225cd07b04bd2910553f28cf30e35eab5f834f81bcea0e7d101316679408",
+    "calibration/08-3-stack.json.gz": "647cf60649c765402a2084f2e911905512d81ffd048872be3693a38750ff7538",
+    "calibration/08-4-base.json.gz": "e85feff7eebe353df2542eaa859e479bbb00ddbe5c89f315ab5576ea6dc2060a",
+    "calibration/09-1-pairwrite.json.gz": "830f0d088cfc5e16a3e79dd4ca31f4849eb7fe2d0f77e87821a2921c5f8abce1",
+    "calibration/09-2-mib.json.gz": "e5e848f17b38f740378ea740986fb3fa51a230e4c9a79a0d6fe283c67ee96ac3",
+    "calibration/09-3-filemap.json.gz": "e946e4249aea8634ed69666a45238506263efbfe80b2546cfd93e4bbb6c3fe8a",
+    "calibration/09-4-base.json.gz": "faf76259bdd88f5d89344f5cfef7ed18a8059bb8fd74b611738945220e272f5a",
+    "calibration/10-1-reportpair.json.gz": "9e907d5808e5eebe9577c2e3ebee62b18e94ada1edc205b9ee92135facdcd256",
+    "calibration/10-2-digits.json.gz": "8d2e6a7a507ad779921d849fc5132e7911d4637d1d8ebf5821e953b346a0c3ff",
+    "calibration/10-3-mib.json.gz": "a2368634665753fff99b4c2597482dfeb632aa65e465f2ada9c31393da580490",
+    "calibration/10-4-base.json.gz": "be0d5e8a91a256bf7b1c073e628a316a728a5b5f71aa1061e88fd7cf2d681fea",
+    "calibration/11-1-smaps.json.gz": "bb5eab76ef0ed96a0ccdbdf3b88757cef68575780f0255925fb3fbf793c02c65",
+    "calibration/11-2-base.json.gz": "8a84b3927399e386f451ea62acbed148cb9352241ba339b02b443bfa58e214e5",
+    "calibration/11-3-pairwrite.json.gz": "31181af1325f05f59b6c97f5cfeb61d645e691be94cb46270bbb4351041fd65d",
+    "calibration/11-4-filemap.json.gz": "4aaa546b330022b567b7f796573ad39110972418fa038b75a601a45083269983",
+    "calibration/12-1-batch.json.gz": "12235fd6ea7020736b10822d403c563351b70558a8e73757ae96dfa4aee8cf86",
+    "calibration/12-2-stack.json.gz": "117c360a3cc1a26b24e8684ad36b8a0a2ccd36a4f142ee41ba23c7c9dfc803ae",
+    "calibration/12-3-vmlookup.json.gz": "3c6b8f2aa9a28ae1fba96f5b701c88c8544ffd408d44d3b5880fd9c02dc05f02",
+    "calibration/12-4-base.json.gz": "f0bd41e3e9f58f00dec88302abb4719d29ad3c614da767c3151617a08a3b8ee6",
+    "calibration/13-1-smaps.json.gz": "b0c85373ecbfb5330fb00d745ed5c8053a24a85c7067e9e4fbcfed27b0014303",
+    "calibration/13-2-vmlookup.json.gz": "284c8a0e6b5f5ffa0e498db086aeb82a31faeb2c8ed294c9a15e8d04455ac747",
+    "calibration/13-3-mib.json.gz": "0907615594632e0fdd22ac0f5831589a0888e704ab41ec76514c140c036aa7b0",
+    "calibration/13-4-base.json.gz": "9b6667bafd0b07ee6b9ac302a17a5f3f1a812c3e642f3d462ec55e4113909b8c",
+    "calibration/14-1-base.json.gz": "5ba793e7fa2035eec8ee94629ffed8bb659170ee92869d9399ba37e334aeb113",
+    "calibration/14-2-digits.json.gz": "68a8a2cc7ebd617689057f5ccece8d1e6cd9857b6c19d8aabfcc713c39d099da",
+    "calibration/14-3-pairwrite.json.gz": "1c832a1a381779e176073eef941244ca91e21a756c6a0f3e0dd087a31f6e09cf",
+    "calibration/14-4-filemap.json.gz": "10f65a25f1a42de3806cb18096425984722cd3fe9b7ee98d4508d6a1cc6c5bda",
+    "calibration/15-1-base.json.gz": "106631e7abc9cc1d98734dd6339a893e65cf73372f21556d172a75b6e784241d",
+    "calibration/15-2-batch.json.gz": "787e5fdc723604cf3463ee200f8ac054c23786439ccd0b680c09020743e30966",
+    "calibration/15-3-stack.json.gz": "1a960eb47b204e3c7b391dadc1a18bc609e7d1a67d9a1119e1748250014eec15",
+    "calibration/15-4-reportpair.json.gz": "c6ecabb7ea9475d969dfcfed190d35cfae31e2e72f4bfb0df58f557e10f69803",
+    "calibration/16-1-digits.json.gz": "acbfd1400038d3fe5d978949c08b6770470cf0b415d5e1b71fda02a6bfb69928",
+    "calibration/16-2-batch.json.gz": "91d47c20a32920710f86960a3d7f945a0839d6acf6497263451ebbf1fb18dc92",
+    "calibration/16-3-mib.json.gz": "abea2184db7770084e3bcf9025d3e130bb214dbe789581ea3d6e077c7c18db95",
+    "calibration/16-4-base.json.gz": "2cfcc942611f17d615427444b3f46ee10258a6f1d1ec6e4ba5d4b0641e87bc7e",
+    "calibration/17-1-vmlookup.json.gz": "48b2a7f0ceb4750df3110b922cbbadf2a75a396800d045c5de69e595cc013051",
+    "calibration/17-2-filemap.json.gz": "a1f1538bf0b04d7929692a2ae33f46a0d2e78ae2e70f1bbfcc862c9b082b3f01",
+    "calibration/17-3-reportpair.json.gz": "b7e1ae41961424487d82524bb7a5aac5dfe8ec1ebf78a9e0ffeeed9b61a180ae",
+    "calibration/17-4-base.json.gz": "3328cb5c4ea7c97570d5ea0d8582673cc833efdb696a62928a80a937234fee13",
+    "calibration/18-1-stack.json.gz": "5946e3b23f096d1ca2e516aa1ba8524266c566f744086c60f85102ae20517d45",
+    "calibration/18-2-smaps.json.gz": "e78cc9d9cc75319c38e5220441578572be3c21fa27a8148b8eb9e6ac70bb440f",
+    "calibration/18-3-base.json.gz": "67453a8f5fe1727d0323c54dcc7dd88e8dcbd6e4c85ea397cb6f618b70881410",
+    "calibration/18-4-pairwrite.json.gz": "8e2725066a2e09839e26bb02cf88917ff70506133fdf88c272e3a2abee5439e4",
+    "digits/m01": "799563a641ab0dc832e4e546149dcb27d8cf38cdca8be89627fab5a4e864ef4c",
+    "digits/m02": "819222fdbc500acfac868b4d4fa7702bdc4c87f56380aae84251aa1a391ba141",
+    "digits/m03": "e59069ba2e12e6cb9cd68b99d97abe5b58cb1a68cca6e6dfedf23171d1903aea",
+    "exporter/r1": "c44364a0ca062b653bb311e64b6f07d01f97cd4f7d93126f2f034071bc3fdc9e",
+    "exporter/r2": "6a6a5c38ed03640b48289a2bc7655ef13efa6155db578948e7dcd98bb3254d87",
+    "exporter/r3": "7b1b3db7c3510c198f5cb64f4bf2b0655bd5caeba8cc1140e72d4f047ac99375",
+    "filemap/m01": "1c2d1418509ffc47bf2308942125b86a3cc2b925c0644e4d3605e7c8427d3eda",
+    "filemap/m02": "3f8a574a48b7c5e8be0cb180d06cbcf636bff8278b47ae028c783f73c223aaed",
+    "filemap/m03": "48da896128f5d8670f2994284b9e52277a6a4d85d4a23a23e55d2fac75171dc2",
+    "formatter-transfer/group-01-base": "d855ec7a021a5ff081cdf0e3e6af59f4f1187fa15ea1d0bfc7a9100bc2db1c4d",
+    "formatter-transfer/group-01-digits": "59ac379c9ba97fd8e068b8b386b907346e53e17a20ef7bace50ba87be7994d02",
+    "formatter-transfer/group-01-pairwrite": "d42f52bc54980405600305c2d64e7e55957b6c83dd21badaa65ece78960cad49",
+    "formatter-transfer/group-01-reportpair": "6fc379ea5fe013845e9c824331e4573dd006efe06ac8bd8cccbefc0cbe9c6a3b",
+    "formatter-transfer/group-01-stack": "865c3920444b2c23174663f72bc745f7efe29f511418eeca7f5ef3b301f3c573",
+    "formatter-transfer/group-02-base": "a0d3c4ed81dd36edc0171ef80eb44b51dba554a1d21d2fcb2210bdb65c54063b",
+    "formatter-transfer/group-02-digits": "7bd69c5f5d08be8caca37f928e51c531c47b06446a5e8e27ae1128b0d264192e",
+    "formatter-transfer/group-02-pairwrite": "034ebac347364e3986aef6103e3600d769cdb77a1dabf03525c73c426fa4203e",
+    "formatter-transfer/group-02-reportpair": "347212f1fc3dcaea93af8b12c4a5430e7f3a1c6325552d4d2af885753aa6302c",
+    "formatter-transfer/group-02-stack": "9ea9d2cef60cea6e1509199cbed85fe6f463d02fe76aec8c3e4e8aedb5a02926",
+    "formatter-transfer/group-03-base": "daa4dba404dcf2618af69db44011faca399b98dd618f35f3653354cb5322c00a",
+    "formatter-transfer/group-03-digits": "33f1ec696bb364484f882c7ae6f18ac4fbb64e535b491f28198d23a851d61dc3",
+    "formatter-transfer/group-03-pairwrite": "b086f53c6a0ef7adbfe3c590ed243bc30cec6613d38090db56b9e4985635bd97",
+    "formatter-transfer/group-03-reportpair": "341aafa26c0df253fd58711588991f36fa154ea3af008c69691b81744a41b744",
+    "formatter-transfer/group-03-stack": "81444ce57d17f376c1ec591a448413685880f39fdebf2a70daf0b2338461a04c",
+    "formatter-transfer/group-04-base": "9d51a7ad1410f926e9649dba5bb47271d249176b4b87a2314dccc93601fa6deb",
+    "formatter-transfer/group-04-digits": "adbd4c574c18d240094a1174254a7d1cf81bb3c71a8b4916c628069f57ab6922",
+    "formatter-transfer/group-04-pairwrite": "6e0c2ad7f904094963110f1c519ae2733dc3a02b117118c0822678882c4a4395",
+    "formatter-transfer/group-04-reportpair": "fbbe53c20f8fe4abb364dae507ce0328aea588378301a587548b5b569094ede4",
+    "formatter-transfer/group-04-stack": "2e80f56f5b2a5b7974464058eb07e515792d75acb618ffece86c739318494cfb",
+    "formatter-transfer/group-05-base": "d711c8005773e02f4dc3ea9e7142576241c5a80a34c02932a664bb55cf643805",
+    "formatter-transfer/group-05-digits": "cc12ac40c33faa8aeef919b539098c6edb9cdc1641e6a27e91fa288bdd012a2a",
+    "formatter-transfer/group-05-pairwrite": "b323cec240a74d6de76a9fd765dc952c89d4b2d7df5283372669c914bb7f84b7",
+    "formatter-transfer/group-05-reportpair": "d24e761e4c462d9084e3cca8c07701a7261a95e719a775688d11b8cceb6f89a4",
+    "formatter-transfer/group-05-stack": "85ffc0368c6274b2f8e15860f71751e34410bb0b96769807acbde6fa5ff5e7ed",
+    "formatter-transfer/group-06-base": "886267021635d66fec5a0c951680e968cc15fbef4c279e48dca9783e2ce7b2f7",
+    "formatter-transfer/group-06-digits": "67019ea6179786f72a483d8d89fe1deb0aa3dd7566e27aaa1c0e85b3da1d38ac",
+    "formatter-transfer/group-06-pairwrite": "5535d2ac7273939512f033dc416cf0200de1f92b6af3a12460177cd70c7c47b9",
+    "formatter-transfer/group-06-reportpair": "5fa9c3c93172c371060019c86bf0f14fbb08c8d5f1bb2b7be2a9e5c3d40f2f17",
+    "formatter-transfer/group-06-stack": "1811f37353ef134fc392b6549ff94e6fb2c416f08b79933a8efc9182d634bdf6",
+    "formatter-transfer/group-07-base": "b5581ab5ee97df2c286ef63eff5d71c3558b29d9ecb43285478dc5171d5b4c1e",
+    "formatter-transfer/group-07-digits": "56533263cb8b3f707187ac869a9d47b40503908eacbad701d6ededd624281113",
+    "formatter-transfer/group-07-pairwrite": "9cb17566abafb4e9765b882516ccd6dc00fcc195a4f56fc2c53cd3ee80165905",
+    "formatter-transfer/group-07-reportpair": "8cd104281826c3da54b019612f7d4bb73dcd1f775831f7950872d4e6ad70e55f",
+    "formatter-transfer/group-07-stack": "211673c296e0926e2031218f3e602722b1da60f5cde903f498fe18de8f5605e8",
+    "mib/m01": "6bc8281ecb65b2e04dcfb078a7f195881e04405b66b39945c56e6623c3da7b0c",
+    "mib/m02": "3256f5952d6e0ad8dc4ff2dfdb43e3ce273e9de5a29525c368142011ee4ac46a",
+    "mib/m03": "f8afd3265cf2b5c3df2e53bd10109797b91b2698c35eb65f5ee84d470572ed7e",
+    "pairwrite/m01": "cff5a843a8e3914f4cfea4cc02bda97040146ae6587b6b906239ac1e67b5acdd",
+    "pairwrite/m02": "8265287adfcd1f5818b4ecdd5deb739299d137dfae5b2986c83aaef6d21443d7",
+    "pairwrite/m03": "28c6617f4e6bb0431960fb222b392922ae464bf5802b3ab8a8875f55b876d989",
+    "postgres/r1": "721e0ff4706cf0371625ce225fc36cef2379b77e475e9ef566033a1690849560",
+    "postgres/r2": "1d8f7fec10d473fcd15f7350c17d368533d5e36b1dd2f19492126e4d4283ecfe",
+    "postgres/r3": "06e05e7dfedb0ed78e2464016f145e217f22f26c171858a574bc7e1453ef4d49",
+    "reportpair/m01": "a2994ab159b5a4718e091950a0a4df22d0659cd3421c6e609d8c6f9c4259a795",
+    "reportpair/m02": "f272077b3d524ff3011d230c35f93af652a23573134218501c2ede8f50ce917c",
+    "reportpair/m03": "60e466c79509a38d87b2d7a8203cee39c9fb960f97009156379bb064c7a908b4",
+    "smaps/m01": "b6e83d5e44389c475a3c2681719396c4ac574de2ceed4c78842b9fe1e622f217",
+    "smaps/m02": "de1a7fea55d62d59edb16d0eb9bbfc2eb639e8de2f2749f49d0d8b64419aa508",
+    "smaps/m03": "38bef0e8ab0cee224a465d0e97e1a25e512d8389955b44353515f102ce4ea926",
+    "vmlookup/m01": "1643efb5b3a46e1d44866287aee08f7ea15dda2c949aa361d317468c7fac8780",
+    "vmlookup/m02": "308b6e57f3fa3f7b24661a3d7fe8ca5542bb5871ed59389aeed90b714a5c828f",
+    "vmlookup/m03": "d8f82db652c376cc210e6acc5edfcb6c5220e3073cacdf5461ecc07cf75e8fc7"
+  },
+  "training_rows": 144,
+  "training_sha256": "09636c4f11540d1505db49c6b94692b38072aa6a522a68bee17991eff1c75581"
+}
