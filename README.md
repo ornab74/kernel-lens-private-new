@@ -9,12 +9,17 @@ This project measures Linux 6.12.123 changes in isolated QEMU guests and traces 
 **[Binary-first research](binary-first/INNOVATIONS.md)** explores a separate
 question. Can a model write a working program before any source exists?
 Try the [prompt-to-executable demo](binary-first/words/README.md),
+the [batch writer for up to 256 programs](binary-first/batch/README.md),
 the [standalone neural writer](binary-first/lab/README.md), the
 [offline filter studio](binary-first/studio/README.md) or the
 [CustomTkinter prompt demo](binary-first/README.md). The neural executable
 itself is directly encoded x86-64. It produced 6,129 verified programs
 from 15,210 held-out grayscale functions. The exact writer covers all
-15,210. The kernel measurements below still use conventional Linux builds.
+15,210. A [second learned transformation](binary-first/lanes/README.md)
+emits a 16-pixel loop from a recognized scalar program. On the largest
+grayscale input, the median paired speedup for creation, validation
+and one use was 2.65× starting from a short text prompt. The kernel
+measurements below still use conventional Linux builds.
 
 1. Open [Workload-Results.html](kernel-system/Workload-Results.html) locally in a desktop browser. Select a workload and compare its paired instruction counts. The page works offline.
 2. To try the smaller end-to-end example, open [Kernel-Lens.html](kernel-lab/Kernel-Lens.html) and choose [the targeted kernel](kernel-lab/bin/targeted/bzImage) in **Identify binary**. No installation, boot or module loading is required.

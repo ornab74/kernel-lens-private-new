@@ -368,6 +368,14 @@ QEMU user-mode emulation. We checked 163,975,502 output bytes across
 instruction semantics under emulation. They provide no physical-device
 performance result.
 
+The [arithmetic batch writer](batch/README.md) composes the prompt and
+vector bit models by substituting the selectors in one into the other.
+It learns which positions can be emitted together. One call produces
+up to 256 standalone arithmetic programs as a standard tar file. The
+writer is 8,452 bytes and opens no files of its own. In a separate
+check, all 14,335 programs matched the earlier two-process path, with
+12,801 distinct functions and 6,217,476,545 matching output bytes.
+
 ### 20. Compose two finished binaries without reopening either source tree
 
 The [fusion operator](lab/proof.py) extracts two complete tone
