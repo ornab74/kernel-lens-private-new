@@ -32,7 +32,8 @@ def inspect(raw, case, key):
         log = (folder / "serial.txt").read_text()
         actual = read(folder / "trial.json")
         ref = reference("standard")
-        require(actual["mode"] == mode and actual["image"] == key
+        require(actual["schema"] == 1 and actual["mode"] == mode and actual["image"] == key
+                and type(actual["host_elapsed_s"]) in (int, float) and actual["host_elapsed_s"] > 0
                 and actual["cpus"] == (2 if mode == "audit" else 1)
                 and actual["artifacts"] == {"serial.txt": digest(folder / "serial.txt")}
                 and all(actual[k] == ref[k] for k in ("qemu_sha256", "qemu", "firmware")),
@@ -59,6 +60,9 @@ def inspect(raw, case, key):
 
 def verify(dest, release, keys):
     records = {}
+    expected = {location(dest, c) for c in assignments(release)}
+    require(set((dest / "quality" / release).glob("*.json.gz")) == expected,
+            "quality evidence missing or unexpected")
     for case in assignments(release):
         path = location(dest, case)
         result = inspect(path.read_bytes(), case, keys[case["build"]])

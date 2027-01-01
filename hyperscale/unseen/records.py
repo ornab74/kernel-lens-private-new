@@ -6,6 +6,7 @@ import gzip
 from hashlib import sha256
 from io import BytesIO
 import json
+from math import isfinite
 import os
 from pathlib import Path
 import tempfile
@@ -29,8 +30,14 @@ def unique(pairs):
     return out
 
 
+def finite(token):
+    value = float(token)
+    require(isfinite(value), "nonfinite JSON value")
+    return value
+
+
 def parse(data):
-    return json.loads(data, object_pairs_hook=unique, parse_constant=reject)
+    return json.loads(data, object_pairs_hook=unique, parse_constant=reject, parse_float=finite)
 
 
 def read(path):
@@ -92,9 +99,12 @@ def reference(panel):
 def check(directory, panel, release, image, mode="measure"):
     trial = read(directory / "trial.json")
     ref = reference(panel)
-    require(trial["image"] == image and trial["mode"] == mode and trial["cpus"] == 1
+    require(trial["schema"] == 1 and trial["image"] == image
+            and trial["mode"] == mode and trial["cpus"] == 1
             and trial.get("suite", "standard") == panel
-            and trial.get("arch", "x86_64") == "x86_64", "wrong image or execution mode")
+            and trial.get("arch", "x86_64") == "x86_64"
+            and type(trial["host_elapsed_s"]) in (int, float) and trial["host_elapsed_s"] > 0,
+            "wrong image or execution mode")
     require(all(trial[k] == ref[k] for k in ("qemu_sha256", "qemu", "runtime", "firmware",
                                                "checks")), "runtime or output drift")
     expected = {"serial.txt", "counters.csv" if mode == "measure" else "profiles.tar.gz"}

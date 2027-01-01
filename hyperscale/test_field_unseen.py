@@ -80,7 +80,7 @@ class RecordTests(unittest.TestCase):
             restore_bytes(b"base", b"wrong", {"bytes": 5, "delta": "unverified"})
         with self.assertRaisesRegex(ValueError, "oversize"):
             records.unpack(gzip.compress(b"a" * records.LIMIT), self.row)
-        for raw in (b'{"a":1,"a":2}', b'{"x":NaN}', b'{"x":Infinity}'):
+        for raw in (b'{"a":1,"a":2}', b'{"x":NaN}', b'{"x":Infinity}', b'{"x":1e400}'):
             with self.assertRaises(ValueError):
                 records.parse(raw)
         with TemporaryDirectory() as directory:
@@ -165,6 +165,17 @@ class ScoringTests(unittest.TestCase):
         self.assertFalse(scoring.analyze(pairs, quality_passed=False)["lab_shadow_eligible"])
         with self.assertRaisesRegex(ValueError, "entire"):
             scoring.analyze(pairs[:-1], quality_passed=True)
+        with self.assertRaisesRegex(ValueError, "candidate allocation"):
+            scoring.analyze([*pairs[:-1], pairs[-2]], quality_passed=True)
+        with self.assertRaisesRegex(ValueError, "quality decision"):
+            scoring.analyze(pairs, quality_passed="no")
+        trials[0]["slot"], trials[1]["slot"] = trials[1]["slot"], trials[0]["slot"]
+        with self.assertRaisesRegex(ValueError, "slot assignment"):
+            scoring.pairs(trials, forecasts)
+        for row in pairs:
+            row["error_pp"]["sum"] = 0
+        self.assertFalse(scoring.analyze(pairs, quality_passed=True)["checks"][
+            "relative_gain_at_least_10_percent"])
 
 
 if __name__ == "__main__":

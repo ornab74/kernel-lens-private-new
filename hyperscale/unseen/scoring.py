@@ -5,7 +5,7 @@ from hashlib import sha256
 from math import ceil, fsum
 from statistics import median
 
-from .design import RECIPES, RELEASES, SEED, require
+from .design import RECIPES, RELEASES, SEED, require, schedule
 from .model import METHODS
 from .records import PANELS
 
@@ -39,6 +39,12 @@ def ratio(total, base):
 
 def pairs(trials, forecasts):
     """One observation per candidate slot, paired only to its assigned control."""
+    columns = ("release", "panel", "cycle", "block", "slot", "build")
+    allowed = {tuple(r[k] for k in columns) for release in RELEASES for p in PANELS
+               for r in schedule(release, p)}
+    slots = [tuple(r[k] for k in columns) for r in trials]
+    require(len(slots) == len(allowed) and set(slots) == allowed,
+            "incomplete block or incorrect slot assignment")
     records = []
     for key, members in group(trials, "release", "panel", "cycle", "block").items():
         release, panel, cycle, block = key
@@ -128,6 +134,12 @@ def sensitivity(rows):
 
 def analyze(rows, *, quality_passed):
     require(len(rows) == 348, "must score the entire preregistered schedule")
+    require(type(quality_passed) is bool, "a quality decision is required")
+    expected = {(release, p, r["cycle"], r["block"], r["build"])
+                for release in RELEASES for p in PANELS for r in schedule(release, p)
+                if r["build"] != "reference"}
+    observed = {(r["release"], r["panel"], r["cycle"], r["block"], r["build"]) for r in rows}
+    require(observed == expected, "candidate allocation differs from schedule")
     panels = {p: [r for r in rows if r["panel"] == p] for p in PANELS}
     standard = panels["standard"]
     require(len(standard) == 240 and all(len(v) == 5 for v in
@@ -139,8 +151,8 @@ def analyze(rows, *, quality_passed):
     primary = results["standard"]["methods"]
     checks = {
         "quality": quality_passed,
-        "relative_gain_at_least_10_percent": primary["field"]["mae_pp"] <=
-                                              .90 * primary["sum"]["mae_pp"],
+        "relative_gain_at_least_10_percent": primary["sum"]["mae_pp"] > 0
+            and primary["field"]["mae_pp"] <= .90 * primary["sum"]["mae_pp"],
         "positive_in_both_releases": all(
             values["standard"]["methods"]["field"]["mae_pp"] <
             values["standard"]["methods"]["sum"]["mae_pp"] for values in by_release.values()),

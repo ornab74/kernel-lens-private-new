@@ -102,6 +102,9 @@ def training(dest=DATA, *, include_calibration=True):
         tags[path] = tag(trial)
         samples[panel][key].append(counts(trial, panel))
     if include_calibration:
+        expected = {path_for(dest, r, True) for r in calibration()}
+        require(set((dest / "calibration").glob("*.json.gz")) == expected,
+                "missing or unexpected calibration files")
         for row in calibration():
             path = path_for(dest, row, True)
             key = row["build"]
