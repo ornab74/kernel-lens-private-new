@@ -1,0 +1,68 @@
+{
+  "backward": {
+    "choice_sha256": "1b7a67779236889a3624b335fed40399cf13f70269d85a699fd20143b1bf7454",
+    "index_size": 637,
+    "order": {
+      "neural_order": {
+        "prefixes": {
+          "mean": 2.405983,
+          "median": 1.0,
+          "p95": 8,
+          "worst": 130
+        },
+        "proposals": {
+          "mean": 7.461473,
+          "median": 3.0,
+          "p95": 22,
+          "worst": 814
+        }
+      },
+      "short_first": {
+        "prefixes": {
+          "mean": 97.875674,
+          "median": 80.0,
+          "p95": 231,
+          "worst": 455
+        },
+        "proposals": {
+          "mean": 319.76167,
+          "median": 213.0,
+          "p95": 998,
+          "worst": 3754
+        }
+      }
+    },
+    "responses": 15210
+  },
+  "queries": {
+    "cases": 64,
+    "first_greedy_pixel": 117,
+    "library": 85258,
+    "probes": {
+      "adaptive": {
+        "mean": 4.1875,
+        "median": 4.0,
+        "p95": 7,
+        "worst": 8
+      },
+      "even": {
+        "mean": 26.890625,
+        "median": 23.5,
+        "p95": 64,
+        "worst": 66
+      },
+      "sequential": {
+        "mean": 147.671875,
+        "median": 137.0,
+        "p95": 253,
+        "worst": 253
+      }
+    }
+  },
+  "repair": {
+    "first_guess": 630,
+    "miss": 8724,
+    "repaired_with_one_substitution": 5856
+  },
+  "weights_sha256": "77e9f7dea049d51613311c283b81f692845e7ea0f75d5e44b55297fa7d47a800"
+}
