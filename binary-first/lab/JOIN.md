@@ -40,3 +40,12 @@ solutions on those and compare the exact selected bytes with a second
 implementation. Recheck native outputs on the entire input domain.
 Also test shorter compositions, inconsistent lengths and nonmonotone
 curves. Preserve this baseline even if it beats the neural method.
+
+Before the full run we extended the process test to **every** function
+of length zero to four, including all training functions. The second
+implementation is the [earlier Python solver](backward.py) with short-code
+order. It uses counterexamples in place of the five probe buckets. The
+additional fallback tests use the 4,096 [five-step](DEPTH.md) responses
+already proven unreachable in four steps and 256 nonmonotone alternating
+two-level patterns with a distinct first byte. Each writer
+result must match the canonical Python file before running as a filter.
