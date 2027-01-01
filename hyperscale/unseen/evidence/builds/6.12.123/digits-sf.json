@@ -1,0 +1,50 @@
+{
+  "binary": {
+    "build_id": "c1c1b4f898f746a36055e346ae0c7496ddeeda16",
+    "image": "d16febfb3714fe03d1009eb2fbcfccf4e7fb3de9c0042222c24f43e807111e32",
+    "image_bytes": 14419456,
+    "payload_bytes": 47310884,
+    "payload_sha256": "ab33e34368b6d338327ddd186604b4d9afb10449962c0f5936b61e2ada7938fd",
+    "text": "996e92911765c1961dfaefd95148b5265d4fef05c3ee07f940de89b927a63b5b",
+    "text_bytes": 20971520
+  },
+  "changed": {
+    "fs/proc/task_mmu.c": "dd278d61ab8ab062b0c4716e7c838db3f55d3417e62f4821eb024e36702a023a",
+    "fs/seq_file.c": "893635ffe2ef7a0785e53d487864ba09c56a3a5f8d691fbe8770f22a7929150e",
+    "mm/filemap.c": "95678d5177376559e0de603640b2f1875d4250660af67df58abd339724804694"
+  },
+  "compiler": "#define LINUX_COMPILER\t\t\"gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44\"",
+  "components": [
+    "digits",
+    "smaps",
+    "filemap"
+  ],
+  "config": "73b7233912bb339939cd3b9f83beb7c58558495019bab58bdd66285ff8a8264a",
+  "debug_elf": "bafab5aec88445885b325345cc8cb0d1da1e13e6b565ae6139e403d84634b52f",
+  "modules": {
+    "drivers/thermal/intel/x86_pkg_temp_thermal.ko": "1d15d27f9855d16b41f9e6ee9e26138f2574e5ddb080febcc5545a7e0def4673",
+    "fs/efivarfs/efivarfs.ko": "438f3d29f62e4644807d3b69c98d1b05279fc29c253eb14623c8a6edb20573b1",
+    "net/ipv4/netfilter/iptable_nat.ko": "d51fbb1d4543d22ca254f4ee4b2f82e23c59a1067033fa9873b1ba4a64d294aa",
+    "net/netfilter/nf_log_syslog.ko": "c5c00477fead6f7910ddc9a3803b5d2d41dd55d21c0eff57f5d24d3919249544",
+    "net/netfilter/xt_LOG.ko": "a5d9321866c6ee1be484744b1eb56a9a75074f3f50bbb2bf33feb218b8e251c5",
+    "net/netfilter/xt_MASQUERADE.ko": "79f61f0fc9c46e81668043a140897cc7db52cd1afa89618a4f61e159875ad816",
+    "net/netfilter/xt_addrtype.ko": "c53c24eabeeec8ae2f9aae23f1f986713be4a6a8e13acca1a168e1b2c24ec60a",
+    "net/netfilter/xt_mark.ko": "c5058a4252de84271c8739fe14748dfcd91774490713e0a88ffeaec6b9c89290",
+    "net/netfilter/xt_nat.ko": "4d404cab68a92244d606785078faaa41b1e0da1f17c6ed1dbbc50edd893a693a"
+  },
+  "originals": {
+    "fs/proc/task_mmu.c": "7cce31e0b0c3d3757a71ede9cb00043e30739e1b69f545629c8b8b325099163a",
+    "fs/seq_file.c": "51611d69c6eb1526c9c1365a08bf0d5fa66957ddf4904a8e843da6525e6977b5",
+    "mm/filemap.c": "c57beb3b7cb652f5bf850a0eb38c05c883d07c4af1e9e1478f5a5bb966b1e6bc",
+    "mm/memory.c": "11d5803ba9781add6ee368e66ac34ff83505572480da5aafb4ae00d777b3433a",
+    "mm/swap_state.c": "b9259dbc5699531910d318b3812a13f8bd30b387b23636787771f0d723562c37",
+    "net/ipv4/proc.c": "c52ee74dc2964442381e0e5b9ec63486b70dfe352baec8a7c177b3fa18fc769e"
+  },
+  "patches": {
+    "digits": "8abdb14f420c3d7917d3c6d04665e7ecf9125bef88280c79ed214df3d564db40",
+    "filemap": "fd0c7daa5dec0b2b7aab878fb13703fc7e95729bbca23c7760a73fa74e283050",
+    "smaps": "cfbdb764705df91182e835a4bd84116a8d3151823783bb192bf2cedb8bd2554b"
+  },
+  "release": "6.12.123",
+  "source": "392e4f76ff9c70efabf4dc6d35ed340934b8b8c58e1c02fe8e19c53d842d37d5"
+}
