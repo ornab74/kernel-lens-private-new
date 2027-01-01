@@ -14,7 +14,7 @@ from hyperscale.unseen.model import TRAIN, terms
 from hyperscale.unseen.records import PANELS
 
 if np is not None:
-    from hyperscale.transport import scoring, update
+    from hyperscale.transport import audit, scoring, update
 
 
 class TransportDesignTests(unittest.TestCase):
@@ -94,6 +94,12 @@ class TransportLearningTests(unittest.TestCase):
         np.testing.assert_allclose(common/update.UNIT, 1+direct[:6], atol=1e-8)
         np.testing.assert_allclose(by_job/update.UNIT, 1+direct[:6]+direct[6:].reshape(4, 6),
                                    atol=1e-8)
+        compressed = audit.reduced(x, y, [k//3 for k in range(30)])
+        for g, l in update.GRID:
+            u, v = audit.direct(compressed, g, l)
+            s, t = update.partial_pool(gram, rhs, g, l)
+            np.testing.assert_array_equal(u, s/update.UNIT)
+            np.testing.assert_array_equal(v, t/update.UNIT)
 
     def test_known_multiplier_recovered_without_target_runs(self):
         jobs = PANELS["standard"]

@@ -26,6 +26,7 @@ python3 -m hyperscale.unseen.study verify
 python3 -m hyperscale.unseen.audit --scores
 python3 -m hyperscale.unseen.uncertainty verify
 python3 -m hyperscale.transport.study verify
+python3 -m hyperscale.transport.audit --scores
 ```
 
 `verify` checks reproducibility. To enforce the performance criteria,
@@ -189,6 +190,7 @@ for panel in applications exporter postgres; do
         --images "$images" --dest "$second"
 done
 python3 -m hyperscale.transport.study freeze --original "$run" --dest "$second"
+python3 -m hyperscale.transport.audit --original "$run" --dest "$second"
 ```
 
 Publish the second lock independently before running the remaining commands.
@@ -201,6 +203,7 @@ done
 python3 -m hyperscale.transport.study quality --runtime "$work/audit" \
     --images "$images" --original "$run" --dest "$second" --workers 2
 python3 -m hyperscale.transport.study score --original "$run" --dest "$second"
+python3 -m hyperscale.transport.audit --scores --original "$run" --dest "$second"
 ```
 
 The measurement guests use QEMU TCG with one virtual CPU, a fixed

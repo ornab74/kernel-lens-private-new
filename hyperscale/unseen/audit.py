@@ -94,9 +94,10 @@ def raw_training(dest, complete=True):
     return {p: {key: np.stack(values) for key, values in rows.items()} for p, rows in raw.items()}
 
 
-def raw_features(panel):
+def raw_features(panel, profiles=None):
     folder = "base" if panel == "standard" else panel
-    profiles = LAB / "logs" / folder / "profile/profiles.tar.gz"
+    if profiles is None:
+        profiles = LAB / "logs" / folder / "profile/profiles.tar.gz"
     result = []
     with tarfile.open(profiles) as archive:
         words = archive.extractfile("functions").read().decode().splitlines()

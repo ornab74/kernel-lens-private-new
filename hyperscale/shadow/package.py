@@ -66,10 +66,12 @@ def include(bundle, dest, release, key, predictor):
 
 def assemble(first=DATA, second=SECOND):
     from ..unseen import audit, uncertainty
+    from ..transport import audit as audit_transfer
     from ..transport.study import score
     # The challenge verifier also replays every record of the first study.
     report = score(second, first, True)
     audit.run(first, True)
+    audit_transfer.run(second, first, True)
     bands = uncertainty.lock(first, True)
     uncertainty.evaluate(first, bands, True)
     baseline = read(first/"results.json")
