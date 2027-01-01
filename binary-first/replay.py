@@ -29,14 +29,15 @@ def check(folder, *args):
 
 def validate_files():
     for path in ("SHA256SUMS", "lab/PROGRAMS.sha256", "words/SHA256SUMS",
-                 "lanes/SHA256SUMS", "batch/SHA256SUMS"):
+                 "lanes/SHA256SUMS", "batch/SHA256SUMS", "check/SHA256SUMS"):
         manifest = HERE/path
         for line in manifest.read_text().splitlines():
             expected, name = line.split()
             target = manifest.parent/name
             require(sha256(target.read_bytes()).hexdigest() == expected, f"changed {target}")
     for path, key in (("words/evidence.json", "sources"), ("lanes/evidence.json", "sources"),
-                      ("batch/evidence.json", "sources"), ("streams/certificate.json", "code")):
+                      ("batch/evidence.json", "sources"), ("check/evidence.json","sources"),
+                      ("streams/certificate.json", "code")):
         record = HERE/path
         doc = json.loads(record.read_bytes())
         for filename, expected in doc[key].items():
@@ -74,6 +75,11 @@ def chronology():
     if (HERE/"batch/observations.json").exists():
         for f in ("TIMING.md", "time_batch.py"):
             paths.append(["batch/"+f, "batch/observations.json"])
+    for name in ("checker.py","proof-check","reference.py","validate_check.py"):
+        paths.append(["batch/observations.json","check/PLAN.md","check/"+name,"check/evidence.json"])
+    if (HERE/"check/observations.json").exists():
+        for name in ("evidence.json","time_check.py"):
+            paths.append(["check/"+name,"check/observations.json"])
     if (HERE/"words/observations.json").exists():
         paths.append(["words/TIMING.md", "words/observations.json"])
     if (HERE/"streams/results/transport.json").exists():
@@ -94,7 +100,7 @@ def chronology():
     for sequence in paths:
         require(all(commit[a] < commit[b] for a, b in zip(sequence, sequence[1:])),
                 "wrong publication order "+str(sequence))
-    print("Confirmed publication order for the stream, prompt, vector and batch studies.", flush=True)
+    print("Confirmed publication order for the stream, prompt, vector, batch and checker studies.", flush=True)
 
 
 def run(args):
@@ -120,6 +126,10 @@ def run(args):
     check("batch", "-m", "unittest", "test_batch")
     if (HERE/"batch/observations.json").exists() or (HERE/"batch/speed.json").exists():
         check("batch", "time_batch.py", "verify")
+    check("check", "checker.py")
+    check("check", "-m", "unittest", "test_check")
+    if (HERE/"check/observations.json").exists() or (HERE/"check/speed.json").exists():
+        check("check", "time_check.py", "verify")
     check("studio", "wordpage.py", "--verify")
     if (HERE/"words/observations.json").exists() or (HERE/"words/speed.json").exists():
         check("words", "timing.py", "verify")
@@ -133,6 +143,7 @@ def run(args):
         check("words", "validate_words.py")
         check("lanes", "validate_lanes.py")
         check("batch", "validate_batch.py")
+        check("check", "validate_check.py")
     if args.browser:
         check("studio", "check_words.py", *(["--full"] if args.full else []))
         check("studio", "check_batch.py", *(["--full"] if args.full else []))

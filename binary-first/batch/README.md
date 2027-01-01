@@ -193,6 +193,11 @@ individual execution and validation still dominate the full workflow.
 
 ## Verification tools
 
+The [standalone checker](../check/README.md) compares the complete
+archive with one expected brightness curve per program in one Linux
+process. Run `sh ../check/demo.sh` for an example with two deliberately
+swapped curves. It requires no extraction, Python or compiler.
+
 Use Python 3.11 or newer, NumPy and an executable temporary directory.
 The full run starts tens of thousands of processes. It compares the
 results with the published measurements and refuses to replace them.

@@ -109,22 +109,41 @@ footer{font-size:12px;color:var(--quiet);align-items:start}footer code{overflow-
 <label for="prompts">One request per line</label>
 <textarea id="prompts" rows="6" autocapitalize="none" spellcheck="false" aria-describedby="batchHint"></textarea>
 <div class="examples"><button id="insert">Add current prompt</button><button id="restore">Four examples</button><button id="empty">Clear</button></div>
-<p class="small" id="batchHint">Each line produces a separate 16-pixel Linux filter. The archive follows the order of your requests. Blank lines are invalid.</p>
+<p class="small" id="batchHint">Each line makes a Linux filter that processes 16 pixels at a time. The archive follows the order of your requests. Leave out blank lines.</p>
 </div>
 <div>
 <p id="batchStatus" role="status" aria-live="polite"></p>
 <p id="batchInfo" class="small"></p>
 <div class="buttons"><button id="batchWriter">Batch writer</button><button id="list">Prompts</button><button id="tar" class="primary">Download archive ↓</button></div>
-<p class="small">Download all three files to a fresh folder on Linux x86-64. The native writer can reproduce the entire archive in one call.</p>
+<p class="small">Save these three files together on Linux x86-64 to reproduce the archive.</p>
 <pre>chmod +x proof-batch
-./proof-batch &lt; prompts.txt &gt; copy.tar &amp;&amp;
-  cmp copy.tar filters.tar &amp;&amp;
+./proof-batch &lt; prompts.txt |
+  cmp - filters.tar &amp;&amp;
   tar -tvf filters.tar</pre>
 </div>
 </div>
+<details id="verifyBatch">
+<summary>Check every program before running it</summary>
+<div class="guide">
+<div>
+<p id="confirmed" role="status"></p>
+<p class="small">A second reader computes all 256 shades from each line of text. Compare those curves with the actual archive on Linux x86-64. You can also supply curves from your own specification.</p>
+<div class="buttons"><button id="curves">Expected curves ↓</button><button id="checker">Linux checker ↓</button></div>
+</div>
+<div>
+<p class="small">Use these two files and the archive from the same batch. The checker reads both arithmetic paths without launching the filters.</p>
+<pre>chmod +x proof-check
+cat curves.u8 filters.tar |
+  ./proof-check &amp;&amp;
+  echo 'All curves matched'</pre>
+<p class="small">This checks the file format and pixel functions. Run the filters separately to test loading and I/O.</p>
+</div>
+</div>
+</details>
 <details><summary>How the batch is made</summary>
 <p>The page uses the two learned bit maps to make each file. The Linux batch writer combines those maps ahead of time. Both use fixed, numbered filenames and standard USTAR records. The browser never starts native programs or sends your text anywhere.</p>
 <p class="small">Batch writer SHA-256<br><code id="batchDigest"></code></p>
+<p class="small">Checker SHA-256<br><code id="checkDigest"></code></p>
 </details>
 </details>
 <div class="guide">

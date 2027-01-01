@@ -102,6 +102,7 @@ function render(reset){
   try{
     const scalar=words.write(text);
     result=packed?lanes.write(scalar):scalar;
+    confirmCurve(text,result.response);
     if(reset || !result.clauses[active]?.value) active=result.clauses.findIndex(c=>c.value);
     transformed=test.map(x=>result.response[x]);
     show();

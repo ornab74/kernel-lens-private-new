@@ -47,6 +47,13 @@ same prompts on Linux, also save **Batch writer** and **Prompts**.
 The [command-line example](../batch/README.md) checks the output of
 all four included requests on a complete ramp of input values.
 
+Expand **Check every program before running it** to download the
+[native checker](../check/README.md) and one file containing all your
+expected results. A separate arithmetic reader works directly from the
+text. The page withholds the archive and curves on disagreement. On
+Linux the checker examines a saved archive without executing its members.
+This is separate from loading and testing them.
+
 ## Inspect a neural prediction
 
 Save [Bit-Writer.html](Bit-Writer.html) and open it locally. The page
