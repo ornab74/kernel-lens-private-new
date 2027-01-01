@@ -30,6 +30,7 @@ Run any of these from the checkout root to explore the other writers.
 sh binary-first/lab/demo.sh
 sh binary-first/words/demo.sh
 sh binary-first/lanes/demo.sh
+sh binary-first/check/demo.sh
 python3 -B binary-first/replay.py
 ```
 
@@ -65,6 +66,10 @@ This checkout is sufficient for the binary lab. To reproduce the
 kernel studies themselves, follow the [kernel reproduction guide](../hyperscale/unseen/REPRODUCE.md).
 
 ## What we measured
+
+The [latest full replay](verification/README.md) includes the native
+batch checker, its eight added unit tests and the seventh timing study.
+The measurements below describe the earlier filtered checkouts.
 
 We tried both filtered checkouts from GitHub at commit
 `166eb21aeb0b35e5a13182dfb6426a7fb6103d36`. Both passed 59 local

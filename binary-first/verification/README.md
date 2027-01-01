@@ -1,5 +1,34 @@
 # A clean replay from GitHub
 
+## Full replay including the independent batch checker
+
+On 1 January 2027 we repeated the six-option run on a clean GitHub
+checkout after adding the [native checker](../check/README.md) and
+the seventh timing study. The command passed, and `git status --short`
+was empty before and after. The [395-line console log](checker-replay.txt)
+comes from [commit 5fab8b8](https://github.com/ornab74/kernel-lens-private-new/commit/5fab8b840ccf4b313f41fe4da9fa557a6b01f525).
+Its `binary-first` tree is `4c69fba6ed175811c4141d54005eaeee50943a66`.
+The only redaction replaces the temporary directory on the first line
+with `<wheel-directory>`. The published log has SHA-256
+`27909db97d71b189a9c9a82f1e403cd391946f7837639a158eb3f4f2e4867bed`.
+
+All **69 unit tests in seven groups** passed, including the two GUI
+tests. The process experiments and browser checks also passed. The
+checker accepted all 256 valid batch sizes and rejected each of the
+22,528 individual bit changes to one example archive. The browser's
+ordered batch results matched the native writer for 6,143 earlier
+requests and two further sets of 8,192 each. Those 22,527 requests
+include equivalent functions.
+
+To replay this revision use the procedure below with the checkout
+line replaced by the following command.
+
+```sh
+git checkout --detach 5fab8b840ccf4b313f41fe4da9fa557a6b01f525
+```
+
+## Original run before the checker
+
 We ran all six options together on Linux x86-64. The command exited
 successfully and the checkout stayed clean. The [console log](clean-replay.txt)
 records checks on the actual files, including unsuccessful attempts
@@ -43,7 +72,7 @@ nice -n 7 python3 -B replay.py --gui --history --browser --full --ports --logs \
   >../../proof-replay.txt 2>&1 && git status --short
 ```
 
-## How to read the results
+## How to read the original results
 
 - The six unit-test groups ran **61 tests**. Omitting `--gui` skips
   two tests that require a display. The process experiments are separate.
