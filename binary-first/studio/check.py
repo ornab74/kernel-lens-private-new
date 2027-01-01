@@ -32,7 +32,9 @@ def ready(page):
 def download(page, button, name):
     ready(page)
     with page.expect_download() as action:
-        page.click(button)
+        # Match the interaction cadence of the bit and word editor tests.
+        # A burst of 22 instantaneous clicks can lose a Chromium download event.
+        page.click(button, delay=210)
     require(action.value.suggested_filename == name, "Wrong download name")
     return action.value.path().read_bytes()
 
