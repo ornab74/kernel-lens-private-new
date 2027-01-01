@@ -18,6 +18,7 @@ from .crossseries import audit as new_audit, design as crossseries, portable, st
 from .decisions import figures, study as decisions, view
 from .forward import design as forward
 from .measurement import replay as measured
+from .repeatability import study as repeats
 from .shadow import drill, package
 from .signatures import verify as upstream
 from .transport import design as transport
@@ -273,7 +274,7 @@ def inventory():
     selected.update(p for p in (ROOT/"signatures").glob("*") if p.suffix in (".py", ".gpg", ".sign"))
     selected.update(ROOT.glob("test_field*.py"))
     for directory in ("unseen", "transport", "forward", "crossseries", "decisions", "shadow",
-                      "measurement", "workloads"):
+                      "measurement", "workloads", "repeatability"):
         root = ROOT/directory
         selected.update(root.glob("*.py"))
         for name in ("PLAN.md", "UNCERTAINTY.md", "DRILL.md", "FORWARD.md", "METHODS.md", "READER.md",
@@ -318,6 +319,7 @@ def replay():
     prospective = {s: portable.build(crossseries.DATA, s) for s in ("cold", "updated")}
     prospective["workloads"] = work_reader.build(workloads.DATA)
     intervals = measured.run(True)
+    repeated = repeats.score(repeats.ROOT)
     catalog = {v: objects(v) for v in SUBJECTS}
     for v, folder in drill.COHORTS.items():
         doc = rounded(decisions.process(folder, v))
@@ -365,6 +367,7 @@ def replay():
     return {"schema": 1, "scope": "Linux x86-64 QEMU TCG", "builds": catalog, "population": census(),
             "runtime_entries": runtime_receipts(), "counts": totals, "reader": manifest,
             "attempts": history, "inventory": inventory(), "cross_series_failed_checks": missed,
+            "supplemental_boot_repetitions": repeated,
             "workload_failed_checks": sorted(k for k, v in extension["checks"].items() if not v),
             "userspace_review_flags": intervals["review_intervals"],
             "prospective_readers": prospective,
