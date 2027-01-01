@@ -2,9 +2,10 @@ const by=id=>document.getElementById(id);
 const label=(id,s)=>{by(id).textContent=s};
 const hex=x=>x.toString(16).padStart(2,'0').toUpperCase();
 const words=readWords(data);
+const lanes=readLanes(data.lanes);
 const image=by('image'),ctx=image.getContext('2d'), width=image.width,height=image.height;
 const test=new Uint8Array(width*height);
-let result=null, active=-1, transformed=null;
+let result=null, active=-1, transformed=null, packed=false;
 
 // Test chart with a full ramp, spherical shading, lines, and every byte value.
 function pattern(){
@@ -61,19 +62,22 @@ function show(){
     clause.raw.forEach((x,j)=>{
       const b=document.createElement('b');
       b.textContent=hex(x);
-      if(clause.value && j===1) b.className='variable';
+      if(clause.value && j>=1 && j<=(packed?4:1)) b.className='variable';
       bytes.append(b);
     });
     tag.append(offset,name,bytes);block.append(tag);
   });
-  label('size',(result.image.length-515)+' bytes · hex');
-  label('detail','Arithmetic starts at byte 514. '+(active<0?'These operations take no number.':'Select a row with a gold byte to edit its number.'));
+  label('size',(result.image.length-(packed?777:515))+' bytes · hex');
+  label('detail','Arithmetic starts at byte '+(packed?'772. ':'514. ')+(active<0?
+    'These operations take no number.':'Select a row with gold bytes to edit its number.'));
   by('inspector').hidden=active<0;
   by('noNumber').hidden=active>=0;
   label('noNumber','Try “add 37” to change individual bits of a numeric instruction.');
   if(active<0) return;
   const row=result.clauses[active];
-  label('operand','Byte '+(row.offset+1)+' · '+row.command);
+  label('operand',(packed?'Bytes '+(row.offset+1)+'–'+(row.offset+4):'Byte '+(row.offset+1))+' · '+row.command);
+  label('effect',packed?'One bit changes in each gold byte and in the scalar tail at byte '+(row.tail+1)+
+    '. All five copies move together.':'Switch a bit to change its value in the prompt and the file. The eight buttons show each bit’s weight.');
   label('decimal',row.value+' = 0x'+hex(row.value));
   by('number').value=row.value;
   const panel=by('bits');
@@ -96,7 +100,8 @@ function render(reset){
   const text=by('prompt').value;
   label('length',new TextEncoder().encode(text).length+' / 511');
   try{
-    result=words.write(text);
+    const scalar=words.write(text);
+    result=packed?lanes.write(scalar):scalar;
     if(reset || !result.clauses[active]?.value) active=result.clauses.findIndex(c=>c.value);
     transformed=test.map(x=>result.response[x]);
     show();
@@ -141,13 +146,28 @@ for(const [name,text] of presets){
 by('prompt').oninput=()=>render(true);
 by('number').oninput=()=>change(+by('number').value);
 by('split').oninput=preview;
+function mode(wide){
+  packed=wide;
+  by('single').setAttribute('aria-pressed',String(!wide));
+  by('packed').setAttribute('aria-pressed',String(wide));
+  document.querySelector('.console').classList.toggle('wide',wide);
+  for(const id of ['wideTest','vectorWriter','vectorFooter']) by(id).hidden=!wide;
+  by('smallTest').hidden=wide;
+  label('sourceNote',wide?'The reader checks the 16-pixel arithmetic against the one-pixel tail. Both implementations appear below.':
+    'After creating the program, a reader decodes its arithmetic. This function describes one pixel.');
+  render(false);
+}
+by('single').onclick=()=>mode(false);
+by('packed').onclick=()=>mode(true);
 by('writer').onclick=()=>save('proof-words',words.elf);
-by('filter').onclick=()=>save('filter',result.image);
-by('source').onclick=()=>save('pixel.c',result.c,'text/plain');
+by('vectorWriter').onclick=()=>save('proof-lanes',lanes.elf);
+by('filter').onclick=()=>save(packed?'filter-16':'filter',result.image);
+by('source').onclick=()=>save(packed?'pixel-16.c':'pixel.c',result.c,'text/plain');
 by('sample').onclick=()=>save('input.u8',test);
 by('expected').onclick=()=>save('expected.u8',transformed);
 by('request').onclick=()=>save('prompt.txt',by('prompt').value,'text/plain');
 label('context',[...words.table.keys()].filter(k=>!words.table.get(k).size).join(', '));
 label('digest',data.digest);
+label('vectorDigest',data.lanes.digest);
 pattern();
 render(true);

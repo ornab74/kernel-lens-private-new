@@ -10,20 +10,30 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 WORDS = HERE.parent/"words"
+LANES = HERE.parent/"lanes"
 sys.path.insert(0, str(WORDS))
+sys.path.insert(0, str(LANES))
 import emit  # noqa: E402
+import machine  # noqa: E402
 
 
 def build():
     writer, model = emit.build()
     if writer != (WORDS/"proof-words").read_bytes() or model != json.loads((WORDS/"model.json").read_bytes()):
         raise ValueError("Different Linux writer")
+    vector = machine.build()
+    if (vector != (LANES/"proof-lanes").read_bytes() or
+            machine.record(vector) != json.loads((LANES/"model.json").read_bytes())):
+        raise ValueError("Different vector writer")
     data = {"elf": b64encode(writer).decode(), "digest": sha256(writer).hexdigest(),
             "table": emit.TABLE-emit.BASE, "stride": emit.STRIDE,
-            "prefix": emit.CONST-emit.BASE}
+            "prefix": emit.CONST-emit.BASE, "lanes": {
+                "elf": b64encode(vector).decode(), "digest": sha256(vector).hexdigest(),
+                "table": machine.TABLE-emit.BASE, "stride": machine.STRIDE,
+                "prefix": machine.VECTOR-emit.BASE}}
     template = (HERE/"wordpage.html.in").read_text()
     for key, value in (("@@ELF@@", json.dumps(data, separators=(",", ":"))),
-                       ("@@PROGRAM@@", (HERE/"words.js").read_text()),
+                       ("@@PROGRAM@@", (HERE/"words.js").read_text()+(HERE/"lanes.js").read_text()),
                        ("@@SCREEN@@", (HERE/"wordpage.js").read_text())):
         if "</script" in value or template.count(key) != 1:
             raise ValueError("Invalid template")

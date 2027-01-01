@@ -6,7 +6,7 @@ three pages work offline.
 
 | Start with | Open | What it produces |
 |---|---|---|
-| A short text prompt | [Word Writer](Word-Writer.html) | A grayscale program and recovered C |
+| A short text prompt | [Word Writer](Word-Writer.html) | A scalar or 16-pixel grayscale program and recovered C |
 | A curve for one neural attempt | [Bit Writer](Bit-Writer.html) | A verified arithmetic program or a refusal |
 | A drawing of any tone curve | [Proof Studio](Proof-Studio.html) | An exact program with a table fallback |
 
@@ -18,8 +18,19 @@ Only one bit in the entire 525-byte executable has changed. The
 grayscale preview and recovered C update at the same time. Move the
 divider to compare original and transformed pixels.
 
+Select **16 pixels · SSE2** for a second writer. It works from the
+complete scalar file. Switch that same bit again. The [vector program](../lanes/example-vector)
+contains five copies of the number, one for leftovers at byte 517 and
+four in the gold bytes beginning at 796. The program is now 826 bytes
+long and computes the same image as its scalar counterpart. Try both
+download options on a Linux x86-64 machine. The page lists the commands
+to compare the files and check every output value.
+
+![Word Writer showing four selected copies of the number 37 in a packed instruction](word-vector.png)
+
 The browser reads the learned bit selectors directly from the embedded
-[native writer](../words/proof-words). It never loads the file as native
+[text writer](../words/proof-words) and [vector writer](../lanes/proof-lanes).
+It never loads either file as native
 code. Use **Download executable** to save the filter. Download its
 **Input** and **Expected** outputs for a test with the 640 × 256 raw
 chart. The [language guide](../words/README.md) describes the supported
@@ -113,7 +124,9 @@ the recognized x86-64 files, and checks layouts down to 320 pixels.
 against Python on the entire 15,210-function holdout. The Bit Writer
 check compares the browser with the freestanding native process for
 all 21 presets. Its `--full` mode checks every decision and accepted ELF
-on the same holdout. The Word Writer replay compares all 6,143 browser
-files with the native process and checks every response and C function.
+on the same holdout. The Word Writer replay compares all 6,143 scalar
+and 6,143 vector browser files with the native processes and checks
+every response and C function. The vector files must reproduce the
+published [ordered digest](../lanes/evidence.json).
 It also requires all 289 negative cases to be refused. These tests need an
 executable temporary directory and a browser with BigInt and DecompressionStream.

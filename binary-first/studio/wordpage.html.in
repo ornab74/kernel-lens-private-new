@@ -33,6 +33,12 @@ input{width:100%;accent-color:var(--green);cursor:pointer;margin:8px 0 4px}.lege
 .console button{color:inherit;background:#193e37;border:1px solid #436861}
 .console button:hover,.console button.active{background:#274b43;border-color:var(--mint)}
 .console input{accent-color:var(--mint)}.console :focus-visible{outline-color:var(--gold)}
+.modes{display:flex;padding:3px;border-radius:11px;background:#0a211e;gap:4px}
+.modes button{flex:1;font-size:13px;padding:7px 5px;background:transparent;color:#cbe4d9;border-color:transparent}
+.modes button[aria-pressed=true]{color:#132f2b;background:var(--mint)}
+.wide .file code{column-gap:6px;row-gap:1px;font-size:12px}
+.wide .file{grid-template-columns:30px 95px minmax(0,1fr)}
+.wide #operand{letter-spacing:.01em}.wide label{overflow-wrap:anywhere}
 #rows{display:grid;gap:7px}
 .file{width:100%;font:13px/1.55 var(--mono);text-align:left;display:grid;grid-template-columns:30px 102px minmax(0,1fr);gap:10px;padding:10px 12px;cursor:default}
 button.file{cursor:pointer}.file small{font-size:11px;color:#bad4cd}.file code{display:flex;gap:8px;min-width:0;flex-wrap:wrap;font:inherit;color:#e2f2ea}
@@ -51,6 +57,7 @@ footer{font-size:12px;color:var(--quiet);align-items:start}footer code{overflow-
 @media(max-width:970px){main{padding:18px 22px 36px}.grid{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}article,.console,section{padding:17px}.file{gap:7px;padding:9px 10px;font-size:12px;grid-template-columns:25px 90px minmax(0,1fr)}.file code{gap:5px}}
 @media(max-width:825px){.grid,.guide{grid-template-columns:minmax(0,1fr)}.grid{gap:12px}.guide{gap:20px}.controls{margin:0}.file{gap:9px;font-size:13px;grid-template-columns:30px 105px minmax(0,1fr)}.file code{gap:8px}footer{flex-wrap:wrap}}
 @media(max-width:520px){main{padding:14px 13px 30px}.brand{font-size:20px;gap:7px}.brand small{font-size:12px}.flag{font-size:10px;letter-spacing:0}header{gap:6px;padding-bottom:11px}h1{margin-top:19px}.intro{font-size:14px}article,section,.console{padding:15px}.grid{margin-top:17px}.file{grid-template-columns:30px minmax(0,1fr);gap:4px;padding:7px 10px}.file code{grid-column:2;gap:7px}.buttons{width:100%}.buttons button{flex:auto;font-size:13px}.primary{flex:1 0 100%!important}#bits{gap:4px}#bits button{font-size:17px}.row{gap:6px;flex-wrap:wrap}.mini{font-size:11px}.examples button{font-size:11px;padding:5px 8px}pre{font-size:12px;padding:12px}}
+@media(max-width:520px){.wide .file{grid-template-columns:30px minmax(0,1fr)}.wide .file code{grid-column:2 / -1}}
 </style>
 </head>
 <body>
@@ -70,6 +77,10 @@ footer{font-size:12px;color:var(--quiet);align-items:start}footer code{overflow-
 <input id="split" type="range" min="0" max="100" value="39" aria-label="Position of original and result divider"></div>
 </article>
 <article class="console">
+<div class="modes" role="group" aria-label="Pixels processed per call">
+<button type="button" id="single" aria-pressed="true">1 pixel · scalar</button>
+<button type="button" id="packed" aria-pressed="false">16 pixels · SSE2</button>
+</div>
 <div class="row"><span class="kicker">Arithmetic bytes</span><span id="size" class="mini"></span></div>
 <div id="rows"></div>
 <p id="detail" class="info"></p>
@@ -77,21 +88,27 @@ footer{font-size:12px;color:var(--quiet);align-items:start}footer code{overflow-
 <div class="row"><label for="number" id="operand">Number</label><output id="decimal"></output></div>
 <input type="range" min="1" max="255" value="37" id="number">
 <div id="bits" role="group" aria-label="Eight operand bits from most to least significant"></div>
-<p class="info">Switch a bit to change its value in the prompt and the file. The eight buttons show each bit’s weight.</p></div>
+<p class="info" id="effect">Switch a bit to change its value in the prompt and the file. The eight buttons show each bit’s weight.</p></div>
 <p id="noNumber" hidden></p>
 </article>
 </div>
 <section class="bar"><div><div id="status" role="status" aria-live="polite"></div><p id="note" class="small"></p></div>
-<div class="buttons"><button id="writer">Linux writer</button><button id="request">Prompt</button><button id="filter" class="primary">Download executable ↓</button></div></section>
+<div class="buttons"><button id="writer">Linux writer</button><button id="vectorWriter" hidden>Vector writer</button><button id="request">Prompt</button><button id="filter" class="primary">Download executable ↓</button></div></section>
 <div class="guide">
 <div><div class="row"><h2>Read the recovered C</h2><button id="source">Save C</button></div>
-<p>After creating the program, a reader decodes its arithmetic. This function describes one pixel.</p><pre id="c"></pre></div>
+<p id="sourceNote">After creating the program, a reader decodes its arithmetic. This function describes one pixel.</p><pre id="c"></pre></div>
 <div><div class="row"><h2>Test the Linux file</h2><div class="buttons"><button id="sample">Input</button><button id="expected">Expected</button></div></div>
 <p>Save all files for the same prompt. Use a fresh folder on a trusted Linux x86-64 machine.</p>
-<pre>chmod +x proof-words filter
+<pre id="smallTest">chmod +x proof-words filter
 ./proof-words &lt; prompt.txt &gt; rebuilt &amp;&amp;
   cmp rebuilt filter &amp;&amp;
   ./filter &lt; input.u8 &gt; output.u8 &amp;&amp;
+  cmp output.u8 expected.u8</pre>
+<pre id="wideTest" hidden>chmod +x proof-words proof-lanes filter-16
+./proof-words &lt; prompt.txt &gt; scalar &amp;&amp;
+  ./proof-lanes &lt; scalar &gt; rebuilt &amp;&amp;
+  cmp rebuilt filter-16 &amp;&amp;
+  ./filter-16 &lt; input.u8 &gt; output.u8 &amp;&amp;
   cmp output.u8 expected.u8</pre></div>
 </div>
 <details><summary>What language does it understand?</summary>
@@ -100,7 +117,11 @@ footer{font-size:12px;color:var(--quiet);align-items:start}footer code{overflow-
 <details><summary>Why did four numbers suffice?</summary>
 <p>The model learned from 44 phrases paired with machine bytes. The numbers 85, 102, 120 and 128 give every input bit a unique pattern across the four examples. Each output bit can be identified as a constant or a copy of one of those eight bits. Three examples would provide only eight patterns for ten possibilities.</p>
 <p>The browser reads the learned coefficients from the embedded Linux writer as data. It recreates the 514-byte prefix, inserts the predicted arithmetic and adds a return byte. Two length fields change with the file. The browser never runs native code. Separate Linux tests covered 502 numeric instructions outside training and 4,096 distinct compositions. Both the fixed program layout and the possible operations were designed in advance.</p></details>
+<details><summary>How does the 16-pixel version work?</summary>
+<p>A second writer learned from 19 pairs of scalar and packed machine instructions. It reads the first file, keeps the one-pixel function for leftovers and generates a new loop using SSE2. The four gold copies of each number feed a register that holds 16 pixels. The same number also appears once in the scalar tail. Selecting either mode keeps the expected image identical.</p>
+<p>In a Linux trial on one host, creating, checking and using the two writers on 3,465,600 bytes was 2.65 times as fast as using the scalar writer alone, measured by the median paired ratio across 128 prompts. For 4,096 bytes the result was inconclusive. The browser shows bytes and a simulated preview. It does not measure the speed of your machine.</p></details>
 <footer><span>Proof · Linux writer SHA-256</span><code id="digest"></code></footer>
+<footer id="vectorFooter" hidden><span>Proof · Vector writer SHA-256</span><code id="vectorDigest"></code></footer>
 </main>
 <script>
 'use strict';

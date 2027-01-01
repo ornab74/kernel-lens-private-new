@@ -22,6 +22,10 @@ drops permissions, run `chmod +x proof-words` first. The writer is a
 7,296-byte static Linux program. Both processes run without a compiler,
 assembler, linker, Python, network connection or dynamic library.
 
+For a second step, feed the resulting binary into the [16-pixel
+writer](../lanes/README.md). In the offline editor, choose **16 pixels
+· SSE2** to see the learned transformation and save either version.
+
 The generated program reads raw grayscale bytes and writes one byte for
 each input byte. For the example, the value 100 becomes 50, then 87,
 then 168. A PNG or JPEG needs a separate decoder.

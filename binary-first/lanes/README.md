@@ -11,6 +11,11 @@ You can recover the C for both loops from its bytes after it runs.
 
 ## Try it
 
+Start with [Word Writer](../studio/Word-Writer.html) in a browser.
+Select **16 pixels · SSE2** and click the bit marked **128**. Watch
+the gold bytes, the prompt, the preview and the recovered C change
+together. The [browser guide](../studio/README.md) covers downloads.
+
 Use a trusted copy in a writable folder on Linux x86-64.
 
 ```sh
