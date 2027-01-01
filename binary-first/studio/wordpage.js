@@ -121,6 +121,7 @@ function render(reset){
     label('compare','Original only');
   }
   by('status').className=result?'':'error';
+  by('insert').disabled=!result || (by('prompts').value.replace(/\n$/,'').split('\n').length>=256);
   for(const id of ['filter','source','expected','request','split']) by(id).disabled=!result;
   preview();
 }

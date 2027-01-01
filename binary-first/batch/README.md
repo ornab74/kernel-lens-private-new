@@ -15,6 +15,11 @@ after generation.
 
 ## Try the complete experiment
 
+Open [Word Writer](../studio/Word-Writer.html) offline and expand
+**Create a batch of up to 256 programs**. Edit the four examples or
+paste your own list. Save the list, writer and archive to reproduce
+the result on Linux.
+
 In a trusted checkout on Linux x86-64, run the following.
 
 ```sh

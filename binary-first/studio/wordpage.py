@@ -11,10 +11,13 @@ import sys
 HERE = Path(__file__).resolve().parent
 WORDS = HERE.parent/"words"
 LANES = HERE.parent/"lanes"
+BATCH = HERE.parent/"batch"
+sys.path.insert(0, str(BATCH))
 sys.path.insert(0, str(WORDS))
 sys.path.insert(0, str(LANES))
 import emit  # noqa: E402
 import machine  # noqa: E402
+import packager  # noqa: E402
 
 
 def build():
@@ -25,7 +28,13 @@ def build():
     if (vector != (LANES/"proof-lanes").read_bytes() or
             machine.record(vector) != json.loads((LANES/"model.json").read_bytes())):
         raise ValueError("Different vector writer")
+    batch = packager.build()
+    if (batch != (BATCH/"proof-batch").read_bytes() or
+            packager.proof(batch) != json.loads((BATCH/"model.json").read_bytes())):
+        raise ValueError("Different batch writer")
     data = {"elf": b64encode(writer).decode(), "digest": sha256(writer).hexdigest(),
+            "batch": {"elf": b64encode(batch).decode(), "digest": sha256(batch).hexdigest(),
+                      "example": (BATCH/"example.txt").read_text("ascii")},
             "table": emit.TABLE-emit.BASE, "stride": emit.STRIDE,
             "prefix": emit.CONST-emit.BASE, "lanes": {
                 "elf": b64encode(vector).decode(), "digest": sha256(vector).hexdigest(),
@@ -34,7 +43,7 @@ def build():
     template = (HERE/"wordpage.html.in").read_text()
     for key, value in (("@@ELF@@", json.dumps(data, separators=(",", ":"))),
                        ("@@PROGRAM@@", (HERE/"words.js").read_text()+(HERE/"lanes.js").read_text()),
-                       ("@@SCREEN@@", (HERE/"wordpage.js").read_text())):
+                       ("@@SCREEN@@", (HERE/"wordpage.js").read_text()+(HERE/"collection.js").read_text())):
         if "</script" in value or template.count(key) != 1:
             raise ValueError("Invalid template")
         template = template.replace(key, value)

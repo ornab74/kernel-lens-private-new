@@ -6,7 +6,14 @@ Start with the [twenty methods](binary-first/INNOVATIONS.md) and
 [native reproduction guide](binary-first/lab/README.md). A complete
 Linux x86-64 example, the three trained neural models, the native writers
 and [four timing experiments](binary-first/lab/SPEED.md) are documented
-under `binary-first/lab`. Try the [controlled prompt writer](binary-first/words/README.md),
+under `binary-first/lab`. The [fifth experiment](binary-first/lanes/README.md)
+measures whether a second writer can pay for its own cost by generating
+packed arithmetic. The [batch writer](binary-first/batch/README.md)
+combines the two models in one native executable and generates up to
+256 separate programs in one call. The [offline prompt editor](binary-first/studio/Word-Writer.html)
+can download all three writers and reproduce their files in the browser.
+
+Try the [controlled prompt writer](binary-first/words/README.md),
 the [stateful stream learner](binary-first/streams/README.md) or
 [three offline browser editors](binary-first/studio/README.md).
 Run `python3 -B binary-first/replay.py --history` from a trusted full

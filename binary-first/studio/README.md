@@ -36,6 +36,17 @@ code. Use **Download executable** to save the filter. Download its
 chart. The [language guide](../words/README.md) describes the supported
 phrases and four training numbers.
 
+## Make a collection in the same page
+
+Open **Create a batch of up to 256 programs**. Each line is a separate
+request. **Add current prompt** copies the current editor text into the
+list. **Download archive** saves all the vector programs together in
+`filters.tar`. An invalid line withholds the archive and identifies the
+line that needs attention. To reproduce the entire archive from the
+same prompts on Linux, also save **Batch writer** and **Prompts**.
+The [command-line example](../batch/README.md) checks the output of
+all four included requests on a complete ramp of input values.
+
 ## Inspect a neural prediction
 
 Save [Bit-Writer.html](Bit-Writer.html) and open it locally. The page
@@ -110,9 +121,11 @@ python3 -B build.py --out /tmp/my-studio.html
 python3 -B check.py
 python3 -B check_bits.py
 python3 -B check_words.py
+python3 -B check_batch.py
 OPENBLAS_NUM_THREADS=1 python3 -B check.py --full --ports
 OPENBLAS_NUM_THREADS=1 python3 -B check_bits.py --full
 OPENBLAS_NUM_THREADS=1 python3 -B check_words.py --full
+OPENBLAS_NUM_THREADS=1 python3 -B check_batch.py --full
 ```
 
 The browser test uses Playwright for Python and an installed Chromium on
@@ -128,5 +141,7 @@ on the same holdout. The Word Writer replay compares all 6,143 scalar
 and 6,143 vector browser files with the native processes and checks
 every response and C function. The vector files must reproduce the
 published [ordered digest](../lanes/evidence.json).
-It also requires all 289 negative cases to be refused. These tests need an
+It also requires all 289 negative cases to be refused. The batch replay
+compares 56 entire archives with all 14,335 programs against the single
+native process and checks both recorded digests. These tests need an
 executable temporary directory and a browser with BigInt and DecompressionStream.

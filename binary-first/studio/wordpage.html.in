@@ -58,6 +58,14 @@ footer{font-size:12px;color:var(--quiet);align-items:start}footer code{overflow-
 @media(max-width:825px){.grid,.guide{grid-template-columns:minmax(0,1fr)}.grid{gap:12px}.guide{gap:20px}.controls{margin:0}.file{gap:9px;font-size:13px;grid-template-columns:30px 105px minmax(0,1fr)}.file code{gap:8px}footer{flex-wrap:wrap}}
 @media(max-width:520px){main{padding:14px 13px 30px}.brand{font-size:20px;gap:7px}.brand small{font-size:12px}.flag{font-size:10px;letter-spacing:0}header{gap:6px;padding-bottom:11px}h1{margin-top:19px}.intro{font-size:14px}article,section,.console{padding:15px}.grid{margin-top:17px}.file{grid-template-columns:30px minmax(0,1fr);gap:4px;padding:7px 10px}.file code{grid-column:2;gap:7px}.buttons{width:100%}.buttons button{flex:auto;font-size:13px}.primary{flex:1 0 100%!important}#bits{gap:4px}#bits button{font-size:17px}.row{gap:6px;flex-wrap:wrap}.mini{font-size:11px}.examples button{font-size:11px;padding:5px 8px}pre{font-size:12px;padding:12px}}
 @media(max-width:520px){.wide .file{grid-template-columns:30px minmax(0,1fr)}.wide .file code{grid-column:2 / -1}}
+#collection{margin-top:15px;background:#e6eee9;border:1px solid var(--rim);border-radius:13px;padding:14px 18px}
+#collection[open]{padding-bottom:16px}#collection .guide{margin:15px 0;align-items:start}
+#collection .examples{margin-top:10px}#collection .buttons{margin-top:12px}
+#collection details{border:0;padding:3px 0}#collection details summary{font-size:13px}
+#collection code{overflow-wrap:anywhere}#collection pre{background:#f8fbf8}
+#batchStatus{font-size:17px;font-weight:650;color:var(--green);margin:0}
+#batchStatus.error{color:#943311}#prompts{font-size:14px;min-height:160px}
+@media(max-width:520px){#collection{padding:12px}#collection .guide{margin-top:12px}#prompts{font-size:13px}}
 </style>
 </head>
 <body>
@@ -94,6 +102,31 @@ footer{font-size:12px;color:var(--quiet);align-items:start}footer code{overflow-
 </div>
 <section class="bar"><div><div id="status" role="status" aria-live="polite"></div><p id="note" class="small"></p></div>
 <div class="buttons"><button id="writer">Linux writer</button><button id="vectorWriter" hidden>Vector writer</button><button id="request">Prompt</button><button id="filter" class="primary">Download executable ↓</button></div></section>
+<details id="collection">
+<summary>Create a batch of up to 256 programs</summary>
+<div class="guide">
+<div>
+<label for="prompts">One request per line</label>
+<textarea id="prompts" rows="6" autocapitalize="none" spellcheck="false" aria-describedby="batchHint"></textarea>
+<div class="examples"><button id="insert">Add current prompt</button><button id="restore">Four examples</button><button id="empty">Clear</button></div>
+<p class="small" id="batchHint">Each line produces a separate 16-pixel Linux filter. The archive follows the order of your requests. Blank lines are invalid.</p>
+</div>
+<div>
+<p id="batchStatus" role="status" aria-live="polite"></p>
+<p id="batchInfo" class="small"></p>
+<div class="buttons"><button id="batchWriter">Batch writer</button><button id="list">Prompts</button><button id="tar" class="primary">Download archive ↓</button></div>
+<p class="small">Download all three files to a fresh folder on Linux x86-64. The native writer can reproduce the entire archive in one call.</p>
+<pre>chmod +x proof-batch
+./proof-batch &lt; prompts.txt &gt; copy.tar &amp;&amp;
+  cmp copy.tar filters.tar &amp;&amp;
+  tar -tvf filters.tar</pre>
+</div>
+</div>
+<details><summary>How the batch is made</summary>
+<p>The page uses the two learned bit maps to make each file. The Linux batch writer combines those maps ahead of time. Both use fixed, numbered filenames and standard USTAR records. The browser never starts native programs or sends your text anywhere.</p>
+<p class="small">Batch writer SHA-256<br><code id="batchDigest"></code></p>
+</details>
+</details>
 <div class="guide">
 <div><div class="row"><h2>Read the recovered C</h2><button id="source">Save C</button></div>
 <p id="sourceNote">After creating the program, a reader decodes its arithmetic. This function describes one pixel.</p><pre id="c"></pre></div>
