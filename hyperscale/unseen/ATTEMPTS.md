@@ -31,6 +31,26 @@ application measurements on 6.12.123. All 19 existing records matched
 their original digests after recovery. The [release replay](../release.py)
 checks them again and counts the rejection separately.
 
+## Linux 6.12.123 two-vCPU correctness check, `digits-bf`
+
+The QEMU process exceeded the original 3,600-second timeout. The
+[failed boot transcript](evidence/failures/6.12.123/audit/digits-bf-audit.json.gz.ba23afb3522eced1)
+reports repeated RCU stalls, delayed timer wakeups and a starved RCU
+thread. The first reported stall is at guest time 25.013 seconds.
+There is no `LENS BOOT`, `LENS READY`, job result or audit result.
+The driver raised `subprocess.TimeoutExpired`. This is an observed
+boot failure. The transcript cannot determine whether the cause is
+the kernel, the emulator, scheduling on the host or an interaction.
+
+We [recorded all 49 accepted digests and the missing slot](evidence/checkpoints/6.12.123/quality/01.json)
+before another attempt. Keep the same kernel, two vCPUs, 512 MiB RAM,
+guest checks and timeout. Only the uncompleted slot is open. A later
+success cannot establish the reliability of this boot or clear the
+failed gate. The [checkpoint verifier](../recovery.py) checks the
+digests. The [publication order check](../timeline.py) also requires
+the preserved observations and failed log to enter Git before the
+new attempt.
+
 ## Retaining evidence of any later measurement failure
 
 The [optional recorder](retain.py) launches the original collector in
