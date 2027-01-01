@@ -58,6 +58,10 @@ still match. The 25 KUnit invocations each reported 153 passes and
 one skip in 14 suites. The two failed attempts on this release
 remain in the experiment record.
 
+In a [subsequent follow-up](../repeatability/README.md), all 30
+fresh pairs completed on the original and changed images. That
+observation leaves the cause of the original stall unresolved.
+
 ## Linux 6.12.122 standard suite, block 8, slot 4
 
 On `stock-bf` in cycle 2, the
