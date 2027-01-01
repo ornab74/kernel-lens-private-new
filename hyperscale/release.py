@@ -22,6 +22,7 @@ from .signatures import verify as upstream
 from .transport import design as transport
 from .unseen import build, design as first, images, protocol, quality, retain, runtime
 from .unseen.design import DATA, LAB, fingerprint, require
+from .unseen.model import TRAIN
 from .unseen.records import LIMIT, PANELS, digest, path_for, read, unpack, write_or_verify
 from .unseen.scoring import rounded
 
@@ -115,6 +116,41 @@ def check_edits(release, archive, root, keys):
         changes = {first.FILES[k]: sha256(edits[k]).hexdigest() for k in doc["components"]}
         require(doc["originals"] == hashes and changes == doc["changed"]
                 and len(changes) == len(doc["components"]), "signed source and build record disagree")
+
+
+def census():
+    """Separate images, executable sections and edit combinations across all releases."""
+    historical = {read(p)["text"] for p in (LAB/"builds").glob("*/build.json")}
+    seen = {frozenset(z) for z in TRAIN.values()}
+    added = {"original_training": len(seen)}
+    code, ids, known_references = set(), set(), []
+    modules = changed = 0
+    for v, cohort in SUBJECTS.items():
+        size = len(seen)
+        root = cohort.DATA if cohort else DATA
+        names = cohort.ALL if cohort else first.ALL
+        for name in names:
+            doc = read(root/"builds"/v/(name+".json"))
+            item = doc["binary"]
+            require(item["image"] not in ids and item["text"] not in code,
+                    "repeated image or executable section across releases")
+            if name != "reference":
+                changed += 1
+                require(item["text"] not in historical, "changed image repeats historical code")
+            elif item["text"] in historical:
+                known_references.append(v)
+            code.add(item["text"])
+            ids.add(item["image"])
+            seen.add(frozenset(doc["components"]))
+            modules += len(doc["modules"])
+        added[v] = len(seen)-size
+    expected = {frozenset(z) for z in forward.grid().values()}
+    require(seen == expected and len(seen) == 96 and len(ids) == 134 and changed == 129,
+            "unexpected population of edits")
+    return {"unique_boot_images": len(ids), "unique_executable_sections": len(code),
+            "changed_images": changed, "module_records": modules, "distinct_recipes": len(seen),
+            "first_occurrences_in_study_order": added,
+            "reference_code_seen_in_history": known_references}
 
 
 def archive(store, ref):
@@ -305,7 +341,7 @@ def replay():
             and intervals["counts"]["intervals"] == totals["job_intervals"]+totals["evaluation_guests"],
             "interval and guest totals disagree")
     missed = sorted(k for k, passed in extra["checks"].items() if not passed)
-    return {"schema": 1, "scope": "Linux x86-64 QEMU TCG", "builds": catalog,
+    return {"schema": 1, "scope": "Linux x86-64 QEMU TCG", "builds": catalog, "population": census(),
             "runtime_entries": runtime_receipts(), "counts": totals, "reader": manifest,
             "attempts": history, "inventory": inventory(), "cross_series_failed_checks": missed,
             "userspace_review_flags": intervals["review_intervals"],
