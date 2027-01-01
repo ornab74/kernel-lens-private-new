@@ -1,0 +1,147 @@
+{
+  "emulator": {
+    "firmware": "5c9c4b12c4438e3cf11d087263afe6519c8c05dd5896727b8b169b8f5dbf9877",
+    "qemu": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+    "qemu_sha256": "d3c1a558ad220e77a4412048c8d96b44f8c2b41c7ad2a4ecfe522a4b122fe067"
+  },
+  "image": "48ac7f3c21945fdb04ca6b13215dc0778b7142312a102bbf149842e105f510e5",
+  "plugin": "b9dd2b9553b911a2fb7df5d03b0463193eabffe43c963e9f8311e5871529fe2d",
+  "runtimes": {
+    "applications": {
+      "counter.so": "1f098b27e73a5f997487079442bf8e7f08b99c8d4292d01c5160401ab03a56a5",
+      "ext4.raw": "ead2890b2d9fa327628c42b60f9e7c7a60c22dba315b6a90b480b3163cccdf1c",
+      "guest.cpio": "58e32e68cc5b0729a63b181b061f6a9c805007942f13f197e24c9ae5c3899d54",
+      "manifest.json": "9e0db008efad0120c230bd49573c6371af4a89a05aa12cadc1cdef5ac957e0aa",
+      "run": "9bd0216b723c480446e513aebd0b49717e7df538681413bfa4c329cc02fc9ade"
+    },
+    "exporter": {
+      "counter.so": "1f098b27e73a5f997487079442bf8e7f08b99c8d4292d01c5160401ab03a56a5",
+      "ext4.raw": "ead2890b2d9fa327628c42b60f9e7c7a60c22dba315b6a90b480b3163cccdf1c",
+      "guest.cpio": "279ab4abe2dfcb27c58ca4f76037e0ab7bdafa619ab8e65582122655c226d316",
+      "manifest.json": "0fde40225b0bfbef1b4580e44c7c3b358972306c7e021666d07ad04fa0a6e81b",
+      "run": "9bd0216b723c480446e513aebd0b49717e7df538681413bfa4c329cc02fc9ade"
+    },
+    "postgres": {
+      "counter.so": "1f098b27e73a5f997487079442bf8e7f08b99c8d4292d01c5160401ab03a56a5",
+      "ext4.raw": "ead2890b2d9fa327628c42b60f9e7c7a60c22dba315b6a90b480b3163cccdf1c",
+      "guest.cpio": "3ccc55b4dfa277fdcbf1fd5c1e6cc335153dbde5ef5df8b2c59192857f32f0de",
+      "manifest.json": "789059ce6a096023745ee21e48be4a6c219b67cbac0e8e002e50d7b0ea619025",
+      "run": "9bd0216b723c480446e513aebd0b49717e7df538681413bfa4c329cc02fc9ade"
+    },
+    "standard": {
+      "counter.so": "1f098b27e73a5f997487079442bf8e7f08b99c8d4292d01c5160401ab03a56a5",
+      "ext4.raw": "ead2890b2d9fa327628c42b60f9e7c7a60c22dba315b6a90b480b3163cccdf1c",
+      "guest.cpio": "4d2c000d9cc83565ffea6d88f7d5fa01e7ca484dd346ff4071d0de370793d188",
+      "manifest.json": "fb269c81e3ab702531631692b34bcfc0ba89d7f62241032ae772c8de4d6ddd2a",
+      "run": "9bd0216b723c480446e513aebd0b49717e7df538681413bfa4c329cc02fc9ade"
+    }
+  },
+  "schedule": [
+    {
+      "build": "reference",
+      "cycle": 1,
+      "panel": "applications",
+      "release": "6.12.122"
+    },
+    {
+      "build": "reference",
+      "cycle": 1,
+      "panel": "postgres",
+      "release": "6.12.122"
+    },
+    {
+      "build": "reference",
+      "cycle": 1,
+      "panel": "exporter",
+      "release": "6.12.122"
+    },
+    {
+      "build": "reference",
+      "cycle": 1,
+      "panel": "standard",
+      "release": "6.12.122"
+    },
+    {
+      "build": "reference",
+      "cycle": 2,
+      "panel": "postgres",
+      "release": "6.12.122"
+    },
+    {
+      "build": "reference",
+      "cycle": 2,
+      "panel": "exporter",
+      "release": "6.12.122"
+    },
+    {
+      "build": "reference",
+      "cycle": 2,
+      "panel": "standard",
+      "release": "6.12.122"
+    },
+    {
+      "build": "reference",
+      "cycle": 2,
+      "panel": "applications",
+      "release": "6.12.122"
+    },
+    {
+      "build": "reference",
+      "cycle": 3,
+      "panel": "postgres",
+      "release": "6.12.122"
+    },
+    {
+      "build": "reference",
+      "cycle": 3,
+      "panel": "applications",
+      "release": "6.12.122"
+    },
+    {
+      "build": "reference",
+      "cycle": 3,
+      "panel": "standard",
+      "release": "6.12.122"
+    },
+    {
+      "build": "reference",
+      "cycle": 3,
+      "panel": "exporter",
+      "release": "6.12.122"
+    },
+    {
+      "build": "reference",
+      "cycle": 4,
+      "panel": "exporter",
+      "release": "6.12.122"
+    },
+    {
+      "build": "reference",
+      "cycle": 4,
+      "panel": "standard",
+      "release": "6.12.122"
+    },
+    {
+      "build": "reference",
+      "cycle": 4,
+      "panel": "applications",
+      "release": "6.12.122"
+    },
+    {
+      "build": "reference",
+      "cycle": 4,
+      "panel": "postgres",
+      "release": "6.12.122"
+    }
+  ],
+  "source": {
+    "hyperscale/measurement/MARKERS.md": "5cbf3633e8390a1c67d7b20807e88741088f350fd62dec0c4ef857a381633c5e",
+    "hyperscale/measurement/markers.c": "4887065ccadd20c9190e66e8d92cd8f66ea69c1ecf8a6ac9026fb0625c9cd26a",
+    "hyperscale/measurement/markers.py": "1c6ba4a7023c10611aedb44442fea19b23a79a008c1868b41dbad9597d06a86a",
+    "kernel-system/guest/run.c": "3174f5518a9019b616ddfd8b70a78ca83f75283e227a85ba7c0432efac058e29",
+    "kernel-system/tools/counter.c": "32ccb4e1f988824170e2f27643f51b6788d073f5258fa7dd435e6e523b1e931e",
+    "kernel-system/tools/run.py": "78fd4b26ec00f2ff7b7b382c3f6cc80c218d6313a92f3efd11cb506544b1bb02",
+    "kernel-system/vendor/qemu-plugin.h": "ceca12f3ba448340b38223617b1c66d7b92e0e0d78687d1e108c42287542836e"
+  },
+  "timeout": 900
+}
