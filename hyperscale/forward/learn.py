@@ -1,6 +1,7 @@
 """Control-aware corrections to field forecasts on measured workload families."""
 
 from dataclasses import dataclass, fields
+from fractions import Fraction
 from math import ceil, fsum
 
 import numpy as np
@@ -202,6 +203,27 @@ def fit(one, two, historical, adapted):
     return result
 
 
+def rational(entry, model, panel, recipe):
+    """Evaluate rounded slopes once in exact units for portable replay."""
+    counts = means(model, panel)
+    weight = Fraction(entry["field_votes"], len(entry["votes"]))
+    enabled = [i for i, active in enumerate(indicators(recipe)) if active]
+    rates = model["rates"]["field"]
+    estimates = {}
+    for j, job in enumerate(PANELS[panel]):
+        hits = model["features"][panel][job]
+        change = Fraction()
+        for i in enabled:
+            term = TERMS_ORDER[i]
+            effect = sum(hits[event]*rates[term+"/"+event] for event in TERMS[term])
+            slope = Fraction(str(entry["correction_pct"][i][j]))
+            change += weight*effect/model["scale"] + counts[job]*slope/100
+        estimates[job] = change
+    jobs = {k: round(float(100*v/counts[k]), 12) for k, v in estimates.items()}
+    suite = round(float(100*sum(estimates.values())/sum(counts.values())), 12)
+    return suite, jobs
+
+
 def forecast(original, target, previous, trained):
     """No forward measurements, trial IDs or evaluation counts are inputs."""
     require(trained["terms"] == list(TERMS_ORDER), "term ordering mismatch")
@@ -222,9 +244,12 @@ def forecast(original, target, previous, trained):
             by_job["reprofiled"] = dict(zip(jobs, (round(float(v), 12) for v in prior), strict=True))
             suite["updated"], by_job["updated"], _ = prior_update(target, previous, p, recipe)
             for method in TARGETS:
-                vector, scalar = predict(doc["models"][method], x, prior, mix)
-                suite[method] = round(float(scalar), 12)
-                by_job[method] = dict(zip(jobs, (round(float(v), 12) for v in vector), strict=True))
+                entry = doc["models"][method]
+                vector, scalar = predict(entry, x, prior, mix)
+                suite[method], by_job[method] = rational(entry, target, p, recipe)
+                require(abs(suite[method]-scalar) < 1e-9
+                        and max(abs(vector[i]-by_job[method][j]) for i, j in enumerate(jobs)) < 1e-9,
+                        "exact and matrix forecasts differ")
             forecasts[p][key] = {"suite_pct": suite, "job_pct": by_job,
                                  "half_width_pp": doc["band"]["half_width_pp"]}
     return forecasts

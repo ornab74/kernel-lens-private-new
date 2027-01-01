@@ -8,6 +8,7 @@ import sys
 import zipfile
 
 from . import reader
+from ..forward import design as forward
 from ..unseen.design import DATA, RELEASES, require
 from ..unseen.records import PANELS, digest, put, read, write_or_verify
 from ..transport.design import DATA as SECOND, RELEASE
@@ -44,7 +45,7 @@ def include(bundle, dest, release, key, predictor):
     forecasts = read(dest/"forecasts.json")
     selected = {p: set() for p in PANELS}
     for r in read(dest/"pairs.json"):
-        if r.get("release", RELEASE) == release:
+        if r.get("release", release) == release:
             selected[r["panel"]].add(r["build"])
     sealed = read(dest/("images-"+release+".json"))
     for name, token in sealed["images"].items():
@@ -64,20 +65,48 @@ def include(bundle, dest, release, key, predictor):
         bundle["images"][token] = entry
 
 
-def assemble(first=DATA, second=SECOND):
+def residuals(learned):
+    """Store decimal slopes losslessly in a dependency-free representation."""
+    terms = learned["terms"]
+    params = {}
+    for panel, jobs in PANELS.items():
+        doc = learned["panels"][panel]
+        require(doc["jobs"] == list(jobs), "different residual job inventory")
+        model = doc["models"]["ensemble"]
+        n = len(model["votes"])
+        require(n == 8 and 0 <= model["field_votes"] <= n, "missing residual votes")
+        matrix = model["correction_pct"]
+        require(len(matrix) == len(terms) and all(len(x) == len(jobs) for x in matrix),
+                "different correction matrix")
+        params[panel] = {"field_weight": [model["field_votes"], n],
+                         "half_width_pp": doc["band"]["half_width_pp"],
+                         "jobs": {j: {term: str(row[i]) for term, row in zip(terms, matrix, strict=True)}
+                                  for i, j in enumerate(jobs)}}
+    return params
+
+
+def assemble(first=DATA, second=SECOND, third=forward.DATA):
     from ..unseen import audit, uncertainty
     from ..transport import audit as audit_transfer
-    from ..transport.study import score
-    # The challenge verifier also replays every record of the first study.
-    report = score(second, first, True)
+    from ..forward import audit as audit_forward
+    from ..forward.study import score
+    # The last study replays every record of both previous studies.
+    latest = score(third, first, second, True)
+    report = read(second/"results.json")
     audit.run(first, True)
     audit_transfer.run(second, first, True)
+    audit_forward.run(third, first, second, True)
     bands = uncertainty.lock(first, True)
     uncertainty.evaluate(first, bands, True)
     baseline = read(first/"results.json")
     failures = [k for k, ok in baseline["checks"].items() if not ok]
     missed_transfer = [k for k, ok in report["checks"].items() if not ok]
+    missed_forward = [k for k, ok in latest["checks"].items() if not ok]
+    forward_model = parameters(read(third/"target-reference.json"), digest(third/"lock.json"),
+                               missed_forward)
+    forward_model["residuals"] = residuals(read(third/"corrections.json"))
     data = {**reader.BASE, "images": {}, "models": {
+        "ensemble": forward_model,
         "field": parameters(read(first/"model.json"), digest(first/"lock.json"), failures,
                             band=bands["half_widths_pp"]["90"]),
         "updated": parameters(read(second/"target-reference.json"), digest(second/"lock.json"),
@@ -85,8 +114,9 @@ def assemble(first=DATA, second=SECOND):
     for release in RELEASES:
         include(data, first, release, "field", "field")
     include(data, second, RELEASE, "updated", "updated")
+    include(data, third, forward.RELEASE, "ensemble", "ensemble")
     tests = reader.self_test(data)
-    require((tests["images"], tests["image_panels"], tests["job_estimates"]) == (78, 132, 2982),
+    require((tests["images"], tests["image_panels"], tests["job_estimates"]) == (116, 188, 4396),
             "incomplete release scope")
     return data
 
@@ -110,8 +140,8 @@ def package(data):
     return out.getvalue(), token
 
 
-def release(out, first=DATA, second=SECOND, verify=False):
-    data = assemble(first, second)
+def release(out, first=DATA, second=SECOND, third=forward.DATA, verify=False):
+    data = assemble(first, second, third)
     raw, token = package(data)
     require(raw == package(data)[0], "nondeterministic archive")
     if verify or out.exists():
@@ -135,6 +165,7 @@ if __name__ == "__main__":
     cli.add_argument("out", type=Path)
     cli.add_argument("--first", type=Path, default=DATA)
     cli.add_argument("--second", type=Path, default=SECOND)
+    cli.add_argument("--third", type=Path, default=forward.DATA)
     cli.add_argument("--verify", action="store_true")
     args = cli.parse_args()
     if args.out.suffix != ".pyz":

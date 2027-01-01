@@ -60,6 +60,25 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(proof["withdrawn"], "operator_disabled")
         self.assertEqual(qualify.stats(list(range(1, 21)))["p95_ms"], 19/1e6)
 
+    def test_portable_adjustment_counts_each_group_once(self):
+        m = self.data["models"]["v"]
+        m["rates"]["a/g"] = -10
+        m["multipliers"]["a/g"] = 1
+        m["jobs"]["standard"]["bar"]["multipliers"]["a/g"] = 1
+        m["residuals"] = {"standard": {
+            "field_weight": [1, 2], "half_width_pp": .125,
+            "jobs": {j: {"a": "1.25", "b": "-0.25", "a*b": "0.5"} for j in ("foo", "bar")}}}
+        result = reader.projection(m, "standard", ("a", "b"))
+        self.assertEqual(result["term_instructions"], {"a": -.5, "a*b": 2., "b": -3.5})
+        self.assertEqual(result["jobs_pct"], {"foo": -1., "bar": -1.})
+        self.assertEqual(result["change_pct"], -1.)
+        self.data["images"][self.sha]["verified_panels"]["standard"] = reader.signature(result)
+        value = reader.request(self.data, self.sha, "standard", research=True)
+        self.assertEqual(value["historical_band_pct"], [-1.125, -.875])
+        m["residuals"]["standard"]["field_weight"] = [9, 8]
+        with self.assertRaisesRegex(ValueError, "prior_weight"):
+            reader.projection(m, "standard", ("a", "b"))
+
     def test_closed_by_default_and_unknown_images(self):
         declined = self.invoke(3, "--image", self.image)
         self.assertEqual(declined["reason"], "missed_study_targets")

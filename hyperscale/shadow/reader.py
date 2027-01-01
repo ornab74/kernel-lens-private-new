@@ -74,6 +74,11 @@ def projection(model, panel, components):
     active = [label for label in rates if set(label.split("/")[0].split("*")) <= set(components)]
     if not active:
         raise ValueError("no_active_components")
+    adjustment = model.get("residuals", {}).get(panel)
+    weight = Fraction(*adjustment["field_weight"]) if adjustment else 1
+    if not 0 <= weight <= 1:
+        raise ValueError("invalid_prior_weight")
+    terms = sorted({label.split("/")[0] for label in active})
     for job, values in model["jobs"][panel].items():
         stock = Fraction(*values["count"])
         multipliers = values.get("multipliers", shared)
@@ -85,9 +90,17 @@ def projection(model, panel, components):
             if (type(hits) is not int or hits < 0 or type(scale) is not int
                     or not 0 <= scale <= 2*model["unit"]):
                 raise ValueError("invalid_model_parameter")
-            v = Fraction(hits*rates[label]*scale, model["scale"]*model["unit"])
+            v = weight*Fraction(hits*rates[label]*scale, model["scale"]*model["unit"])
             by_term[term] = by_term.get(term, 0) + v
             delta += v
+        if adjustment:
+            # A correction applies once to each active edit or product, even for
+            # terms represented by more than one function in the original field.
+            for term in terms:
+                slope = Fraction(adjustment["jobs"][job][term])
+                correction = stock*slope/100
+                by_term[term] += correction
+                delta += correction
         if stock <= 0 or stock+delta <= 0:
             raise ValueError("invalid_estimate")
         by_job[job] = round(float(100*delta/stock), 12)
@@ -121,6 +134,8 @@ def request(data, sha, panel, research=False, details=False):
     if not details:
         estimate.pop("jobs_pct")
     w = model.get("historical_width_pp") if panel == "standard" else None
+    if "residuals" in model:
+        w = model["residuals"][panel]["half_width_pp"]
     if w is not None:
         x = estimate["change_pct"]
         estimate["historical_band_pct"] = [round(x-w, 12), round(x+w, 12)]

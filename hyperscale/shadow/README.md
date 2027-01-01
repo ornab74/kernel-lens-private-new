@@ -10,8 +10,8 @@ portable reader. Packaging and evidence replay also need NumPy.
 ## Build and verify
 
 Use a trusted checkout and the [replay environment](../unseen/REPRODUCE.md).
-The packager verifies both experiments, both numerical audits and the
-historical uncertainty analysis. It compares every output against the
+The packager verifies all three experiments, their numerical audits and
+the historical uncertainty analysis. It compares every output against the
 locked point estimates and tests the standalone program with site packages
 disabled. Any discrepancy aborts packaging. Rebuilding the same data
 produces the same archive bytes.
@@ -44,8 +44,11 @@ python3 -I -S "$bundle" --image "$image" --panel standard --jobs
 
 The response is one JSON line. A negative `change_pct` means fewer guest
 kernel instructions over that specific suite. The model also lists signed
-instruction effects by term. The historical band is a diagnostic on the
-original standard suite only. A band containing zero withholds the
+instruction effects by term. The original study has a historical band
+on its standard suite. The forward study uses a separate diagnostic
+based on omitting previous release comparisons, available for each
+of its four suites. The 6.12.100 study has no band.
+A band containing zero withholds the
 direction. Its width is not a probability of correctness.
 
 | Exit | Status | Required behavior |
@@ -69,7 +72,9 @@ one from the matching clean reference and one from the candidate. The
 monitor validates the runtime, image identity, serial checks, ordered
 intervals and guest counters. Use fresh trial directories. Reusing a
 published observation requires its exact original partner and produces
-`overlaps_evaluation=true`.
+`overlaps_evaluation=true`. Historical training and setup observations
+are refused. The [operational exercise](DRILL.md) specifies the fresh
+measurements used for acceptance.
 
 ```sh
 python3 -B -m hyperscale.shadow.monitor "$bundle" --image "$image" \
@@ -79,7 +84,7 @@ python3 -B -m hyperscale.shadow.monitor "$bundle" --image "$image" \
 
 The monitor reports the change, absolute error and largest job miss.
 Missed study targets, a wrong direction, an individual error above 0.50
-percentage points or a miss outside the original historical band trigger
+percentage points or a miss outside a registered error band trigger
 review and exit 3. This individual observation alert is separate from the
 predeclared distributional thresholds. A quiet monitor cannot establish
 production safety. For repeated observations, monitor error by release,

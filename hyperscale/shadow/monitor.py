@@ -8,6 +8,7 @@ import argparse
 import os
 from pathlib import Path
 
+from ..forward import design as forward
 from ..transport.design import DATA as SECOND, RELEASE
 from ..unseen.design import DATA, require
 from ..unseen.records import PANELS, check, counts, digest, read, tag, write_or_verify
@@ -51,13 +52,22 @@ def diagnostics(forecast, control, candidate):
             "largest_job_error": {"job": worst, "pp": round(job_errors[worst], 12)}}
 
 
+def reserved():
+    """Historical calibration or setup data may never serve as a fresh observation."""
+    original = read(DATA/"lock.json")
+    keys = set(original["training_observations"].values())
+    for path in (SECOND, forward.DATA):
+        keys.update(v["trial"] for v in read(path/"lock.json")["stock_inputs"].values())
+    return keys
+
+
 def observe(bundle, image, panel, reference, candidate):
     data = verified_bundle(bundle)
     key = reader.identity(image)
     prediction = reader.request(data, key, panel, research=True, details=True)
     require(prediction["status"] == "research_only", "unknown image or workload combination")
     release = prediction["release"]
-    dest = SECOND if release == RELEASE else DATA
+    dest = {RELEASE: SECOND, forward.RELEASE: forward.DATA}.get(release, DATA)
     keys = read(dest / ("images-"+release+".json"))["images"]
     require(digest(dest/"lock.json") == prediction["lock_sha256"]
             and keys[prediction["build"]] == key and keys["reference"] != key,
@@ -65,6 +75,7 @@ def observe(bundle, image, panel, reference, candidate):
     control = check(reference, panel, release, keys["reference"])
     treatment = check(candidate, panel, release, key)
     events = [tag(control), tag(treatment)]
+    require(reserved().isdisjoint(events), "setup or training observations reused")
     old = set(read(dest/"trial-hashes.json"))
     overlap = bool(old.intersection(events))
     if overlap:
