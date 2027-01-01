@@ -373,6 +373,9 @@ prediction](words/README.md). The input is a short request such as
 `halve the brightness then add 37 then invert`. A 7,296-byte native
 writer produces the [complete 525-byte executable](words/example-filter).
 An optional reader recovers [this C function](words/pixel.c).
+Try [Word Writer](studio/Word-Writer.html) offline. Switching the
+128 bit changes `add 37` to `add 165`. The two executables differ
+in exactly that bit at byte 517.
 
 The learner was given 44 phrases paired with arithmetic bytes. Only
 four different numeric operands appeared. The examples were designed

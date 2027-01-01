@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Proof · Word writer</title>
+<style>
+:root{--ink:#132f2b;--quiet:#526963;--rim:#d6e1db;--bg:#f4f6f3;--mint:#96f2c5;--green:#0b624b;--gold:#fdd596;--mono:"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+main{width:min(100%,1180px);margin:auto;padding:20px 36px 52px}h1,h2,h3,p,pre,figure{margin:0}
+header,.row,.brand,.bar,.buttons,.examples,.file,footer{display:flex;gap:12px;align-items:center}
+header,.row,.file,footer{justify-content:space-between}
+header{border-bottom:1px solid var(--rim);padding-bottom:16px}
+.brand{font-size:23px;font-weight:750;letter-spacing:-.05em}.brand small{color:var(--quiet);font-weight:450;letter-spacing:0;font-size:14px}
+h1{font-size:clamp(29px,3.8vw,48px);letter-spacing:-.048em;line-height:1.11;margin:25px 0 10px}
+h2{font-size:18px;letter-spacing:-.03em}h3{font-size:16px}p{color:var(--quiet)}.intro{font-size:16px}
+.kicker,label,.flag{font:600 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.065em;color:var(--quiet)}
+.flag:before{content:"";display:inline-block;background:#178158;width:7px;height:7px;border-radius:50%;margin-right:7px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:16px;margin:23px 0 15px}
+article,section{background:white;border:1px solid var(--rim);padding:22px;border-radius:17px;min-width:0}
+article{display:flex;flex-direction:column;gap:14px}button,textarea{font:inherit;color:inherit}
+button{font-weight:600;font-size:14px;line-height:1.4;cursor:pointer;border:1px solid var(--rim);padding:9px 14px;background:white;border-radius:9px}
+button:hover{background:#e6f1ea}button:disabled{cursor:default;opacity:.5}button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #198862;outline-offset:3px}
+.examples,.buttons{flex-wrap:wrap;gap:7px}.examples button{padding:5px 10px;font-size:12px;font-weight:550}
+.primary{background:var(--green);color:white;border-color:var(--green)}.primary:hover{background:#0b4338}
+.mini,.small{font-size:13px;color:var(--quiet)}.mini{font:12px var(--mono)}
+textarea{width:100%;display:block;resize:vertical;min-height:80px;font:16px/1.5 var(--mono);padding:13px 15px;background:#f3f8f4;border:1px solid #b6d3c5;border-radius:10px;letter-spacing:-.02em;margin-top:8px}
+.help{font-size:13px;line-height:1.5;margin-top:10px}.controls{margin-top:auto}canvas{display:block;width:100%;border-radius:10px;background:var(--bg);aspect-ratio:2.5}
+input{width:100%;accent-color:var(--green);cursor:pointer;margin:8px 0 4px}.legend{font-size:12px;margin-top:6px;color:var(--quiet)}
+.console{background:#112d29;border-color:#112d29;color:#f3fff8;display:flex;flex-direction:column;padding:23px 25px}
+.console label,.console .kicker,.console output{color:var(--mint)}.console p,.console .mini{color:#bed7cd}
+.console button{color:inherit;background:#193e37;border:1px solid #436861}
+.console button:hover,.console button.active{background:#274b43;border-color:var(--mint)}
+.console input{accent-color:var(--mint)}.console :focus-visible{outline-color:var(--gold)}
+#rows{display:grid;gap:7px}
+.file{width:100%;font:13px/1.55 var(--mono);text-align:left;display:grid;grid-template-columns:30px 102px minmax(0,1fr);gap:10px;padding:10px 12px;cursor:default}
+button.file{cursor:pointer}.file small{font-size:11px;color:#bad4cd}.file code{display:flex;gap:8px;min-width:0;flex-wrap:wrap;font:inherit;color:#e2f2ea}
+.file b{font-weight:500}.file b.variable{color:var(--gold);font-weight:750;border-bottom:1px solid var(--gold)}
+.console .info{font-size:12px}.inspector{padding-top:13px;border-top:1px solid #34534c;margin-top:auto}
+#bits{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:8px 0}
+#bits button{padding:8px 0;font:20px/1.3 var(--mono);color:#cee5db}#bits .one{background:var(--gold);border-color:var(--gold);color:#302b1f}
+#bits small{font-size:10px;display:block;opacity:.85}
+output,code,pre{font-family:var(--mono)}output{font-size:13px}
+.bar{justify-content:space-between;gap:15px;flex-wrap:wrap}#status{font-size:19px;font-weight:680;letter-spacing:-.025em;color:var(--green)}#status.error{color:#983f20}
+.guide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:27px;margin:25px 0}.guide p{margin-top:8px}.guide button{padding:6px 10px;font-size:13px}
+pre{font-size:13px;line-height:1.6;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#e5eee8;margin-top:12px;padding:16px;border-radius:12px}
+details,footer{border-top:1px solid var(--rim);padding:15px 0}summary{font-weight:650;cursor:pointer}details p{margin-top:10px}
+footer{font-size:12px;color:var(--quiet);align-items:start}footer code{overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:970px){main{padding:18px 22px 36px}.grid{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}article,.console,section{padding:17px}.file{gap:7px;padding:9px 10px;font-size:12px;grid-template-columns:25px 90px minmax(0,1fr)}.file code{gap:5px}}
+@media(max-width:825px){.grid,.guide{grid-template-columns:minmax(0,1fr)}.grid{gap:12px}.guide{gap:20px}.controls{margin:0}.file{gap:9px;font-size:13px;grid-template-columns:30px 105px minmax(0,1fr)}.file code{gap:8px}footer{flex-wrap:wrap}}
+@media(max-width:520px){main{padding:14px 13px 30px}.brand{font-size:20px;gap:7px}.brand small{font-size:12px}.flag{font-size:10px;letter-spacing:0}header{gap:6px;padding-bottom:11px}h1{margin-top:19px}.intro{font-size:14px}article,section,.console{padding:15px}.grid{margin-top:17px}.file{grid-template-columns:30px minmax(0,1fr);gap:4px;padding:7px 10px}.file code{grid-column:2;gap:7px}.buttons{width:100%}.buttons button{flex:auto;font-size:13px}.primary{flex:1 0 100%!important}#bits{gap:4px}#bits button{font-size:17px}.row{gap:6px;flex-wrap:wrap}.mini{font-size:11px}.examples button{font-size:11px;padding:5px 8px}pre{font-size:12px;padding:12px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><svg viewBox="0 0 36 36" width="35" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#102b27"/><path d="M9 15v6m4.5-10v14M18 7v22m4.5-16v10M27 16v4" stroke="#97f8c6" stroke-linecap="round" stroke-width="2"/></svg>Proof <small>Word writer</small></div><div class="flag">Offline · x86-64</div></header>
+<h1>From a sentence to a Linux program</h1>
+<p class="intro">Write a grayscale filter, switch individual bits and see the exact bytes that go into the executable.</p>
+<noscript>This demo needs JavaScript. All computation takes place on this device.</noscript>
+<div class="grid">
+<article>
+<div><div class="row"><label for="prompt">Your request</label><span class="mini" id="length"></span></div>
+<textarea id="prompt" rows="2" autocapitalize="none" spellcheck="false" aria-describedby="hint">halve the brightness then add 37 then invert</textarea>
+<p class="help" id="hint">Join up to four steps with <b>then</b>. Try <b>halve</b>, <b>double</b>, <b>invert</b>, <b>add 37</b> or <b>subtract 23</b>.</p></div>
+<div class="examples" id="examples" aria-label="Example prompts"></div>
+<div class="controls"><canvas width="640" height="256" id="image" aria-label="Grayscale test pattern. Left of the slider is the original, right is the result."></canvas>
+<div class="row legend"><label for="split">Original</label><span id="compare">Drag to compare</span><label for="split">Result</label></div>
+<input id="split" type="range" min="0" max="100" value="39" aria-label="Position of original and result divider"></div>
+</article>
+<article class="console">
+<div class="row"><span class="kicker">Arithmetic bytes</span><span id="size" class="mini"></span></div>
+<div id="rows"></div>
+<p id="detail" class="info"></p>
+<div class="inspector" id="inspector">
+<div class="row"><label for="number" id="operand">Number</label><output id="decimal"></output></div>
+<input type="range" min="1" max="255" value="37" id="number">
+<div id="bits" role="group" aria-label="Eight operand bits from most to least significant"></div>
+<p class="info">Switch a bit to change its value in the prompt and the file. The eight buttons show each bit’s weight.</p></div>
+<p id="noNumber" hidden></p>
+</article>
+</div>
+<section class="bar"><div><div id="status" role="status" aria-live="polite"></div><p id="note" class="small"></p></div>
+<div class="buttons"><button id="writer">Linux writer</button><button id="request">Prompt</button><button id="filter" class="primary">Download executable ↓</button></div></section>
+<div class="guide">
+<div><div class="row"><h2>Read the recovered C</h2><button id="source">Save C</button></div>
+<p>After creating the program, a reader decodes its arithmetic. This function describes one pixel.</p><pre id="c"></pre></div>
+<div><div class="row"><h2>Test the Linux file</h2><div class="buttons"><button id="sample">Input</button><button id="expected">Expected</button></div></div>
+<p>Save all files for the same prompt. Use a fresh folder on a trusted Linux x86-64 machine.</p>
+<pre>chmod +x proof-words filter
+./proof-words &lt; prompt.txt &gt; rebuilt &amp;&amp;
+  cmp rebuilt filter &amp;&amp;
+  ./filter &lt; input.u8 &gt; output.u8 &amp;&amp;
+  cmp output.u8 expected.u8</pre></div>
+</div>
+<details><summary>What language does it understand?</summary>
+<p>The writer understands grayscale operations on raw 8-bit samples. Each clause contains one command. Use a decimal number between 1 and 255 for <b>add, raise, increase, brighten</b> or <b>subtract, lower, decrease, darken</b>. Values saturate at 0 and 255. Other commands are <b>halve, half</b> (round down), <b>double, twice</b> (saturate) and <b>invert, complement, negative</b> (255 minus the value).</p>
+<p>Separate steps with <b>then</b>. These context words are ignored within a clause. <span id="context"></span>. Use ASCII letters, digits and whitespace with no punctuation or leading zeros. Input order within a clause is ignored. Check the interpretation before exporting.</p></details>
+<details><summary>Why did four numbers suffice?</summary>
+<p>The model learned from 44 phrases paired with machine bytes. The numbers 85, 102, 120 and 128 give every input bit a unique pattern across the four examples. Each output bit can be identified as a constant or a copy of one of those eight bits. Three examples would provide only eight patterns for ten possibilities.</p>
+<p>The browser reads the learned coefficients from the embedded Linux writer as data. It recreates the 514-byte prefix, inserts the predicted arithmetic and adds a return byte. Two length fields change with the file. The browser never runs native code. Separate Linux tests covered 502 numeric instructions outside training and 4,096 distinct compositions. Both the fixed program layout and the possible operations were designed in advance.</p></details>
+<footer><span>Proof · Linux writer SHA-256</span><code id="digest"></code></footer>
+</main>
+<script>
+'use strict';
+const data={"elf":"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AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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CQkJCQkJCQkJCQkJaXQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGxldmVsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABsb3dlcgAAAAAAAAAAAAAACAEJCQgICQgJCQABAgMEBQYHCAkJCAgJCQkJCAkJCAkICAkICAkICAgICQgJCQgJCAgJCQkJCQgJCQkJCQkICQgIbWFrZQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAG5lZ2F0aXZlAAAAAAAAAAACAAkICAkICAgICQkJCQgJCAgJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQlwaXhlbAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcGxlYXNlAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHJhaXNlAAAAAAAAAAAAAAAGAQkJCAkJCQkJAAECAwQFBgcICQkICAkJCQkICQkICQgICQkJCAkJCQkJCQkJCAkICAkJCQkJCQkJCQkJCQkJCQlzdWJ0cmFjdAAAAAAAAAAACAEJCQgICQgJCQABAgMEBQYHCAkJCAgJCQkJCAkJCAkICAkICAkICAgICQgJCQgJCAgJCQkJCQgJCQkJCQkICQgIdGhlAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHR3aWNlAAAAAAAAAAAAAAAGAAkJCQkJCQkJCQkJCQkJCAgICQkICAkJCQkICQkICQgICQkJCAkJCQkJCQkJCAkICAkJCQkJCQkJCQkJCQkJCQl2YWx1ZXMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","digest":"98fb025cbc96bfdf3a3fb5004c81a71ac6d9e44a9aaea64fa2b4841d0e2e5c01","table":4672,"stride":82,"prefix":4096};
+// This page reads only the fixed, embedded predictor. It never executes an ELF.
+function readWords(data){
+  const elf=Uint8Array.from(atob(data.elf),x=>x.charCodeAt(0));
+  const table=new Map(), ascii=new TextDecoder();
+  if(elf.length!==7296 || data.table!==4672 || data.stride!==82) throw Error('Writer layout differs.');
+  for(let start=data.table;start<elf.length;start+=data.stride){
+    const row=elf.slice(start,start+data.stride), key=ascii.decode(row.slice(0,row.indexOf(0)));
+    table.set(key,{size:row[16], numeric:!!row[17], bits:row.slice(18)});
+  }
+  function read(raw){
+    const n=raw[1];
+    switch(Array.from(raw).join(',')){
+      case '246,208': return {name:'invert', op:x=>255-x, c:'255u - x'};
+      case '208,232': return {name:'halve', op:x=>x>>1, c:'x / 2u'};
+      case '0,192,25,210,8,208': return {name:'double', op:x=>Math.min(255,x+x), c:'x >= 128u ? 255u : x * 2u'};
+      case '4,'+n+',25,210,8,208': if(n>0) return {name:'add '+n, op:x=>Math.min(255,x+n),
+        c:'x > '+(255-n)+'u ? 255u : x + '+n+'u'};break;
+      case '44,'+n+',25,210,246,210,32,208': if(n>0) return {name:'subtract '+n, op:x=>Math.max(0,x-n),
+        c:'x < '+n+'u ? 0u : x - '+n+'u'};break;
+    }
+    throw Error('Unrecognized arithmetic. Output withheld.');
+  }
+  function write(text){
+    if(text.length>511) throw Error('Use up to 511 ASCII characters.');
+    if(/[^a-zA-Z0-9 \r\n\t]/.test(text)) throw Error('Use letters, digits and spaces. Leave punctuation out.');
+    let command=null, value=null, position=null, length=514;
+    const clauses=[];
+    const tokens=Array.from(text.matchAll(/\S+/g));
+    for(const token of [...tokens,['then']]){
+      const key=token[0].toLowerCase();
+      if(key==='then'){
+        if(!command) throw Error('Each step needs a command. Try “halve” or “add 37”.');
+        if(clauses.length>=4) throw Error('Use four steps or fewer.');
+        const row=table.get(command);
+        if(row.numeric!==!!value) throw Error(row.numeric?'Add one number from 1 to 255.':'This command takes no number.');
+        const x=(value||0)|256, raw=new Uint8Array(row.size);
+        for(let i=0;i<8*raw.length;i++) raw[i>>3]|=((x>>row.bits[i])&1)<<(i&7);
+        const decoded=read(raw);
+        if(value && (value!==raw[1] || !row.bits.slice(8,16).every((k,j)=>k===j)))
+          throw Error('Operand disagrees with learned bit fields.');
+        clauses.push({...decoded,command,value,position,raw,offset:length});
+        length+=raw.length;
+        command=value=position=null;
+      }else if(/^[0-9]+$/.test(key)){
+        if(value || key[0]==='0'||+key>255) throw Error('Use one number from 1 to 255 with no leading zero.');
+        value=Number(key); position=token.index;
+      }else{
+        if(!table.has(key)) throw Error('Unknown word “'+key.slice(0,18)+'”. Try a command from the guide.');
+        if(!table.get(key).size) continue;
+        if(command) throw Error('Put “then” between commands.');
+        command=key;
+      }
+    }
+    const image=new Uint8Array(length+1), view=new DataView(image.buffer);
+    image.set(elf.slice(data.prefix,data.prefix+514));
+    view.setUint32(96,image.length,true); view.setUint32(104,image.length,true);
+    for(const clause of clauses) image.set(clause.raw,clause.offset);
+    image[length]=195;
+    // Recover a readable function and preview only after reading the emitted bytes.
+    const decoded=clauses.map(c=>read(image.slice(c.offset,c.offset+c.raw.length)));
+    const c=['unsigned char pixel(unsigned char x)','{',...decoded.map(k=>'    x = '+k.c+';'),'    return x;','}',''].join('\n');
+    const response=Uint8Array.from({length:256},(_,x)=>decoded.reduce((y,d)=>d.op(y),x));
+    return {clauses,image,c,response};
+  }
+  return {write,elf,table};
+}
+
+const by=id=>document.getElementById(id);
+const label=(id,s)=>{by(id).textContent=s};
+const hex=x=>x.toString(16).padStart(2,'0').toUpperCase();
+const words=readWords(data);
+const image=by('image'),ctx=image.getContext('2d'), width=image.width,height=image.height;
+const test=new Uint8Array(width*height);
+let result=null, active=-1, transformed=null;
+
+// Test chart with a full ramp, spherical shading, lines, and every byte value.
+function pattern(){
+  for(let y=0;y<height;y++) for(let x=0;x<width;x++){
+    const u=x/width,v=y/height, fx=(x-334)/113,fy=(y-122)/113;
+    const r=Math.hypot(fx,fy), z=Math.sqrt(Math.max(0,1-r*r));
+    const spot=Math.exp(-((u-.57)**2/.12+(v-.84)**2/.008));
+    let c=38+175*u+15*Math.sin(8*u+3*v)-87*spot;
+    if(r<=1){
+      const nx=.67*fx-.34*fy+.66*z, ny=.92*fy+.38*fx;
+      const t=.6*Math.sin(46*nx+14*ny)+.4*Math.sin(27*ny-21*nx);
+      const shade=Math.max(0,-.65*fx-.66*fy+.38*z);
+      c=19+194*shade+18*(1-z)+35*t*(.36+.64*z)+45*Math.pow(shade,23);
+    }
+    if(v>.91) c=Math.floor(u*256);
+    if(y===0 && x<256)c=x;
+    test[y*width+x]=Math.max(0,Math.min(255,Math.round(c)));
+  }
+}
+function preview(){
+  const cut=transformed?Math.round(+by('split').value*width/100):width;
+  const frame=ctx.createImageData(width,height);
+  for(let j=0;j<test.length;j++){
+    const x=j%width;
+    const c=x<cut?test[j]:transformed[j];
+    const k=4*j;
+    frame.data[k]=frame.data[k+1]=frame.data[k+2]=c;
+    frame.data[k+3]=255;
+  }
+  ctx.putImageData(frame,0,0);
+  if(cut>0 && cut<width){
+    ctx.fillStyle='#102b27';ctx.fillRect(cut-2,0,5,height);
+    ctx.fillStyle='#96f2c5';ctx.fillRect(cut,0,2,height);
+  }
+}
+function change(value){
+  if(!result || active<0 || value<1 || value>255) return;
+  const row=result.clauses[active], input=by('prompt'), p=row.position;
+  input.value=input.value.slice(0,p)+String(value)+input.value.slice(p+String(row.value).length);
+  render(false);
+}
+function show(){
+  const block=by('rows');
+  block.replaceChildren();
+  result.clauses.forEach((clause,i)=>{
+    const tag=document.createElement(clause.value?'button':'div');
+    tag.className='file'+(i===active?' active':'');
+    if(clause.value){
+      tag.setAttribute('aria-pressed',String(i===active));
+      tag.onclick=()=>{active=i;show();by('rows').children[i].focus({preventScroll:true})};
+    }
+    const offset=document.createElement('small'), name=document.createElement('span'), bytes=document.createElement('code');
+    offset.textContent=clause.offset; name.textContent=clause.name;
+    clause.raw.forEach((x,j)=>{
+      const b=document.createElement('b');
+      b.textContent=hex(x);
+      if(clause.value && j===1) b.className='variable';
+      bytes.append(b);
+    });
+    tag.append(offset,name,bytes);block.append(tag);
+  });
+  label('size',(result.image.length-515)+' bytes · hex');
+  label('detail','Arithmetic starts at byte 514. '+(active<0?'These operations take no number.':'Select a row with a gold byte to edit its number.'));
+  by('inspector').hidden=active<0;
+  by('noNumber').hidden=active>=0;
+  label('noNumber','Try “add 37” to change individual bits of a numeric instruction.');
+  if(active<0) return;
+  const row=result.clauses[active];
+  label('operand','Byte '+(row.offset+1)+' · '+row.command);
+  label('decimal',row.value+' = 0x'+hex(row.value));
+  by('number').value=row.value;
+  const panel=by('bits');
+  panel.replaceChildren();
+  for(let k=7;k>=0;k--){
+    const btn=document.createElement('button'), weight=document.createElement('small');
+    const bit=(row.value>>k)&1;
+    btn.className=bit?'one':'';
+    btn.textContent=String(bit);
+    btn.setAttribute('aria-pressed',String(!!bit));
+    btn.setAttribute('aria-label','Bit '+k+', weight '+(1<<k));
+    weight.textContent=1<<k;btn.append(weight);
+    const next=row.value^(1<<k);
+    btn.disabled=!next;
+    btn.onclick=()=>{change(next);by('bits').children[7-k]?.focus({preventScroll:true})};
+    panel.append(btn);
+  }
+}
+function render(reset){
+  const text=by('prompt').value;
+  label('length',new TextEncoder().encode(text).length+' / 511');
+  try{
+    result=words.write(text);
+    if(reset || !result.clauses[active]?.value) active=result.clauses.findIndex(c=>c.value);
+    transformed=test.map(x=>result.response[x]);
+    show();
+    label('c',result.c);
+    label('status',result.image.length+'-byte Linux executable');
+    label('note',result.clauses.map(r=>r.name).join(' → '));
+    label('compare','Drag to compare');
+  }catch(error){
+    result=transformed=null;active=-1;
+    by('rows').replaceChildren();
+    label('detail',error.message);
+    by('inspector').hidden=by('noNumber').hidden=true;
+    label('status','No executable created');
+    label('size','Waiting for a valid prompt');
+    label('note',error.message);
+    label('c','Waiting for a valid prompt.');
+    label('compare','Original only');
+  }
+  by('status').className=result?'':'error';
+  for(const id of ['filter','source','expected','request','split']) by(id).disabled=!result;
+  preview();
+}
+function save(name,content,type='application/octet-stream'){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([content],{type}));
+  a.download=name;
+  document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+const presets=[
+  ['Soft negative',by('prompt').value],
+  ['Contrast','subtract 65 then double'],
+  ['Limit highlights','add 83 then subtract 83'],
+  ['Invert','invert']
+];
+for(const [name,text] of presets){
+  const b=document.createElement('button');
+  b.textContent=name;
+  b.onclick=()=>{by('prompt').value=text;render(true)};
+  by('examples').append(b);
+}
+by('prompt').oninput=()=>render(true);
+by('number').oninput=()=>change(+by('number').value);
+by('split').oninput=preview;
+by('writer').onclick=()=>save('proof-words',words.elf);
+by('filter').onclick=()=>save('filter',result.image);
+by('source').onclick=()=>save('pixel.c',result.c,'text/plain');
+by('sample').onclick=()=>save('input.u8',test);
+by('expected').onclick=()=>save('expected.u8',transformed);
+by('request').onclick=()=>save('prompt.txt',by('prompt').value,'text/plain');
+label('context',[...words.table.keys()].filter(k=>!words.table.get(k).size).join(', '));
+label('digest',data.digest);
+pattern();
+render(true);
+
+</script>
+</body></html>

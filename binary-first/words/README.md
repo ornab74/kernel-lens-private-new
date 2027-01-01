@@ -1,5 +1,8 @@
 # Type a short request. Receive a Linux executable.
 
+**[Try the offline prompt editor](../studio/Word-Writer.html)** ·
+[Browser guide](../studio/README.md) · [Twenty methods](../INNOVATIONS.md)
+
 On Linux x86-64, this request creates a **525-byte executable**.
 
 ```sh

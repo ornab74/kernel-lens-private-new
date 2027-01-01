@@ -1,9 +1,29 @@
 # Proof Studio
 
-There are two offline pages. [Proof Studio](Proof-Studio.html) lets you draw
-an arbitrary tone curve and get a working Linux program. [Bit Writer](Bit-Writer.html)
-shows what the conditional model can do in **one attempt**. It refuses
-export when the model is wrong. Both are self-contained HTML files.
+Three self-contained pages let you try different ways to create a Linux
+executable. Save the HTML file and open it in a recent browser. All
+three pages work offline.
+
+| Start with | Open | What it produces |
+|---|---|---|
+| A short text prompt | [Word Writer](Word-Writer.html) | A grayscale program and recovered C |
+| A curve for one neural attempt | [Bit Writer](Bit-Writer.html) | A verified arithmetic program or a refusal |
+| A drawing of any tone curve | [Proof Studio](Proof-Studio.html) | An exact program with a table fallback |
+
+## Change one bit of a program
+
+In [Word Writer](Word-Writer.html), the first prompt includes `add 37`.
+Click the leftmost bit, labeled 128. The prompt now says `add 165`.
+Only one bit in the entire 525-byte executable has changed. The
+grayscale preview and recovered C update at the same time. Move the
+divider to compare original and transformed pixels.
+
+The browser reads the learned bit selectors directly from the embedded
+[native writer](../words/proof-words). It never loads the file as native
+code. Use **Download executable** to save the filter. Download its
+**Input** and **Expected** outputs for a test with the 640 × 256 raw
+chart. The [language guide](../words/README.md) describes the supported
+phrases and four training numbers.
 
 ## Inspect a neural prediction
 
@@ -74,11 +94,14 @@ existing lab artifacts. The builder refuses to overwrite files.
 ```sh
 python3 -B build.py --verify
 python3 -B bitpage.py --verify
+python3 -B wordpage.py --verify
 python3 -B build.py --out /tmp/my-studio.html
 python3 -B check.py
 python3 -B check_bits.py
+python3 -B check_words.py
 OPENBLAS_NUM_THREADS=1 python3 -B check.py --full --ports
 OPENBLAS_NUM_THREADS=1 python3 -B check_bits.py --full
+OPENBLAS_NUM_THREADS=1 python3 -B check_words.py --full
 ```
 
 The browser test uses Playwright for Python and an installed Chromium on
@@ -90,5 +113,7 @@ the recognized x86-64 files, and checks layouts down to 320 pixels.
 against Python on the entire 15,210-function holdout. The Bit Writer
 check compares the browser with the freestanding native process for
 all 21 presets. Its `--full` mode checks every decision and accepted ELF
-on the same holdout. These tests need an
+on the same holdout. The Word Writer replay compares all 6,143 browser
+files with the native process and checks every response and C function.
+It also requires all 289 negative cases to be refused. These tests need an
 executable temporary directory and a browser with BigInt and DecompressionStream.

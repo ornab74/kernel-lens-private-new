@@ -1,0 +1,46 @@
+"""Bind a prompt editor to the learned rows inside the native word writer."""
+
+from argparse import ArgumentParser
+from base64 import b64encode
+from hashlib import sha256
+import json
+from pathlib import Path
+import sys
+
+
+HERE = Path(__file__).resolve().parent
+WORDS = HERE.parent/"words"
+sys.path.insert(0, str(WORDS))
+import emit  # noqa: E402
+
+
+def build():
+    writer, model = emit.build()
+    if writer != (WORDS/"proof-words").read_bytes() or model != json.loads((WORDS/"model.json").read_bytes()):
+        raise ValueError("Different Linux writer")
+    data = {"elf": b64encode(writer).decode(), "digest": sha256(writer).hexdigest(),
+            "table": emit.TABLE-emit.BASE, "stride": emit.STRIDE,
+            "prefix": emit.CONST-emit.BASE}
+    template = (HERE/"wordpage.html.in").read_text()
+    for key, value in (("@@ELF@@", json.dumps(data, separators=(",", ":"))),
+                       ("@@PROGRAM@@", (HERE/"words.js").read_text()),
+                       ("@@SCREEN@@", (HERE/"wordpage.js").read_text())):
+        if "</script" in value or template.count(key) != 1:
+            raise ValueError("Invalid template")
+        template = template.replace(key, value)
+    return template.encode()
+
+
+if __name__ == "__main__":
+    cli = ArgumentParser(description=__doc__)
+    cli.add_argument("--out", type=Path, default=HERE/"Word-Writer.html")
+    cli.add_argument("--verify", action="store_true")
+    args = cli.parse_args()
+    html = build()
+    if args.verify:
+        if args.out.read_bytes() != html:
+            raise ValueError("Page differs")
+    else:
+        with args.out.open("xb") as dest:
+            dest.write(html)
+    print(len(html), sha256(html).hexdigest())
