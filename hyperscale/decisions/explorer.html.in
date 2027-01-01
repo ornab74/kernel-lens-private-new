@@ -26,6 +26,8 @@ grid-template-columns:108px 1fr 70px;padding:6px 8px;color:#1e323c;font:14px sys
 .line{stroke:#86a0ae;stroke-dasharray:5 4;stroke-width:1.5}.grid{stroke:#e1e7e6}
 .context{margin-top:19px;padding:15px 16px;background:#e7f0ec;border-radius:5px}
 .context strong{color:#075d59;font-size:16px;font-weight:600}
+#parts{padding:23px 0;border-top:1px solid #bbc6c6}#parts label{display:block;max-width:440px;margin-top:12px}
+#parts .caption{margin:0 0 10px}#loss{max-width:350px}#contributions td:first-child{overflow-wrap:anywhere}
 figure{margin:0}table{border-collapse:collapse;width:100%;font-size:15px;margin:18px 0}
 td,th{border-bottom:1px solid #d4dedd;padding:9px 6px}td:first-child,th:first-child{text-align:left}
 th:not(:first-child){text-align:right}td:first-child{font-weight:500}.adverse{color:#9d411b}
@@ -50,19 +52,21 @@ td:first-child{max-width:128px;overflow-wrap:anywhere}.method{grid-template-colu
 </div>
 <div role="status" class="warning" id="gate"></div>
 <section class="split">
-<figure><h2>Forecast against observation</h2>
+<figure><h2>Suite forecast against observation</h2>
 <small id="size"></small>
 <svg viewBox="0 0 540 352" id="scatter" role="img" aria-label="Predicted percentage change on the horizontal axis and measured change on the vertical axis"></svg>
 <figcaption>Each point is a build averaged over cycles. The dashed line marks perfect agreement. Select a point or use the build list below.</figcaption>
 <div id="reference" class="context" hidden><strong>What if the kernel stays the same?</strong><small id="spread"></small></div>
 </figure>
 <div>
-<h2>Mean absolute error</h2><p class="metric" id="mae"></p><small>Percentage points across individual paired runs. Lower is better.</small>
+<h2>Mean absolute error</h2>
+<label>Compare errors for<select id="loss"><option value="mae">Suite totals</option><option value="jobMAE">Individual jobs</option></select></label>
+<p class="metric" id="mae" aria-live="polite"></p><small id="lossnote"></small>
 <div id="bars" class="rows"></div><small id="explain"></small>
 </div>
 </section>
 <section class="details">
-<div><h2>Inside one build</h2><label>Edit combination<select id="build"></select></label>
+<div><h2>Suite results for one build</h2><label>Edit combination<select id="build"></select></label>
 <div class="outcome"><div><span class="small">Forecast</span><strong id="predicted"></strong></div>
 <div><span class="small">Measured mean</span><strong id="observed"></strong></div></div>
 <small id="band" aria-live="polite"></small>
@@ -72,8 +76,16 @@ td:first-child{max-width:128px;overflow-wrap:anywhere}.method{grid-template-colu
 <div><h2>Workload differences</h2><small>Largest absolute gaps first. The suite combines counts before taking percentages. An increase in one job can be hidden by a decrease in another.</small>
 <table><thead><tr><th>Job</th><th>Forecast</th><th>Observed</th><th>Gap (pp)</th></tr></thead><tbody id="jobs"></tbody></table></div>
 </section>
+<section id="parts" hidden>
+<h2>What drives this job’s forecast?</h2>
+<p class="caption">Each row shows a modeled contribution from one edit and reference event. The terms add up to the predicted change for this job. An asterisk marks edits that must be present together. We did not measure these contributions in isolation.</p>
+<label>Application workflow<select id="channeljob"></select></label>
+<table><thead><tr><th>Edit</th><th>Event</th><th>Effect (pp)</th></tr></thead><tbody id="contributions"></tbody></table>
+<strong id="totalparts"></strong>
+</section>
 <footer class="foot"><strong>Reading this evidence</strong>
 <p>Linux 6.12.123 and 6.12.122 are the original composition study. The 6.12.100 experiment tests an earlier release, with repeated combinations shown separately. Linux 6.12.124 tests the remaining 38 combinations on a newer release. On 6.14.11, compare the cold forecast with a revision informed by one separate build. The bars show one suite and release. Study decisions use the full registered populations.</p>
+<p>Linux 6.13.12 changes both the release and the workflows. The primary metric for that study averages the individual job errors. Change the error selector to see how the ranking changes when jobs are combined. The scatter always shows suite totals.</p>
 <p>Instruction counts measure work under emulation. They do not establish native throughput, latency or production safety.</p>
 <details><summary>Forecast lock for this method</summary><code id="lock"></code></details></footer>
 </main>
@@ -82,9 +94,13 @@ td:first-child{max-width:128px;overflow-wrap:anywhere}.method{grid-template-colu
 "use strict";
 const $=id=>document.getElementById(id);
 const {data,titles}=JSON.parse($("payload").textContent);
-const panels={standard:"Standard suite",applications:"Application suite",exporter:"Node Exporter",postgres:"PostgreSQL 17",anchors:"Standard · repeated recipes"};
+const panels={standard:"Standard suite",applications:"Application suite",exporter:"Node Exporter",postgres:"PostgreSQL 17",anchors:"Standard · repeated recipes",workloads:"New workflows"};
 const methods={cold:"Cold",frozen:"Frozen",refit:"Refit",copied:"Copy error",ensemble:"Ensemble",empirical:"Zero prior",corrected:"Field prior",diagonal:"Diagonal",updated:"Updated",field:"Field",reprofiled:"Reprofiled",exposure:"Exposure",joint:"Joint",sum:"Sum",nearest:"Nearest",historical:"Historical",zero:"Zero"};
-const checks={quality:"quality evidence",positive_in_both_releases:"improvement in both releases",
+methods.transfer="Transfer";methods.zero_prior="Zero prior";
+const checks={no_rejected_attempts:"complete first attempts",substantial_gain:"10% lower job error",
+lower_bound_field:"positive lower bound against the field",lower_bound_zero:"positive lower bound against zero",
+suite_below_zero:"suite error below zero change",suite_mae:"suite mean error at most 0.20 pp",suite_tail:"suite tail error at most 0.50 pp",
+quality:"quality evidence",positive_in_both_releases:"improvement in both releases",
 relative_gain_at_least_10_percent:"10% lower error than the standalone sum",
 positive_interval:"positive lower confidence limit",standard_mean:"mean error at most 0.20 pp",
 standard_p95:"95th percentile error at most 0.50 pp",sum_gain:"improvement over the standalone sum",
@@ -103,6 +119,8 @@ for(const m of ["cold","updated"]){
   }
 }
 const descriptions={
+transfer:"Learns a shared correction across 49 source jobs. It uses the clean 6.13.12 reference to predict eight unfamiliar workflows.",
+zero_prior:"Repeats the shared correction fit without the historical field rates.",
 cold:"Learns from 698 earlier comparisons. Whole releases are held out during tuning. No changed Linux 6.14.11 image supplied a measurement.",
 copied:"Applies the entire error from one separate 6.14.11 build to every target in this suite.",
 refit:"Trains the earlier ensemble again using the same 698 comparisons available to the cold model.",
@@ -159,19 +177,34 @@ function draw(chart,method,active){
     circle.onclick=()=>{$("build").value=dot.id;render()};
   }
 }
+function explainJob(chart,active,method){
+  const byJob=active.channels?.[method];
+  $("parts").hidden=!byJob;
+  if(!byJob)return;
+  menu("channeljob",chart.jobs,titles,$("channeljob").value);
+  const j=$("channeljob").value, terms=Object.entries(byJob[j]).filter(([,v])=>v!==0);
+  terms.sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));
+  $("contributions").replaceChildren();
+  for(const [t,v] of terms)row($("contributions"),[...t.split("/"),(v>0?"+":"")+v.toFixed(6)],v>0);
+  const total=terms.reduce((s,[,v])=>s+v,0);
+  $("totalparts").textContent=terms.length?"Predicted job change "+pct(total):"All contributions are zero for this job.";
+}
 function render(){
   const release=data[$("release").value], chart=release.panels[$("panel").value], method=$("method").value;
   const active=chart.dots.find(x=>x.id===$("build").value);
   $("gate").textContent=release.failed.length?"Study targets missed · "+release.failed.map(x=>checks[x]||x.replaceAll("_"," ")).join(", ")+". Research use only.":"Study targets met for this lab. Production use remains unapproved.";
   $("size").textContent=chart.dots.length+" builds · "+chart.n+" paired runs · "+chart.jobs.length+" workloads";
   const changed=release.update&&["updated","copied"].includes(method);
-  $("lock").textContent=changed?release.update:release.lock;$("mae").textContent=format(chart.mae[method])+" pp";
+  const loss=chart[$("loss").value];
+  $("lock").textContent=changed?release.update:release.lock;$("mae").textContent=format(loss[method])+" pp";
+  $("lossnote").textContent=($("loss").value==="mae"?"One absolute error for each paired run.":"Each job receives equal weight within each paired run.")+" Lower is better. Units are percentage points.";
   $("reference").hidden=!chart.reference;
   if(chart.reference)$("spread").textContent="Across "+chart.reference.n+" unchanged reference guests in this suite and release, the average absolute difference within a cycle was "+format(chart.reference.spread)+" pp. This gives context for the errors. It is not a lower bound.";
   $("bars").replaceChildren();$("explain").textContent=changed&&method==="updated"?
     "Adjusts the cold forecast using one separate calibration build. Only terms shared with that build can transmit its measured error.":descriptions[method];
-  const max=Math.max(...Object.values(chart.mae),1e-10);
-  for(const [name,value] of Object.entries(chart.mae).sort((a,b)=>a[1]-b[1])){
+  if(release.method==="transfer"&&method==="field")$("explain").textContent="Uses the original 14 event rates with the clean 6.13.12 count and profile for each new workflow.";
+  const max=Math.max(...Object.values(loss),1e-10);
+  for(const [name,value] of Object.entries(loss).sort((a,b)=>a[1]-b[1])){
     const button=document.createElement("button");button.className="method";
     button.setAttribute("aria-pressed",String(name===method));
     const key=document.createElement("span"), num=document.createElement("span");
@@ -188,6 +221,7 @@ function render(){
   const jobs=chart.jobs.map((k,i)=>[titles[k],active.byJob[method][i],active.actual[i]]);
   const gap=a=>Math.abs(a[1]-a[2]);jobs.sort((a,b)=>gap(b)-gap(a));
   $("jobs").replaceChildren();for(const j of jobs)row($("jobs"),[j[0],pct(j[1]),pct(j[2]),format(gap(j))],j[2]>0);
+  explainJob(chart,active,method);
 }
 function choosePanel(){
   const d=data[$("release").value],selected=d.panels[$("panel").value];
@@ -196,12 +230,14 @@ function choosePanel(){
   render();
 }
 function chooseRelease(){
+  $("loss").value=data[$("release").value].method==="transfer"?"jobMAE":"mae";
   menu("panel",Object.keys(data[$("release").value].panels),panels,$("panel").value);
   choosePanel();
 }
 menu("release",Object.keys(data),{},"6.12.123");
 $("release").onchange=chooseRelease;$("panel").onchange=choosePanel;
 $("method").onchange=render;$("build").onchange=render;
+$("loss").onchange=render;$("channeljob").onchange=render;
 chooseRelease();
 </script>
 </html>

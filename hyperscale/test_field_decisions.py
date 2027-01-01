@@ -18,11 +18,22 @@ class DecisionTests(unittest.TestCase):
                 for cycle, y in ((2, 1.), (1, -3.))]
         chart = view.series(rows, {"a": point}, ["job"])
         self.assertEqual(chart["mae"]["cold"], 2.)
+        self.assertEqual(chart["jobMAE"]["cold"], 2.)
         self.assertEqual(chart["dots"][0]["mean"], -1.)
         self.assertEqual(chart["dots"][0]["actual"], [-1.])
         self.assertEqual(chart["dots"][0]["runs"], [-3., 1.])
         with self.assertRaisesRegex(ValueError, "different forecast"):
             view.series(rows, {"a": {**point, "suite_pct": {"cold": -4.}}}, ["job"])
+
+    def test_job_errors_cannot_cancel_in_primary_workflow_view(self):
+        observed = {"left": 2., "right": -2.}
+        point = {"suite_pct": {"transfer": 0.},
+                 "job_pct": {"transfer": dict.fromkeys(observed, 0.)}}
+        row = {"build": "test", "cycle": 1, "measured_pct": 0., "job_pct": observed,
+               "error_pp": {"transfer": 0.}, "predictions_pct": point["suite_pct"]}
+        record = view.series([row], {"test": point}, list(observed))
+        self.assertEqual(record["mae"]["transfer"], 0.)
+        self.assertEqual(record["jobMAE"]["transfer"], 2.)
 
     def test_plot_includes_zero_and_labels_each_build(self):
         for values in ([0.], [-5., -1.5], [2.1], [-.1, .3]):

@@ -14,6 +14,7 @@ from ..transport.design import ANCHORS, DATA as SECOND, RELEASE
 from ..unseen.design import DATA, LAB, RELEASES, require
 from ..unseen.records import PANELS, digest, put, read
 from ..unseen.scoring import rounded
+from ..workloads import design as workloads
 
 
 HERE = Path(__file__).resolve().parent
@@ -35,6 +36,9 @@ def series(records, points, jobs):
     require(count and len(set(map(len, cells.values()))) == 1, "missing repetitions")
     means = {m: mean(r["error_pp"][m] for r in records)
              for m in records[0]["predictions_pct"]}
+    job_means = {m: mean(abs(points[r["build"]]["job_pct"][m][j] -
+                         (r["job_pct"] if "job_pct" in r else r["observed_jobs_pct"])[j])
+                         for r in records for j in jobs) for m in means}
     dots = []
     for name, obs in sorted(cells.items()):
         pred = points[name]
@@ -45,10 +49,28 @@ def series(records, points, jobs):
         dots.append({"id": name, "mean": mean(runs), "runs": runs, "actual": by_job,
                      "prediction": pred["suite_pct"], "byJob": {
                          m: [table[j] for j in jobs] for m, table in pred["job_pct"].items()}})
-    return {"n": count, "mae": means, "dots": dots, "jobs": jobs}
+    return {"n": count, "mae": means, "jobMAE": job_means, "dots": dots, "jobs": jobs}
 
 
-def dataset(root=DATA, second=SECOND, third=forward.DATA, fourth=cross.DATA):
+def additional(folder):
+    report, lock = read(folder/"results.json"), read(folder/"lock.json")
+    require(all(digest(folder/k) == v for k, v in report["inputs"].items()) and
+            lock["files"]["forecasts.json"] == digest(folder/"forecasts.json"),
+            "changed job transfer records")
+    predictions = read(folder/"forecasts.json")["forecasts"]
+    panel = series(read(folder/"pairs.json"), predictions, workloads.JOBS)
+    for view, field in (("mae", "suite"), ("jobMAE", "primary")):
+        require(all(abs(error-report[field][k]["mae_pp"]) < 1e-8
+                    for k, error in panel[view].items()), "different application summary")
+    panel["reference"] = {"n": 20, "spread": report["reference_dispersion"]["mae_pp"]}
+    for dot in panel["dots"]:
+        dot["channels"] = predictions[dot["id"]]["channel_pp"]
+    return {"method": "transfer", "panels": {workloads.PANEL: panel},
+            "failed": [k for k, ok in report["checks"].items() if not ok],
+            "lock": digest(folder/"lock.json")}
+
+
+def dataset(root=DATA, second=SECOND, third=forward.DATA, fourth=cross.DATA, fifth=workloads.DATA):
     with (LAB/"guest/cases.tsv").open() as stream:
         titles = {r["id"]: r["title"] for r in csv.DictReader(stream, delimiter="\t")
                   if r["id"] != "noop"}
@@ -96,7 +118,13 @@ def dataset(root=DATA, second=SECOND, third=forward.DATA, fourth=cross.DATA):
                          "lock": lock_hash}
         if release == cross.RELEASE:
             data[release]["update"] = digest(path/"update-lock.json")
-    require(sum(p["n"] for r in data.values() for p in r["panels"].values()) == 842,
+    data[workloads.RELEASE] = additional(fifth)
+    extra = {"bundle": "Git bundle and clone", "snapshot": "SQLite backup and restore",
+             "ledger": "Redis transactions", "stream": "Compressed CSV round trip"}
+    titles.update(extra)
+    titles.update({j+"stats": v+" with metrics" for j, v in extra.items()})
+    require(set(workloads.JOBS) <= set(titles) and len(titles) == 57, "missing workflow label")
+    require(sum(p["n"] for r in data.values() for p in r["panels"].values()) == 902,
             "incomplete study")
     return rounded({"titles": titles, "data": data})
 
