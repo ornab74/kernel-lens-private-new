@@ -147,7 +147,7 @@ def calibrate(data, stocks, stock, panel, baseline):
     require(np.min(combined) > -100, "impossible cold projection")
     record = {**selection, "jobs": list(PANELS[panel]), "rows": len(data.x),
               "blocks": len(set(data.controls)), "refit": refit,
-              "scales": denom.round(12).tolist(),
+              "scales": denom.tolist(),
               "coefficients": {str(i): fit_params[t].round(12).tolist()
                                for i, t in enumerate(OPTIONS) if t in fit_params}}
     rows = {}

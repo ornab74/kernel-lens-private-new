@@ -8,8 +8,9 @@ import unittest
 
 import numpy as np
 
-from hyperscale.crossseries import audit, design, guests, learn, scoring, study
+from hyperscale.crossseries import audit, design, guests, learn, portable, scoring, study
 from hyperscale.forward import design as forward, learn as prior
+from hyperscale.shadow import package, qualify, reader
 from hyperscale.test_field_forward import artificial
 from hyperscale.unseen.records import PANELS
 
@@ -186,3 +187,47 @@ class TransferTests(unittest.TestCase):
             scoring.pairs(trials[1:]+[trials[-1]], estimates)
         with self.assertRaisesRegex(ValueError, "assignment"):
             scoring.pairs(trials, estimates, anchor=True)
+
+    def test_portable_vectors_and_operator_stop(self):
+        rng = np.random.default_rng(916)
+        params = {"terms": list(learn.TERMS), "panels": {},
+                  "options": [list(k) for k in learn.OPTIONS]}
+        update, estimates = {}, {}
+        for panel, jobs in PANELS.items():
+            rows = learn.history(*self.rows, self.stocks, panel)
+            rows.y[:] += rng.normal(size=rows.y.shape)*.01
+            rows.suite[:] += rng.normal(size=rows.suite.shape)*.01
+            old = prior.train(rows.take(rows.releases != forward.RELEASE), diagnostic=True)
+            doc, projected = learn.calibrate(rows, self.stocks, self.model, panel, old)
+            params["panels"][panel] = doc
+            cold = {k: {"suite_pct": {"cold": d["cold"][0]}, "job_pct": {"cold": d["cold"][1]}}
+                    for k, d in projected.items()}
+            anchor = {"build": design.ANCHOR, "measured_pct": -.3, "panel": panel}
+            update[panel], estimates[panel] = learn.update(self.model, cold, anchor, [100]*3, panel)
+        meta = package.parameters(self.model, "a"*64, [])
+        meta["prospective_stage"] = "updated"
+        meta["residuals"] = portable.collapse(self.model, params, update)
+        for key, recipe in design.TARGETS.items():
+            for panel in PANELS:
+                target = estimates[panel][key]
+                actual = reader.projection(meta, panel, recipe)
+                self.assertAlmostEqual(actual["change_pct"], target["suite_pct"]["updated"], 8)
+                for j in PANELS[panel]:
+                    self.assertAlmostEqual(actual["jobs_pct"][j], target["job_pct"]["updated"][j], 8)
+        with TemporaryDirectory() as tmp:
+            image = Path(tmp)/"kernel"
+            image.write_bytes(b"fixture")
+            sha = reader.identity(image)
+            recipe = list(design.TARGETS["mib-pair-sfv"])
+            expected = reader.projection(meta, "standard", recipe)
+            entry = {"release": design.RELEASE, "name": "mib-pair-sfv", "model": "updated",
+                     "components": recipe, "verified_panels": {"standard": reader.signature(expected)}}
+            data = {**reader.BASE, "images": {sha: entry}, "models": {"updated": meta}}
+            bundle = Path(tmp)/"reader.pyz"
+            bundle.write_bytes(package.package(data)[0])
+            code, out = qualify.invoke(bundle, "--image", image)
+            self.assertEqual((code, out["reason"]), (3, "prospective_research_only"))
+            code, out = qualify.invoke(bundle, "--image", image, "--research")
+            self.assertEqual((code, out["change_pct"]), (0, expected["change_pct"]))
+            code, out = qualify.invoke(bundle, "--image", image, "--research", disable=True)
+            self.assertEqual((code, out["reason"]), (3, "operator_disabled"))

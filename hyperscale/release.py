@@ -12,7 +12,7 @@ from tempfile import TemporaryDirectory
 
 import restore
 
-from .crossseries import audit as new_audit, design as crossseries, study as new_study
+from .crossseries import audit as new_audit, design as crossseries, portable, study as new_study
 from .decisions import figures, study as decisions, view
 from .forward import design as forward
 from .measurement import replay as measured
@@ -202,7 +202,7 @@ def inventory():
                       "measurement"):
         root = ROOT/directory
         selected.update(root.glob("*.py"))
-        for name in ("PLAN.md", "UNCERTAINTY.md", "DRILL.md", "FORWARD.md", "METHODS.md",
+        for name in ("PLAN.md", "UNCERTAINTY.md", "DRILL.md", "FORWARD.md", "METHODS.md", "READER.md",
                      "linux-6.12.100.config", "linux-6.14.11.config", "config.sha256",
                      "explorer.html.in", "Workload-Evidence.html",
                      "lens.pyz", "lens.json", "timing.json"):
@@ -239,6 +239,7 @@ def replay():
     timing(manifest)
     extra = new_study.score(crossseries.DATA, True)
     new_audit.run(crossseries.DATA, scores=True)
+    prospective = {s: portable.build(crossseries.DATA, s) for s in ("cold", "updated")}
     intervals = measured.run(True)
     catalog = {v: objects(v) for v in SUBJECTS}
     for v, folder in drill.COHORTS.items():
@@ -274,6 +275,7 @@ def replay():
             "runtime_entries": runtime_receipts(), "counts": totals, "reader": manifest,
             "attempts": history, "inventory": inventory(), "cross_series_failed_checks": missed,
             "userspace_review_flags": intervals["review_intervals"],
+            "prospective_readers": prospective,
             "production_authorized": False}
 
 
