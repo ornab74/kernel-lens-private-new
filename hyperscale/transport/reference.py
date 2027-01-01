@@ -15,7 +15,7 @@ from ..unseen.protocol import seal
 from ..unseen.records import (PANELS, RAW, check, counts, digest, pack, parse, put,
                               read, tag, unpack)
 from ..unseen.training import ANCHORS, exposures
-from .design import DATA, PARAMETERS, RELEASE
+from . import design
 
 
 def profile(folder, panel):
@@ -50,14 +50,14 @@ def stock_folder(dest, panel, name):
     return dest / "setup" / panel / name
 
 
-def inputs(dest, source, key, seen):
+def inputs(dest, source, key, seen, cohort=design):
     """Update the reference only. Keep previous model parameters frozen."""
     recorded, features, totals = {}, {}, {}
     for panel in PANELS:
         samples = []
         for _, name, mode in labels(panel):
             folder = stock_folder(dest, panel, name)
-            trial = check(folder, panel, RELEASE, key, mode)
+            trial = check(folder, panel, cohort.RELEASE, key, mode)
             trial_id = tag(trial)
             require(trial_id not in seen, "repeated reference observation")
             seen.add(trial_id)
@@ -71,8 +71,8 @@ def inputs(dest, source, key, seen):
     return {**source, "features": features, "counts": totals}, recorded
 
 
-def inventory(dest, key):
-    case = {"release": RELEASE, "build": "reference", "mode": "kunit"}
+def inventory(dest, key, cohort=design):
+    case = {"release": cohort.RELEASE, "build": "reference", "mode": "kunit"}
     raw = (dest / "setup/kunit.json.gz").read_bytes()
     recorded = parse(unpack(raw, case, quality.FILES)["trial.json"])
     quality.inspect(raw, case, key, kunit_expected=recorded)
@@ -81,21 +81,22 @@ def inventory(dest, key):
     return {k: recorded[k] for k in ("passed", "suites", "skipped")}
 
 
-def collect(dest, images, runtime, panel, scratch, workers, kunit):
-    keys = seal(dest, RELEASE, True, **PARAMETERS)
+def collect(dest, images, runtime, panel, scratch, workers, kunit, cohort=design):
+    keys = seal(dest, cohort.RELEASE, True, **cohort.PARAMETERS)
     key = keys["reference"]
     image = images / "reference"
     require(digest(image) == key, "wrong reference")
     preflight(runtime, panel)
     if kunit:
         path = dest / "setup/kunit.json.gz"
-        case = {"release": RELEASE, "build": "reference", "mode": "kunit"}
+        case = {"release": cohort.RELEASE, "build": "reference", "mode": "kunit"}
         if not path.exists():
             with tempfile.TemporaryDirectory(dir=scratch) as tmp:
                 work = Path(tmp)
                 run_guest(image, runtime, work, "kunit", "standard")
                 put(path, pack(case, work, quality.FILES))
-        print("Reference KUnit", {k: len(v) for k, v in inventory(dest, key).items()}, flush=True)
+        print("Reference KUnit", {k: len(v) for k, v in inventory(dest, key, cohort).items()},
+              flush=True)
 
     def execute(item):
         _, name, mode = item
@@ -105,7 +106,7 @@ def collect(dest, images, runtime, panel, scratch, workers, kunit):
                 work = Path(tmp)
                 try:
                     run_guest(image, runtime, work, mode, panel)
-                    check(work, panel, RELEASE, key, mode)
+                    check(work, panel, cohort.RELEASE, key, mode)
                     files = RAW if mode == "measure" else ("profiles.tar.gz", "serial.txt", "trial.json")
                     for file in files:
                         put(out / file, (work / file).read_bytes())
@@ -116,7 +117,7 @@ def collect(dest, images, runtime, panel, scratch, workers, kunit):
                         if not log.exists():
                             put(log, path.read_bytes())
                     raise
-        check(out, panel, RELEASE, key, mode)
+        check(out, panel, cohort.RELEASE, key, mode)
         if mode == "profile":
             profile(out, panel)
         print(panel, name, "verified", flush=True)
@@ -125,10 +126,10 @@ def collect(dest, images, runtime, panel, scratch, workers, kunit):
         list(pool.map(execute, labels(panel)))
 
 
-if __name__ == "__main__":
+def main(cohort=design):
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("runtime", type=Path)
-    cli.add_argument("--dest", type=Path, default=DATA)
+    cli.add_argument("--dest", type=Path, default=cohort.DATA)
     cli.add_argument("--images", type=Path, required=True)
     cli.add_argument("--panel", default="standard", choices=PANELS)
     cli.add_argument("--scratch", type=Path)
@@ -137,4 +138,8 @@ if __name__ == "__main__":
     args = cli.parse_args()
     if args.kunit and args.panel != "standard":
         cli.error("register the KUnit inventory with the standard suite")
-    collect(**vars(args))
+    collect(**vars(args), cohort=cohort)
+
+
+if __name__ == "__main__":
+    main()
