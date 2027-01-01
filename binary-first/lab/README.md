@@ -6,7 +6,7 @@ All three operate on a deliberately small problem. A program transforms
 each raw grayscale byte independently. You provide the desired output
 for each of the 256 possible input values.
 
-[Twenty methods and the science](../INNOVATIONS.md) · [Draw and export in a browser](../studio/README.md) ·
+[Twenty methods and the science](../INNOVATIONS.md) · [Inspect the bits offline](../studio/Bit-Writer.html) · [Draw and export in a browser](../studio/README.md) ·
 [The custom window](../README.md) · [Example prediction](example/README.md)
 
 ## Try it with no compiler, Python or network
@@ -130,9 +130,18 @@ Use an executable temporary directory. Set both math thread limits
 before importing NumPy. The frozen weights and numerical traces are
 in [results](results). No retraining is required.
 
+Run `python3 -B verify.py` for the combined quick check. Add `--history`
+in a full Git checkout to verify the sequence of published plans, models
+and results. This includes the append-only population extension in
+[JOIN.md](JOIN.md) before collecting the expanded sample. Use `--full`
+for all x86-64 process replays, `--ports` to include the two QEMU
+emulators and `--browser` for the [browser tests](../studio/README.md).
+Combining `--full` with `--browser` also checks both browser implementations
+across the full held-out population. The individual commands follow.
+
 ```sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-python3 -B -m unittest test_lab -v
+python3 -B -m unittest test_lab test_writers -v
 python3 -B direct.py check
 python3 -B brain.py --verify
 python3 -B join.py --verify

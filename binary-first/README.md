@@ -2,6 +2,7 @@
 
 **[Twenty ways to write a program before its source exists](INNOVATIONS.md)**
 · **[Run the standalone neural writer](lab/README.md)**
+· **[Explore individual predicted bits](studio/Bit-Writer.html)**
 · **[Draw a curve and export an ELF](studio/README.md)**
 
 The desktop app below tests prompts and source recovery. The

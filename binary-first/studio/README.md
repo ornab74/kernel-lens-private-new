@@ -1,5 +1,29 @@
 # Proof Studio
 
+There are two offline pages. [Proof Studio](Proof-Studio.html) lets you draw
+an arbitrary tone curve and get a working Linux program. [Bit Writer](Bit-Writer.html)
+shows what the conditional model can do in **one attempt**. It refuses
+export when the model is wrong. Both are self-contained HTML files.
+
+## Inspect a neural prediction
+
+Save [Bit-Writer.html](Bit-Writer.html) and open it locally. The page
+contains the [actual Linux writer](../lab/proof-brain) as data. Its
+[JavaScript reader](readbrain.js) finds the matrices at their known file
+offsets and reproduces the numerical inference. The first selection
+predicts 20 arithmetic bytes for a 535-byte file. Move the bit slider
+to examine earlier decisions, including padding. Choose **Studio** in
+the curve menu for a failure. The prediction for that curve gets 36
+levels right. There are 220 differences, even though the curves look
+almost identical on screen.
+
+The Linux writer, the requested curve and any accepted output can be
+downloaded separately. The page gives commands for checking the result
+on x86-64 Linux. The browser reads the embedded weights as data and
+never executes native bytes.
+
+## Draw a curve for an exact writer
+
 Download [Proof-Studio.html](Proof-Studio.html) and open the saved file in a current
 browser. GitHub displays the source when you click the file. Use **Download raw
 file** to get the working page. The trained model, code, screenshot channel,
@@ -49,9 +73,12 @@ existing lab artifacts. The builder refuses to overwrite files.
 
 ```sh
 python3 -B build.py --verify
+python3 -B bitpage.py --verify
 python3 -B build.py --out /tmp/my-studio.html
 python3 -B check.py
+python3 -B check_bits.py
 OPENBLAS_NUM_THREADS=1 python3 -B check.py --full --ports
+OPENBLAS_NUM_THREADS=1 python3 -B check_bits.py --full
 ```
 
 The browser test uses Playwright for Python and an installed Chromium on
@@ -60,5 +87,8 @@ checks downloads against the independent Python implementation, runs
 the recognized x86-64 files, and checks layouts down to 320 pixels.
 `--ports` adds QEMU user-mode execution of two foreign downloads.
 `--full` uses NumPy to compare every scalar ELF and both search counts
-against Python on the entire 15,210-function holdout. These tests need an
+against Python on the entire 15,210-function holdout. The Bit Writer
+check compares the browser with the freestanding native process for
+all 21 presets. Its `--full` mode checks every decision and accepted ELF
+on the same holdout. These tests need an
 executable temporary directory and a browser with BigInt and DecompressionStream.
