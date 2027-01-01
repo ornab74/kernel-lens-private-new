@@ -471,6 +471,16 @@ rules had slightly lower median time through verification than the
 native batch writer. Starting fewer processes explains much of the
 opportunity.
 
+The [seventh experiment](check/README.md#how-long-did-generation-and-checking-take)
+asked whether checking could also be batched. A second program with
+569 bytes of directly encoded instructions checks both arithmetic
+paths and the entire archive against independent response curves.
+Creating and checking 256 programs took a median 3.22 ms, a 3.42×
+paired improvement over checking the same files in resident Python.
+For single requests the Python reader won. Saving, reading back and
+running all 256 files raised the median total to 157.38 ms. The
+arithmetic check cannot test system calls or the loader.
+
 The [Linux workload research](../hyperscale/README.md) is a different
 experiment. Those kernels underwent conventional source builds. Their
 instruction counts cannot be reported as gains from these writers.

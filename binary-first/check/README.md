@@ -127,6 +127,53 @@ interleaving of system calls. These experiments check specific layouts
 on one host. They do not formally verify the processor, operating system,
 checker, model or user's intent.
 
+## How long did generation and checking take?
+
+**For 256 programs, the native verifier helped. For one, the resident
+Python reader was faster.** Each method began with exactly the same
+text, called the same native writer and received the entire archive.
+The first two checked the same bytes and curves in memory. The third
+also saved, reopened and executed each program, verifying every byte
+of a 4,111-byte response. All three had prepared curves available.
+
+| Endpoint | One program, median | 256 programs, median | 256 programs, p95 |
+|---|---:|---:|---:|
+| Create and check in resident Python | **1.427 ms** | 11.012 ms | 14.551 ms |
+| Create and check in a new native process | 1.624 ms | **3.222 ms** | **4.535 ms** |
+| Native check plus files and execution | 2.054 ms | 157.375 ms | 197.775 ms |
+
+On 32 groups of 256 programs, the median paired speedup for creation
+and checking was **3.421×** with a 95% interval of **3.307× to 3.627×**.
+All 32 groups favored the native checker. The lower endpoint exceeded
+the required 1.10×. At the median duration, that is roughly **79,452
+generated and statically checked programs per second**. Including
+files and execution, the corresponding figure is **1,627 per second**.
+The second rate includes additional work. A static comparison leaves
+the loader and stream behavior untested.
+
+We measured 8,192 distinct functions. Each group also contributed its
+first member to a separate single-request measurement. There the
+paired ratio was 0.597×. Only 3 of 32 groups favored the native process.
+Across five randomized rounds, the study checked 123,360 programs and
+ran 41,120 of them. Response checks covered 169,044,320 live output bytes.
+
+For the primary ratio we divided the Python time by the native time
+within matched group and round. We used the median of five ratios
+for each group, then the median of those 32 values. The interval uses
+40,000 resamples of whole groups. Ratios of the unpaired medians
+shown above can differ from the paired estimates.
+
+We pinned the trial to one logical CPU on an Intel Xeon Platinum
+8573C and ran no QEMU system guests during measurement. It used Linux x86-64,
+Python 3.12.14, NumPy 2.3.5 and memory-backed files. Calls, input
+transfer and exits were timed. Training, computing specifications,
+durable storage and waiting for enough requests to fill a batch were
+excluded. The previous batch experiment used different tasks, checks
+and test streams. Its times cannot serve as a matched control here.
+
+[Timing code](time_check.py) · [960 raw measurements](observations.json)
+· [Recomputed statistics](speed.json)
+
 ## Reproduce
 
 Use Python 3.11 or newer, NumPy and an executable temporary filesystem
@@ -137,5 +184,6 @@ standard library. The final command executes tens of thousands of tests.
 python3 -B checker.py
 python3 -B -m unittest test_check
 cat ../batch/expected-00?.u8 ../batch/example.tar | python3 -B reference.py
+python3 -B time_check.py verify
 python3 -B validate_check.py
 ```

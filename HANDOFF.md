@@ -15,6 +15,11 @@ separates a 73.08× creation speedup in memory from a 1.74× speedup
 with individual file and execution checks. Both compare the same
 writer called at different batch sizes. The [offline prompt editor](binary-first/studio/Word-Writer.html)
 can download all three writers and reproduce their files in the browser.
+The [seventh study](binary-first/check/README.md#how-long-did-generation-and-checking-take)
+added a directly encoded checker. It gave a 3.42× gain over equivalent
+Python checks at 256 files including generation. Python was quicker at
+one file. Both checks take independent curves and leave actual file
+execution to a separate step.
 
 Try the [controlled prompt writer](binary-first/words/README.md),
 the [stateful stream learner](binary-first/streams/README.md) or

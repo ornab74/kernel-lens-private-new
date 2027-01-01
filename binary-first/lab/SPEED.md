@@ -198,6 +198,14 @@ over one launch per prompt were 73.08× and 1.74× respectively. The
 experiment includes the earlier two-process pipeline and a resident
 Python implementation. It used 8,192 additional prompt tasks.
 
+The [seventh study](../check/README.md#how-long-did-generation-and-checking-take)
+timed the same writer with two checkers on another 8,192 distinct
+functions. Creation plus checking took 3.22 ms per 256 programs with
+the native checker and 11.01 ms with the resident Python reader.
+The paired gain was 3.42×. The Python reader won for single requests.
+Checking the arithmetic in memory leaves actual loading and execution
+as separate tests.
+
 ## Recheck the calculations
 
 ```sh
