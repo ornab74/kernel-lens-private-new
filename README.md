@@ -25,5 +25,6 @@ In a regular clone on the main branch, restore the desired group.
     python3 restore.py --group field-6.12.122
     python3 restore.py --group field-6.12.123
     python3 restore.py --group field-6.12.124
+    python3 restore.py --group field-6.13.12
     python3 restore.py --group field-6.14.11
     python3 restore.py --group field-source
