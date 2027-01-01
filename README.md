@@ -8,6 +8,8 @@ This project measures Linux 6.12.123 changes in isolated QEMU guests and traces 
 
 **[Binary-first research](binary-first/INNOVATIONS.md)** explores a separate
 question. Can a model write a working program before any source exists?
+Use a [small checkout](binary-first/CHECKOUT.md) to skip the archived
+kernel builds.
 Try the [prompt-to-executable demo](binary-first/words/README.md),
 the [batch writer for up to 256 programs](binary-first/batch/README.md),
 the [standalone neural writer](binary-first/lab/README.md), the
