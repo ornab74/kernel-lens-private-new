@@ -1,0 +1,74 @@
+{
+  "sources": {
+    "PLAN.md": "ac51ab750af578394500b4b26c18a7aba7abc50ac1873c0f1d1dde63bf0f7662",
+    "examples.txt": "3270eb07b59fee74101c2409f730e294e904c2267f9009938051c2eee7e787ab",
+    "model.json": "8c4f9dd9c9602a7d5417dbeae3e6ae6994a146770c48213e04dd88b118518b7f",
+    "proof-words": "98fb025cbc96bfdf3a3fb5004c81a71ac6d9e44a9aaea64fa2b4841d0e2e5c01",
+    "fit.py": "2ff594d2e8841268732887164a376b00591196a4b73025a33e5a3317f6b83b2e",
+    "emit.py": "b9f33f15a5d0bae501f9e6f3f3152bbe77ac7335720ff11465df11fd020ee062",
+    "validate_words.py": "b64c5480ab0dbe1b0d55b55b8746b6b9714a02ad4c5dd852f27164774558c92e",
+    "readback.py": "04ef94a4ff30d50623ffd8d17c0f7fb8741d3fbf9ac81256b87df7b7ad060f3d",
+    "../lab/brain.py": "c675163f83d6b6a0766d82c381178389c04808e1a27eace213c9936b717b7d5f",
+    "../lab/raster.py": "f0d2e90f6ccf356687f438854cbf9b5669c590f2b00a252919abaf056215682e",
+    "../lab/pixels.py": "a57e9cf2d0bcc6fa47d37052bbbb39c92df021f52546521f69186850c72bf977",
+    "../lab/baseline/entry.S": "cf195d43498fdbea8aab11e646079ed2d28197572e2463bc869a0ae2e2a18daa"
+  },
+  "negative_controls": {
+    "refused_with_empty_output": 289,
+    "accepted_boundaries": 2,
+    "full_output_device_error": 1
+  },
+  "comparators": {
+    "held_words": 502,
+    "nearest_training_word": 0,
+    "manual_rule": 502
+  },
+  "groups": {
+    "single": {
+      "prompts": 2047,
+      "distinct_functions": 513,
+      "attempted": {
+        "add_fresh": 1000,
+        "add_exploratory": 4,
+        "add_training": 16,
+        "subtract_fresh": 1000,
+        "subtract_exploratory": 4,
+        "subtract_training": 16,
+        "fixed": 7
+      },
+      "passed": {
+        "add_fresh": 1000,
+        "add_exploratory": 4,
+        "add_training": 16,
+        "subtract_fresh": 1000,
+        "subtract_exploratory": 4,
+        "subtract_training": 16,
+        "fixed": 7
+      },
+      "verified_bytes": 17282821,
+      "ordered_digest": "7e5c2cf0e2a0134634099a3426f31f66eb8775c87d417a6f135cb5b8b82f2bdd"
+    },
+    "compositions": {
+      "prompts": 4096,
+      "distinct_functions": 4096,
+      "attempted": {
+        "3_clauses": 1477,
+        "2_clauses": 1034,
+        "4_clauses": 1585
+      },
+      "passed": {
+        "3_clauses": 1477,
+        "2_clauses": 1034,
+        "4_clauses": 1585
+      },
+      "verified_bytes": 34582528,
+      "ordered_digest": "761d5776cb9f4ab0d146dd8962ab83741d1eee61c557ada92c804719d4c4b314"
+    }
+  },
+  "held_out": {
+    "distinct_words": 502,
+    "distinct_functions": 502
+  },
+  "recovered_c_checks": 48,
+  "mismatches": []
+}
