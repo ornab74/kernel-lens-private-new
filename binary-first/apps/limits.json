@@ -1,0 +1,155 @@
+{
+  "results": {
+    "find": {
+      "cases": {
+        "row_1048576": {
+          "bytes": 2,
+          "code": 0,
+          "input": "9ade80fe957cd487efd9bbb90df3d718e2626d167b71c623e667ca93e40550ca",
+          "reply": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "size": 1048577
+        },
+        "row_1048577": {
+          "bytes": 0,
+          "code": 2,
+          "input": "a84c18270f0885a32a7b2ca2e1ae9b943b59f9990f75c4c5e36cb553fca02c3b",
+          "reply": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 1048578
+        }
+      },
+      "program": {
+        "bytes": 4608,
+        "prompt": "count matching lines ignoring case in 64k blocks: error",
+        "sha256": "4b251b9c052ad764bb00e297ddc469f69aeba4e05b406e8016c7a7364fa632c5",
+        "target": "find"
+      },
+      "write_failure": 1,
+      "zero_fill": 1241088
+    },
+    "http": {
+      "cases": {
+        "row_max": {
+          "bytes": 39,
+          "code": 0,
+          "input": "2fc9822ca6e920672f0343495f6e4d5e8183b01cfcf0d486821f5d344db2e6de",
+          "reply": "961fa317b548a79d043cd9ed5c6fa45d8357b70003da4abaf0a1c873eb7b9e20",
+          "size": 1048577
+        },
+        "row_over": {
+          "bytes": 0,
+          "code": 2,
+          "input": "ed06aa4e26aea42d9c4acfa7b21538bfdd54986c23aed5982cdf350ba0fab5d3",
+          "reply": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 1048578
+        }
+      },
+      "program": {
+        "bytes": 4608,
+        "prompt": "summarize http by status as csv with ranges, strict in 64k blocks",
+        "sha256": "6055975e697a9fc7bc54c92b9968b3da526fe9c100fb2d7b47a8182798257f40",
+        "target": "http"
+      },
+      "write_failure": 1,
+      "zero_fill": 1256192
+    },
+    "pipe": {
+      "cases": {
+        "row_max": {
+          "bytes": 1048579,
+          "code": 0,
+          "input": "025a933bd5510f87667e0dfb079722375d8dd0c93733b5183ee84c31203f9cce",
+          "reply": "3bfe8ac825761f0b39246f20eb41cc03332578d0fda5e00cd5f5a872c409d765",
+          "size": 1048576
+        },
+        "row_over": {
+          "bytes": 0,
+          "code": 2,
+          "input": "5457bae8480e85825fba7b6ac5b4b3109a5a1659eed2a3d79d3d39050609a7e8",
+          "reply": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 1048577
+        }
+      },
+      "program": {
+        "bytes": 4608,
+        "prompt": "column 2 | at least 64 | plus 63 | divide 64 | annotate",
+        "sha256": "6bb6a6b34a606b6ad6be6ce8a392fa0a0b20f0448a05627e01eef6471a0e4787",
+        "target": "pipe"
+      },
+      "write_failure": 1,
+      "zero_fill": 1237056
+    },
+    "png": {
+      "cases": {
+        "capacity": {
+          "bytes": 67108923,
+          "code": 0,
+          "input": "f28103d51e0e7680882d228238b7beffed3eca166c6faf20e665c1bac5b407ad",
+          "reply": "73e3618cbf2214cd31fcb0daf8f7e75edf951ab1efc81e0f834629ac42e71629",
+          "size": 67108864
+        },
+        "height_8192": {
+          "bytes": 73791,
+          "code": 0,
+          "input": "781804823252a39bb03e0fc42093df525441118d0fc7dfa3ef8fe98d19c4c5b2",
+          "reply": "c5246b1b9c4f1f7017dea9d398349fd77ddd63c89b577704fba35b611f8a6fce",
+          "size": 24590
+        },
+        "height_8193": {
+          "bytes": 0,
+          "code": 2,
+          "input": "583e0e8e9522970f8b7aad0aa81e77180cbec3a3727833a7e5880c0eaf86388a",
+          "reply": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 24593
+        },
+        "one_over": {
+          "bytes": 0,
+          "code": 2,
+          "input": "b75b143ec02acbf1262682e8d6c4276b5224d7f0922c722a3118f044927a75d2",
+          "reply": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 67108865
+        }
+      },
+      "program": {
+        "bytes": 4608,
+        "prompt": "encode ppm as color png, original, straight, top down in 64k blocks",
+        "sha256": "0c36af36c050f9ce12ae73f6cc1506e0bab714b1c1182a2379f2c6dcff01e8d6",
+        "target": "png"
+      },
+      "write_failure": 1,
+      "zero_fill": 134492160
+    },
+    "sort": {
+      "cases": {
+        "capacity": {
+          "bytes": 53,
+          "code": 0,
+          "input": "538a07a608cfc254bcbb2565c31ee7c7d258968fceac9383f435719e3ac9d23c",
+          "reply": "fdbacb949eb5ce8238b14c6e1d7f45fa7dd4e9ae29300a545ced55ea62ab6238",
+          "size": 23592960
+        },
+        "one_over": {
+          "bytes": 0,
+          "code": 2,
+          "input": "5f1f89487fadaa047671367bbcd0c622ce07b840e80867cce73da4a49dc1771f",
+          "reply": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 23592962
+        }
+      },
+      "program": {
+        "bytes": 4608,
+        "prompt": "sort integers descending, unique, numbered, skip blanks in 64k blocks",
+        "sha256": "753dcea4b089265eaea3261da31ef5e607657532dd3089d98975399fcb0e1bc6",
+        "target": "sort"
+      },
+      "write_failure": 1,
+      "zero_fill": 34795520
+    }
+  },
+  "sources": {
+    "WRITERS.sha256": "85b07e20d94a1e2c58e74db7f1808d78ddb30a5a6ef2711a4e65068542988fbe",
+    "limits.py": "65f025519f2db31ded52c41466037d5e1970c36dcfa85b22924a0c2c560f025e",
+    "oracles.py": "7dd3b998f4a395faaa53c5be04ddb9889ac3cedea884735a02f3526867a25c8a",
+    "proof.py": "b84efaf8cb417ca6141a2ba38090ba2a9225dcd6530de87a2a8a104c1367b685",
+    "support.py": "c6d8d9304c498fc1069f4ee78bf6f2cefbe53d2ddd4a0ca56399de81795ab116"
+  }
+}
