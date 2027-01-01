@@ -1,0 +1,3129 @@
+{
+  "cases": {
+    "find-00001": {
+      "answer": [
+        2475,
+        "f6d82556cfbaaf18aa9153395e3d8ffd026ea27e0391a49120a81201fe7cfedb"
+      ],
+      "data": [
+        1011137,
+        "adea8d8051f2b7802f0bada346dffa65565522e7dcf3fd45749f8f84fc725a76"
+      ],
+      "group": "find",
+      "prompt": "print matching lines case sensitive in 64k blocks: error",
+      "raw": [
+        4608,
+        "c663e984f5862f1ace59e836d00d1e9fc5cea0be35d8ee5e95328c7bec99a3bd"
+      ],
+      "source": [
+        4667,
+        "82742038f333abd52ff2c70ac131b8177c45f3b8e5163420afb533a723c31e4a"
+      ],
+      "standard": [
+        "grep",
+        "-aF",
+        "--",
+        "error"
+      ],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder",
+        "utility"
+      ],
+      "writer": "proof-apps"
+    },
+    "find-00010": {
+      "answer": [
+        2475,
+        "f6d82556cfbaaf18aa9153395e3d8ffd026ea27e0391a49120a81201fe7cfedb"
+      ],
+      "data": [
+        1011137,
+        "adea8d8051f2b7802f0bada346dffa65565522e7dcf3fd45749f8f84fc725a76"
+      ],
+      "group": "find",
+      "prompt": "print matching lines ignoring case in 4k blocks: error",
+      "raw": [
+        4608,
+        "b768ed1f5d6ce8530be99fa9aa0fe8431d6fbeaf61691f018131f35f2bcd2427"
+      ],
+      "source": [
+        4667,
+        "c45c8a05d094e5396d73b8f750b55da99ba566fc98928532cc5afaba02faa1bb"
+      ],
+      "standard": [
+        "grep",
+        "-aF",
+        "-i",
+        "--",
+        "error"
+      ],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder",
+        "utility"
+      ],
+      "writer": "proof-apps"
+    },
+    "find-00100": {
+      "answer": [
+        1011138,
+        "b6b991d012f0a24df72f60c112db2911f74bfede406f748484bfb37b6eef387d"
+      ],
+      "data": [
+        1011137,
+        "adea8d8051f2b7802f0bada346dffa65565522e7dcf3fd45749f8f84fc725a76"
+      ],
+      "group": "find",
+      "prompt": "print matching nul records case sensitive in 4k blocks: error",
+      "raw": [
+        4608,
+        "bd17ecd186491a7cbba91dcd1767f82b872f5e94b53230a8eac9912c17d8df2a"
+      ],
+      "source": [
+        4667,
+        "f0acc0a4aba15b26bbdc7c8711508f2dbc6e9931da2366460b3881bc201d3fa1"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "find-00111": {
+      "answer": [
+        1011138,
+        "b6b991d012f0a24df72f60c112db2911f74bfede406f748484bfb37b6eef387d"
+      ],
+      "data": [
+        1011137,
+        "adea8d8051f2b7802f0bada346dffa65565522e7dcf3fd45749f8f84fc725a76"
+      ],
+      "group": "find",
+      "prompt": "print matching nul records ignoring case in 64k blocks: error",
+      "raw": [
+        4608,
+        "b03aa56e1fab38572853089acead05efdf8aa7baaea140b0913b8544d74d2965"
+      ],
+      "source": [
+        4667,
+        "5e71e555b08074444a6987700c3653817d3c1211a5301ac556859f5bcf4c9f1c"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "find-01000": {
+      "answer": [
+        1008662,
+        "ae290b989de5ed52bbbbf660e8435199a7994ea8a2eb30c832ddf8532546d8c2"
+      ],
+      "data": [
+        1011137,
+        "adea8d8051f2b7802f0bada346dffa65565522e7dcf3fd45749f8f84fc725a76"
+      ],
+      "group": "find",
+      "prompt": "print nonmatching lines case sensitive in 4k blocks: error",
+      "raw": [
+        4608,
+        "b574d304d988797c047dfc4c383c74de38ceb446328bf11071ce3b9b6af8f70f"
+      ],
+      "source": [
+        4667,
+        "9391a43942bd5f877a52881ac2f592a079f09115c2f4bc920b523bc301aae216"
+      ],
+      "standard": [
+        "grep",
+        "-aF",
+        "-v",
+        "--",
+        "error"
+      ],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder",
+        "utility"
+      ],
+      "writer": "proof-apps"
+    },
+    "find-01011": {
+      "answer": [
+        1008662,
+        "ae290b989de5ed52bbbbf660e8435199a7994ea8a2eb30c832ddf8532546d8c2"
+      ],
+      "data": [
+        1011137,
+        "adea8d8051f2b7802f0bada346dffa65565522e7dcf3fd45749f8f84fc725a76"
+      ],
+      "group": "find",
+      "prompt": "print nonmatching lines ignoring case in 64k blocks: error",
+      "raw": [
+        4608,
+        "9e1991e7ed9832acc65d54db95a349f67a7a6ef7225c09aa88fac5cb30e16946"
+      ],
+      "source": [
+        4667,
+        "31a50463158d0519aae6bc3540ecead966ec626b5e31f6b08287479892840584"
+      ],
+      "standard": [
+        "grep",
+        "-aF",
+        "-v",
+        "-i",
+        "--",
+        "error"
+      ],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder",
+        "utility"
+      ],
+      "writer": "proof-apps"
+    },
+    "find-01101": {
+      "answer": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "data": [
+        1011137,
+        "adea8d8051f2b7802f0bada346dffa65565522e7dcf3fd45749f8f84fc725a76"
+      ],
+      "group": "find",
+      "prompt": "print nonmatching nul records case sensitive in 64k blocks: error",
+      "raw": [
+        4608,
+        "034bd843fd55a96b928b92524fc47c7f88d4bb81e9fbe778d8aa4c3c60cf925a"
+      ],
+      "source": [
+        4667,
+        "1fccbea64d9e50c9029e77544edba63374d458c6f0f99bbd3128a381a8a75445"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "find-01110": {
+      "answer": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "data": [
+        1011137,
+        "adea8d8051f2b7802f0bada346dffa65565522e7dcf3fd45749f8f84fc725a76"
+      ],
+      "group": "find",
+      "prompt": "print nonmatching nul records ignoring case in 4k blocks: error",
+      "raw": [
+        4608,
+        "bfbb824f8caffd19181807f7c7da58470ffa6b6381691bafc3a6dd90db169f76"
+      ],
+      "source": [
+        4667,
+        "6e47b0ee04c5c054fbd167a1a5539316553b739a9b0d60eed64bdd018dabcbb2"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "find-10000": {
+      "answer": [
+        3,
+        "64aeb9975f234becd55bb4635e6e2f2da7a6b7bf0a896f0c07763bdfbfb31420"
+      ],
+      "data": [
+        1011137,
+        "adea8d8051f2b7802f0bada346dffa65565522e7dcf3fd45749f8f84fc725a76"
+      ],
+      "group": "find",
+      "prompt": "count matching lines case sensitive in 4k blocks: error",
+      "raw": [
+        4608,
+        "4c84c6722e514cf5018a0895d80ff61b432b4c696d572e28ba5d14d6b4568bfb"
+      ],
+      "source": [
+        4667,
+        "790d349185a38e549d2e01a0619d27265ea8885750d09f01b99fd7ba9d708577"
+      ],
+      "standard": [
+        "grep",
+        "-aF",
+        "-c",
+        "--",
+        "error"
+      ],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder",
+        "utility"
+      ],
+      "writer": "proof-apps"
+    },
+    "find-10011": {
+      "answer": [
+        3,
+        "64aeb9975f234becd55bb4635e6e2f2da7a6b7bf0a896f0c07763bdfbfb31420"
+      ],
+      "data": [
+        1011137,
+        "adea8d8051f2b7802f0bada346dffa65565522e7dcf3fd45749f8f84fc725a76"
+      ],
+      "group": "find",
+      "prompt": "count matching lines ignoring case in 64k blocks: error",
+      "raw": [
+        4608,
+        "4b251b9c052ad764bb00e297ddc469f69aeba4e05b406e8016c7a7364fa632c5"
+      ],
+      "source": [
+        4667,
+        "328f89b42abf6ad911e6824f1101cf5603c84dcba22e7a26207371317ac792ff"
+      ],
+      "standard": [
+        "grep",
+        "-aF",
+        "-c",
+        "-i",
+        "--",
+        "error"
+      ],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder",
+        "utility"
+      ],
+      "writer": "proof-apps"
+    },
+    "find-10101": {
+      "answer": [
+        2,
+        "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      ],
+      "data": [
+        1011137,
+        "adea8d8051f2b7802f0bada346dffa65565522e7dcf3fd45749f8f84fc725a76"
+      ],
+      "group": "find",
+      "prompt": "count matching nul records case sensitive in 64k blocks: error",
+      "raw": [
+        4608,
+        "1fe74e79d0e30ee6a7f34230f8a28776cdab7ce5423cf4fd5e8ac4e36178601e"
+      ],
+      "source": [
+        4667,
+        "90a16a7be7dbb3223387c687eff8e8db1dbeda29aced697295777afbaf4cfe75"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "find-10110": {
+      "answer": [
+        2,
+        "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      ],
+      "data": [
+        1011137,
+        "adea8d8051f2b7802f0bada346dffa65565522e7dcf3fd45749f8f84fc725a76"
+      ],
+      "group": "find",
+      "prompt": "count matching nul records ignoring case in 4k blocks: error",
+      "raw": [
+        4608,
+        "bb53b852c473a8e43a55830a64e8af1df98b18ecfeae8c499c6716eccb50f33d"
+      ],
+      "source": [
+        4667,
+        "2f31ebbf123ef189c6efc86e969e5fce59a2e35d11ba7ed01eba57e3f4e4de23"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "find-11001": {
+      "answer": [
+        6,
+        "455f7421003b2e7e4087be45b4c9158f9216d6753ccca04b5e2c8d6750fea2e2"
+      ],
+      "data": [
+        1011137,
+        "adea8d8051f2b7802f0bada346dffa65565522e7dcf3fd45749f8f84fc725a76"
+      ],
+      "group": "find",
+      "prompt": "count nonmatching lines case sensitive in 64k blocks: error",
+      "raw": [
+        4608,
+        "2b806da0db9468007a8dc622df7f294c9f0ea53df594f6d904827fa28f747918"
+      ],
+      "source": [
+        4667,
+        "33fc8ed67d90e3b4d15f926c8798dc84c8c64c0833f8ec2420a8f2385afc8fac"
+      ],
+      "standard": [
+        "grep",
+        "-aF",
+        "-c",
+        "-v",
+        "--",
+        "error"
+      ],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder",
+        "utility"
+      ],
+      "writer": "proof-apps"
+    },
+    "find-11010": {
+      "answer": [
+        6,
+        "455f7421003b2e7e4087be45b4c9158f9216d6753ccca04b5e2c8d6750fea2e2"
+      ],
+      "data": [
+        1011137,
+        "adea8d8051f2b7802f0bada346dffa65565522e7dcf3fd45749f8f84fc725a76"
+      ],
+      "group": "find",
+      "prompt": "count nonmatching lines ignoring case in 4k blocks: error",
+      "raw": [
+        4608,
+        "ddc390df146cc3c76038fd6476820de2e2459033476002ed255f5bab90bcf3bc"
+      ],
+      "source": [
+        4667,
+        "d783942c9df268644b01c49030b0b5a2434135b8ad95ced81c5d2961814aec92"
+      ],
+      "standard": [
+        "grep",
+        "-aF",
+        "-c",
+        "-v",
+        "-i",
+        "--",
+        "error"
+      ],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder",
+        "utility"
+      ],
+      "writer": "proof-apps"
+    },
+    "find-11100": {
+      "answer": [
+        2,
+        "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      ],
+      "data": [
+        1011137,
+        "adea8d8051f2b7802f0bada346dffa65565522e7dcf3fd45749f8f84fc725a76"
+      ],
+      "group": "find",
+      "prompt": "count nonmatching nul records case sensitive in 4k blocks: error",
+      "raw": [
+        4608,
+        "19e8fbcf7dcea918923b0bf1d23874ac49a5cf5a63305736176817632e852967"
+      ],
+      "source": [
+        4667,
+        "04dd81485fa23b284ed8408fe510c5ee7f3f7ee2b95d6c68548415ace5257fc9"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "find-11111": {
+      "answer": [
+        2,
+        "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      ],
+      "data": [
+        1011137,
+        "adea8d8051f2b7802f0bada346dffa65565522e7dcf3fd45749f8f84fc725a76"
+      ],
+      "group": "find",
+      "prompt": "count nonmatching nul records ignoring case in 64k blocks: error",
+      "raw": [
+        4608,
+        "429ea83185b71a5244fa7cc4c5c6faf072d5b840fef2886f14210e53cdaa79ac"
+      ],
+      "source": [
+        4667,
+        "6a65a6015147c72b374dc21d4325ba1e64117904583892f8bfc2f4c57139998a"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "gate-00001": {
+      "answer": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "data": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "group": "gate",
+      "prompt": "accept telemetry version 1, 32 bytes, level 2 or higher, devices 1 to 16, events 1 to 32",
+      "raw": [
+        152,
+        "a3200a9e743588e647324b274f060114200123a44955e3931f34c513cb379f1e"
+      ],
+      "source": [
+        2607,
+        "4b30649991f63fc508368f9308c6888b24395f1b44735539046dceb6ff171c31"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "gate-00010": {
+      "answer": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "data": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "group": "gate",
+      "prompt": "accept telemetry version 1, 32 bytes, level 2 or higher, devices 1 to 64, events 1 to 8",
+      "raw": [
+        152,
+        "dde4ccd02b16bf18ec7402963349d174e009558007ec95cdee396c734370c0d5"
+      ],
+      "source": [
+        2607,
+        "1c4b4e263f8999de00a5f0e7bbf28ba3ebd4d99349e13bb778472336678eb828"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "gate-00100": {
+      "answer": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "data": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "group": "gate",
+      "prompt": "accept telemetry version 1, 32 bytes, level 5 or higher, devices 1 to 16, events 1 to 8",
+      "raw": [
+        152,
+        "7428e52705f09da40d79d2d639d2174289cd9435e0443e93c37545f831f59d99"
+      ],
+      "source": [
+        2607,
+        "0648a976ce3479ff55cfb46bb08f75045ebccb0665e2ea66188a8329a968d1a0"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "gate-00111": {
+      "answer": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "data": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "group": "gate",
+      "prompt": "accept telemetry version 1, 32 bytes, level 5 or higher, devices 1 to 64, events 1 to 32",
+      "raw": [
+        152,
+        "fe3282f9243a6058f1bdaccd9eddbdda4e5736065b98f7ded40e80b4c177caab"
+      ],
+      "source": [
+        2607,
+        "f2d69df594b92f904d8a397e804f1bcb414106571f8939b7ee2792c7c2a94e67"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "gate-01000": {
+      "answer": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "data": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "group": "gate",
+      "prompt": "accept telemetry version 1, 256 bytes, level 2 or higher, devices 1 to 16, events 1 to 8",
+      "raw": [
+        152,
+        "95867322bac5a059cd238e907aba3efcb5e52d6fddf338b0447d98b2a4dd5297"
+      ],
+      "source": [
+        2607,
+        "df7947486ca4443cfeb55c582defcddffe0677c225bdc07728b8edf7b80461aa"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "gate-01011": {
+      "answer": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "data": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "group": "gate",
+      "prompt": "accept telemetry version 1, 256 bytes, level 2 or higher, devices 1 to 64, events 1 to 32",
+      "raw": [
+        152,
+        "2d4f0984d9b334610237e9e188a2375535be2c2b51d751715430381c0e9b51c5"
+      ],
+      "source": [
+        2607,
+        "688d162715ce255c6302aa2b5d2e3523a8dd106273379d170bb3e91d1e0d4410"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "gate-01101": {
+      "answer": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "data": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "group": "gate",
+      "prompt": "accept telemetry version 1, 256 bytes, level 5 or higher, devices 1 to 16, events 1 to 32",
+      "raw": [
+        152,
+        "04754cee6141d21b242e4e36d82481266dab60b0b3aa3bf2b7f687a495e382ac"
+      ],
+      "source": [
+        2607,
+        "eb0af7c67423248b33ac4d446b1d4669fd906edf6e86d6b43f78813a38142b37"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "gate-01110": {
+      "answer": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "data": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "group": "gate",
+      "prompt": "accept telemetry version 1, 256 bytes, level 5 or higher, devices 1 to 64, events 1 to 8",
+      "raw": [
+        152,
+        "105f11a0cad39e01362ab7da04638cf400503c94fb130836b45512e71f86207e"
+      ],
+      "source": [
+        2607,
+        "5ded831f15f187927f9fdde42df9c31a45a76910050d8a5e51642cf37623b090"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "gate-10000": {
+      "answer": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "data": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "group": "gate",
+      "prompt": "accept telemetry version 2, 32 bytes, level 2 or higher, devices 1 to 16, events 1 to 8",
+      "raw": [
+        152,
+        "08160a21308f5c395d989e73403175b992835adc8315eb377bd89389a6ffd964"
+      ],
+      "source": [
+        2607,
+        "ff7ffb1dab71d4cc07f1bd528a7752433c97383baa93e54e0a7d3b0f28ef77d6"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "gate-10011": {
+      "answer": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "data": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "group": "gate",
+      "prompt": "accept telemetry version 2, 32 bytes, level 2 or higher, devices 1 to 64, events 1 to 32",
+      "raw": [
+        152,
+        "387e6aa44b3c47f2a801598d276db99c3a8e148429199fc6de6c93b8c4137cb9"
+      ],
+      "source": [
+        2607,
+        "69af2f23a9c7a851c7b3c571e0dc62cc2ae078aa82bf4d272bc309bebba1174b"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "gate-10101": {
+      "answer": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "data": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "group": "gate",
+      "prompt": "accept telemetry version 2, 32 bytes, level 5 or higher, devices 1 to 16, events 1 to 32",
+      "raw": [
+        152,
+        "8e0bf9e4100a48ceb3f54748275118fff623af162145338c50ba6c0130add150"
+      ],
+      "source": [
+        2607,
+        "a77a46959ba66df1d49b95918793002b5a74d340d0c793ac7f4de5f74cdccbea"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "gate-10110": {
+      "answer": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "data": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "group": "gate",
+      "prompt": "accept telemetry version 2, 32 bytes, level 5 or higher, devices 1 to 64, events 1 to 8",
+      "raw": [
+        152,
+        "d7a6857410bd0a6d0698e1bfd04e9f12b1e51496854cf70d8799f8105d57a666"
+      ],
+      "source": [
+        2607,
+        "e786fee57e739d11ae36a039e90442e71b2e55e6da2004607dd4d0744077e702"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "gate-11001": {
+      "answer": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "data": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "group": "gate",
+      "prompt": "accept telemetry version 2, 256 bytes, level 2 or higher, devices 1 to 16, events 1 to 32",
+      "raw": [
+        152,
+        "c9bed4360df45c305a2518368ac8d536ad8e595f737579364dff7906e972a83e"
+      ],
+      "source": [
+        2607,
+        "2cb0987b819717368221e2be62841e75d626eb71b672b81e6bb34269b5848107"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "gate-11010": {
+      "answer": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "data": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "group": "gate",
+      "prompt": "accept telemetry version 2, 256 bytes, level 2 or higher, devices 1 to 64, events 1 to 8",
+      "raw": [
+        152,
+        "09046a268e64b4b90526e1a87cf380392761bb36e0499f694625a6398004ea0c"
+      ],
+      "source": [
+        2607,
+        "375f102e3dc8444962e265d667742abbd7c26279866026b0d758b10dd9ba588b"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "gate-11100": {
+      "answer": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "data": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "group": "gate",
+      "prompt": "accept telemetry version 2, 256 bytes, level 5 or higher, devices 1 to 16, events 1 to 8",
+      "raw": [
+        152,
+        "23772a155aa79d9d328fa5d30e061802c7b8204329874ba6d3c1e665987b60df"
+      ],
+      "source": [
+        2607,
+        "ee16be49eeb6d7a19ad7bb4b579e54bf04dae570f42e01bac488227bfce75a19"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "gate-11111": {
+      "answer": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "data": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "group": "gate",
+      "prompt": "accept telemetry version 2, 256 bytes, level 5 or higher, devices 1 to 64, events 1 to 32",
+      "raw": [
+        152,
+        "9836c935cf5d1c455201525c9ba392a695ec3690b9851aeb2c27c4812d113cbb"
+      ],
+      "source": [
+        2607,
+        "44139ecb3b5663db94217a90a0c0dfcb3adc97db65bd272ffeff0bae57dd029f"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "http-00001": {
+      "answer": [
+        101,
+        "002aaf856dea003e4e25e18a9b6b15c8621cd515619a7bfa4853b7260992d4ad"
+      ],
+      "data": [
+        1098088,
+        "d5ec36b37a3085b92d8489fe78367c707c0c4618913a4eb345c3518154851aca"
+      ],
+      "group": "http",
+      "prompt": "summarize http by status as tsv with totals, strict in 64k blocks",
+      "raw": [
+        4608,
+        "ed9ebe9aedd0cc13bd63cfbc89a524d8111dc8037db33466ac97564cb89b0b02"
+      ],
+      "source": [
+        5781,
+        "f71dd868b2af6f8157ff9a5e865304c8e22a132b310a0fbfd0792c372e4d0139"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "http-00010": {
+      "answer": [
+        101,
+        "002aaf856dea003e4e25e18a9b6b15c8621cd515619a7bfa4853b7260992d4ad"
+      ],
+      "data": [
+        1098088,
+        "d5ec36b37a3085b92d8489fe78367c707c0c4618913a4eb345c3518154851aca"
+      ],
+      "group": "http",
+      "prompt": "summarize http by status as tsv with totals, skip malformed in 4k blocks",
+      "raw": [
+        4608,
+        "3e6bb57ee63b345c95566b7b06dbfcbc91738131a9abea80151acd8fdf201ca8"
+      ],
+      "source": [
+        5781,
+        "d7c9fb475f39f92fdce49d170fcb53d036a6f01db54c9a1a9385a392fa9d4662"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "http-00100": {
+      "answer": [
+        136,
+        "0641499ba2cdeb4a42ef026d7b4eb7cb24275bd3e2dadaf6baa11ce8d8fbcfa9"
+      ],
+      "data": [
+        1098088,
+        "d5ec36b37a3085b92d8489fe78367c707c0c4618913a4eb345c3518154851aca"
+      ],
+      "group": "http",
+      "prompt": "summarize http by status as tsv with ranges, strict in 4k blocks",
+      "raw": [
+        4608,
+        "a663d2702de0827b965c7ca2e11b621915348edc074343b9b040f43219b462e8"
+      ],
+      "source": [
+        5781,
+        "fa7af70254d4afddb93212e1019a87ba500cc8bb936b63fa3beffa99ebb06ad5"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "http-00111": {
+      "answer": [
+        136,
+        "0641499ba2cdeb4a42ef026d7b4eb7cb24275bd3e2dadaf6baa11ce8d8fbcfa9"
+      ],
+      "data": [
+        1098088,
+        "d5ec36b37a3085b92d8489fe78367c707c0c4618913a4eb345c3518154851aca"
+      ],
+      "group": "http",
+      "prompt": "summarize http by status as tsv with ranges, skip malformed in 64k blocks",
+      "raw": [
+        4608,
+        "71d03166aa67077a55831718664caecac7c6479982ff4266842901980201df8b"
+      ],
+      "source": [
+        5781,
+        "d01a1e87db802b5b061152149bc492fba836ca9e0445b5225987f157b2e1dbe8"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "http-01000": {
+      "answer": [
+        101,
+        "ed9267122dc0516999fadf5fb2d43ff95d2b948db6dac5f3e573de921fb94b3a"
+      ],
+      "data": [
+        1098088,
+        "d5ec36b37a3085b92d8489fe78367c707c0c4618913a4eb345c3518154851aca"
+      ],
+      "group": "http",
+      "prompt": "summarize http by status as csv with totals, strict in 4k blocks",
+      "raw": [
+        4608,
+        "d70b4068c3af7454dca3af1af622f0e13f328347f26ec3d89efc3ffca6db60ab"
+      ],
+      "source": [
+        5781,
+        "e04183f955ff907c41e5d400ca47f68be3dfa9239bd5572a3a188532578c6751"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "http-01011": {
+      "answer": [
+        101,
+        "ed9267122dc0516999fadf5fb2d43ff95d2b948db6dac5f3e573de921fb94b3a"
+      ],
+      "data": [
+        1098088,
+        "d5ec36b37a3085b92d8489fe78367c707c0c4618913a4eb345c3518154851aca"
+      ],
+      "group": "http",
+      "prompt": "summarize http by status as csv with totals, skip malformed in 64k blocks",
+      "raw": [
+        4608,
+        "f88584413deac511426edca181bfc6fb151aefc29b1a5d668ba1a710996cc258"
+      ],
+      "source": [
+        5781,
+        "5c0fe14ffb03c843a97d37244fd75a3d9c9187f9c387b2a8adde13fc8be8852a"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "http-01101": {
+      "answer": [
+        136,
+        "ddfd561b370df9dcc1bfd8af47e5ae25cb7d63627f9147d0b6c3a213fd74d4c7"
+      ],
+      "data": [
+        1098088,
+        "d5ec36b37a3085b92d8489fe78367c707c0c4618913a4eb345c3518154851aca"
+      ],
+      "group": "http",
+      "prompt": "summarize http by status as csv with ranges, strict in 64k blocks",
+      "raw": [
+        4608,
+        "6055975e697a9fc7bc54c92b9968b3da526fe9c100fb2d7b47a8182798257f40"
+      ],
+      "source": [
+        5781,
+        "15a6c391997ed190c0faafa37edf4d80939d36774b736c9cd89277ae71bd3c77"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "http-01110": {
+      "answer": [
+        136,
+        "ddfd561b370df9dcc1bfd8af47e5ae25cb7d63627f9147d0b6c3a213fd74d4c7"
+      ],
+      "data": [
+        1098088,
+        "d5ec36b37a3085b92d8489fe78367c707c0c4618913a4eb345c3518154851aca"
+      ],
+      "group": "http",
+      "prompt": "summarize http by status as csv with ranges, skip malformed in 4k blocks",
+      "raw": [
+        4608,
+        "7fbfd5de0c75e1a036dcf75f5784f8fc860d38f33787caf72212b235942f918e"
+      ],
+      "source": [
+        5781,
+        "ff9c1bf1a485ad4c35a397406fd3000dedbab3af97a0d0841ee22430ad8103d3"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "http-10000": {
+      "answer": [
+        41,
+        "858317a177ff5b91cd7db1a7e3fe50b5fd8915db96574be31515c9fca740b21a"
+      ],
+      "data": [
+        1098088,
+        "d5ec36b37a3085b92d8489fe78367c707c0c4618913a4eb345c3518154851aca"
+      ],
+      "group": "http",
+      "prompt": "summarize http by class as tsv with totals, strict in 4k blocks",
+      "raw": [
+        4608,
+        "d824c8a11f18d9443ee5a18b0aea49c6c692b8222d24a9310de670c02723a81c"
+      ],
+      "source": [
+        5781,
+        "d5d0f8d6b037f7c9b99aca6aa6763c16f47d17f4a26f00bcac5c9de04e7b9382"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "http-10011": {
+      "answer": [
+        41,
+        "858317a177ff5b91cd7db1a7e3fe50b5fd8915db96574be31515c9fca740b21a"
+      ],
+      "data": [
+        1098088,
+        "d5ec36b37a3085b92d8489fe78367c707c0c4618913a4eb345c3518154851aca"
+      ],
+      "group": "http",
+      "prompt": "summarize http by class as tsv with totals, skip malformed in 64k blocks",
+      "raw": [
+        4608,
+        "6cfa3c544186fd7d5e7a58605071cb95ef1d502c3f9be61da267e90a4ff079e2"
+      ],
+      "source": [
+        5781,
+        "e12d278770b7984998972905f77ce7b8acf497a28f965d031663cf3011902d74"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "http-10101": {
+      "answer": [
+        58,
+        "9e9570ecb76b7a190c47193545a43d39dd00bcac0f922d4a40014243b79fda4b"
+      ],
+      "data": [
+        1098088,
+        "d5ec36b37a3085b92d8489fe78367c707c0c4618913a4eb345c3518154851aca"
+      ],
+      "group": "http",
+      "prompt": "summarize http by class as tsv with ranges, strict in 64k blocks",
+      "raw": [
+        4608,
+        "b1755ffa807b9c0ded8b80d04e666f2401754cafe61b4a5d27e1b5864ace9471"
+      ],
+      "source": [
+        5781,
+        "a43b6d1cd6cd12d921ccfa09c5c6bde48b09035aaf5b1ad2a572e643cbee4a93"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "http-10110": {
+      "answer": [
+        58,
+        "9e9570ecb76b7a190c47193545a43d39dd00bcac0f922d4a40014243b79fda4b"
+      ],
+      "data": [
+        1098088,
+        "d5ec36b37a3085b92d8489fe78367c707c0c4618913a4eb345c3518154851aca"
+      ],
+      "group": "http",
+      "prompt": "summarize http by class as tsv with ranges, skip malformed in 4k blocks",
+      "raw": [
+        4608,
+        "da5863c75e7982a9f413bed0365e5520665c69e2e304f98171f9af41a14442a6"
+      ],
+      "source": [
+        5781,
+        "4c29f16e3b2271f0214ec170e26a83d8f1887f5dfe10140ee284ef9f152e4a0d"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "http-11001": {
+      "answer": [
+        41,
+        "edbcffa908ab4ee4b5d2ee63c4ab9000ec92700c7c23114a54abb605d5317e1f"
+      ],
+      "data": [
+        1098088,
+        "d5ec36b37a3085b92d8489fe78367c707c0c4618913a4eb345c3518154851aca"
+      ],
+      "group": "http",
+      "prompt": "summarize http by class as csv with totals, strict in 64k blocks",
+      "raw": [
+        4608,
+        "72888cf04b421109dfbc44fdc72abd75e8468f56d568f0e91e093552a5ac109a"
+      ],
+      "source": [
+        5781,
+        "d355c61b2270044a90fba47b47735fcd186af80db3c7c0d38f91809836e44bea"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "http-11010": {
+      "answer": [
+        41,
+        "edbcffa908ab4ee4b5d2ee63c4ab9000ec92700c7c23114a54abb605d5317e1f"
+      ],
+      "data": [
+        1098088,
+        "d5ec36b37a3085b92d8489fe78367c707c0c4618913a4eb345c3518154851aca"
+      ],
+      "group": "http",
+      "prompt": "summarize http by class as csv with totals, skip malformed in 4k blocks",
+      "raw": [
+        4608,
+        "5b9cb057fd6d7fec0e402474f964205829050e4fc8c4c4eb0b68bf7794720001"
+      ],
+      "source": [
+        5781,
+        "162ed6c1900f33746dd1d8aefa83e082d825669a9368e79639f87d290893fa6f"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "http-11100": {
+      "answer": [
+        58,
+        "e2f4c5a288e2ce9a0acc78feb745845ca2873beaf886332ea3340a90ae8906c2"
+      ],
+      "data": [
+        1098088,
+        "d5ec36b37a3085b92d8489fe78367c707c0c4618913a4eb345c3518154851aca"
+      ],
+      "group": "http",
+      "prompt": "summarize http by class as csv with ranges, strict in 4k blocks",
+      "raw": [
+        4608,
+        "f4d07f08b1a5c6d56c3caa566c8089f256caa59941bffcf3cc0cf84e9cad73d7"
+      ],
+      "source": [
+        5781,
+        "041adaf5d9a774232938ae0898839fa3a70b0d7a95974e533411fbd9f1992418"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "http-11111": {
+      "answer": [
+        58,
+        "e2f4c5a288e2ce9a0acc78feb745845ca2873beaf886332ea3340a90ae8906c2"
+      ],
+      "data": [
+        1098088,
+        "d5ec36b37a3085b92d8489fe78367c707c0c4618913a4eb345c3518154851aca"
+      ],
+      "group": "http",
+      "prompt": "summarize http by class as csv with ranges, skip malformed in 64k blocks",
+      "raw": [
+        4608,
+        "3c6ab4906e8f154f87d23d4e527a53de3994dabc77b0f69b9d19396824abf124"
+      ],
+      "source": [
+        5781,
+        "1fe1730881b89ea44480d32c67af09fae873f637d703922048e55d47887d70b2"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "large-find": {
+      "answer": [
+        4,
+        "c11e3f4837efde2441e23a7b9da02131f53bf59fddeb7147c4ab81afe400460f"
+      ],
+      "data": [
+        8089096,
+        "698e31ac82e5f528d9ade9ffef59537969b0702c7acc44b135dcfa7016b55e6c"
+      ],
+      "group": "large",
+      "prompt": "count matching lines ignoring case in 64k blocks: error",
+      "raw": [
+        4608,
+        "4b251b9c052ad764bb00e297ddc469f69aeba4e05b406e8016c7a7364fa632c5"
+      ],
+      "source": [
+        4667,
+        "328f89b42abf6ad911e6824f1101cf5603c84dcba22e7a26207371317ac792ff"
+      ],
+      "standard": [
+        "grep",
+        "-aF",
+        "-c",
+        "-i",
+        "--",
+        "error"
+      ],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder",
+        "utility"
+      ],
+      "writer": "proof-apps"
+    },
+    "large-http": {
+      "answer": [
+        148,
+        "91e6da9fb28f16c67f3ac3a222a870edd74f9659f751644c8bdffd8c257db9e8"
+      ],
+      "data": [
+        8784704,
+        "b6f7beb23a372216ce6f027ada47d781f97afb87c272ac0fe4dc7a1912cd7bd8"
+      ],
+      "group": "large",
+      "prompt": "summarize http by status as csv with ranges, strict in 64k blocks",
+      "raw": [
+        4608,
+        "6055975e697a9fc7bc54c92b9968b3da526fe9c100fb2d7b47a8182798257f40"
+      ],
+      "source": [
+        5781,
+        "15a6c391997ed190c0faafa37edf4d80939d36774b736c9cd89277ae71bd3c77"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "large-png": {
+      "answer": [
+        3909123,
+        "7ce24ed52b92e96e640ef4f58cfb3ee03da2c567cfbbc75e26bccfab86345de9"
+      ],
+      "data": [
+        11696417,
+        "71e37aae3af32edbf3c0c851a4d59ff89106a955d38cb52406d246cd8c35718a"
+      ],
+      "group": "large",
+      "prompt": "encode ppm as gray png, original, mirror, top down in 64k blocks",
+      "raw": [
+        4608,
+        "b536707903ed72581c34d0c57145f44da6e7b149277055ff51600a71c677aa60"
+      ],
+      "source": [
+        5977,
+        "721e57d65778834f0994f6a4718ea88ac627d907fb75701890b6f0c0f25fb238"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "large-sort": {
+      "answer": [
+        21686,
+        "27242c7e638bd594d07f4a76d75386208a234512c2827e97dac03b7a28b9291b"
+      ],
+      "data": [
+        3817744,
+        "c609a804e30f2bc1f1f9bae030eef700ec5dbdac03b1c4df3e56ab9211641d2d"
+      ],
+      "group": "large",
+      "prompt": "sort integers descending, unique, numbered, skip blanks in 64k blocks",
+      "raw": [
+        4608,
+        "753dcea4b089265eaea3261da31ef5e607657532dd3089d98975399fcb0e1bc6"
+      ],
+      "source": [
+        5515,
+        "79fddfae40b10e28d47cd4a826616bcb16d7b69d7939ae0df4bd9525ae062dcd"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "large-symbols": {
+      "answer": [
+        5319168,
+        "a0397d3d5ef0377b98e3c5d91fe90173f2061fcee5c7de3edad454ab881b6ecd"
+      ],
+      "data": [
+        11047362,
+        "901525ed19590d5435f4cc0e1649edd1a5bd22ca8946c566278e69738470ed76"
+      ],
+      "group": "large",
+      "prompt": "column 2 | at least 128 | plus 63 | divide 64 | annotate",
+      "raw": [
+        4608,
+        "00d0d1fe6235cfa1f40892eab369b860dd37b040afd8eb1237585bbeeb595d37"
+      ],
+      "source": [
+        5025,
+        "d2822a3069f7f9c19eb839e61d76ac98887aec7d60afaf570081759a35019f82"
+      ],
+      "standard": [
+        "awk",
+        "-F",
+        "\\t",
+        "$2>=128{print int(($2+63)/64)\"\\t\"$0}"
+      ],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder",
+        "utility"
+      ],
+      "writer": "proof-pipe"
+    },
+    "pipe-0": {
+      "answer": [
+        741257,
+        "b6ab419a51a4c60c7a0b0a3cc994a3bd7d23a9e6f51cc017f6cbeb876036dfc6"
+      ],
+      "data": [
+        3682454,
+        "d870c0383fb1ea29b9adfb1c3ffd8222f080a66e392ad71127ea57d17ae85f17"
+      ],
+      "group": "pipe",
+      "prompt": "column 2 | floor 1148035170 | minus 256 | values",
+      "raw": [
+        4608,
+        "016e07804beec938a179814042d41bfb27145ffa80a0b5d8f5115f4a9fdc06bd"
+      ],
+      "source": [
+        5024,
+        "4c9dafcc17252a1adce0d0e1320ec6212fbc76a0b29e50c2fc58abf6676249f5"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-pipe"
+    },
+    "pipe-10": {
+      "answer": [
+        3817228,
+        "c69be4355a5e5700dfd35fcb0b4b4337417b4a1a7491c2ab577ae9d7493ff523"
+      ],
+      "data": [
+        3682454,
+        "d870c0383fb1ea29b9adfb1c3ffd8222f080a66e392ad71127ea57d17ae85f17"
+      ],
+      "group": "pipe",
+      "prompt": "column 2 | cap 3198321314 | divide 4294967295 | cap 2473798076 | mod 2761392779 | annotate",
+      "raw": [
+        4608,
+        "6dfa8d8fed1fc7476b6c4037df0d5011d09030fceab0744415167ac453c1f9d9"
+      ],
+      "source": [
+        5109,
+        "2b05f6bf90713f7c75e86ba5510975c41ceff7ff1d283e12cabea110a7e69c98"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-pipe"
+    },
+    "pipe-161": {
+      "answer": [
+        11,
+        "2575a71bab88b5d681e07b0a2de39e66c0482d13c33709443067cc518b978382"
+      ],
+      "data": [
+        3682454,
+        "d870c0383fb1ea29b9adfb1c3ffd8222f080a66e392ad71127ea57d17ae85f17"
+      ],
+      "group": "pipe",
+      "prompt": "column 2 | at least 16384 | xor 2635912997 | minus 3063489588 | values",
+      "raw": [
+        4608,
+        "14fe5ca20e986a22c337aca1d6e45d3b53b4e8b8b52b441010e67ff8f6703247"
+      ],
+      "source": [
+        5041,
+        "ea48533e6b7427549a1a4d1e968701880659c09835246a852ac8ac0df808fb6f"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-pipe"
+    },
+    "pipe-17": {
+      "answer": [
+        6,
+        "985682030d44008da02561c420b96f74eb4423ec1f1cd82a9113be6c385784d9"
+      ],
+      "data": [
+        3682454,
+        "d870c0383fb1ea29b9adfb1c3ffd8222f080a66e392ad71127ea57d17ae85f17"
+      ],
+      "group": "pipe",
+      "prompt": "column 2 | mod 4294967295 | plus 899978797 | mask 4077136739 | count",
+      "raw": [
+        4608,
+        "bab30caa6b328838884198eae086ffc3db5f87c91c1ee8e47c0b0dd3b5e4c0cc"
+      ],
+      "source": [
+        5019,
+        "adcd476985a95df409bf043e0f12fde8b80bf731dffe6268e2572170e0947081"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-pipe"
+    },
+    "pipe-21": {
+      "answer": [
+        6,
+        "985682030d44008da02561c420b96f74eb4423ec1f1cd82a9113be6c385784d9"
+      ],
+      "data": [
+        3682454,
+        "d870c0383fb1ea29b9adfb1c3ffd8222f080a66e392ad71127ea57d17ae85f17"
+      ],
+      "group": "pipe",
+      "prompt": "column 2 | floor 2137484712 | plus 4294967295 | xor 1199455981 | times 3158740070 | or 2750707135 | plus 3476332427 | mask 0 | mod 531277439 | or 1322179588 | mod 2017639426 | cap 1162826512 | or 1272858992 | xor 1143733007 | plus 255 | cap 425695516 | mod 382396625 | floor 1571867783 | or 3910657505 | cap 3331378510 | xor 2 | cap 1 | floor 1989114945 | floor 1377663006 | plus 3472039329 | divide 3087707360 | xor 3062415172 | xor 2768584643 | minus 276229054 | xor 755576360 | xor 4104322909 | cap 934125500 | times 127 | count",
+      "raw": [
+        4608,
+        "39ab9b2c1bc0c57db5de42b8ede76aad26c6e1a4b33b45abf92bac5c35db1a4d"
+      ],
+      "source": [
+        5888,
+        "f278b2092fefb5a05e1eeae110399f94ab6ce973f5321d45fa6379c212b43e02"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-pipe"
+    },
+    "pipe-3": {
+      "answer": [
+        741257,
+        "096d4a0f2bc551445c0deafe267b3cef2dc4261fd02156ebf68265b9544252ca"
+      ],
+      "data": [
+        3682454,
+        "d870c0383fb1ea29b9adfb1c3ffd8222f080a66e392ad71127ea57d17ae85f17"
+      ],
+      "group": "pipe",
+      "prompt": "column 2 | times 502974112 | mask 1 | xor 2192336882 | minus 3356343284 | mod 1394213241 | xor 271067359 | divide 2490348974 | floor 1731077599 | values",
+      "raw": [
+        4608,
+        "2a63e8c5383d2f48c3fa2c4f62a649b32ce0257c33500aeca5e5ac61de7677f6"
+      ],
+      "source": [
+        5152,
+        "06103413943b643453c56471596bfcb5c54bda6d4d61081b1b7b30a43d0d07de"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-pipe"
+    },
+    "pipe-32": {
+      "answer": [
+        333067,
+        "a096d326c67a0d6431521b403adf744900fbd9927216b93a3775a47cab3c63bf"
+      ],
+      "data": [
+        3682454,
+        "d870c0383fb1ea29b9adfb1c3ffd8222f080a66e392ad71127ea57d17ae85f17"
+      ],
+      "group": "pipe",
+      "prompt": "column 2 | at least 127 | times 832679635 | values",
+      "raw": [
+        4608,
+        "b5ea97f1d699e6586b66e546b682cd07510aef8c5bb69f89c7142abcc65d15c7"
+      ],
+      "source": [
+        5016,
+        "68d8a6eb2ced0ee4ef01d1fd44e2fcf3dd6bafb6906245cb793e9156bd705fd6"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-pipe"
+    },
+    "pipe-35": {
+      "answer": [
+        62000,
+        "569ec7e308599ef8e40a3d0e23e28c7fd61a7dcdb8df2f4c0f8f3ac683376f2d"
+      ],
+      "data": [
+        3682454,
+        "d870c0383fb1ea29b9adfb1c3ffd8222f080a66e392ad71127ea57d17ae85f17"
+      ],
+      "group": "pipe",
+      "prompt": "column 2 | at least 127 | plus 2054870995 | or 172535313 | mask 3744233290 | mask 1196059178 | xor 593110826 | mod 1189867058 | divide 2855284165 | values",
+      "raw": [
+        4608,
+        "209c77c771c307c548486e98977fdae81aeb6549ae9c577ee362210ffb9b32b2"
+      ],
+      "source": [
+        5147,
+        "99cd67c374765475b1cedf4d75a823a0c60c6ac89b08a66a72c53deec0c368cf"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-pipe"
+    },
+    "pipe-4": {
+      "answer": [
+        741257,
+        "86fb7b575c365b989a3bd1c99e5f8b51d302309c158322dd855b397f37b7c6ac"
+      ],
+      "data": [
+        3682454,
+        "d870c0383fb1ea29b9adfb1c3ffd8222f080a66e392ad71127ea57d17ae85f17"
+      ],
+      "group": "pipe",
+      "prompt": "column 2 | times 2223566553 | minus 2 | plus 2106136404 | divide 1265432099 | cap 65535 | mask 4210832150 | minus 1389929720 | minus 2776996228 | plus 814849310 | or 127 | mod 1990894047 | or 2908428257 | plus 317141498 | xor 2566537172 | plus 1710496727 | mask 3570229419 | values",
+      "raw": [
+        4608,
+        "65e514082cf8ea9c42b3492ebdf98771d59abab35e802dbcc55e5ace6725ccd2"
+      ],
+      "source": [
+        5311,
+        "906dc452336f871b533e30ab12819a80b660d5bed95c77381b381678c32dec7a"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-pipe"
+    },
+    "pipe-42": {
+      "answer": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "data": [
+        3682454,
+        "d870c0383fb1ea29b9adfb1c3ffd8222f080a66e392ad71127ea57d17ae85f17"
+      ],
+      "group": "pipe",
+      "prompt": "column 2 | at least 4294967295 | mod 4196927799 | mask 571118992 | mask 127 | annotate",
+      "raw": [
+        4608,
+        "f546eb0e91611f9a4c1f8b19dbad759e7be10e7d9f46b6fab386d22dcc790bb5"
+      ],
+      "source": [
+        5062,
+        "a6b5093a668c919830ab9d77ac05bb4c9c38e76b1c7ee88ec4f6b2e42a6a35d3"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-pipe"
+    },
+    "pipe-44": {
+      "answer": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "data": [
+        3682454,
+        "d870c0383fb1ea29b9adfb1c3ffd8222f080a66e392ad71127ea57d17ae85f17"
+      ],
+      "group": "pipe",
+      "prompt": "column 2 | at least 4294967295 | mod 2139736979 | plus 1283952955 | plus 1 | mod 2915445891 | xor 2832926102 | floor 908364034 | plus 3452265970 | times 2147483648 | times 127 | mod 542356147 | times 240597581 | mask 1 | minus 1372086869 | floor 3899600854 | times 4294967295 | annotate",
+      "raw": [
+        4608,
+        "bb8b8fa7f7f8bf6242c1cb2861d37addd3d6458a0b1ae066fb0a7bbf28631cab"
+      ],
+      "source": [
+        5369,
+        "b1fdcb919ef958cce5dbb042ca2dc7d819a170db91d65be836dba0b0968a1ad3"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-pipe"
+    },
+    "pipe-45": {
+      "answer": [
+        62,
+        "a9548a356df1a7d7fe87df61c84f265852a281ee83c793140b9b777e3c915e56"
+      ],
+      "data": [
+        3682454,
+        "d870c0383fb1ea29b9adfb1c3ffd8222f080a66e392ad71127ea57d17ae85f17"
+      ],
+      "group": "pipe",
+      "prompt": "column 2 | at least 16384 | mod 96212482 | plus 3246046682 | minus 2147483648 | mod 706014601 | minus 2383752920 | floor 2308018934 | plus 2176832483 | or 1803290552 | times 3173855931 | minus 2151190111 | floor 4294967295 | mask 3027217076 | or 3909837897 | or 4170715412 | mod 3395096102 | or 0 | mod 3598183526 | mod 2147483648 | or 43492342 | mask 3033138255 | plus 3681812714 | plus 2971461740 | cap 4025796471 | xor 2871125118 | minus 2023875400 | mask 256 | divide 3 | floor 2 | plus 2 | or 3522281528 | times 127 | annotate",
+      "raw": [
+        4608,
+        "7073072ec904af6f56fa796f86527bd50a16323588ed2f7a7a653ccc6272fbe4"
+      ],
+      "source": [
+        5745,
+        "c9deb0cb549167176612c9c6b7f68c210ecc9303c11dcb9298f4ba7a7bcff751"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-pipe"
+    },
+    "pipe-46": {
+      "answer": [
+        1777404,
+        "2575a1e106d7dd6cc94ba8abe0770d4e9e4d7850311aacb928cbedc3cfeea95c"
+      ],
+      "data": [
+        3682454,
+        "d870c0383fb1ea29b9adfb1c3ffd8222f080a66e392ad71127ea57d17ae85f17"
+      ],
+      "group": "pipe",
+      "prompt": "column 2 | at least 127 | floor 915443491 | mod 3932101484 | cap 1 | times 329329100 | times 1023076281 | mod 3708455001 | xor 256 | xor 3804176285 | or 127 | mod 4294967295 | cap 346614754 | mod 2767491048 | xor 2144989359 | divide 2909520726 | floor 1108135411 | mod 3040424156 | mod 2342087170 | mask 4056480886 | cap 2803026994 | floor 3535437560 | floor 3567220682 | mod 3213999745 | xor 4236227252 | times 3049070854 | minus 2 | or 3190658262 | mod 1174509360 | or 2666222333 | plus 256 | or 1649544584 | mod 8712057 | divide 2 | divide 127 | mask 0 | floor 2425525257 | cap 1991187229 | floor 1314696299 | mask 1 | times 616507654 | or 4234306496 | divide 359661880 | times 1139367188 | mod 1356155078 | cap 2657507327 | mod 3656913389 | xor 724519542 | floor 3371825079 | minus 183024499 | cap 65535 | floor 2 | plus 425604794 | mod 2522624306 | times 255 | divide 1090075244 | divide 1005966606 | minus 606118849 | mod 2371123994 | times 3131032057 | mask 3171870377 | or 1380704530 | mask 256 | times 255 | mod 256 | annotate",
+      "raw": [
+        4608,
+        "c9eaa7bfb1c45e10857ef5f2295b5213fbf07457532b071fe90e61463ebae610"
+      ],
+      "source": [
+        6679,
+        "3b97c4c133d5a7a26162cb5d255a5f192a2a4cbcb0e946b1107e02c885e7fa2b"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-pipe"
+    },
+    "pipe-47": {
+      "answer": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "data": [
+        3682454,
+        "d870c0383fb1ea29b9adfb1c3ffd8222f080a66e392ad71127ea57d17ae85f17"
+      ],
+      "group": "pipe",
+      "prompt": "column 2 | at least 2147483648 | plus 1696715920 | floor 943214636 | or 1868884975 | mod 4294967295 | plus 869344060 | floor 2101597374 | xor 750988056 | minus 1 | or 2986933860 | floor 3751422762 | mod 3016461239 | plus 2205533564 | divide 65535 | divide 2580933439 | xor 1051372025 | or 2 | divide 255 | divide 256 | or 4240559344 | floor 3 | plus 327081219 | floor 2 | mod 255 | cap 4126657730 | divide 4091932090 | mask 3537836644 | minus 1254064866 | cap 0 | times 2936868828 | divide 2629072398 | mask 1528654379 | xor 3122132357 | times 4044000500 | minus 3477076917 | divide 65535 | floor 1997900523 | divide 3034480733 | floor 858175394 | minus 3554486259 | cap 255 | or 1876699476 | plus 523604215 | times 910634418 | mask 4215806712 | times 1 | minus 2046753041 | xor 904074740 | cap 2410661481 | mask 255 | mod 4059334938 | or 4294967295 | cap 4150863553 | divide 923745325 | cap 3911473880 | minus 255 | times 1 | mask 839516196 | mod 4029043387 | minus 3261042109 | floor 3745544761 | minus 882039344 | mod 3 | xor 0 | cap 4294967295 | floor 4196819739 | xor 986344711 | times 256 | cap 167190436 | mask 3 | cap 2860636518 | cap 1194222502 | minus 364052958 | mod 3264523273 | divide 127 | plus 3766003058 | plus 255 | mod 1308994384 | mod 3070410711 | minus 4268860755 | plus 3121982977 | mask 127 | cap 2064087313 | divide 2147483648 | or 2026994496 | mask 1321521973 | or 3380320969 | plus 1413146272 | floor 3644861248 | mask 948698166 | times 0 | plus 4064945926 | xor 2147483648 | or 699935322 | floor 4294967295 | cap 2660782424 | plus 2272140235 | xor 1585229304 | minus 3620459463 | or 3629080064 | minus 1955392012 | mask 3642294082 | cap 2448108471 | minus 3867876854 | mask 255 | xor 3544174507 | mask 1185635249 | floor 633006539 | mod 3345485960 | mask 4244224047 | or 1961353525 | mod 2515010769 | mod 1258410009 | cap 1840249055 | floor 2268767544 | times 0 | plus 256 | mask 929941893 | xor 1132293228 | floor 1146754366 | cap 1602866856 | minus 797032412 | floor 1665637071 | divide 3 | times 3101504866 | xor 3052160256 | minus 255 | times 3253953120 | annotate",
+      "raw": [
+        4608,
+        "e7368eda4f00ce2fc22832001e54850eeb324423bfda6df114069e7dc5229a2a"
+      ],
+      "source": [
+        8483,
+        "67d819b1a0ec46be8adbbdac1966ca35082dfc8194c8a6a2eba3ff99217f4a11"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-pipe"
+    },
+    "pipe-6": {
+      "answer": [
+        134774,
+        "0e97930aeec02899649b3a881efb9edc7c3cbb9395c123d39f1093cb7b59b858"
+      ],
+      "data": [
+        3682454,
+        "d870c0383fb1ea29b9adfb1c3ffd8222f080a66e392ad71127ea57d17ae85f17"
+      ],
+      "group": "pipe",
+      "prompt": "column 2 | cap 590361488 | xor 1737748956 | minus 4160965699 | divide 1928083100 | mod 252523238 | minus 3892477259 | plus 256 | times 1099155407 | cap 2147483648 | floor 4245014091 | floor 4095189610 | mask 1 | plus 3912952106 | mod 298552206 | xor 3444305966 | or 127 | minus 3581668045 | mask 3266131562 | floor 3077585006 | mask 3380555602 | plus 3 | floor 1 | times 3806258916 | or 0 | xor 0 | floor 1601176778 | divide 4012838667 | xor 4092884168 | minus 1032591887 | times 3606656976 | times 2500214647 | mask 1 | plus 127 | or 978895162 | xor 1926461696 | xor 2131727767 | mask 0 | floor 1341301058 | plus 2335449096 | mask 2022902081 | floor 508980954 | or 245346858 | xor 3 | floor 385616309 | xor 1 | mask 367782277 | or 670961950 | minus 1 | xor 2553256572 | xor 0 | or 65535 | or 3954357221 | divide 2314098841 | cap 188629665 | xor 120658828 | times 127 | cap 2028774116 | mask 3150531636 | divide 422667695 | floor 4136775 | divide 3573378139 | times 1 | floor 1498671890 | divide 2896000646 | values",
+      "raw": [
+        4608,
+        "2dfe07d60b49d5dd60067025d42c1dc7fd65a1d0e9f3a87a78fc90f13c4145da"
+      ],
+      "source": [
+        6639,
+        "6f1e94536cf94961a81e6d2650538a5104272c9fbf14fa30ec832c0b7b8d06d8"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-pipe"
+    },
+    "pipe-7": {
+      "answer": [
+        741257,
+        "c6bc5f75debe27b965b8e2430e04ae2c8da35844272fbdda3469cf7b6171d595"
+      ],
+      "data": [
+        3682454,
+        "d870c0383fb1ea29b9adfb1c3ffd8222f080a66e392ad71127ea57d17ae85f17"
+      ],
+      "group": "pipe",
+      "prompt": "column 2 | cap 2122075959 | mod 91421611 | minus 65535 | divide 1638595406 | mod 127 | divide 256 | minus 4294967295 | floor 2239676723 | plus 2016259972 | xor 3041268046 | divide 1779049722 | or 151125838 | cap 441870093 | times 3953900401 | floor 3360407006 | minus 3340854812 | mod 95149756 | xor 1538057424 | times 78410292 | mod 228129919 | minus 274471894 | or 192260568 | or 4292573770 | divide 3832705977 | times 2147483648 | times 3676118456 | cap 3804740593 | times 2672192821 | xor 2640030787 | floor 3626816841 | floor 2 | divide 4097544207 | minus 1140150702 | cap 2019323023 | xor 2436722300 | plus 3480934540 | minus 2052483321 | mod 127 | plus 2637832934 | plus 2841949933 | mod 3308117925 | floor 2617749682 | plus 127 | or 134396187 | xor 127 | floor 4294967295 | plus 4063586305 | mod 255 | or 693529975 | cap 344000095 | xor 2332899509 | cap 1294693304 | divide 1797091135 | or 1507496538 | divide 3326287704 | xor 4097291640 | plus 330355050 | xor 1735084230 | plus 1228197491 | plus 584710573 | divide 950047467 | xor 3993555989 | divide 3781858575 | floor 4294967295 | mod 4294967295 | minus 2874022125 | divide 4294967295 | floor 2072119922 | divide 2154715363 | minus 4143217678 | floor 2851573665 | mod 1478287513 | or 1379425415 | xor 1281694142 | xor 65535 | minus 1954748513 | plus 65535 | or 1899225112 | xor 1135202060 | mask 1551585633 | plus 3406934145 | cap 879168318 | divide 273237878 | mask 343747705 | xor 1836754768 | plus 3477346559 | divide 65535 | plus 3702116517 | plus 4264480300 | divide 256 | mask 2 | divide 3 | mask 256 | floor 4067805158 | mod 1171818411 | times 1601047779 | minus 3067741081 | floor 3423095777 | mask 1040001967 | mask 255 | mask 32678350 | divide 3033945049 | floor 763254805 | mask 919782078 | minus 1008575096 | plus 3414230332 | mod 127 | minus 702532112 | times 927062747 | mod 4289983146 | plus 3 | mask 857587206 | divide 1437823503 | mod 819116918 | or 1433998355 | cap 3442369700 | mod 1600338018 | cap 3993193065 | mask 3765354055 | mask 0 | divide 3603266601 | cap 4216326571 | minus 3435547713 | minus 491802003 | mod 2127639382 | or 3804074770 | mask 3441861329 | divide 3 | values",
+      "raw": [
+        4608,
+        "6cd89d0849d6f55d5747fa31f97bea556bcb401cf02951effcbb4ada5ffa5c87"
+      ],
+      "source": [
+        8289,
+        "f35b3f9de0674a74fdb10ef8ce2e17f747e06169c7f1207724a72c1ff5c0d18c"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-pipe"
+    },
+    "png-00001": {
+      "answer": [
+        1303083,
+        "1a04475c065714c57337c738b41c59f825ff5009b1769e8aadad83046a3c6e98"
+      ],
+      "data": [
+        1299615,
+        "f2536be114e4ebd38664ee22e26c1e61858fc5d6f4a590dcbccad9e5f8b16d0f"
+      ],
+      "group": "png",
+      "prompt": "encode ppm as color png, original, straight, top down in 64k blocks",
+      "raw": [
+        4608,
+        "0c36af36c050f9ce12ae73f6cc1506e0bab714b1c1182a2379f2c6dcff01e8d6"
+      ],
+      "source": [
+        5977,
+        "74bfed2f0340ac21464688dfa3b2b0402a068105ee4c8eba48a25c25ab48796b"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "png-00010": {
+      "answer": [
+        1303083,
+        "984b2d229b0d3b311063d0933c535ac3f66e6e3d179b965759af47d4e128cca0"
+      ],
+      "data": [
+        1299615,
+        "f2536be114e4ebd38664ee22e26c1e61858fc5d6f4a590dcbccad9e5f8b16d0f"
+      ],
+      "group": "png",
+      "prompt": "encode ppm as color png, original, straight, bottom up in 4k blocks",
+      "raw": [
+        4608,
+        "a68e692d4e2b30ab5e3aee10700a62f6ceb2bd821d4acddf11b2eab8725b62b7"
+      ],
+      "source": [
+        5977,
+        "ed290a5c189578d757697fd4dd4867ce2936fb090a4e0af61003fea0ab1a3e40"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "png-00100": {
+      "answer": [
+        1303083,
+        "18ad65e614a82b93d105947670c8c6bdbd8f3ad84bedfe3aa8f25fb16f796d01"
+      ],
+      "data": [
+        1299615,
+        "f2536be114e4ebd38664ee22e26c1e61858fc5d6f4a590dcbccad9e5f8b16d0f"
+      ],
+      "group": "png",
+      "prompt": "encode ppm as color png, original, mirror, top down in 4k blocks",
+      "raw": [
+        4608,
+        "374b0b4f78c32bbf59f1f845cd585d28d226f4dc28eba42273b7272c002f0573"
+      ],
+      "source": [
+        5977,
+        "e859e76ae8bc5182848215e4731c2495b63f6ade0b0685f5fbd6934cfbc3f309"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "png-00111": {
+      "answer": [
+        1303083,
+        "2a99af151c53e45f02d08ec5913f0f3ffb0b017fe0e80d9e47ee3ac992a2e064"
+      ],
+      "data": [
+        1299615,
+        "f2536be114e4ebd38664ee22e26c1e61858fc5d6f4a590dcbccad9e5f8b16d0f"
+      ],
+      "group": "png",
+      "prompt": "encode ppm as color png, original, mirror, bottom up in 64k blocks",
+      "raw": [
+        4608,
+        "ffa19e69b37806213ef4da76484d4fbef9a978e0901d5ae11e42c738115a7323"
+      ],
+      "source": [
+        5977,
+        "3e6dde069c7a62b190bfa9c459baf51cc597903cc67a3fc380a379ed2c54c87d"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "png-01000": {
+      "answer": [
+        1303083,
+        "be3384d76e49cfe9c64e9d17b008073fc00533f1cdcf2ca46da28ed12e43255f"
+      ],
+      "data": [
+        1299615,
+        "f2536be114e4ebd38664ee22e26c1e61858fc5d6f4a590dcbccad9e5f8b16d0f"
+      ],
+      "group": "png",
+      "prompt": "encode ppm as color png, inverted, straight, top down in 4k blocks",
+      "raw": [
+        4608,
+        "429f93bc9da930f4b7f7e42580fe323b82716ed26c66983533236781aa7e07d0"
+      ],
+      "source": [
+        5977,
+        "83dd478ea0c4d1754891317054aa88e460e95bebd9e1239eef7f53abd4d852f9"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "png-01011": {
+      "answer": [
+        1303083,
+        "010904c98addbdbcdee29854bc2f4731ed8e330baa8f4bc1fc98e91062063d6a"
+      ],
+      "data": [
+        1299615,
+        "f2536be114e4ebd38664ee22e26c1e61858fc5d6f4a590dcbccad9e5f8b16d0f"
+      ],
+      "group": "png",
+      "prompt": "encode ppm as color png, inverted, straight, bottom up in 64k blocks",
+      "raw": [
+        4608,
+        "e749f4ad4266957a29fb3ab91bd5055f22d5ae26cc176fe928a9de6e5cd39cae"
+      ],
+      "source": [
+        5977,
+        "4c6f237b7eb69c1cba7d76d030ba3d74be7850a078420134ce5ee135e0d32b42"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "png-01101": {
+      "answer": [
+        1303083,
+        "62654d34b0128d0f8c6697d8ed82a6cf70253c6b3df453d95e37c8043d4a9244"
+      ],
+      "data": [
+        1299615,
+        "f2536be114e4ebd38664ee22e26c1e61858fc5d6f4a590dcbccad9e5f8b16d0f"
+      ],
+      "group": "png",
+      "prompt": "encode ppm as color png, inverted, mirror, top down in 64k blocks",
+      "raw": [
+        4608,
+        "f196b9ebbc3aa5abc28f0bc660751690ed1fe78c7a149c9cbb3b8259ae1db3a7"
+      ],
+      "source": [
+        5977,
+        "bc13e7b4c3ba96fee1cda6e2d1416bc5ca330b358cbaed1686d790ada29f78aa"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "png-01110": {
+      "answer": [
+        1303083,
+        "94266aeedc9c6c014e9b999630fd850c32ee92932ae1d69a06855c67d8db07d0"
+      ],
+      "data": [
+        1299615,
+        "f2536be114e4ebd38664ee22e26c1e61858fc5d6f4a590dcbccad9e5f8b16d0f"
+      ],
+      "group": "png",
+      "prompt": "encode ppm as color png, inverted, mirror, bottom up in 4k blocks",
+      "raw": [
+        4608,
+        "74dc57dda9efe91452dfa6700dcea9422e5c3c63198fcbdd8e5b6d92838a9631"
+      ],
+      "source": [
+        5977,
+        "314d2eaa80ddd069fc29bb75de9e3ecd6b22c65ab85d4fb05e132dcd2e942034"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "png-10000": {
+      "answer": [
+        436683,
+        "92059b000b2bd2d5cbc7818cf06e72f8d5f9874beb4ddeab94a869d228a7a634"
+      ],
+      "data": [
+        1299615,
+        "f2536be114e4ebd38664ee22e26c1e61858fc5d6f4a590dcbccad9e5f8b16d0f"
+      ],
+      "group": "png",
+      "prompt": "encode ppm as gray png, original, straight, top down in 4k blocks",
+      "raw": [
+        4608,
+        "ef5437be5418bd985875e4d5ed99d312598a78f67f2c5eadfc67208f536b82be"
+      ],
+      "source": [
+        5977,
+        "c0f87968d98e2c05d8ecf143279f2f5fe07e6db7c11068758e6c9b982021097d"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "png-10011": {
+      "answer": [
+        436683,
+        "8f34d4bf80a5fe63dee780fa1adc05b899513424f13a87b054f31cdae331883f"
+      ],
+      "data": [
+        1299615,
+        "f2536be114e4ebd38664ee22e26c1e61858fc5d6f4a590dcbccad9e5f8b16d0f"
+      ],
+      "group": "png",
+      "prompt": "encode ppm as gray png, original, straight, bottom up in 64k blocks",
+      "raw": [
+        4608,
+        "7d826768e016853be4fa50426db41b5c02b7e6e1c1fb3be8d06520267285629e"
+      ],
+      "source": [
+        5977,
+        "bdde52d8082c968a92937a86fbd7f361ab11abcf399ddc2815dc22dd9dc6bd36"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "png-10101": {
+      "answer": [
+        436683,
+        "b949000706b94ff47a67ffdb7a36b6797847059556c8e3442b3ec74cb4b2bd31"
+      ],
+      "data": [
+        1299615,
+        "f2536be114e4ebd38664ee22e26c1e61858fc5d6f4a590dcbccad9e5f8b16d0f"
+      ],
+      "group": "png",
+      "prompt": "encode ppm as gray png, original, mirror, top down in 64k blocks",
+      "raw": [
+        4608,
+        "b536707903ed72581c34d0c57145f44da6e7b149277055ff51600a71c677aa60"
+      ],
+      "source": [
+        5977,
+        "721e57d65778834f0994f6a4718ea88ac627d907fb75701890b6f0c0f25fb238"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "png-10110": {
+      "answer": [
+        436683,
+        "42e48ea833cfcd32afa958535db86eeff4f541da2df0dda962cea98303e587d4"
+      ],
+      "data": [
+        1299615,
+        "f2536be114e4ebd38664ee22e26c1e61858fc5d6f4a590dcbccad9e5f8b16d0f"
+      ],
+      "group": "png",
+      "prompt": "encode ppm as gray png, original, mirror, bottom up in 4k blocks",
+      "raw": [
+        4608,
+        "9ab380403a28fb617deaec587d3b0b47fd8120c2abe861ecdd53db6056551b7d"
+      ],
+      "source": [
+        5977,
+        "f9b2b3a0610ace646bf9259c6aab805218bd583b3130d330198b6ca54730f5a0"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "png-11001": {
+      "answer": [
+        436683,
+        "01e714701a002ca273a5271d88de420d1b58cef3984d62a4d10c9d24f19af95d"
+      ],
+      "data": [
+        1299615,
+        "f2536be114e4ebd38664ee22e26c1e61858fc5d6f4a590dcbccad9e5f8b16d0f"
+      ],
+      "group": "png",
+      "prompt": "encode ppm as gray png, inverted, straight, top down in 64k blocks",
+      "raw": [
+        4608,
+        "34815d4f497c4d92b727bad8e647155d48b170fd7a89fe1adecbfc62df2b78df"
+      ],
+      "source": [
+        5977,
+        "130e429103c181056c4c2164eb5353e8e4c6f960baf49465f2a1abfa33a528c1"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "png-11010": {
+      "answer": [
+        436683,
+        "62ca6958e745ff9ce144fd5348fa0789f678e814a9cd77d3cf194bedcf4303fb"
+      ],
+      "data": [
+        1299615,
+        "f2536be114e4ebd38664ee22e26c1e61858fc5d6f4a590dcbccad9e5f8b16d0f"
+      ],
+      "group": "png",
+      "prompt": "encode ppm as gray png, inverted, straight, bottom up in 4k blocks",
+      "raw": [
+        4608,
+        "acf42a748adb8035a86ac919d0661025627d0ee488fedbfdee7db16f76aafa81"
+      ],
+      "source": [
+        5977,
+        "261e0aaac2810c79c436b0cd4be2b9fb37f77df2c54245b793086cf96e01f7ff"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "png-11100": {
+      "answer": [
+        436683,
+        "5ca5c227ee252025048ab8f439f53f52a656b7d2eab0c13df93c99eb28dea5f2"
+      ],
+      "data": [
+        1299615,
+        "f2536be114e4ebd38664ee22e26c1e61858fc5d6f4a590dcbccad9e5f8b16d0f"
+      ],
+      "group": "png",
+      "prompt": "encode ppm as gray png, inverted, mirror, top down in 4k blocks",
+      "raw": [
+        4608,
+        "2baf923854ad6d6dbbf790caef4f29ac3f23ecf254f37174fe3d24f2cb5af73c"
+      ],
+      "source": [
+        5977,
+        "38c2516bbe82ab10cd0b083751fd5d15535ef58d06718a8d76ac631b616500d5"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "png-11111": {
+      "answer": [
+        436683,
+        "e37abdf72d06bc15dd1bddd0c29f422f339592a1df41820cee86f183994279bf"
+      ],
+      "data": [
+        1299615,
+        "f2536be114e4ebd38664ee22e26c1e61858fc5d6f4a590dcbccad9e5f8b16d0f"
+      ],
+      "group": "png",
+      "prompt": "encode ppm as gray png, inverted, mirror, bottom up in 64k blocks",
+      "raw": [
+        4608,
+        "b2dd34b1e74f53232e66dbe17fd270e7208fc542618669803c0c1167987a809f"
+      ],
+      "source": [
+        5977,
+        "a1bc8fec4baffaf485edfec755394f6538a0a6f36c2907dee63170c40e9d1931"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "requests": {
+      "answer": [
+        5,
+        "25ac87b7309b7946b51c32e824793ff48b56b735efa16875cf33e4ba67523d91"
+      ],
+      "data": [
+        377192,
+        "682e6fd77a7b696a0ceb5b90131cbe38f739dd0fcab0fa949dc941849261b905"
+      ],
+      "group": "reports",
+      "prompt": "column 1 | at least 400 | below 500 | count",
+      "raw": [
+        4608,
+        "fa8901e0d85c48355fa337ad9c1f0191e9617865bce2c1a1708c5e76d5eec506"
+      ],
+      "source": [
+        5035,
+        "31810f9eb8389ee7586299201c3c8e07f007613438710ada6f4f138c6c3dfb5b"
+      ],
+      "standard": [
+        "awk",
+        "-F",
+        "\\t",
+        "$1>=400 && $1<500{n++}END{print n+0}"
+      ],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder",
+        "utility"
+      ],
+      "writer": "proof-pipe"
+    },
+    "sort-00001": {
+      "answer": [
+        238609,
+        "46b36a97f642b8a532ab24ef8cf20e9d5e72d8b841cae4120f3c49c80fdac5a7"
+      ],
+      "data": [
+        238609,
+        "62858fbd7f55d69b22af2455709041eced87df5ff7d92f380796bd9e9d4b6c6d"
+      ],
+      "group": "sort",
+      "prompt": "sort integers ascending, keep repeats, plain, reject blanks in 64k blocks",
+      "raw": [
+        4608,
+        "233366085cc84f8cfec649162fe7b8d31f41849987441df5667fc15236d9fd0f"
+      ],
+      "source": [
+        5515,
+        "3527031e3fe6c8811a59a0277bed7bad16631b1e4ba24d9783a51f49e9e7c61d"
+      ],
+      "standard": [
+        "sort",
+        "-n",
+        "--parallel=1"
+      ],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder",
+        "utility"
+      ],
+      "writer": "proof-apps"
+    },
+    "sort-00010": {
+      "answer": [
+        238609,
+        "46b36a97f642b8a532ab24ef8cf20e9d5e72d8b841cae4120f3c49c80fdac5a7"
+      ],
+      "data": [
+        238609,
+        "62858fbd7f55d69b22af2455709041eced87df5ff7d92f380796bd9e9d4b6c6d"
+      ],
+      "group": "sort",
+      "prompt": "sort integers ascending, keep repeats, plain, skip blanks in 4k blocks",
+      "raw": [
+        4608,
+        "7e100d1cf59b1e46f32c7cbaa78ca1bc14143a989eeba3856f626c81e4ecc725"
+      ],
+      "source": [
+        5515,
+        "9f690fc400a3f5cd3c5947cf198e37f13989f05e373bc7e0d03470bf63264e32"
+      ],
+      "standard": [
+        "sort",
+        "-n",
+        "--parallel=1"
+      ],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder",
+        "utility"
+      ],
+      "writer": "proof-apps"
+    },
+    "sort-00100": {
+      "answer": [
+        631825,
+        "f2bd12d31cfc510cb7371db6097ab5470f6605bad499248662353f9ed5804a85"
+      ],
+      "data": [
+        238609,
+        "62858fbd7f55d69b22af2455709041eced87df5ff7d92f380796bd9e9d4b6c6d"
+      ],
+      "group": "sort",
+      "prompt": "sort integers ascending, keep repeats, numbered, reject blanks in 4k blocks",
+      "raw": [
+        4608,
+        "d2bbf2e9e87edd501739bbc3ab82d292b8afde610565b81dbeab5d31b5065ff2"
+      ],
+      "source": [
+        5515,
+        "dc487a9c5e65219b29cd9891a503ea0064498866142a0c48588c8d2df7c23be7"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "sort-00111": {
+      "answer": [
+        631825,
+        "f2bd12d31cfc510cb7371db6097ab5470f6605bad499248662353f9ed5804a85"
+      ],
+      "data": [
+        238609,
+        "62858fbd7f55d69b22af2455709041eced87df5ff7d92f380796bd9e9d4b6c6d"
+      ],
+      "group": "sort",
+      "prompt": "sort integers ascending, keep repeats, numbered, skip blanks in 64k blocks",
+      "raw": [
+        4608,
+        "96235d403e0be46c70df526cd44dab9175ee0369718c0bc72a312593feaa1bbd"
+      ],
+      "source": [
+        5515,
+        "93a5154a5556aec04b4c7841ad2891418d8bb629eb73dba27a90d90ce30b96aa"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "sort-01000": {
+      "answer": [
+        10853,
+        "66bdd4d50d39e85fd6a54a4235ee7fdea92e003ea7d26d0f5013fc851b10024f"
+      ],
+      "data": [
+        238609,
+        "62858fbd7f55d69b22af2455709041eced87df5ff7d92f380796bd9e9d4b6c6d"
+      ],
+      "group": "sort",
+      "prompt": "sort integers ascending, unique, plain, reject blanks in 4k blocks",
+      "raw": [
+        4608,
+        "67c208816c72b3e004a262a0407e5357512167e94a0da9a21f414fa23015b0a5"
+      ],
+      "source": [
+        5515,
+        "9f9683a3ee60dce28b8f048acc15622071889736fa91f3acdcca581ca52ed74b"
+      ],
+      "standard": [
+        "sort",
+        "-n",
+        "--parallel=1",
+        "-u"
+      ],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder",
+        "utility"
+      ],
+      "writer": "proof-apps"
+    },
+    "sort-01011": {
+      "answer": [
+        10853,
+        "66bdd4d50d39e85fd6a54a4235ee7fdea92e003ea7d26d0f5013fc851b10024f"
+      ],
+      "data": [
+        238609,
+        "62858fbd7f55d69b22af2455709041eced87df5ff7d92f380796bd9e9d4b6c6d"
+      ],
+      "group": "sort",
+      "prompt": "sort integers ascending, unique, plain, skip blanks in 64k blocks",
+      "raw": [
+        4608,
+        "9f4cfd57cba7a6525b82e0d90de4cedec67f1bc821b77eea95ac7578eca8cde2"
+      ],
+      "source": [
+        5515,
+        "e0b5f46deb8ce3c03cc3124bffa000d792ebeb4107594a3d05d44540e0732039"
+      ],
+      "standard": [
+        "sort",
+        "-n",
+        "--parallel=1",
+        "-u"
+      ],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder",
+        "utility"
+      ],
+      "writer": "proof-apps"
+    },
+    "sort-01101": {
+      "answer": [
+        21686,
+        "14f2c4aab5376cf3b48d7c377ae2e4ac7237d673e39b4d26cf2e4eaaf0c4cbe2"
+      ],
+      "data": [
+        238609,
+        "62858fbd7f55d69b22af2455709041eced87df5ff7d92f380796bd9e9d4b6c6d"
+      ],
+      "group": "sort",
+      "prompt": "sort integers ascending, unique, numbered, reject blanks in 64k blocks",
+      "raw": [
+        4608,
+        "768880f6e1f266dc46c202cddd187558ed537722b60a5e6360a4a93bd2f52028"
+      ],
+      "source": [
+        5515,
+        "e6f19448311f6b31992b74bbc99e6b80b0b42a92c18eb05827eebd98fecb1d49"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "sort-01110": {
+      "answer": [
+        21686,
+        "14f2c4aab5376cf3b48d7c377ae2e4ac7237d673e39b4d26cf2e4eaaf0c4cbe2"
+      ],
+      "data": [
+        238609,
+        "62858fbd7f55d69b22af2455709041eced87df5ff7d92f380796bd9e9d4b6c6d"
+      ],
+      "group": "sort",
+      "prompt": "sort integers ascending, unique, numbered, skip blanks in 4k blocks",
+      "raw": [
+        4608,
+        "8c629ce7ffb1759785044d7310153917d3d93f96420c4dfb3880fac7e409201c"
+      ],
+      "source": [
+        5515,
+        "8c2587829ced952ab9281d36c413440646d7a0a3bf415abd53ba812e0199a9ee"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "sort-10000": {
+      "answer": [
+        238609,
+        "67feeb0885c247fa9955a6adb7a6df21eefb3d51b688674edb7861609d018f14"
+      ],
+      "data": [
+        238609,
+        "62858fbd7f55d69b22af2455709041eced87df5ff7d92f380796bd9e9d4b6c6d"
+      ],
+      "group": "sort",
+      "prompt": "sort integers descending, keep repeats, plain, reject blanks in 4k blocks",
+      "raw": [
+        4608,
+        "c07aa8b19542ed89f57e8296e564c025f63f8306b974ed164de8076d6a2eda73"
+      ],
+      "source": [
+        5515,
+        "aa01df24ff7ce5de55fcd1eb9e3acebe57f58a171553e981de154547a2562a47"
+      ],
+      "standard": [
+        "sort",
+        "-n",
+        "--parallel=1",
+        "-r"
+      ],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder",
+        "utility"
+      ],
+      "writer": "proof-apps"
+    },
+    "sort-10011": {
+      "answer": [
+        238609,
+        "67feeb0885c247fa9955a6adb7a6df21eefb3d51b688674edb7861609d018f14"
+      ],
+      "data": [
+        238609,
+        "62858fbd7f55d69b22af2455709041eced87df5ff7d92f380796bd9e9d4b6c6d"
+      ],
+      "group": "sort",
+      "prompt": "sort integers descending, keep repeats, plain, skip blanks in 64k blocks",
+      "raw": [
+        4608,
+        "fec672f2b2d98f374e10b30c951eb6fa85993780b1e815bbc93228cbc1eb3eb5"
+      ],
+      "source": [
+        5515,
+        "816729ffbcf36f77d702a29679038279552760a5d6a92f1d84be40465e4d4afa"
+      ],
+      "standard": [
+        "sort",
+        "-n",
+        "--parallel=1",
+        "-r"
+      ],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder",
+        "utility"
+      ],
+      "writer": "proof-apps"
+    },
+    "sort-10101": {
+      "answer": [
+        631825,
+        "cfd9cd392b19c496bc129e414806de940f64f64b4bab37b768aa5e3872aef8eb"
+      ],
+      "data": [
+        238609,
+        "62858fbd7f55d69b22af2455709041eced87df5ff7d92f380796bd9e9d4b6c6d"
+      ],
+      "group": "sort",
+      "prompt": "sort integers descending, keep repeats, numbered, reject blanks in 64k blocks",
+      "raw": [
+        4608,
+        "378095f20bf9b788423c7ba5a95b4eaa9d1d0a54bee6ecd48c81cf4fb0e0b115"
+      ],
+      "source": [
+        5515,
+        "90575525f88679d571629eba869721cf97751bf0b42498bbf990679d9a8e2bc6"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "sort-10110": {
+      "answer": [
+        631825,
+        "cfd9cd392b19c496bc129e414806de940f64f64b4bab37b768aa5e3872aef8eb"
+      ],
+      "data": [
+        238609,
+        "62858fbd7f55d69b22af2455709041eced87df5ff7d92f380796bd9e9d4b6c6d"
+      ],
+      "group": "sort",
+      "prompt": "sort integers descending, keep repeats, numbered, skip blanks in 4k blocks",
+      "raw": [
+        4608,
+        "03c51c0d2274ad84bc52161afef10a28cc8b262cb1d630f42b1a73c75c0dd381"
+      ],
+      "source": [
+        5515,
+        "6d8d0ff87c05ee58f1837f5da64adb2dbbf0b54bb73adee2e1d8611819fec9c8"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "sort-11001": {
+      "answer": [
+        10853,
+        "47facc6067a368fe1307e4098a0f0a6d93e40222c87f24156e3d0d4a74b9c9e8"
+      ],
+      "data": [
+        238609,
+        "62858fbd7f55d69b22af2455709041eced87df5ff7d92f380796bd9e9d4b6c6d"
+      ],
+      "group": "sort",
+      "prompt": "sort integers descending, unique, plain, reject blanks in 64k blocks",
+      "raw": [
+        4608,
+        "24e47e7b0ba43612fd7c879cc75509a31a893ff01d1499f4502537f484a43c89"
+      ],
+      "source": [
+        5515,
+        "a6e05d2986d451235f4ae83b79ba3cfee7e5cd5c5f545737decb25d408746199"
+      ],
+      "standard": [
+        "sort",
+        "-n",
+        "--parallel=1",
+        "-r",
+        "-u"
+      ],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder",
+        "utility"
+      ],
+      "writer": "proof-apps"
+    },
+    "sort-11010": {
+      "answer": [
+        10853,
+        "47facc6067a368fe1307e4098a0f0a6d93e40222c87f24156e3d0d4a74b9c9e8"
+      ],
+      "data": [
+        238609,
+        "62858fbd7f55d69b22af2455709041eced87df5ff7d92f380796bd9e9d4b6c6d"
+      ],
+      "group": "sort",
+      "prompt": "sort integers descending, unique, plain, skip blanks in 4k blocks",
+      "raw": [
+        4608,
+        "66127ac4955060133719474d4461a7722294dafcf1218db261cf304e1c2d374d"
+      ],
+      "source": [
+        5515,
+        "8e5a6b32bc3a792fa9636133c96ce847b06a2479a7448c30f175891ebea44c2d"
+      ],
+      "standard": [
+        "sort",
+        "-n",
+        "--parallel=1",
+        "-r",
+        "-u"
+      ],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder",
+        "utility"
+      ],
+      "writer": "proof-apps"
+    },
+    "sort-11100": {
+      "answer": [
+        21686,
+        "27242c7e638bd594d07f4a76d75386208a234512c2827e97dac03b7a28b9291b"
+      ],
+      "data": [
+        238609,
+        "62858fbd7f55d69b22af2455709041eced87df5ff7d92f380796bd9e9d4b6c6d"
+      ],
+      "group": "sort",
+      "prompt": "sort integers descending, unique, numbered, reject blanks in 4k blocks",
+      "raw": [
+        4608,
+        "834b1cc3c48713d9cc8a8f9235003385ba3db8f2e45c78fe81e194b20304689d"
+      ],
+      "source": [
+        5515,
+        "b0428d52381b48eb31edc2a0dbe933b68d3d63e098026e155f950f213bf62191"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "sort-11111": {
+      "answer": [
+        21686,
+        "27242c7e638bd594d07f4a76d75386208a234512c2827e97dac03b7a28b9291b"
+      ],
+      "data": [
+        238609,
+        "62858fbd7f55d69b22af2455709041eced87df5ff7d92f380796bd9e9d4b6c6d"
+      ],
+      "group": "sort",
+      "prompt": "sort integers descending, unique, numbered, skip blanks in 64k blocks",
+      "raw": [
+        4608,
+        "753dcea4b089265eaea3261da31ef5e607657532dd3089d98975399fcb0e1bc6"
+      ],
+      "source": [
+        5515,
+        "79fddfae40b10e28d47cd4a826616bcb16d7b69d7939ae0df4bd9525ae062dcd"
+      ],
+      "standard": [],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder"
+      ],
+      "writer": "proof-apps"
+    },
+    "symbols": {
+      "answer": [
+        1773056,
+        "87a692cef2a8a9c02e940f2a58785d56f34121d5ca26538c46fc4f0bcb1c4355"
+      ],
+      "data": [
+        3682454,
+        "d870c0383fb1ea29b9adfb1c3ffd8222f080a66e392ad71127ea57d17ae85f17"
+      ],
+      "group": "reports",
+      "prompt": "column 2 | at least 128 | plus 63 | divide 64 | annotate",
+      "raw": [
+        4608,
+        "00d0d1fe6235cfa1f40892eab369b860dd37b040afd8eb1237585bbeeb595d37"
+      ],
+      "source": [
+        5025,
+        "d2822a3069f7f9c19eb839e61d76ac98887aec7d60afaf570081759a35019f82"
+      ],
+      "standard": [
+        "awk",
+        "-F",
+        "\\t",
+        "$2>=128{print int(($2+63)/64)\"\\t\"$0}"
+      ],
+      "variants": [
+        "model",
+        "gcc",
+        "tcc",
+        "ready",
+        "encoder",
+        "utility"
+      ],
+      "writer": "proof-pipe"
+    }
+  },
+  "rounds": 9,
+  "seed": 2742948,
+  "sources": {
+    "benchmark.py": "a55b08f1bd0ae693cbd18f566650aa9599a7a16e2d56b7544ddb0bad205ffc81",
+    "certify.py": "0e22e1eeea1a686d07629513eec0a0e3117914c1a45efeedc0d27f8169e2de62",
+    "chain.py": "64152c3e87cb027a86d93d0159c28357bd28c63e9862d60b59e31fb12c98071b",
+    "chain_cases.py": "7b4632e6e24dbc8562a67aa55f4714905817897b70f9a9f3ef33f90e8d8e6236",
+    "chain_eval.py": "d3222381f1a0bc086c8f1856c36819459e20a8f84d208932f37a09b19ea53d70",
+    "chain_recovery.json": "97020b9280b217a244b76b54b9e58454a6eda1c10f9af054c182fc502ec9472e",
+    "chain_training.json": "d3d49329e7d4be366aa4f818b3fe394ceb5bb6338677130a8abaa20dc40600bd",
+    "chain_truth.py": "3726170208591cf96bf58c24968c3847efe2cb08a0762bab309a216fd07abb72",
+    "chains.json": "e697f4a39007f1588ee91ba55f86ed147fa3c453610b4892a98096c4a3ed9342",
+    "datasets.py": "a0fc6c8da8a45b391294803358915403b7d714933e8d24603dcf0639da15a6d6",
+    "evidence.py": "b4d40efa96305b99c3750ff9a7b3c8392aa463c0b9f6ca4d865c5375d61f06ff",
+    "inputs/manifest.json": "d9615eea58ea990664e1430331159a51d51d1ca83d79aa122c7b21f5e418a107",
+    "inputs/tables.json": "8fc34215af89983b04c18cea9d8e54bc65f3032945a8ba1fd5cd162a3b9ea83f",
+    "oracles.py": "7dd3b998f4a395faaa53c5be04ddb9889ac3cedea884735a02f3526867a25c8a",
+    "pipe_source.py": "a18c9e948a58af2777009b10b971dbff97d9e4cd0ff55a0092c0bdb4a5f2416d",
+    "predictions.json": "024b484a5465c3528326364e89fb683da31834b1544b02e0ae2ffe40391226c2",
+    "proof-apps": "850b0f256882494fe779e75c31b50134cc29b1dcbc732c4d7debfa5aa7152b43",
+    "proof-pipe": "0b64577730c722f88f6cb7b07b5d4852abe87179e86306fca26751a3d1e058ca",
+    "readback.py": "b79d43dbdefd32d4ee3f1cb5fd744e680564d605fe2c43d072998b3434614e89",
+    "source/find.inc": "0fda74ff5a557a74ae945760ade28a0efba887713bab221abae150666cd13236",
+    "source/gate.inc": "f070eb87f0690781e82540ef9a946d6877022bd846fd576cbb68cfd85091e635",
+    "source/http.inc": "c079561909fb7f4c7e59f151e7dd0b339c6dd8852ed393c04a1a3bcd844c7fd0",
+    "source/lines.inc": "9ad03e50ea68b601d9e95996b24ed0cbbcec6ddc9a0a30b9ad35a7638f79aa4e",
+    "source/pipe.inc": "05e1fc044199268cfbb9f62b9babd4ec7d7a7f79ae7545decd9f227b897fd4a5",
+    "source/png.inc": "ff0783b9d458f6ecc9e925baf8a66f69d5af6bfe238aa90f1ebc72d6398c0eea",
+    "source/runtime.inc": "174fbba8c9510bd2dc2cfb63d352c6cf7e8b54c6f7f6a841b1401ae53d33a23f",
+    "source/sort.inc": "09742793a40594c06dac25c1379c873d14bb7bbb594022794b1a7b1806199f05",
+    "support.py": "c6d8d9304c498fc1069f4ee78bf6f2cefbe53d2ddd4a0ca56399de81795ab116",
+    "timing/PLAN.md": "750a9775b3905d58bac0bf299749d176a98104d9414452dc77106a68e784ea72",
+    "training.json": "2e7590c42ff2d42487237cd42244b52e1f83e615b820dbcc80e445a2c8745b79",
+    "validation.json": "9bab37f364ae56c8c193db6bad117f4283928f9b5559598bf3a37a2555d4efe1"
+  },
+  "warm": 1
+}
