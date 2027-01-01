@@ -18,9 +18,10 @@ from ..unseen.training import ANCHORS, exposures
 from . import design
 
 
-def profile(folder, panel):
+def profile(folder, panel, *, jobs=None):
     """Recount eight unambiguous ftrace names from the new reference."""
-    names = ["noop", *PANELS[panel]]
+    jobs = PANELS[panel] if jobs is None else jobs
+    names = ["noop", *jobs]
     with tarfile.open(folder / "profiles.tar.gz") as archive:
         remaining = {"functions", *(j+".trace" for j in names)}
         entries = {}
@@ -38,7 +39,7 @@ def profile(folder, panel):
     hits, unknown, _ = resolve(raw, functions, [])
     require(not any(k in row for k, _ in ANCHORS.values() for row in unknown.values()),
             "unresolved reference anchor")
-    return {j: exposures(hits[j]) for j in PANELS[panel]}
+    return {j: exposures(hits[j]) for j in jobs}
 
 
 def labels(panel):

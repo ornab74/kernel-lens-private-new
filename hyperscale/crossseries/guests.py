@@ -16,7 +16,7 @@ from .design import ALL, CANDIDATES, PARAMETERS, RELEASE, schedule
 PROFILE = ("profiles.tar.gz", "serial.txt", "trial.json")
 
 
-def inspect(folder, panel, key, mode, contract):
+def inspect(folder, panel, key, mode, contract, *, release=RELEASE):
     """Only the clean kernel may establish the new /proc and audit schemas."""
     trial = read(folder/"trial.json")
     ref = reference(panel)
@@ -35,10 +35,10 @@ def inspect(folder, panel, key, mode, contract):
     actual = validate(log, ["noop", *PANELS[panel]], mode, folder)
     require(all(trial[k] == v for k, v in actual.items()), "parsed raw evidence differs")
     if mode == "kunit":
-        require(f"Linux version {RELEASE} " in log and actual["passed"]
+        require(f"Linux version {release} " in log and actual["passed"]
                 and (contract is None or actual == contract["kunit"]), "different KUnit inventory")
         return trial
-    boot = f"LENS BOOT {RELEASE} "+("0-1" if cpus == 2 else "0")
+    boot = f"LENS BOOT {release} "+("0-1" if cpus == 2 else "0")
     require([s for s in log.splitlines() if s.startswith("LENS BOOT ")] == [boot], "wrong OS")
     if mode == "audit":
         ref = read(LAB/"logs/validation/base/trial.json")
@@ -130,10 +130,9 @@ def inputs(dest, original, key, seen):
     return {**original, "features": features, "counts": sizes}, totals, inventory, proof
 
 
-def failures(dest):
+def failures(dest, *, population=subjects, stages=("setup", "anchor", "evaluate", "quality")):
     records = {}
-    expected = {fingerprint(r): r for stage in ("setup", "anchor", "evaluate", "quality")
-                for r in subjects(stage)}
+    expected = {fingerprint(r): r for stage in stages for r in population(stage)}
     for folder in sorted((dest/"failures").glob("*")):
         require(folder.is_dir() and any(folder.iterdir()), "empty failure record")
         row = expected[folder.name.split(".", 1)[0]]
