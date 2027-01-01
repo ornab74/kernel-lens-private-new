@@ -126,6 +126,10 @@ def request(data, sha, panel, research=False, details=False):
     model = data["models"][entry["model"]]
     result.update(release=entry["release"], build=entry["name"], components=entry["components"],
                   lock_sha256=model["lock_sha256"], failed_checks=model["failed_checks"])
+    if model.get("prospective_stage"):
+        result["forecast_stage"] = model["prospective_stage"]
+        if not research:
+            return {**result, "status": "abstain", "reason": "prospective_research_only"}
     if model["failed_checks"] and not research:
         return {**result, "status": "abstain", "reason": "missed_study_targets"}
     estimate = projection(model, panel, entry["components"])
