@@ -1,0 +1,988 @@
+{
+  "counts": {
+    "comparisons": 842,
+    "guests": 1096,
+    "intervals": 26352,
+    "references": 254
+  },
+  "extended_workflows": {
+    "assigned_absolute_effect": {
+      "mean_pp": 1.242188443564,
+      "median_pp": 1.201407325247,
+      "p95_pp": 2.241895383083,
+      "ratios": 60,
+      "worst_pp": 2.474703183608
+    },
+    "comparisons": 60,
+    "control_user_range": [
+      264097,
+      264120
+    ],
+    "guests": 80,
+    "intervals": 720,
+    "max_userspace_factor": {
+      "factor": 1.044344176401,
+      "file": "14-2-mib-bv.json.gz",
+      "job": "bundlestats"
+    },
+    "reference_pairs": {
+      "mean_pp": 0.037473415176,
+      "median_pp": 0.030178232665,
+      "p95_pp": 0.113774574806,
+      "ratios": 60,
+      "worst_pp": 0.13586111231
+    },
+    "references": 20,
+    "repeat_pairs": {
+      "mean_pp": 0.161437932438,
+      "median_pp": 0.078128091317,
+      "p95_pp": 0.855098493089,
+      "ratios": 240,
+      "worst_pp": 1.218039484709
+    },
+    "review": [],
+    "tightest": {
+      "file": "05-2-digits-sf.json.gz",
+      "job": "noop",
+      "slack_ns": 1033768.2
+    }
+  },
+  "files_sha256": "dde1aa2354275966cb0daa61918b614dcb289af251cb8dc60c2c95e453d9494e",
+  "historical": {
+    "formatter-g05-marker-01/group-05-base": {
+      "counters_sha256": "21619142b87a8e64ff4ca8888366a8f1b873f02c32a81caac0018c562867a1d7",
+      "initial": {
+        "kernel": 2152254925,
+        "size_ok": false,
+        "slack_ns": -6139280969.34,
+        "user": 918969323
+      },
+      "serial_sha256": "7fbd85f1733ef04163019a274d24f5d750d281b0505d9c9a168960f776588890",
+      "size_flags": 36
+    },
+    "marker-intervals-01/p02-base": {
+      "counters_sha256": "b48ceb992b0b6967682899b47f97f3e6dc353806f39ac2fef0f9878fa7a77d28",
+      "initial": {
+        "kernel": 2655450776,
+        "size_ok": false,
+        "slack_ns": -11369897012.4,
+        "user": 3031078511
+      },
+      "serial_sha256": "65a105edbf271b9a7cb390eb6dd88438ab0c2fc638876f1b6720c6c478b89846",
+      "size_flags": 8
+    }
+  },
+  "releases": {
+    "6.12.100": {
+      "applications": {
+        "assigned_absolute_effect": {
+          "mean_pp": 0.418862014202,
+          "median_pp": 0.510119825367,
+          "p95_pp": 0.853713354152,
+          "ratios": 18,
+          "worst_pp": 0.853713354152
+        },
+        "comparisons": 18,
+        "control_user_range": [
+          264097,
+          264115
+        ],
+        "guests": 24,
+        "intervals": 192,
+        "max_userspace_factor": {
+          "factor": 1.001125373669,
+          "file": "03-2-digits-fv.json.gz",
+          "job": "threads"
+        },
+        "reference_pairs": {
+          "mean_pp": 0.112434963394,
+          "median_pp": 0.109266548551,
+          "p95_pp": 0.165348456298,
+          "ratios": 6,
+          "worst_pp": 0.165348456298
+        },
+        "references": 6,
+        "repeat_pairs": {
+          "mean_pp": 0.094572425034,
+          "median_pp": 0.074745239087,
+          "p95_pp": 0.274648689057,
+          "ratios": 36,
+          "worst_pp": 0.275405085514
+        },
+        "review": [],
+        "tightest": {
+          "file": "02-3-mib-sbfv.json.gz",
+          "job": "noop",
+          "slack_ns": 1033667.06
+        }
+      },
+      "exporter": {
+        "assigned_absolute_effect": {
+          "mean_pp": 3.572490846434,
+          "median_pp": 3.170961869888,
+          "p95_pp": 8.253767504174,
+          "ratios": 18,
+          "worst_pp": 8.253767504174
+        },
+        "comparisons": 18,
+        "control_user_range": [
+          264414,
+          264432
+        ],
+        "guests": 24,
+        "intervals": 96,
+        "max_userspace_factor": {
+          "factor": 1.008259550773,
+          "file": "05-2-mib-digits-sb.json.gz",
+          "job": "hostprobe"
+        },
+        "reference_pairs": {
+          "mean_pp": 1.242238409986,
+          "median_pp": 1.126231706309,
+          "p95_pp": 1.601053079087,
+          "ratios": 6,
+          "worst_pp": 1.601053079087
+        },
+        "references": 6,
+        "repeat_pairs": {
+          "mean_pp": 1.110056818275,
+          "median_pp": 0.986335663189,
+          "p95_pp": 2.634159247318,
+          "ratios": 36,
+          "worst_pp": 2.705424435259
+        },
+        "review": [],
+        "tightest": {
+          "file": "01-2-mib-sbfv.json.gz",
+          "job": "noop",
+          "slack_ns": 1033632.52
+        }
+      },
+      "postgres": {
+        "assigned_absolute_effect": {
+          "mean_pp": 0.533263350358,
+          "median_pp": 0.579270096056,
+          "p95_pp": 1.126959036882,
+          "ratios": 18,
+          "worst_pp": 1.126959036882
+        },
+        "comparisons": 18,
+        "control_user_range": [
+          264097,
+          264500
+        ],
+        "guests": 24,
+        "intervals": 120,
+        "max_userspace_factor": {
+          "factor": 1.001714664741,
+          "file": "04-1-pair-sfv.json.gz",
+          "job": "pgwrite"
+        },
+        "reference_pairs": {
+          "mean_pp": 0.155467520518,
+          "median_pp": 0.02008254237,
+          "p95_pp": 0.437415650009,
+          "ratios": 6,
+          "worst_pp": 0.437415650009
+        },
+        "references": 6,
+        "repeat_pairs": {
+          "mean_pp": 0.164788881562,
+          "median_pp": 0.141903186316,
+          "p95_pp": 0.328149135113,
+          "ratios": 36,
+          "worst_pp": 0.329229498866
+        },
+        "review": [],
+        "tightest": {
+          "file": "03-2-mib-sbfv.json.gz",
+          "job": "noop",
+          "slack_ns": 1033524.82
+        }
+      },
+      "standard": {
+        "assigned_absolute_effect": {
+          "mean_pp": 1.172130187703,
+          "median_pp": 1.161040051743,
+          "p95_pp": 2.042811974156,
+          "ratios": 90,
+          "worst_pp": 2.205506184788
+        },
+        "comparisons": 90,
+        "control_user_range": [
+          264097,
+          264117
+        ],
+        "guests": 120,
+        "intervals": 4320,
+        "max_userspace_factor": {
+          "factor": 1.003426245087,
+          "file": "05-2-mib-sfv.json.gz",
+          "job": "nettools"
+        },
+        "reference_pairs": {
+          "mean_pp": 0.072059621048,
+          "median_pp": 0.05792755737,
+          "p95_pp": 0.202526468725,
+          "ratios": 270,
+          "worst_pp": 0.226857439949
+        },
+        "references": 30,
+        "repeat_pairs": {
+          "mean_pp": 0.075074724075,
+          "median_pp": 0.0645977558,
+          "p95_pp": 0.207519746906,
+          "ratios": 180,
+          "worst_pp": 0.23976018596
+        },
+        "review": [],
+        "tightest": {
+          "file": "18-3-mib-sbfv.json.gz",
+          "job": "noop",
+          "slack_ns": 1033532.8
+        }
+      }
+    },
+    "6.12.122": {
+      "applications": {
+        "assigned_absolute_effect": {
+          "mean_pp": 0.426055762086,
+          "median_pp": 0.430061588875,
+          "p95_pp": 0.628762946607,
+          "ratios": 18,
+          "worst_pp": 0.628762946607
+        },
+        "comparisons": 18,
+        "control_user_range": [
+          264097,
+          264100
+        ],
+        "guests": 24,
+        "intervals": 192,
+        "max_userspace_factor": {
+          "factor": 1.001140598322,
+          "file": "06-2-digits-bv.json.gz",
+          "job": "connect"
+        },
+        "reference_pairs": {
+          "mean_pp": 0.053352531791,
+          "median_pp": 0.05676798971,
+          "p95_pp": 0.100867152839,
+          "ratios": 6,
+          "worst_pp": 0.100867152839
+        },
+        "references": 6,
+        "repeat_pairs": {
+          "mean_pp": 0.129041035012,
+          "median_pp": 0.086303664569,
+          "p95_pp": 0.365525413353,
+          "ratios": 36,
+          "worst_pp": 0.36686640329
+        },
+        "review": [],
+        "tightest": {
+          "file": "05-3-stock-sf.json.gz",
+          "job": "noop",
+          "slack_ns": 1033847.94
+        }
+      },
+      "exporter": {
+        "assigned_absolute_effect": {
+          "mean_pp": 3.757456219603,
+          "median_pp": 3.626300956119,
+          "p95_pp": 8.992128132574,
+          "ratios": 18,
+          "worst_pp": 8.992128132574
+        },
+        "comparisons": 18,
+        "control_user_range": [
+          264414,
+          264417
+        ],
+        "guests": 24,
+        "intervals": 96,
+        "max_userspace_factor": {
+          "factor": 1.006325802696,
+          "file": "05-4-pair-sv.json.gz",
+          "job": "hostprobe"
+        },
+        "reference_pairs": {
+          "mean_pp": 2.013922478618,
+          "median_pp": 2.68541895429,
+          "p95_pp": 3.288339967599,
+          "ratios": 6,
+          "worst_pp": 3.288339967599
+        },
+        "references": 6,
+        "repeat_pairs": {
+          "mean_pp": 0.902831054225,
+          "median_pp": 0.753647877167,
+          "p95_pp": 2.249442918496,
+          "ratios": 36,
+          "worst_pp": 2.301207262298
+        },
+        "review": [],
+        "tightest": {
+          "file": "06-3-digits-bv.json.gz",
+          "job": "noop",
+          "slack_ns": 1033770.24
+        }
+      },
+      "postgres": {
+        "assigned_absolute_effect": {
+          "mean_pp": 0.308936612296,
+          "median_pp": 0.303639809852,
+          "p95_pp": 0.760083750342,
+          "ratios": 18,
+          "worst_pp": 0.760083750342
+        },
+        "comparisons": 18,
+        "control_user_range": [
+          264097,
+          265497
+        ],
+        "guests": 24,
+        "intervals": 120,
+        "max_userspace_factor": {
+          "factor": 1.00529917928,
+          "file": "06-1-stock-sf.json.gz",
+          "job": "noop"
+        },
+        "reference_pairs": {
+          "mean_pp": 0.141950312419,
+          "median_pp": 0.076231540161,
+          "p95_pp": 0.338996895611,
+          "ratios": 6,
+          "worst_pp": 0.338996895611
+        },
+        "references": 6,
+        "repeat_pairs": {
+          "mean_pp": 0.100153761866,
+          "median_pp": 0.067702210905,
+          "p95_pp": 0.273709306309,
+          "ratios": 36,
+          "worst_pp": 0.274460530323
+        },
+        "review": [],
+        "tightest": {
+          "file": "02-2-mib-bf.json.gz",
+          "job": "noop",
+          "slack_ns": 1033650.8
+        }
+      },
+      "standard": {
+        "assigned_absolute_effect": {
+          "mean_pp": 1.049929030824,
+          "median_pp": 1.024917607628,
+          "p95_pp": 1.759306861457,
+          "ratios": 120,
+          "worst_pp": 1.856439115104
+        },
+        "comparisons": 120,
+        "control_user_range": [
+          264097,
+          264120
+        ],
+        "guests": 150,
+        "intervals": 5400,
+        "max_userspace_factor": {
+          "factor": 1.003411808094,
+          "file": "09-3-pair-sv.json.gz",
+          "job": "redissync"
+        },
+        "reference_pairs": {
+          "mean_pp": 0.062596513855,
+          "median_pp": 0.053084624186,
+          "p95_pp": 0.143120231983,
+          "ratios": 150,
+          "worst_pp": 0.171829905234
+        },
+        "references": 30,
+        "repeat_pairs": {
+          "mean_pp": 0.084694345281,
+          "median_pp": 0.074425906995,
+          "p95_pp": 0.189363261721,
+          "ratios": 480,
+          "worst_pp": 0.249393408846
+        },
+        "review": [],
+        "tightest": {
+          "file": "08-1-pair-sf.json.gz",
+          "job": "noop",
+          "slack_ns": 1033723.68
+        }
+      }
+    },
+    "6.12.123": {
+      "applications": {
+        "assigned_absolute_effect": {
+          "mean_pp": 0.364599191305,
+          "median_pp": 0.294039145004,
+          "p95_pp": 0.783610392388,
+          "ratios": 18,
+          "worst_pp": 0.783610392388
+        },
+        "comparisons": 18,
+        "control_user_range": [
+          264097,
+          264116
+        ],
+        "guests": 24,
+        "intervals": 192,
+        "max_userspace_factor": {
+          "factor": 1.00140022408,
+          "file": "01-2-digits-bv.json.gz",
+          "job": "connect"
+        },
+        "reference_pairs": {
+          "mean_pp": 0.138030965157,
+          "median_pp": 0.170007335109,
+          "p95_pp": 0.210872445645,
+          "ratios": 6,
+          "worst_pp": 0.210872445645
+        },
+        "references": 6,
+        "repeat_pairs": {
+          "mean_pp": 0.146492886492,
+          "median_pp": 0.129975172438,
+          "p95_pp": 0.445329840788,
+          "ratios": 36,
+          "worst_pp": 0.447321898687
+        },
+        "review": [],
+        "tightest": {
+          "file": "03-4-stock-sf.json.gz",
+          "job": "noop",
+          "slack_ns": 1033721.8
+        }
+      },
+      "exporter": {
+        "assigned_absolute_effect": {
+          "mean_pp": 3.296052482771,
+          "median_pp": 2.958760826261,
+          "p95_pp": 7.531354225282,
+          "ratios": 18,
+          "worst_pp": 7.531354225282
+        },
+        "comparisons": 18,
+        "control_user_range": [
+          264414,
+          264432
+        ],
+        "guests": 24,
+        "intervals": 96,
+        "max_userspace_factor": {
+          "factor": 1.011779385671,
+          "file": "05-1-reference.json.gz",
+          "job": "fullprobe"
+        },
+        "reference_pairs": {
+          "mean_pp": 0.934848530181,
+          "median_pp": 0.395818495451,
+          "p95_pp": 2.166529670596,
+          "ratios": 6,
+          "worst_pp": 2.166529670596
+        },
+        "references": 6,
+        "repeat_pairs": {
+          "mean_pp": 1.073652409214,
+          "median_pp": 1.003955803448,
+          "p95_pp": 2.53079232616,
+          "ratios": 36,
+          "worst_pp": 2.596504461829
+        },
+        "review": [],
+        "tightest": {
+          "file": "05-4-mib-digits-sf.json.gz",
+          "job": "noop",
+          "slack_ns": 1033780.2
+        }
+      },
+      "postgres": {
+        "assigned_absolute_effect": {
+          "mean_pp": 0.471005200829,
+          "median_pp": 0.512451537692,
+          "p95_pp": 0.813832431673,
+          "ratios": 18,
+          "worst_pp": 0.813832431673
+        },
+        "comparisons": 18,
+        "control_user_range": [
+          264097,
+          264100
+        ],
+        "guests": 24,
+        "intervals": 120,
+        "max_userspace_factor": {
+          "factor": 1.001762474132,
+          "file": "02-2-reference.json.gz",
+          "job": "pgwrite"
+        },
+        "reference_pairs": {
+          "mean_pp": 0.318462681325,
+          "median_pp": 0.249417966099,
+          "p95_pp": 0.496707327428,
+          "ratios": 6,
+          "worst_pp": 0.496707327428
+        },
+        "references": 6,
+        "repeat_pairs": {
+          "mean_pp": 0.176541276671,
+          "median_pp": 0.143113069256,
+          "p95_pp": 0.421586275447,
+          "ratios": 36,
+          "worst_pp": 0.42337115011
+        },
+        "review": [],
+        "tightest": {
+          "file": "06-1-mib-bf.json.gz",
+          "job": "noop",
+          "slack_ns": 1033756.98
+        }
+      },
+      "standard": {
+        "assigned_absolute_effect": {
+          "mean_pp": 1.068096618246,
+          "median_pp": 1.058585267802,
+          "p95_pp": 1.78276504575,
+          "ratios": 120,
+          "worst_pp": 1.922099892633
+        },
+        "comparisons": 120,
+        "control_user_range": [
+          264097,
+          264120
+        ],
+        "guests": 150,
+        "intervals": 5400,
+        "max_userspace_factor": {
+          "factor": 1.003199800849,
+          "file": "27-1-reference.json.gz",
+          "job": "free"
+        },
+        "reference_pairs": {
+          "mean_pp": 0.089745087236,
+          "median_pp": 0.072542811009,
+          "p95_pp": 0.243504466094,
+          "ratios": 150,
+          "worst_pp": 0.286179774252
+        },
+        "references": 30,
+        "repeat_pairs": {
+          "mean_pp": 0.079032092205,
+          "median_pp": 0.060477336212,
+          "p95_pp": 0.217076334145,
+          "ratios": 480,
+          "worst_pp": 0.414197987575
+        },
+        "review": [],
+        "tightest": {
+          "file": "02-3-pair-sf.json.gz",
+          "job": "noop",
+          "slack_ns": 1033770.74
+        }
+      }
+    },
+    "6.12.124": {
+      "applications": {
+        "assigned_absolute_effect": {
+          "mean_pp": 0.406811570709,
+          "median_pp": 0.362887717807,
+          "p95_pp": 0.754829996253,
+          "ratios": 18,
+          "worst_pp": 0.754829996253
+        },
+        "comparisons": 18,
+        "control_user_range": [
+          264097,
+          264117
+        ],
+        "guests": 24,
+        "intervals": 192,
+        "max_userspace_factor": {
+          "factor": 1.001412895545,
+          "file": "02-1-reference.json.gz",
+          "job": "connect"
+        },
+        "reference_pairs": {
+          "mean_pp": 0.224388732517,
+          "median_pp": 0.141304981641,
+          "p95_pp": 0.482579491222,
+          "ratios": 6,
+          "worst_pp": 0.482579491222
+        },
+        "references": 6,
+        "repeat_pairs": {
+          "mean_pp": 0.138507380897,
+          "median_pp": 0.138297585262,
+          "p95_pp": 0.429601069654,
+          "ratios": 36,
+          "worst_pp": 0.431454603244
+        },
+        "review": [],
+        "tightest": {
+          "file": "06-3-mib-pair-bfv.json.gz",
+          "job": "noop",
+          "slack_ns": 1033698.46
+        }
+      },
+      "exporter": {
+        "assigned_absolute_effect": {
+          "mean_pp": 3.829669491179,
+          "median_pp": 3.334198613392,
+          "p95_pp": 9.557830490789,
+          "ratios": 18,
+          "worst_pp": 9.557830490789
+        },
+        "comparisons": 18,
+        "control_user_range": [
+          264414,
+          264416
+        ],
+        "guests": 24,
+        "intervals": 96,
+        "max_userspace_factor": {
+          "factor": 1.010315652682,
+          "file": "06-1-reference.json.gz",
+          "job": "fullprobe"
+        },
+        "reference_pairs": {
+          "mean_pp": 1.687291629343,
+          "median_pp": 1.816694728105,
+          "p95_pp": 2.428133233132,
+          "ratios": 6,
+          "worst_pp": 2.428133233132
+        },
+        "references": 6,
+        "repeat_pairs": {
+          "mean_pp": 0.937914216959,
+          "median_pp": 0.936352819138,
+          "p95_pp": 2.063774051005,
+          "ratios": 36,
+          "worst_pp": 2.107263202157
+        },
+        "review": [],
+        "tightest": {
+          "file": "05-2-mib-pair-bfv.json.gz",
+          "job": "noop",
+          "slack_ns": 1033695.72
+        }
+      },
+      "postgres": {
+        "assigned_absolute_effect": {
+          "mean_pp": 0.347211131448,
+          "median_pp": 0.236905770555,
+          "p95_pp": 1.084286230324,
+          "ratios": 18,
+          "worst_pp": 1.084286230324
+        },
+        "comparisons": 18,
+        "control_user_range": [
+          264097,
+          264501
+        ],
+        "guests": 24,
+        "intervals": 120,
+        "max_userspace_factor": {
+          "factor": 1.001608605649,
+          "file": "05-1-mib-digits-none.json.gz",
+          "job": "pgwrite"
+        },
+        "reference_pairs": {
+          "mean_pp": 0.090087596509,
+          "median_pp": 0.123579792562,
+          "p95_pp": 0.13975768624,
+          "ratios": 6,
+          "worst_pp": 0.13975768624
+        },
+        "references": 6,
+        "repeat_pairs": {
+          "mean_pp": 0.117200272751,
+          "median_pp": 0.073430108546,
+          "p95_pp": 0.374559146437,
+          "ratios": 36,
+          "worst_pp": 0.375967366597
+        },
+        "review": [],
+        "tightest": {
+          "file": "02-2-mib-pair-bfv.json.gz",
+          "job": "noop",
+          "slack_ns": 1033674.42
+        }
+      },
+      "standard": {
+        "assigned_absolute_effect": {
+          "mean_pp": 1.099559603034,
+          "median_pp": 1.132731131002,
+          "p95_pp": 1.931036931057,
+          "ratios": 152,
+          "worst_pp": 2.106971655773
+        },
+        "comparisons": 152,
+        "control_user_range": [
+          264097,
+          264117
+        ],
+        "guests": 196,
+        "intervals": 7056,
+        "max_userspace_factor": {
+          "factor": 1.00321568669,
+          "file": "25-4-digits-v.json.gz",
+          "job": "redissync"
+        },
+        "reference_pairs": {
+          "mean_pp": 0.069465642079,
+          "median_pp": 0.055895395162,
+          "p95_pp": 0.226589995277,
+          "ratios": 440,
+          "worst_pp": 0.268337258207
+        },
+        "references": 44,
+        "repeat_pairs": {
+          "mean_pp": 0.067914658621,
+          "median_pp": 0.054893348257,
+          "p95_pp": 0.181877034376,
+          "ratios": 456,
+          "worst_pp": 0.341108951288
+        },
+        "review": [],
+        "tightest": {
+          "file": "31-2-pair-sbf.json.gz",
+          "job": "noop",
+          "slack_ns": 1024639.55
+        }
+      }
+    },
+    "6.14.11": {
+      "applications": {
+        "assigned_absolute_effect": {
+          "mean_pp": 0.323845221838,
+          "median_pp": 0.344930492005,
+          "p95_pp": 0.496731888505,
+          "ratios": 36,
+          "worst_pp": 0.568787732046
+        },
+        "comparisons": 36,
+        "control_user_range": [
+          264097,
+          264115
+        ],
+        "guests": 48,
+        "intervals": 384,
+        "max_userspace_factor": {
+          "factor": 1.001256022857,
+          "file": "09-3-reference.json.gz",
+          "job": "keepalive"
+        },
+        "reference_pairs": {
+          "mean_pp": 0.073170657959,
+          "median_pp": 0.039631995891,
+          "p95_pp": 0.247997573759,
+          "ratios": 36,
+          "worst_pp": 0.248614130772
+        },
+        "references": 12,
+        "repeat_pairs": {
+          "mean_pp": 0.075352315082,
+          "median_pp": 0.065277571323,
+          "p95_pp": 0.179970280149,
+          "ratios": 72,
+          "worst_pp": 0.18534767552
+        },
+        "review": [],
+        "tightest": {
+          "file": "12-3-pair-sfv.json.gz",
+          "job": "noop",
+          "slack_ns": 1033358.32
+        }
+      },
+      "exporter": {
+        "assigned_absolute_effect": {
+          "mean_pp": 5.288165432084,
+          "median_pp": 4.726093147715,
+          "p95_pp": 10.427624705384,
+          "ratios": 36,
+          "worst_pp": 10.58205605091
+        },
+        "comparisons": 36,
+        "control_user_range": [
+          264414,
+          264433
+        ],
+        "guests": 48,
+        "intervals": 192,
+        "max_userspace_factor": {
+          "factor": 1.011400154839,
+          "file": "01-1-reference.json.gz",
+          "job": "fullprobe"
+        },
+        "reference_pairs": {
+          "mean_pp": 1.728183001512,
+          "median_pp": 1.803019480941,
+          "p95_pp": 4.982798790265,
+          "ratios": 36,
+          "worst_pp": 5.244101832958
+        },
+        "references": 12,
+        "repeat_pairs": {
+          "mean_pp": 1.909758698594,
+          "median_pp": 1.710372511068,
+          "p95_pp": 4.876636076553,
+          "ratios": 72,
+          "worst_pp": 5.470509924956
+        },
+        "review": [],
+        "tightest": {
+          "file": "01-1-reference.json.gz",
+          "job": "noop",
+          "slack_ns": 1033557.2
+        }
+      },
+      "postgres": {
+        "assigned_absolute_effect": {
+          "mean_pp": 0.429320598606,
+          "median_pp": 0.441799964109,
+          "p95_pp": 0.722765805834,
+          "ratios": 36,
+          "worst_pp": 0.769833441878
+        },
+        "comparisons": 36,
+        "control_user_range": [
+          264097,
+          264117
+        ],
+        "guests": 48,
+        "intervals": 240,
+        "max_userspace_factor": {
+          "factor": 1.001647854143,
+          "file": "11-2-reference.json.gz",
+          "job": "pgwrite"
+        },
+        "reference_pairs": {
+          "mean_pp": 0.163265475122,
+          "median_pp": 0.104087383908,
+          "p95_pp": 0.560505021865,
+          "ratios": 36,
+          "worst_pp": 0.563664389073
+        },
+        "references": 12,
+        "repeat_pairs": {
+          "mean_pp": 0.134113231227,
+          "median_pp": 0.086341786494,
+          "p95_pp": 0.331395514056,
+          "ratios": 72,
+          "worst_pp": 0.474425036894
+        },
+        "review": [],
+        "tightest": {
+          "file": "02-2-pair-sfv.json.gz",
+          "job": "noop",
+          "slack_ns": 1033070.4
+        }
+      },
+      "standard": {
+        "assigned_absolute_effect": {
+          "mean_pp": 1.243908217184,
+          "median_pp": 1.272069864662,
+          "p95_pp": 2.044750546914,
+          "ratios": 36,
+          "worst_pp": 2.093607942619
+        },
+        "comparisons": 36,
+        "control_user_range": [
+          264097,
+          264117
+        ],
+        "guests": 48,
+        "intervals": 1728,
+        "max_userspace_factor": {
+          "factor": 1.002978975534,
+          "file": "05-3-stock-sf.json.gz",
+          "job": "redissync"
+        },
+        "reference_pairs": {
+          "mean_pp": 0.070516799685,
+          "median_pp": 0.058326874128,
+          "p95_pp": 0.181149093293,
+          "ratios": 36,
+          "worst_pp": 0.181477838752
+        },
+        "references": 12,
+        "repeat_pairs": {
+          "mean_pp": 0.090683868907,
+          "median_pp": 0.055188437666,
+          "p95_pp": 0.283063641203,
+          "ratios": 72,
+          "worst_pp": 0.340288969922
+        },
+        "review": [],
+        "tightest": {
+          "file": "08-2-mib-digits-sf.json.gz",
+          "job": "noop",
+          "slack_ns": 1033435.44
+        }
+      }
+    }
+  },
+  "retained_rejections": {
+    "53b94d2d4954461dea93c2f70bff42355432485b062628e8d002e77e8f0d9076": {
+      "assignment": {
+        "block": 8,
+        "build": "stock-bf",
+        "cycle": 2,
+        "panel": "standard",
+        "release": "6.12.122",
+        "slot": 4
+      },
+      "initial": {
+        "kernel": 2148399032,
+        "size_ok": false,
+        "slack_ns": -6131366556.28,
+        "user": 918851297
+      },
+      "sha256": "b137778322de68d8827ab16419b84a9f301ade9d50164df40c1c5a89f4096ee2",
+      "size_flags": 36,
+      "time_flags": 1
+    },
+    "876d373ddf4ac1a54a5ad1a92095a138034f59f729097a6df0ddbc0fabc55f2f": {
+      "assignment": {
+        "block": 11,
+        "build": "reference",
+        "cycle": 2,
+        "panel": "standard",
+        "release": "6.12.100",
+        "slot": 4
+      },
+      "initial": {
+        "kernel": 2058519226,
+        "size_ok": false,
+        "slack_ns": -5952254911.32,
+        "user": 919187348
+      },
+      "sha256": "1b331fe219afb59c325d8834a1732aeafea9edd8b3cb5b421cc9abdee133df40",
+      "size_flags": 36,
+      "time_flags": 1
+    },
+    "b6d2526da84afc1dc36559ea2d087d3fdbeab94b112140766693fe4242d70605": {
+      "assignment": {
+        "block": 23,
+        "build": "pair-sv",
+        "cycle": 4,
+        "panel": "standard",
+        "release": "6.12.122",
+        "slot": 4
+      },
+      "initial": {
+        "kernel": 2148124308,
+        "size_ok": false,
+        "slack_ns": -6130934353.28,
+        "user": 918925120
+      },
+      "sha256": "b3486a55d2fd632c301b68538d8f99048f8fdf2e7a5ec47e0ebb8a96c1fd17e6",
+      "size_flags": 36,
+      "time_flags": 1
+    }
+  },
+  "review_intervals": 0,
+  "schema": 1
+}

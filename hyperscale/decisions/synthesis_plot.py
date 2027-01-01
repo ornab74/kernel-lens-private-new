@@ -98,7 +98,8 @@ def figure(rows):
         line(coord(x1), y, coord(x2), y, color, 6)
         svg.append(f'<circle cx="{coord(value)}" cy="{y}" r="6" fill="{color}" '
                    'stroke="white" stroke-width="1.5"/>')
-        text(909, y+5, f"{value:+.4f}", 15, 700, "middle", color)
+        number = f"{value:+.6f}" if 0 < abs(value) < .0001 else f"{value:+.4f}"
+        text(909, y+5, number, 14 if len(number)>7 else 15, 700, "middle", color)
         text(1048, y+5, f"[{low:+.4f}, {high:+.4f}]", 14, 400, "middle")
     line(30, 637, 1130, 637, "#ccdbe5")
     text(30, 670, "Thick lines show 95% intervals. Thin lines adjust for eight comparisons. "

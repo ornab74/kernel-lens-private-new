@@ -1,0 +1,288 @@
+{
+  "bootstrap_replicates": 80000,
+  "contrasts": 8,
+  "inputs": {
+    "SYNTHESIS.md": "8750c359ca863d28940a471f91be46bb0f1d144bd6c56c723de234b72891ce64",
+    "synthesis.py": "ea858109431a1869ee44cdf38f2b11088cebea197dd75cdcf797f6aeeee968af"
+  },
+  "production_authorized": false,
+  "studies": {
+    "crossseries": {
+      "blocks": 48,
+      "contrasts": {
+        "refit": {
+          "gain_pp": -0.029211278515,
+          "interval_95_pp": [
+            -0.068470603748,
+            0.011279773072
+          ],
+          "interval_99_375_pp": [
+            -0.082791374565,
+            0.027368276381
+          ],
+          "omit_one_block_pp": [
+            -0.043247005164,
+            -0.018666465069
+          ],
+          "relative_gain_pct": -4.400768501221,
+          "single_block_sensitive": false
+        }
+      },
+      "files": {
+        "pairs.json": "9f82919b1f3e290be941a875871f2954df555a9456f666810847ef8ab74dafd4",
+        "results.json": "d9f35681a90e07e3c4fc31b45dd02e81b6e11419707d2711e456cfc6f3ec6596"
+      },
+      "mae_pp": {
+        "cold": 0.692988037219,
+        "copied": 0.694320431672,
+        "frozen": 0.682343645382,
+        "historical": 1.594820689263,
+        "refit": 0.663776758703,
+        "reprofiled": 0.740953161528,
+        "sum": 1.532103706807,
+        "updated": 0.573967351896,
+        "zero": 1.821309867428
+      },
+      "method": "cold",
+      "misses": [
+        "cold_exporter_mae",
+        "cold_gain",
+        "cold_interval",
+        "update_over_copy",
+        "updated_exporter_mae"
+      ],
+      "pairs": 144,
+      "suites": 4
+    },
+    "forward": {
+      "blocks": 62,
+      "contrasts": {
+        "reprofiled": {
+          "gain_pp": 0.020068839436,
+          "interval_95_pp": [
+            0.011325199019,
+            0.028751316003
+          ],
+          "interval_99_375_pp": [
+            0.008546981675,
+            0.0313365986
+          ],
+          "omit_one_block_pp": [
+            0.014956537965,
+            0.027868659049
+          ],
+          "relative_gain_pct": 4.171298575549,
+          "single_block_sensitive": false
+        },
+        "updated": {
+          "gain_pp": 0.017814026985,
+          "interval_95_pp": [
+            0.009057443349,
+            0.026519692797
+          ],
+          "interval_99_375_pp": [
+            0.00674855402,
+            0.028766732891
+          ],
+          "omit_one_block_pp": [
+            0.012935213043,
+            0.025578069941
+          ],
+          "relative_gain_pct": 3.720071446909,
+          "single_block_sensitive": false
+        }
+      },
+      "files": {
+        "pairs.json": "be67ac06a4188af289c4d2a8d2273f2ead4475b767f3abbaa2ddbf3bca4f61e1",
+        "results.json": "a64b83d2682ef5f32e7224c9baac6d26071d7e3f20553bf18b8eb36630fd0f1c"
+      },
+      "mae_pp": {
+        "corrected": 0.461048469052,
+        "diagonal": 0.466272701543,
+        "empirical": 0.444471967701,
+        "ensemble": 0.461048469052,
+        "exposure": 0.502735248538,
+        "field": 0.480402407573,
+        "historical": 1.227490364434,
+        "joint": 1.109440044707,
+        "nearest": 1.164797122293,
+        "reprofiled": 0.481117308488,
+        "sum": 1.106200073331,
+        "updated": 0.478862496037,
+        "zero": 1.420812949093
+      },
+      "method": "ensemble",
+      "misses": [
+        "exporter",
+        "gain_over_reprofiled",
+        "gain_over_updated",
+        "prior_contribution"
+      ],
+      "pairs": 206,
+      "suites": 4
+    },
+    "transport": {
+      "blocks": 24,
+      "contrasts": {
+        "field": {
+          "gain_pp": -2.6426565e-05,
+          "interval_95_pp": [
+            -0.004903973237,
+            0.004946757552
+          ],
+          "interval_99_375_pp": [
+            -0.006843769721,
+            0.007012531085
+          ],
+          "omit_one_block_pp": [
+            -0.001182335262,
+            0.0008843218
+          ],
+          "relative_gain_pct": -0.037173095629,
+          "single_block_sensitive": true
+        },
+        "reprofiled": {
+          "gain_pp": 5.0656973e-05,
+          "interval_95_pp": [
+            -0.004846721606,
+            0.005020364579
+          ],
+          "interval_99_375_pp": [
+            -0.00679011566,
+            0.007065619117
+          ],
+          "omit_one_block_pp": [
+            -0.001095354047,
+            0.000958746861
+          ],
+          "relative_gain_pct": 0.071179771054,
+          "single_block_sensitive": true
+        }
+      },
+      "files": {
+        "pairs.json": "a9152c1eed9387734e2feb6d1b75382de61c283fb0d045792a270213792dc8d8",
+        "results.json": "5c7d3bfece05e3caef3cc5ab28c944f807290dc8eaa03861681cd8631f523ce7"
+      },
+      "mae_pp": {
+        "exposure": 0.07886098568,
+        "field": 0.071090569598,
+        "historical": 0.930642050338,
+        "joint": 0.082326941512,
+        "nearest": 0.564335008207,
+        "reprofiled": 0.071167653136,
+        "sum": 0.111530531287,
+        "updated": 0.071116996163,
+        "zero": 1.21429194463
+      },
+      "method": "updated",
+      "misses": [
+        "exporter",
+        "improves_on_both_field_models",
+        "quality"
+      ],
+      "pairs": 72,
+      "suites": 1
+    },
+    "unseen": {
+      "blocks": 60,
+      "contrasts": {
+        "sum": {
+          "gain_pp": 0.032816818413,
+          "interval_95_pp": [
+            0.022858906692,
+            0.042683780261
+          ],
+          "interval_99_375_pp": [
+            0.018840616334,
+            0.046531756671
+          ],
+          "omit_one_block_pp": [
+            0.031460755216,
+            0.034935358081
+          ],
+          "relative_gain_pct": 29.924266716783,
+          "single_block_sensitive": false
+        }
+      },
+      "files": {
+        "pairs.json": "7967f53f69cf2ae2077284c42ada7fa700f4ebcec7653376c0f7e3c3f5e08ae1",
+        "results.json": "d2be733b8dc6555474e14e6be2e60eac2f75fdb4f3bd47aa4131ab59be64f862"
+      },
+      "mae_pp": {
+        "exposure": 0.086885712173,
+        "field": 0.076849422447,
+        "historical": 0.769884042872,
+        "joint": 0.090177403246,
+        "nearest": 0.489180726446,
+        "sum": 0.10966624086,
+        "zero": 1.059012824535
+      },
+      "method": "field",
+      "misses": [
+        "exporter",
+        "quality"
+      ],
+      "pairs": 240,
+      "suites": 1
+    },
+    "workloads": {
+      "blocks": 20,
+      "contrasts": {
+        "field": {
+          "gain_pp": 0.0,
+          "interval_95_pp": [
+            0.0,
+            0.0
+          ],
+          "interval_99_375_pp": [
+            0.0,
+            0.0
+          ],
+          "omit_one_block_pp": [
+            0.0,
+            0.0
+          ],
+          "relative_gain_pct": 0.0,
+          "single_block_sensitive": true
+        },
+        "zero": {
+          "gain_pp": 1.164996997542,
+          "interval_95_pp": [
+            1.007018859015,
+            1.322463712408
+          ],
+          "interval_99_375_pp": [
+            0.948526728745,
+            1.38469834047
+          ],
+          "omit_one_block_pp": [
+            1.135137672754,
+            1.189179132715
+          ],
+          "relative_gain_pct": 75.884525990882,
+          "single_block_sensitive": false
+        }
+      },
+      "files": {
+        "forecasts.json": "a84e9e869d59e91321d913a82a653b4745764006e65432ac17725ab3c73000ad",
+        "pairs.json": "4074cd1180c86511b2250e77e41073dbf7bd060f1acde2fc6a8eb155c2724a01",
+        "results.json": "fd077be8bfa70cbe8b0b493d2df334ac8aeb508525e7034ad07dfb995cdceb1c"
+      },
+      "mae_pp": {
+        "exposure": 0.396241294724,
+        "field": 0.370226399231,
+        "historical": 1.373557380281,
+        "transfer": 0.370226399231,
+        "zero": 1.535223396772,
+        "zero_prior": 0.369989297109
+      },
+      "method": "transfer",
+      "misses": [
+        "lower_bound_field",
+        "substantial_gain"
+      ],
+      "pairs": 60,
+      "suites": 1
+    }
+  }
+}

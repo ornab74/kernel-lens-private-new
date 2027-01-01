@@ -22,6 +22,8 @@ class DecisionTests(unittest.TestCase):
         self.assertEqual(chart["dots"][0]["mean"], -1.)
         self.assertEqual(chart["dots"][0]["actual"], [-1.])
         self.assertEqual(chart["dots"][0]["runs"], [-3., 1.])
+        self.assertEqual(chart["dots"][0]["jobRuns"], [[-3.], [1.]])
+        self.assertEqual(chart["dots"][0]["cycles"], [1, 2])
         with self.assertRaisesRegex(ValueError, "different forecast"):
             view.series(rows, {"a": {**point, "suite_pct": {"cold": -4.}}}, ["job"])
 
@@ -34,6 +36,18 @@ class DecisionTests(unittest.TestCase):
         record = view.series([row], {"test": point}, list(observed))
         self.assertEqual(record["mae"]["transfer"], 0.)
         self.assertEqual(record["jobMAE"]["transfer"], 2.)
+
+    def test_cycle_drilldown_preserves_job_and_control_order(self):
+        point = {"suite_pct": {"field": -1.}, "job_pct": {"field": {"a": 1., "b": -3.}}}
+        rows = [{"build":"x", "cycle":c, "block":c+2, "observed_jobs_pct":values,
+                 "error_pp":{"field":0.}, "measured_pct":-1., "predictions_pct":point["suite_pct"]}
+                for c,values in [(2,{"a":2.,"b":-4.}), (1,{"b":2.,"a":-4.})]]
+        item = view.series(rows, {"x":point}, ["b","a"])["dots"][0]
+        self.assertEqual(item["actual"], [-1.,-1.])
+        self.assertEqual(item["blocks"], [3,4])
+        self.assertEqual(item["jobRuns"], [[2.,-4.],[-4.,2.]])
+        with self.assertRaisesRegex(ValueError,"repeated cycle"):
+            view.series([rows[0],rows[0]], {"x":point}, ["b","a"])
 
     def test_plot_includes_zero_and_labels_each_build(self):
         for values in ([0.], [-5., -1.5], [2.1], [-.1, .3]):

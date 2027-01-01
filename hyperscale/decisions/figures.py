@@ -91,7 +91,8 @@ def primary(first, second, last):
         gain = data[ref]["mae_pp"] - data[model]["mae_pp"]
         chart.text(36, top+182, f'Error reduction against {labels[ref].lower()}',
                    16, color=MUTED)
-        chart.text(493, top+182, f"{gain:+.4f} pp", 17, color=TEAL if gain > 0 else RUST,
+        label = f"{gain:+.6f}" if 0 < abs(gain) < .0001 else f"{gain:+.4f}"
+        chart.text(493, top+182, f"{label} pp", 17, color=TEAL if gain > 0 else RUST,
                    weight=700, align="end")
         chart.text(1042, top+182, f"95% block interval   [{interval[0]:+.4f}, {interval[1]:+.4f}] pp",
                    17, align="end")

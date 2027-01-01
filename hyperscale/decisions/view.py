@@ -1,4 +1,4 @@
-"""Build the offline, aggregate-only workload explorer from verified measurements."""
+"""Build the offline workload explorer from verified paired measurements."""
 
 import argparse
 from collections import defaultdict
@@ -43,10 +43,17 @@ def series(records, points, jobs):
     for name, obs in sorted(cells.items()):
         pred = points[name]
         require(all(r["predictions_pct"] == pred["suite_pct"] for r in obs), "different forecast")
-        runs = [r["measured_pct"] for r in sorted(obs, key=lambda v: v["cycle"])]
+        ordered = sorted(obs, key=lambda v: v["cycle"])
+        cycles = [r["cycle"] for r in ordered]
+        require(len(cycles) == len(set(cycles)), "repeated cycle for one build")
+        runs = [r["measured_pct"] for r in ordered]
+        job_runs = [[(r["job_pct"] if "job_pct" in r else r["observed_jobs_pct"])[j]
+                     for j in jobs] for r in ordered]
         by_job = [mean((r["job_pct"] if "job_pct" in r else
                         r["observed_jobs_pct"])[j] for r in obs) for j in jobs]
         dots.append({"id": name, "mean": mean(runs), "runs": runs, "actual": by_job,
+                     "cycles": cycles, "blocks": [r.get("block") for r in ordered],
+                     "jobRuns": job_runs,
                      "prediction": pred["suite_pct"], "byJob": {
                          m: [table[j] for j in jobs] for m, table in pred["job_pct"].items()}})
     return {"n": count, "mae": means, "jobMAE": job_means, "dots": dots, "jobs": jobs}
@@ -126,6 +133,9 @@ def dataset(root=DATA, second=SECOND, third=forward.DATA, fourth=cross.DATA, fif
     require(set(workloads.JOBS) <= set(titles) and len(titles) == 57, "missing workflow label")
     require(sum(p["n"] for r in data.values() for p in r["panels"].values()) == 902,
             "incomplete study")
+    require(sum(len(j) for r in data.values() for p in r["panels"].values()
+                for d in p["dots"] for j in d["jobRuns"]) == 20122,
+            "incomplete per-cycle measurements")
     return rounded({"titles": titles, "data": data})
 
 
