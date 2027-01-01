@@ -94,6 +94,12 @@ block 8. The first 42 retained their original hashes. Only this failed
 slot and 30 unstarted slots are open. Recovery uses the same frozen
 configuration and acceptance rules.
 
+After [publishing the second checkpoint](https://github.com/ornab74/kernel-lens-private-new/commit/830ae21),
+the resumed collector completed all 31 slots. The 150 accepted guests
+on this suite have distinct trial IDs. Every hash from the 42-record
+and 119-record checkpoints still agrees. The four rejected attempts
+across the two releases up to this point remain in the evidence.
+
 ## Retaining evidence of any later measurement failure
 
 The [optional recorder](retain.py) launches the original collector in
