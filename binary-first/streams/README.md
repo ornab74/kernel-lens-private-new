@@ -53,7 +53,7 @@ The [learner](machines.py) starts with one state. For a prefix `p` and
 test suffix `s` it asks for the output of `p` and `ps`. It subtracts
 the first output from the front of the second. Two prefixes that
 give different remaining strings on any known suffix must be assigned
-different states. A unique shortest access string represents each
+different states. The first shortest access string represents each
 state. After a failed equivalence check, the learner adds suffixes
 of the counterexample to its tests and closes the state table again.
 

@@ -105,7 +105,8 @@ def chronology():
         ["bitstudy.py", "results/bits.f32"], ["causal_study.py", "results/causal.f32"],
         ["JOIN.md", "results/join.json"],
     ]
-    for plan, data in [("TIMING.md", "timings.json"), ("WRITERS.md", "writer-times.json")]:
+    for plan, data in [("TIMING.md", "timings.json"), ("WRITERS.md", "writer-times.json"),
+                       ("TINY.md", "tiny-times.json")]:
         if (learn.DATA/data).is_file():
             chains.append([plan, "results/"+data])
     commits = {s: start(s) for s in sorted({s for chain in chains for s in chain})}
@@ -126,7 +127,8 @@ def run(args):
     if args.history:
         chronology()
     for data, report, script in (("timings.json", "speed.json", "bench.py"),
-                                 ("writer-times.json", "writers.json", "writers.py")):
+                                 ("writer-times.json", "writers.json", "writers.py"),
+                                 ("tiny-times.json", "tiny.json", "tiny.py")):
         paths = [learn.DATA/data, learn.DATA/report]
         if any(p.exists() for p in paths):
             require(all(p.exists() for p in paths), "incomplete timing record")
