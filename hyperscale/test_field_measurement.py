@@ -5,7 +5,21 @@ import unittest
 
 from hyperscale.crossseries import design
 from hyperscale.measurement import markers, replay
+from hyperscale.measurement.line_endings import reconcile
 from hyperscale.unseen.records import PANELS
+
+
+class SerialReconciliationTests(unittest.TestCase):
+    def test_only_one_carriage_return_can_differ(self):
+        expected = {"job": "123"}
+        raw = {"checks": {"job": "123\r"}, "count": 8}
+        parsed = {"checks": expected, "count": 8}
+        self.assertEqual(reconcile(raw, parsed, expected), 1)
+        for changed in ("124\r", "123\r\r", "123", " 123\r"):
+            with self.assertRaises(ValueError):
+                reconcile({**raw, "checks": {"job": changed}}, parsed, expected)
+        with self.assertRaises(ValueError):
+            reconcile(raw, {**parsed, "count": 9}, expected)
 
 
 class MeasurementTests(unittest.TestCase):
