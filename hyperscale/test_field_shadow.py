@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 import unittest
 import zipfile
 
-from hyperscale.shadow import monitor, package, qualify, reader
+from hyperscale.shadow import drill, monitor, package, qualify, reader
 
 
 class ReleaseTests(unittest.TestCase):
@@ -133,6 +133,26 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(same["status"], "recorded")
         with self.assertRaisesRegex(ValueError, "unaligned"):
             monitor.diagnostics(forecast, ctrl, {"foo": 960})
+
+    def test_exercise_is_balanced_and_only_requests_covered_images(self):
+        paths = set()
+        pairs = set()
+        for rows in drill.pairs():
+            v, p = rows[0]["release"], rows[0]["panel"]
+            self.assertEqual({(r["release"], r["panel"]) for r in rows}, {(v, p)})
+            self.assertEqual({r["slot"] for r in rows}, {1, 2})
+            self.assertEqual({r["build"] for r in rows}, {"reference", drill.SUBJECTS[v]})
+            if v == drill.forward.RELEASE:
+                schedule = drill.forward.schedule(p)
+            elif v == drill.transport.RELEASE:
+                schedule = drill.transport.schedule(p)
+            else:
+                schedule = drill.design.schedule(v, p)
+            self.assertIn(drill.SUBJECTS[v], {r["build"] for r in schedule})
+            paths.update(drill.path_for(self.out, r) for r in rows)
+            pairs.add((v, p))
+        self.assertEqual(len(paths), 32)
+        self.assertEqual(len(pairs), 16)
 
 
 if __name__ == "__main__":

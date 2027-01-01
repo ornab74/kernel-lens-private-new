@@ -35,3 +35,36 @@ recording, withdrawal and escalation paths behave as specified. Passing
 it cannot override a failed accuracy gate. The repetitions use the same
 machine and emulator. A production canary and a recovery drill involving
 a live service would require a separate environment and owner.
+
+## Run the exercise
+
+The offline command below rechecks the saved responses and observations.
+It requires the trusted archive, source code and evidence on `main`.
+It needs no QEMU installation.
+
+```sh
+python3 -B -m hyperscale.shadow.drill verify
+```
+
+To collect a new repetition, follow [the build guide](../unseen/REPRODUCE.md).
+Use separate directories beneath `$work` for the four restored image
+sets, named `images-6.12.123` and so on. The commands below create clean
+links to these directories, with regular files for each image. Publish
+the registration before collecting the fresh pairs.
+
+```sh
+mkdir "$work/subjects"
+for v in 6.12.123 6.12.122 6.12.100 6.12.124; do
+    ln -s "$work/images-$v" "$work/subjects/$v"
+done
+paper="$work/fresh-exercise"
+python3 -B -m hyperscale.shadow.drill freeze --images "$work/subjects" --dest "$paper"
+```
+
+```sh
+python3 -B -m hyperscale.shadow.drill collect --images "$work/subjects" --dest "$paper" \
+    --standard "$work/standard" --applications "$work/applications" \
+    --exporter "$work/exporter" --postgres "$work/postgres" --workers 4
+python3 -B -m hyperscale.shadow.drill score --images "$work/subjects" --dest "$paper"
+python3 -B -m hyperscale.shadow.drill verify --dest "$paper"
+```

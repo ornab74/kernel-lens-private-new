@@ -63,7 +63,12 @@ def reserved():
 
 def observe(bundle, image, panel, reference, candidate):
     data = verified_bundle(bundle)
-    key = reader.identity(image)
+    return compare(data, digest(bundle), reader.identity(image), panel, reference, candidate)
+
+
+def compare(data, bundle_hash, key, panel, reference, candidate):
+    """Compare observations after verifying the reader and resolving the image identity."""
+    require("KERNEL_LENS_DISABLE" not in os.environ, "operator_disabled")
     prediction = reader.request(data, key, panel, research=True, details=True)
     require(prediction["status"] == "research_only", "unknown image or workload combination")
     release = prediction["release"]
@@ -83,7 +88,7 @@ def observe(bundle, image, panel, reference, candidate):
                 "saved measurements may only be replayed in their original block")
     return {**diagnostics(prediction, counts(control, panel), counts(treatment, panel)),
             "release": release, "build": prediction["build"], "panel": panel,
-            "image_sha256": key, "bundle_sha256": digest(bundle),
+            "image_sha256": key, "bundle_sha256": bundle_hash,
             "reference_trial": events[0], "candidate_trial": events[1],
             "overlaps_evaluation": overlap}
 
