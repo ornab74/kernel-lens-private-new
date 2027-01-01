@@ -1,0 +1,54 @@
+{
+  "sources": {
+    "PLAN.md": "2e8317cd3f0ecb7796c98ef973d36c2e9209b8735b8d7f8e38a7387c5ee3de1a",
+    "checker.py": "cf006e0e8e125a61e2b838b6f18f15e291f2a1d2ae23e2e66b069952304c5a10",
+    "proof-check": "f341cc2c4a8641fb60dd3de0474e3f2bcf886d03e4803903d89694715726ab42",
+    "reference.py": "a1e4b3f35bc1085561be6c58b28121a3fc136194128fff6abaccd42c02f30b37",
+    "validate_check.py": "df9b0bcb9ea9329955cb799b0e756a5fbca78daa7be9c3500a1741575eddf9aa",
+    "../batch/proof-batch": "71d4557b51731720f127ed419f300cfbae482855e816929a7cb9379529bf003d",
+    "../batch/evidence.json": "4888c83b898cd9e0d3187edb7fd44456d5c6dcfb758fc30c5d01dc3138478ff4",
+    "../batch/validate_batch.py": "2dae19cd684a085cd19095ae734762a531f85d7a7bf23ca70fccfbcddbcec207",
+    "../batch/example.txt": "50e09b4a7c9bdeb792ebdd922ce7f48c907c453ff32b19910fa802b02a584876",
+    "../batch/expected-001.u8": "735f0431d65d851b1f9e8936353181493a4b1ffaf268503b7c802ca751e4558d",
+    "../words/proof-words": "98fb025cbc96bfdf3a3fb5004c81a71ac6d9e44a9aaea64fa2b4841d0e2e5c01",
+    "../words/validate_words.py": "b64c5480ab0dbe1b0d55b55b8746b6b9714a02ad4c5dd852f27164774558c92e",
+    "../lanes/review.py": "f116dc0101bd44505769eea2f9a2dfbc9f57ddce962d3c20a8f4311d51d3bf80",
+    "../lab/raster.py": "f0d2e90f6ccf356687f438854cbf9b5669c590f2b00a252919abaf056215682e"
+  },
+  "errors": [],
+  "primitives": {
+    "batches": 3,
+    "programs": 513,
+    "scalar_bytes": 131328,
+    "packed_bytes": 537919488,
+    "expected_values": 131328,
+    "ordered_sha256": "7ed373cdc73700643e6a1bd2878e1dd6293a3a84af2eb60f6f12887da80a5ca8",
+    "sample_sha256": "20ee9181c78ae0a9dbf3b04aaab2e911b79504b91c7b43684e7340f820750b8e"
+  },
+  "previous": {
+    "batches": 56,
+    "programs": 14335,
+    "scalar_bytes": 0,
+    "packed_bytes": 0,
+    "expected_values": 3669760,
+    "ordered_sha256": "00016093371584983b3bd2dcf98c2eb482828a80bbafe1b92a3cd5efd7fdb0df",
+    "sample_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "additional": {
+    "batches": 32,
+    "programs": 8192,
+    "scalar_bytes": 0,
+    "packed_bytes": 33677312,
+    "expected_values": 2097152,
+    "ordered_sha256": "990e38cf86551e9c560978ead631b4aa065e77ee6b1d816d228e77be98ddb29f",
+    "sample_sha256": "b6292baa9e789b11c247d0b9df16fc5a2b49a64dd25bc857a581ba5fa405995f"
+  },
+  "controls": {
+    "fixture_sha256": "f9d091060920b45103486a1abac6f44d96fa5e55aff881ae5e602ba5df48196f",
+    "single_bit_rejections": 22528,
+    "valid_batch_sizes": 256,
+    "boundary_rejections": 1536,
+    "other_rejections": 19,
+    "read_errors": 1
+  }
+}
