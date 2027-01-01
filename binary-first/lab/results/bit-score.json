@@ -1,0 +1,198 @@
+{
+  "bit_weights": "7bd3435f5aba26ce23486a485d81fc146149ef60e50259a34b6d03f7ea450806",
+  "code": {
+    "BITS.md": "61bfbfe289d976596dc414a936946b488517cf13a077d4ef6e4b6c5ca7c49de7",
+    "backward.py": "bcacf082319676025f44e086a7e364762d229b71f24451964cf042f49ec67583",
+    "bits.py": "b2a9ce24e7b0a33599b7827de3a0713bacb8e386d6511315796df12f02d3c94d",
+    "bitstudy.py": "455063fc0d86b9f80e022ce53730eee49ee92265a673dbc394874fed0eac07fd",
+    "bitwriter.py": "553c8697ccf6e32bc124553e539e01fc0abe6ca60d9b426aa6f977fa712f4e85",
+    "depth.py": "875eacba879da514df36a534c49cdfb9f16c0bacaf0870daf137cb1be2e324d3",
+    "learn.py": "5bf7a1f29c778a88f60382140a42a23b74963593dd5de90b9bd55c3e3ce214e8",
+    "pixels.py": "a57e9cf2d0bcc6fa47d37052bbbb39c92df021f52546521f69186850c72bf977",
+    "proof.py": "9f19d33c49a504e0696a4318298eba0577f4f8b66dc001fffd9ff1d3ca228dcb",
+    "raster.py": "f0d2e90f6ccf356687f438854cbf9b5669c590f2b00a252919abaf056215682e"
+  },
+  "four": {
+    "constrained": {
+      "attempt_and_process_sha256": "eeb909201e0d4f8b0b53b5577bc954d929708ecd08cd70718cc79658891a817b",
+      "counts": {
+        "collapsed": 3139,
+        "exact": 3532,
+        "incorrect": 7198,
+        "short": 1341
+      },
+      "evaluated": 15210,
+      "first_match": {
+        "curve_sha256": "bde96617839da4208e04610778be53a7b39d5807e6097c1a4d738ae296d588b1",
+        "executable_sha256": "c1a2028619094e747f0344994a6b639085ce584c9fb4b21c0114c041c1be09b8",
+        "index": 0,
+        "predicted_body": "00c019d208d000c019d208d000c019d208d0040419d208d0"
+      },
+      "native_runs": 3532,
+      "pixel_bytes_checked": 29378474,
+      "success_fraction": 0.23221564760026298,
+      "word_counts": {
+        "0": 3,
+        "1": 1129,
+        "2": 991,
+        "3": 2357,
+        "4": 10730
+      }
+    },
+    "raw": {
+      "attempt_and_process_sha256": "5c005d205a4b2d1b099e9f249050b9504cfc3896896286e75c8a0a2b49b8f46e",
+      "counts": {
+        "collapsed": 26,
+        "exact": 372,
+        "incorrect": 104,
+        "malformed": 14705,
+        "short": 3
+      },
+      "evaluated": 15210,
+      "first_match": {
+        "curve_sha256": "40dbdae7e4bb252fa5d50db63fdb6ea6f0d62799cab1e148bb540f032bf3a6c6",
+        "executable_sha256": "b55ac3ecbc7e9f9b4f45ceaa90783a72d538bd67af6cf77839959b494bc8365c",
+        "index": 13,
+        "predicted_body": "00c019d208d000c019d208d0040819d208d0d0e8"
+      },
+      "native_runs": 372,
+      "pixel_bytes_checked": 3094023,
+      "success_fraction": 0.02445759368836292,
+      "word_counts": {
+        "1": 8858,
+        "2": 3547,
+        "3": 1782,
+        "4": 1023
+      }
+    }
+  },
+  "original_weights": "77e9f7dea049d51613311c283b81f692845e7ea0f75d5e44b55297fa7d47a800",
+  "raw_minus_original": {
+    "difference": -0.18212890625,
+    "interval": [
+      -0.1943359375,
+      -0.169677734375
+    ],
+    "original_only": 769,
+    "raw_only": 23,
+    "ties": 3304
+  },
+  "six": {
+    "constrained": {
+      "attempt_and_process_sha256": "a41c8f385b77b11fcc035ea8fece119fd9f3736c40e77e7135ec23597aacb105",
+      "counts": {
+        "collapsed": 1430,
+        "exact": 1076,
+        "no_suffix": 1558,
+        "short": 32
+      },
+      "evaluated": 4096,
+      "first_match": {
+        "curve_sha256": "d3d7de05da9d1dc4156d36265b6da9ac71ed4fdbd17917081b7ab2fbaaeb77f0",
+        "executable_sha256": "d9faf9506ab7ea8418fd660aa1650897e64dd9c9fc230b0bafd85ebd50c7025b",
+        "index": 0,
+        "predicted_body": "2c1819d2f6d220d02480d0e8"
+      },
+      "native_runs": 1076,
+      "pixel_bytes_checked": 8949820,
+      "success_fraction": 0.2626953125,
+      "word_counts": {
+        "0": 7,
+        "1": 494,
+        "2": 487,
+        "3": 3108
+      }
+    },
+    "original": {
+      "attempt_and_process_sha256": "717ade7d8134589ef61dcfd8da4ea22fcfb1b2a5ec59517e4dc7d56ec42d11f2",
+      "counts": {
+        "collapsed": 1838,
+        "exact": 842,
+        "no_suffix": 1416
+      },
+      "evaluated": 4096,
+      "first_match": {
+        "curve_sha256": "d3d7de05da9d1dc4156d36265b6da9ac71ed4fdbd17917081b7ab2fbaaeb77f0",
+        "executable_sha256": "f15fde8d524124d5121abaa34a32ea6710db1847553bbef5c61490a8c33b34a1",
+        "index": 0,
+        "predicted_body": "2c1819d2f6d220d02480f6d0"
+      },
+      "native_runs": 842,
+      "pixel_bytes_checked": 7006374,
+      "success_fraction": 0.20556640625,
+      "word_counts": {
+        "3": 4096
+      }
+    },
+    "raw": {
+      "attempt_and_process_sha256": "2614a2d205115786c569a29bc939d9137669c05e96f728ca83cf227e2b8ace15",
+      "counts": {
+        "collapsed": 25,
+        "exact": 96,
+        "malformed": 3946,
+        "no_suffix": 29
+      },
+      "evaluated": 4096,
+      "first_match": {
+        "curve_sha256": "5876ea985a175791b275854c88e2c01a504ecd97839eae822dd116a933c8c6f2",
+        "executable_sha256": "4f1df8e56720cc02f1b944240a400f531894b103bf282fc66e44b61fcb9c4465",
+        "index": 9,
+        "predicted_body": "040819d208d0043019d208d02480"
+      },
+      "native_runs": 96,
+      "pixel_bytes_checked": 798280,
+      "success_fraction": 0.0234375,
+      "word_counts": {
+        "1": 3149,
+        "2": 620,
+        "3": 327
+      }
+    },
+    "short": {
+      "attempt_and_process_sha256": "c3e11d502eec0218cb41d2cfbdc03de2c5b5ed5ca411096874a6631c79539158",
+      "counts": {
+        "exact": 16,
+        "no_suffix": 4080
+      },
+      "evaluated": 4096,
+      "first_match": {
+        "curve_sha256": "dc00665bd0e70184e8d5990d801dfe107a864ce5cea6bd349678dddde57b15d3",
+        "executable_sha256": "39941429fd40749b7b9bfceae8bc81647c37adfce5170cba07419825cac10443",
+        "index": 71,
+        "predicted_body": "0c0324fef6d0"
+      },
+      "native_runs": 16,
+      "pixel_bytes_checked": 133114,
+      "success_fraction": 0.00390625,
+      "word_counts": {
+        "3": 4096
+      }
+    },
+    "transitions": {
+      "attempt_and_process_sha256": "439af1cdb27d280e060e29b7deab015fe700f173865f5341c3cd3f986ee31b92",
+      "counts": {
+        "exact": 1076,
+        "no_suffix": 3020
+      },
+      "evaluated": 4096,
+      "first_match": {
+        "curve_sha256": "52108794a6144cf7be83e8fdf27527920964a0b34e2b6d4a51f63e992d21c2ea",
+        "executable_sha256": "ed417f083a7d10826636113bc809cc868b5035e02ae31e6e6e9bd4fe83a1aa91",
+        "index": 1,
+        "predicted_body": "2c0819d2f6d220d024e02c6019d2f6d220d0"
+      },
+      "native_runs": 1076,
+      "pixel_bytes_checked": 8953079,
+      "success_fraction": 0.2626953125,
+      "word_counts": {
+        "3": 4096
+      }
+    }
+  },
+  "targets": {
+    "draws": 63939,
+    "excluded_functions": 616367,
+    "four_sha256": "e6b14567b8473aff9f2dae639dcd384d4584abf9769fad739dc8625183962b26",
+    "six_sha256": "c2a2a7258e71aec7537c0e5a4a75cd821dd929e91a33764d74f2d41b8a8b7cec"
+  }
+}
