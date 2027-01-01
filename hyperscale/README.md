@@ -1,5 +1,24 @@
 # Hyperscale experiments
 
+## Testing predictions on six Linux releases
+
+Read [the combined results](WORKLOAD_RESULTS.md), [explore the workloads](decisions/README.md)
+or [replay the release](unseen/REPRODUCE.md). We tested 147 Linux
+images under QEMU TCG. The 902 comparisons include new combinations of
+edits, new releases and eight unfamiliar jobs. All five studies missed
+at least one criterion. The [offline reader](shadow/README.md) keeps
+production use disabled.
+
+| Study | Main question |
+|---|---|
+| [6.12.123 and .122](unseen/README.md) | How accurately can individual effects predict a new combination? |
+| [6.12.100](transport/README.md) | Can updates learned from earlier measurements help on another release? |
+| [6.12.124](forward/README.md) | Can the ensemble generalize to all remaining combinations? |
+| [6.14.11](crossseries/README.md) | How much does measuring one additional build help? |
+| [6.13.12](workloads/README.md) | What happens on a new series with new workloads? |
+
+## Execution fields
+
 The [field calculus guide](FIELD_CALCULUS.md) covers path ranking, exact signed
 feedback, reverse sensitivity and measurement selection. From the repository
 root, run `python3 -m hyperscale.field_replay --all-splits` to reproduce the

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Kernel Lens · Research progress · $date</title>
+<style>
+:root{--paper:#faf9f5;--ink:#152e2e;--soft:#445c5d;--rule:#c9d4ce;--green:#006451;--mint:#d9ede4;--warm:#f7e8da;--clay:#873717}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{width:min(1080px,90%);margin:auto}
+header,footer,.chart-head,.mast,.links,.heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{border-top:7px solid var(--green);border-bottom:1px solid var(--rule);padding:18px 0}
+.tag,time,h3{font:700 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em}
+.brand{display:flex;align-items:center;gap:10px;font-weight:750;font-size:19px}
+.mark{display:inline-flex;align-items:center;justify-content:center;gap:3px;height:33px;width:33px;border-radius:50%;background:var(--ink)}
+.mark i{background:#94edc8;width:2px;height:10px}
+.mark i:nth-child(2),.mark i:nth-child(4){height:17px}
+.mark i:nth-child(3){height:22px}
+time,small,.note,figcaption{color:var(--soft)}
+h1,h2,.stat strong,.answer{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.035em;line-height:1.06}
+h1{font-size:clamp(41px,5.9vw,76px);margin:14px 0 22px}
+h2{font-size:clamp(31px,4vw,45px);margin:10px 0 16px}
+h3{color:var(--green);margin:0 0 6px}
+.tag{color:var(--green)}
+.hero,.split{display:grid;gap:clamp(24px,5vw,64px);align-items:center;grid-template-columns:1.24fr 1fr}
+.hero{padding:42px 0 32px}
+.hero p{font-size:18px;margin:0}
+figure{margin:0}
+img{width:100%;height:auto;display:block;border-radius:9px;box-shadow:0 4px 24px #16333213;border:1px solid var(--rule)}
+figcaption,small,.note{font-size:13px;line-height:1.5}
+figcaption{margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:22px 0;gap:24px;border-block:1px solid var(--rule)}
+.stat strong{font-size:clamp(36px,4.6vw,52px);display:block;color:var(--green);margin-bottom:8px}
+.stat{font-size:15px;line-height:1.45}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--clay)}
+section{padding:38px 0;border-bottom:1px solid var(--rule)}
+.split{grid-template-columns:1fr 1.09fr;align-items:start}
+.split>div{min-width:0}
+p{margin:10px 0 16px}
+code{background:#e5eee8;padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+.chart{padding:22px;background:#fff;border:1px solid var(--rule);border-radius:9px}
+.chart-head{border-bottom:1px solid var(--rule);padding-bottom:13px;gap:10px}
+label{font-size:14px;font-weight:700}
+select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid #93aaa4;border-radius:6px;max-width:100%;padding:7px 6px}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.row{margin:18px 0;font-size:14px}
+.row b{font-weight:700;font-variant-numeric:tabular-nums}
+.heading{gap:5px}
+.scale{height:11px;margin-top:7px;background:#edf1ef;border-radius:2px}
+.bar{display:block;height:100%;border-radius:2px;background:#75888f}
+.row:last-child .bar{background:var(--green)}
+.chart p{font-size:14px}
+.take{padding:12px 14px;background:var(--mint);border-left:3px solid var(--green);margin:15px 0 0}
+.warning{border-left-color:var(--clay);background:var(--warm)}
+.links{justify-content:flex-start;gap:10px 20px;font-size:14px;font-weight:600}
+.answer{font-size:28px;margin:0 0 12px}
+footer{padding:22px 0 44px;align-items:start}
+footer small{max-width:630px}
+@media(max-width:820px){
+ .hero,.split{grid-template-columns:1fr}
+ .hero figure{max-width:430px}
+ .hero{padding:30px 0}
+ section{padding:30px 0}
+}
+@media(max-width:580px){
+ header{gap:10px}
+ .stats{grid-template-columns:1fr;gap:16px}
+ .stat{display:grid;grid-template-columns:108px 1fr;gap:10px;align-items:center}
+ .stat strong{font-size:33px;margin:0}
+ .chart{padding:16px}
+ .stat,.hero p,body{font-size:15px}
+ h1{font-size:39px}
+}
+@media print{
+ body{font-size:10pt;print-color-adjust:exact}
+ main{width:100%}
+ h1{font-size:39pt}h2{font-size:24pt}
+ .hero,.split{grid-template-columns:1fr 1fr;gap:22px}
+ .hero{padding:15px 0}
+ .hero p{font-size:11pt}.stat{font-size:10pt}
+ .stats{padding:14px 0}.stat strong{font-size:29pt}
+ section{padding:20px 0;break-inside:avoid}
+ .chart{padding:14px}.chart p,.row,.note,small{font-size:9pt}
+ #linux{break-before:page}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Kernel Lens</div>
+ <time datetime="2027-01-01">Research update · $date</time>
+</header>
+<div class="hero">
+ <div>
+  <span class="tag">01 &nbsp; / &nbsp; Direct program generation</span>
+  <h1>Can a model write the executable first?</h1>
+  <p>Yes, for a small family of Linux programs. A short prompt can produce a running grayscale filter without a source file, compiler, assembler or linker in the generation step. A reader can recover editable C afterward.</p>
+ </div>
+ <figure>
+  <img width="760" height="570" src="data:image/png;base64,$screenshot" alt="Proof desktop app displaying hello proof in a mint window">
+  <figcaption>The working CustomTkinter demo uses Python 3.13 and Tk. A separate $hello-byte standalone executable prints the same message in a terminal.</figcaption>
+ </figure>
+</div>
+<div class="stats">
+ <div class="stat"><strong>$coverage</strong>Neural writer coverage. It produced $produced verified programs and refused $refused requests.</div>
+ <div class="stat"><strong>100%</strong>Exact search found working arithmetic programs for all $tested held-out pixel functions.</div>
+ <div class="stat"><strong>$single_ratio×</strong>Paired speedup through validation on $prompts short prompts versus compiling prepared C with TinyCC.</div>
+</div>
+<section>
+ <div class="split">
+  <div>
+   <h2>Where the time goes</h2>
+   <p>A request such as <code>halve the brightness then add 37 then invert</code> yields a $example-byte file. The writer predicts instruction bits within a known file layout. The test compares all 256 possible input values with a separate specification.</p>
+   <p>The prompt writer took a median <b>$single_ms ms</b> through validation. TinyCC took <b>$tiny_ms ms</b>. Both had their tools ready before timing.</p>
+   <p>In a separate test, one call producing 256 files was <b>$batch_ratio×</b> faster in memory than calling the same writer 256 times. Including individual file and execution checks reduced that advantage to <b>$live_ratio×</b>.</p>
+   <div class="links"><a href="$github/binary-first/INNOVATIONS.md">20 methods</a><a href="$github/binary-first/lab/SPEED.md">Compiler study</a><a href="$github/binary-first/batch/README.md">Batch study</a></div>
+  </div>
+  <div class="chart" aria-label="Time to create and check programs">
+   <h3>Independent checker study</h3>
+   <div class="chart-head"><label for="width">Programs per call</label><select id="width"><option value="1">1 program</option><option value="256" selected>256 programs</option></select></div>
+   <div aria-live="polite" aria-atomic="true">
+    <div id="times"></div>
+    <p id="timing"></p>
+    <p class="take" id="live"></p>
+   </div>
+   <p class="note">Both bars include the same writer and an independent in-memory check. The extra step saves and runs each file. Timings use medians on one x86-64 host with memory-backed storage.</p>
+   <a class="note" href="$github/binary-first/check/README.md">Review $checked program checks and $runs executions</a>
+  </div>
+ </div>
+</section>
+<section id="linux">
+ <span class="tag">02 &nbsp; / &nbsp; Linux workload forecasts</span>
+ <h2>Can one measured build help predict the next?</h2>
+ <p>We built $images kernel images conventionally across $releases Linux releases. Real applications in QEMU guests produced $pairs comparisons and $observations paired job observations. An execution field combines function counts from an unmodified kernel with estimated instruction costs for individual edits and their interactions.</p>
+ <div class="split">
+  <div>
+   <h3>One build for calibration · Linux 6.14.11</h3>
+   <p>Measuring one changed kernel lowered average error on 12 others by <b>$gain</b>, from $initial to $updated percentage points. Most of that gain came from Node Exporter. We could not establish an advantage over simply copying the calibration error.</p>
+   <h3>Eight unfamiliar jobs · Linux 6.13.12</h3>
+   <p>On Git, SQLite, Redis and compression, each run with and without extra system metrics, the selected model cut error by <b>$zero_gain</b> against predicting no change. It tied the original field. Use the chart to see how much the extra metric reads influenced the result.</p>
+   <div class="links"><a href="$github/hyperscale/WORKLOAD_RESULTS.md">Five studies</a><a href="$github/hyperscale/decisions/README.md">Data explorer</a><a href="$github/hyperscale/unseen/REPRODUCE.md">Reproduction guide</a></div>
+  </div>
+  <div class="chart" aria-label="Average absolute forecast error">
+   <h3>Mean absolute error · lower is better</h3>
+   <div class="chart-head"><label for="mode">Workloads</label><select id="mode"><option value="all">All eight jobs</option><option value="application">Applications alone</option><option value="with_metrics">With system metrics</option></select></div>
+   <div aria-live="polite" aria-atomic="true"><div id="losses"></div><p id="difference"></p></div>
+   <p class="take warning"><b>$missed missed increases.</b> Across all $population observations, $missed exceeded a 0.5% increase in kernel instructions. The model predicted decreases for every job. None of those build and job combinations averaged above the threshold across all five cycles.</p>
+  </div>
+ </div>
+</section>
+<section>
+ <h3>What this supports</h3>
+ <p class="answer">Try the writer on small filters. Use forecasts to prioritize tests. Still run the tests.</p>
+ <p>The writer works with a controlled vocabulary and known instruction patterns. Generating arbitrary applications and whole kernels remains unproven. All five Linux studies missed at least one acceptance criterion. Guest instruction counts cannot establish hardware speed or deployment readiness.</p>
+ <div class="links"><a href="$github/binary-first/CHECKOUT.md">Get the executable lab</a><a href="$github/binary-first/verification/README.md">Clean checkout replay</a><a href="$github/HANDOFF.md">Project handoff</a></div>
+</section>
+<footer><small>All charts and the desktop screenshot are embedded. Evidence links open GitHub. The timings come from separate experiments with different controls. Paired ratios use matched runs and may differ from ratios of the displayed medians.</small><a href="$github/docs/progress.py">Report generator</a></footer>
+<noscript>Enable JavaScript locally to compare the timing and workload measurements.</noscript>
+</main>
+<script>
+const data=$graph
+const get=id=>document.getElementById(id)
+function bars(id,labels,values,unit,scale,places){
+ const target=get(id)
+ target.replaceChildren()
+ values.forEach((v,i)=>{
+  const row=document.createElement('div')
+  row.className='row'
+  row.innerHTML='<div class="heading"><span></span><b></b></div><div class="scale" aria-hidden="true"><span class="bar"></span></div>'
+  row.querySelector('.heading span').textContent=labels[i]
+  row.querySelector('b').textContent=v.toFixed(places)+' '+unit
+  row.querySelector('.bar').style.width=100*v/scale+'%'
+  target.append(row)
+ })
+}
+function timing(){
+ const size=get('width').value
+ const [python,native,live]=data.times[size]
+ bars('times',['Resident Python check','Native process check'],[python,native],'ms',Math.max(native,python),3)
+ get('timing').textContent=size==='1'?'For one program, Python was quicker. Starting another native process carried a fixed cost.':'For 256 programs, the native checker gave a $check_ratio× paired speedup through static validation.'
+ get('live').textContent='Including file creation and execution, the median total was '+live.toFixed(3)+' ms for '+size+(size==='1'?' program.':' programs.')
+}
+function losses(){
+ const numbers=data.losses[get('mode').value]
+ bars('losses',['Zero change','Historical median','Selected model'],numbers,'pp',2.7,4)
+ get('difference').textContent='The model reduced error by '+(numbers[1]-numbers[2]).toFixed(4)+' percentage points (pp) against the historical median.'
+}
+get('width').onchange=timing
+get('mode').onchange=losses
+timing()
+losses()
+</script>
+</body>
+</html>

@@ -1,5 +1,17 @@
 # Research notes
 
+Start with the [interactive progress report](Progress.html). Download
+the raw HTML file and open it locally to compare the [binary writer](../binary-first/INNOVATIONS.md)
+and [Linux experiments](../hyperscale/WORKLOAD_RESULTS.md). The page
+includes its own charts and the desktop screenshot.
+
+To verify it against the saved experiment tables, run
+`python3 -B docs/progress.py --verify` from the repository root.
+For a check of all 90 combinations of screen size and selections,
+add `--browser` with Playwright and Chromium installed.
+
+## Earlier work
+
 These documents follow the project from its first queue model to the decision to verify answers individually. Open the HTML files locally to try the interactive examples.
 
 | Topic | Paper | Interactive example |

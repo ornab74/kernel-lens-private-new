@@ -1,10 +1,27 @@
 # Kernel Lens
 
-This project measures Linux 6.12.123 changes in isolated QEMU guests and traces known binaries to matching source files. It grew out of a question about learning from one change while other decisions are still waiting.
+Kernel Lens measures how Linux changes affect real workloads in isolated
+QEMU guests and traces known binaries to matching source files. A second
+experiment writes small Linux programs directly as executable bytes.
+Both projects ask how much we can learn from one working binary before
+we build or run the next one.
 
 **[Continue from the latest checkpoint](HANDOFF.md)** · **[Full systems guide](kernel-system/README.md)** · **[Measurement methods](kernel-system/METHODS.md)** · **[Results](kernel-system/REPORT.md)**
 
 ## Start here
+
+For a short overview, download the [interactive progress report](docs/Progress.html)
+and open the saved file in a browser. Compare single and batch generation
+times and see what changes when applications also collect system metrics.
+
+**[Six Linux releases, 147 images and 902 comparisons](hyperscale/WORKLOAD_RESULTS.md)**.
+The latest kernel experiments tested whether a reference profile and
+earlier measurements could predict the cost of a changed image. On
+Linux 6.14.11 measuring one build reduced average forecast error by
+17.2% on twelve others. On Linux 6.13.12 the model missed all 28
+individual job increases above 0.5%. The model remains a research tool.
+Use the [offline explorer](hyperscale/decisions/README.md) to inspect
+any cycle or [replay the results](hyperscale/unseen/REPRODUCE.md).
 
 **[Binary-first research](binary-first/INNOVATIONS.md)** explores a separate
 question. Can a model write a working program before any source exists?
@@ -21,8 +38,13 @@ from 15,210 held-out grayscale functions. The exact writer covers all
 15,210. A [second learned transformation](binary-first/lanes/README.md)
 emits a 16-pixel loop from a recognized scalar program. On the largest
 grayscale input, the median paired speedup for creation, validation
-and one use was 2.65× starting from a short text prompt. The kernel
-measurements below still use conventional Linux builds.
+and one use was 2.65× starting from a short text prompt. In a separate
+[batch experiment](binary-first/check/README.md), creating and statically
+checking 256 filters in memory took a median 3.22 ms. Saving and executing
+them as well took 157.38 ms. The kernel measurements still use
+conventional Linux builds.
+
+### Earlier studies and tools
 
 1. Open [Workload-Results.html](kernel-system/Workload-Results.html) locally in a desktop browser. Select a workload and compare its paired instruction counts. The page works offline.
 2. To try the smaller end-to-end example, open [Kernel-Lens.html](kernel-lab/Kernel-Lens.html) and choose [the targeted kernel](kernel-lab/bin/targeted/bzImage) in **Identify binary**. No installation, boot or module loading is required.

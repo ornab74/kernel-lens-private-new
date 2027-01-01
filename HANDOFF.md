@@ -1,5 +1,10 @@
 # Project handoff
 
+The [interactive progress report](docs/Progress.html) puts the main
+binary and Linux results on one offline page. From the checkout root,
+run `python3 -B docs/progress.py --verify` to regenerate it in memory
+from the recorded measurements and check the published bytes.
+
 ## Binary-first experiments
 
 Start with the [twenty methods](binary-first/INNOVATIONS.md) and
@@ -29,6 +34,32 @@ Git checkout for the combined local checks.
 The [desktop program](binary-first/README.md) is the separate prompt and
 GUI round-trip experiment. Instructions for the independently built
 Linux workload studies follow below.
+
+## Five prospective Linux studies, 1 January 2027
+
+Read the [six-release report](hyperscale/WORKLOAD_RESULTS.md) first.
+It links the protocols, 902 measured comparisons and eight prespecified
+model contrasts. Download [the offline explorer](hyperscale/decisions/Workload-Evidence.html)
+to inspect each cycle and compare job errors with suite averages.
+The [shortlist analysis](hyperscale/decisions/README.md) covers four
+6.12 releases. The [calibration experiment](hyperscale/crossseries/README.md)
+and [unfamiliar jobs](hyperscale/workloads/README.md) cover 6.14.11 and
+6.13.12 respectively.
+
+For a clean replay, follow [the setup guide](hyperscale/unseen/REPRODUCE.md).
+Use a full-history clone for `python3 -B -m hyperscale.timeline --verify`
+and run `python3 -B -m hyperscale.release verify` to check the evidence.
+The [release record](hyperscale/release.json) identifies the exact
+`artifacts` commit for reconstructing the 147 boot images and verifying
+all six upstream source archives. Keep raw measurements and locked
+forecasts unchanged. Give any new experiment a separate results directory
+and publish its criteria before collecting outcomes.
+
+The separate `python3 -B -m hyperscale.release gate` command is expected
+to return **2**. All five studies missed at least one criterion. The
+largest unresolved problems include errors on Node Exporter, missed
+job-level increases and dependence on the chosen workload mix. Retain
+real tests and treat the forecasts as research estimates.
 
 ## Linux execution fields, 30 December 2026
 
