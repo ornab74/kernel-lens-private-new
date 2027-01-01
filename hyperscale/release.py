@@ -16,9 +16,9 @@ from .decisions import figures, study as decisions, view
 from .forward import design as forward
 from .shadow import drill, package
 from .transport import design as transport
-from .unseen import design as first, images, protocol, runtime
+from .unseen import design as first, images, protocol, quality, retain, runtime
 from .unseen.design import DATA, LAB, fingerprint, require
-from .unseen.records import PANELS, digest, read, write_or_verify
+from .unseen.records import LIMIT, PANELS, digest, path_for, read, unpack, write_or_verify
 from .unseen.scoring import rounded
 
 
@@ -128,6 +128,63 @@ def check_anchor(anchor):
             "invalid artifact anchor")
 
 
+def attempts(root, rows, checks=()):
+    """Count rejected guests separately. Match each log to a genuine scheduled slot."""
+    slots = {(r["release"], r["panel"], path_for(root, r).name): r for r in rows}
+    slots.update({(r["release"], r["mode"], quality.location(root, r).name): r for r in checks})
+    rejected = {}
+    for log in sorted((root/"failures").rglob("*")):
+        if not log.is_file():
+            continue
+        require(log.stat().st_size < LIMIT, "oversize failed attempt")
+        folder = log.relative_to(root/"failures")
+        require(len(folder.parts) == 3, "wrong failure path")
+        name, _, token = log.name.rpartition(".")
+        assignment = slots.get((*folder.parts[:2], name))
+        require(assignment is not None, "unregistered failed attempt")
+        serial = unpack(log.read_bytes(), assignment, ("serial.txt",))["serial.txt"]
+        key = sha256(serial).hexdigest()
+        require(key[:16] == token, "changed failed serial")
+        rejected[str(log.relative_to(root))] = key
+    retain.verify(root)
+    captured = set()
+    for path in sorted((root/"diagnostics").glob("*.json")):
+        doc = read(path)
+        require(rejected.get(doc["rejection"]) == doc["serial_sha256"],
+                "unregistered diagnostic")
+        captured.add(doc["rejection"])
+    return {"rejected": len(rejected), "counter_streams_retained": len(captured),
+            "serial_sha256": rejected}
+
+
+def recovery(root):
+    """A public checkpoint preceded the first retry. All 19 digests must still agree."""
+    prior = read(root/"pre-retry-6.12.123-applications.json")
+    scheduled = first.schedule("6.12.123", "applications")
+    preserved = {str(path_for(root, r).relative_to(root)) for r in scheduled
+                 if r["block"] <= 5 and (r["block"], r["slot"]) != (4, 4)}
+    require(set(prior) == preserved and len(prior) == 19
+            and all(digest(root/name) == key for name, key in prior.items()),
+            "a pre-retry record changed")
+    return len(prior)
+
+
+def attempt_history():
+    history = {}
+    for name, (root, _) in retain.STUDIES.items():
+        if name == "drill":
+            history[name] = attempts(root, (row for pair in drill.pairs() for row in pair))
+        else:
+            cohort = {"unseen": first, "transport": transport, "forward": forward}[name]
+            releases = first.RELEASES if cohort is first else (cohort.RELEASE,)
+            rows = (r for v in releases for p in PANELS
+                    for r in (first.schedule(v, p) if cohort is first else cohort.schedule(p)))
+            checks = (r for v in releases for r in quality.assignments(v, cohort.ALL))
+            history[name] = attempts(root, rows, checks)
+    history["unseen"]["pre_retry_records_verified"] = recovery(DATA)
+    return history
+
+
 def inventory():
     """Cover the published evidence and its implementation, excluding local caches."""
     selected = {ROOT/"release.py", ROOT/"field_response.py", ROOT.parent/"restore.py"}
@@ -187,9 +244,11 @@ def replay():
               "setup_guests": sum(len(read(c.DATA/"lock.json")["stock_inputs"]) for c in
                                   (transport, forward))}
     totals["all_guests"] = sum(v for k, v in totals.items() if k.endswith("_guests"))
+    history = attempt_history()
+    totals["archived_rejections"] = sum(doc["rejected"] for doc in history.values())
     return {"schema": 1, "scope": "Linux x86-64 QEMU TCG", "builds": catalog,
             "runtime_entries": runtime_receipts(), "counts": totals, "reader": manifest,
-            "inventory": inventory(), "production_authorized": False}
+            "attempts": history, "inventory": inventory(), "production_authorized": False}
 
 
 if __name__ == "__main__":
