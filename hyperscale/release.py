@@ -17,6 +17,7 @@ from .decisions import figures, study as decisions, view
 from .forward import design as forward
 from .measurement import replay as measured
 from .shadow import drill, package
+from .signatures import verify as upstream
 from .transport import design as transport
 from .unseen import design as first, images, protocol, quality, retain, runtime
 from .unseen.design import DATA, LAB, fingerprint, require
@@ -98,6 +99,7 @@ def archive(store, ref):
     commit = git("rev-parse", "--verify", "--end-of-options", ref+"^{commit}").decode().strip()
     blob = lambda path: git("show", commit+":"+path)
     raw = blob("manifest.json")
+    signatures = {}
     with TemporaryDirectory() as tmp:
         work = Path(tmp).resolve()
         files = restore.verify_manifest(raw, work)
@@ -106,7 +108,10 @@ def archive(store, ref):
             name = f"linux-{release}.tar.xz"
             path = ("kernel-lab/" if release == "6.12.123" else "downloads/linux-field/")+name
             require(files[path]["sha256"] == objects(release)["source"], "wrong source archive")
-            restore.unpack(files[path], work/name, blob, verify_only=True)
+            with TemporaryDirectory(dir=work) as directory:
+                source = Path(directory)/name
+                restore.unpack(files[path], source, blob)
+                signatures[release] = upstream.verify(release, source)
             index = read(root/f"deltas-{release}.json")
             for key, doc in index.items():
                 path = f"downloads/linux-field/{release}/{key}.bsdiff"
@@ -120,7 +125,7 @@ def archive(store, ref):
                                linked=bool(cohort))
             print("Verified source and reconstructed", len(index), "boot images for", release,
                   flush=True)
-    return {"commit": commit, "manifest_sha256": sha256(raw).hexdigest()}
+    return {"commit": commit, "manifest_sha256": sha256(raw).hexdigest()}, signatures
 
 
 def check_anchor(anchor):
@@ -198,6 +203,7 @@ def inventory():
     """Cover the published evidence and its implementation, excluding local caches."""
     selected = {ROOT/"release.py", ROOT/"field_response.py", ROOT.parent/"restore.py"}
     selected.update(p for p in (ROOT/"timeline.py", ROOT/"timeline.json") if p.is_file())
+    selected.update(p for p in (ROOT/"signatures").glob("*") if p.suffix in (".py", ".gpg", ".sign"))
     selected.update(ROOT.glob("test_field*.py"))
     for directory in ("unseen", "transport", "forward", "crossseries", "decisions", "shadow",
                       "measurement"):
@@ -289,8 +295,13 @@ if __name__ == "__main__":
     if args.stage == "record" and not args.artifacts:
         cli.error("a release record requires archive verification")
     receipt = replay()
-    receipt["artifacts"] = (archive(args.store, args.artifacts) if args.artifacts
-                            else read(RECEIPT)["artifacts"])
+    if args.artifacts:
+        receipt["artifacts"], receipt["upstream_signatures"] = archive(args.store, args.artifacts)
+    else:
+        saved = read(RECEIPT)
+        receipt["artifacts"] = saved["artifacts"]
+        receipt["upstream_signatures"] = {
+            v: upstream.receipt(v, saved["upstream_signatures"][v]["signature_date"]) for v in SUBJECTS}
     check_anchor(receipt["artifacts"])
     write_or_verify(RECEIPT, receipt, args.stage != "record")
     print("Replay verified", receipt["counts"])

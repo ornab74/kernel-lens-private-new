@@ -6,9 +6,22 @@ from tempfile import TemporaryDirectory
 from pathlib import Path
 
 from hyperscale import release, timeline
+from hyperscale.signatures import verify
 
 
 class ReceiptTests(unittest.TestCase):
+    def test_upstream_receipts_require_the_registered_maintainer(self):
+        self.assertEqual(set(verify.SOURCES), set(release.SUBJECTS))
+        for v in release.SUBJECTS:
+            self.assertEqual(verify.receipt(v, "2027-01-01")["source_sha256"], verify.SOURCES[v])
+        key = verify.FINGERPRINT
+        good = f"[GNUPG:] VALIDSIG {key} 2026-12-19 1797684423 0 4 0 1 10 00 {key}\n".encode()
+        self.assertEqual(verify.validate(good), "2026-12-19")
+        for invalid in (b"", good+good, good.replace(key.encode(), b"0"*40),
+                        good+b"[GNUPG:] EXPKEYSIG key\n", good+b"[GNUPG:] REVKEYSIG key\n"):
+            with self.assertRaisesRegex(ValueError, "signature status"):
+                verify.validate(invalid)
+
     def test_git_order_uses_positions_and_does_not_accept_replacements(self):
         commits = ["z", "y", "b", "a"]
         change = {"plan": [(0, "A")], "lock": [(1, "A")], "inputs": [(1, "A")],
