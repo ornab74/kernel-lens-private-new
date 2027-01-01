@@ -51,6 +51,13 @@ digests. The [publication order check](../timeline.py) also requires
 the preserved observations and failed log to enter Git before the
 new attempt.
 
+After [publishing the checkpoint](https://github.com/ornab74/kernel-lens-private-new/commit/7f31d0e8d354c8e988c473935327eee67368ab31),
+the single retry completed all 35 jobs, including verification of
+24,576 pages in the separate memory check. All 49 earlier digests
+still match. The 25 KUnit invocations each reported 153 passes and
+one skip in 14 suites. The two failed attempts on this release
+remain in the experiment record.
+
 ## Retaining evidence of any later measurement failure
 
 The [optional recorder](retain.py) launches the original collector in
