@@ -1,0 +1,50 @@
+# Measurement attempts and recovery
+
+## Linux 6.12.123 applications, block 4, slot 4
+
+The first attempt at `pair-sv` in cycle 2 exited with status 1 in the
+guest runner. The [original serial record](evidence/failures/6.12.123/applications/04-4-pair-sv.json.gz.8c369188ec4140c3)
+ends in `LENS COMPLETE`. It shows success for the control and all seven
+jobs. The expected output checks match the reference. The transcript
+contains none of the runner's kernel failure markers.
+
+The frozen collector preserved the serial log but discarded the temporary
+counter stream. The detailed runner exception was truncated in the
+console. We cannot determine the exact reason for the rejection. The
+previous lab also recorded [invalid measurement boundaries](../../kernel-system/rejected/marker-intervals-01/README.md).
+That history alone cannot diagnose this guest. No valid observation
+was available for this slot. It contributes no measured value to a
+score or an update.
+
+The first collection left [19 complete records](evidence/pre-retry-6.12.123-applications.json).
+We preserved their digests before resuming. Only the missing slot and
+the four unstarted slots in block 6 were eligible to run. The same
+control, build, job suite, assignment, emulator, counter and acceptance
+checks apply. The first study's registered quality gate stays **failed**
+even if the replacement succeeds. Verification of individual kernel
+tests and eligibility for shadow use are separate questions.
+
+## Retaining evidence of any later measurement failure
+
+The [optional recorder](retain.py) launches the original collector in
+a private scratch directory. While it runs, the parent keeps read-only
+handles to its serial and counter files. It inspects the serial streams
+only when the collector has already archived a failure. It reads a
+counter stream only when the SHA-256 of the serial file matches a
+rejected guest. No successful counter values are used for this purpose.
+The recorder cannot admit a result or replace the collector's output.
+If a guest fails before creating the files, the recorder may have no
+additional evidence. The original exit status propagates to the caller.
+
+We added this wrapper after the rejection. No locked collector,
+measurement program or scoring rule changed. Use `unseen`, `transport`
+or `forward` as the study name. Give the wrapper the scratch argument.
+After `--` supply the remaining measurement arguments for the registered
+destination. A replay in a custom destination can use the original
+commands in the [reproduction guide](REPRODUCE.md).
+
+```sh
+python3 -B -m hyperscale.unseen.retain unseen --scratch "$work" -- \
+    "$work/applications" --panel applications --release 6.12.123 \
+    --images "$work/images-6.12.123" --workers 3
+```
