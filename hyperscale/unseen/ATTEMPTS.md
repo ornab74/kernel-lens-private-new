@@ -78,6 +78,22 @@ images, runtime, counter and thresholds. This is a second release with
 a rejected measurement. The failure on 6.12.123 lacked the necessary
 counter evidence to establish whether it was the same problem.
 
+## Linux 6.12.122 standard, block 23, slot 4
+
+In cycle 4, `pair-sv` [finished its jobs](evidence/failures/6.12.122/standard/23-4-pair-sv.json.gz.b6d2526da84afc1d)
+and the runner rejected the first control interval. The
+[retained stream](evidence/diagnostics/b6d2526da84afc1dc36559ea2d087d3fdbeab94b112140766693fe4242d70605.json)
+has all 36 rows but assigns 918,925,120 userspace instructions to the
+control. The same validator rejected the earlier `stock-bf` attempt.
+Neither run establishes the cause. Both failed guest measurements
+remain excluded from fitting and scoring.
+
+The [second checkpoint](evidence/checkpoints/6.12.122/standard/02.json)
+preserves 119 accepted records, including the valid replacement at
+block 8. The first 42 retained their original hashes. Only this failed
+slot and 30 unstarted slots are open. Recovery uses the same frozen
+configuration and acceptance rules.
+
 ## Retaining evidence of any later measurement failure
 
 The [optional recorder](retain.py) launches the original collector in
