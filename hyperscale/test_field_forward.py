@@ -15,7 +15,7 @@ from hyperscale.unseen.model import TRAIN, terms
 from hyperscale.unseen.records import PANELS
 
 if np is not None:
-    from hyperscale.forward import learn
+    from hyperscale.forward import audit, learn, scoring
 
 
 class ForwardDesignTests(unittest.TestCase):
@@ -156,3 +156,70 @@ class ForwardLearningTests(unittest.TestCase):
         self.assertEqual(set(doc["votes"].values()), {0})
         self.assertEqual(doc["field_votes"], 6)
         self.assertFalse(np.asarray(doc["correction_pct"]).any())
+
+    def test_numerical_replay_and_corrupted_vote(self):
+        self.assertEqual(audit.TERMS, learn.TERMS_ORDER)
+        data = self.data("standard")
+        data.y[:] += np.random.default_rng(594).normal(size=data.y.shape)*.03
+        data.suite[:] = np.sum(data.y*data.mix, axis=1)
+        doc = learn.train(data)
+        recipes = [first.RECIPES[r["build"]] for r in self.one if r["panel"] == "standard"]
+        recipes.extend(second.CANDIDATES[r["build"]] for r in self.two if r["panel"] == "standard")
+        rows = list(zip(data.releases, data.controls, data.masks, recipes, data.y, data.suite,
+                        data.prior, data.mix, strict=True))
+        for diagonal in (True, False):
+            audit.validate_panel(rows, PANELS["standard"], doc, diagonal)
+        doc["models"]["ensemble"]["votes"]["sf"] = -1
+        with self.assertRaisesRegex(ValueError, "selection"):
+            audit.validate_panel(rows, PANELS["standard"], doc, False)
+
+
+@unittest.skipIf(np is None, "forward analysis needs NumPy")
+class ForwardScoringTests(unittest.TestCase):
+    @staticmethod
+    def sample():
+        trials, forecasts = [], {}
+        for p, jobs in PANELS.items():
+            forecasts[p] = {}
+            for row in design.schedule(p):
+                key = row["build"]
+                trial = f'{p}/{row["block"]}/{row["slot"]}'
+                n = 1000 if key == "reference" else 990
+                trials.append({**row, "trial": trial, "counts": dict.fromkeys(jobs, n)})
+                if key == "reference":
+                    continue
+                estimates = dict.fromkeys(scoring.METHODS, 0.)
+                estimates["ensemble"] = -1.
+                forecasts[p][key] = {"suite_pct": estimates, "half_width_pp": .5,
+                                     "job_pct": {k: dict.fromkeys(jobs, v) for k, v in estimates.items()}}
+        return trials, forecasts
+
+    def test_perfect_gain_and_failure_override(self):
+        records, estimates = self.sample()
+        rows = scoring.pairs(records, estimates)
+        summary = scoring.analyze(rows, quality=True)
+        self.assertTrue(summary["lab_shadow_eligible"])
+        self.assertFalse(summary["production_authorized"])
+        self.assertEqual(summary["macro_mae_pp"]["ensemble"], 0.)
+        self.assertEqual(summary["by_panel"]["standard"]["pairs"], 152)
+        self.assertEqual(summary["band_diagnostics"]["standard"]["covered_blocks"], 44)
+        np.testing.assert_allclose(summary["block_gain_95_pp"]["macro"]["empirical"], [1., 1.])
+        self.assertFalse(scoring.analyze(rows, quality=False)["lab_shadow_eligible"])
+        for corrupt in (records[:-1], [*records, records[0]],
+                        [{**records[0], "trial": records[1]["trial"]}, *records[1:]]):
+            with self.assertRaisesRegex(ValueError, "allocation"):
+                scoring.pairs(corrupt, estimates)
+
+    def test_equal_suite_weights_and_unequal_standard_strata(self):
+        records, estimates = self.sample()
+        for p, items in estimates.items():
+            for name, values in items.items():
+                if p == "standard" and name in design.LARGE:
+                    continue
+                values["suite_pct"]["ensemble"] = 0
+        summary = scoring.analyze(scoring.pairs(records, estimates), quality=True)
+        expected = 18/38/4
+        self.assertAlmostEqual(summary["macro_gain_pp"]["zero"], expected)
+        np.testing.assert_allclose(summary["block_gain_95_pp"]["macro"]["zero"], [expected]*2)
+        self.assertEqual(summary["band_diagnostics"]["standard"]["covered_blocks"], 24)
+        self.assertFalse(summary["lab_shadow_eligible"])
