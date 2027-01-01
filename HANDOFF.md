@@ -4,9 +4,13 @@
 
 Start with the [twenty methods](binary-first/INNOVATIONS.md) and
 [native reproduction guide](binary-first/lab/README.md). A complete
-Linux x86-64 example, the three trained models, the native writers and
-their test records are under `binary-first/lab`. The [offline page](binary-first/studio/README.md)
-contains its own implementation of the original learned prefix ordering.
+Linux x86-64 example, the three trained neural models, the native writers
+and [four timing experiments](binary-first/lab/SPEED.md) are documented
+under `binary-first/lab`. Try the [controlled prompt writer](binary-first/words/README.md),
+the [stateful stream learner](binary-first/streams/README.md) or
+[three offline browser editors](binary-first/studio/README.md).
+Run `python3 -B binary-first/replay.py --history` from a trusted full
+Git checkout for the combined local checks.
 The [desktop program](binary-first/README.md) is the separate prompt and
 GUI round-trip experiment. Instructions for the independently built
 Linux workload studies follow below.

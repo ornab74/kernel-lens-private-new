@@ -34,6 +34,7 @@ for this particular problem.
 
 [Start from a text prompt](words/README.md) · [Inspect the predicted bits](studio/Bit-Writer.html) · [Draw a new curve](studio/README.md) · [Run the native tests](lab/README.md) ·
 [See the GUI](README.md) · [Inspect a predicted program](lab/example/README.md)
+· [Read all four speed comparisons](lab/SPEED.md)
 
 ## What makes this a fair place to start?
 
@@ -418,10 +419,13 @@ and maintaining the shared runtime. In a broad sense the writers still
 perform compilation because they map a specification to machine code.
 An engineering comparison has to charge for the work that remains.
 
-See the [creation and execution protocol](lab/TIMING.md) and the
-[standalone writer comparison](lab/WRITERS.md). Count a refusal, another
-process, a slower generated loop or a failed test even when the eventual
-file is tiny. A count of candidates eliminated cannot replace elapsed
+In [four timed experiments](lab/SPEED.md) we created and checked 6,880
+programs for 288 distinct target functions. The direct prompt writer
+took a median 4.70 ms through validation against 6.50 ms for TinyCC
+given prepared C. The neural curve writer with an exact fallback took
+6.63 ms on a separate set where exact search alone took 5.07 ms.
+On 127 of those 128 tasks the direct exact solution got to a checked
+program faster. A count of candidates eliminated cannot replace elapsed
 time.
 
 The [Linux workload research](../hyperscale/README.md) is a different

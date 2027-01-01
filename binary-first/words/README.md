@@ -118,7 +118,7 @@ and native generator. It does not run on the target machine.
 ## Test results
 
 [Plan](PLAN.md) · [Frozen model](model.json) · [Results](evidence.json) ·
-[Validation code](validate_words.py) · [Timing design](TIMING.md)
+[Validation code](validate_words.py) · [Timing design](TIMING.md) · [Speed report](../lab/SPEED.md)
 
 - The 2,047 one-clause prompts covered 513 functions. All 502 numeric
   instructions absent from training were correct. We tried the value
@@ -136,6 +136,13 @@ and native generator. It does not run on the target machine.
 - In total 6,143 generated processes produced **51,865,349 checked
   bytes**. All 289 invalid test prompts were refused without output.
   The recovered C for 48 cases also ran correctly under GCC.
+
+On a separate [timed run](speed.json) of 128 four-step cases from
+this cohort, prompt processing and creation took a median 1.50 ms.
+Through validation the median was 4.70 ms, compared with 6.50 ms
+for TinyCC with the C already prepared. The paired interval for
+TinyCC elapsed time divided by direct elapsed time was 1.33 to 1.41.
+This measures one CPU and a small, controlled language.
 
 ## Reproduce
 

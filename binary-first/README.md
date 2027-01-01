@@ -1,6 +1,7 @@
 # Proof
 
 **[Twenty ways to write a program before its source exists](INNOVATIONS.md)**
+· **[Read four measured speed comparisons](lab/SPEED.md)**
 · **[Turn a short text prompt into a Linux program](words/README.md)**
 · **[Edit a prompt and its bits offline](studio/Word-Writer.html)**
 · **[Run the standalone neural writer](lab/README.md)**

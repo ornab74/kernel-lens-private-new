@@ -8,6 +8,7 @@ for each of the 256 possible input values.
 
 [Twenty methods and the science](../INNOVATIONS.md) · [Inspect the bits offline](../studio/Bit-Writer.html) · [Draw and export in a browser](../studio/README.md) ·
 [The custom window](../README.md) · [Example prediction](example/README.md) · [Start from a sentence](../words/README.md)
+· [Creation and execution times](SPEED.md)
 
 ## Try it with no compiler, Python or network
 
@@ -121,8 +122,10 @@ behavior, not a fresh generalization sample.
 | Do earlier generated bits help? | [Conditional test](CAUSAL.md) | [1,379 vs 83 on a new 4,096-case six-step cohort](results/causal-score.json) |
 | Can the neural generator run without Python? | [Neural ELF](BRAIN.md) | [6,129 accepted, 9,081 declined, zero differences from Python](results/brain.json) |
 | Can a small native index handle misses? | [Five-probe join](JOIN.md) | [85,258 arithmetic and 4,352 table files, all run and checked](results/join.json) |
-| How long does it take? | [In-process and CLI paths](TIMING.md) | [Matched measurement code](bench.py) |
-| What does a neural refusal cost? | [Standalone writers](WRITERS.md) | [Timing and retry code](writers.py) |
+| How long does it take? | [In-process and CLI paths](TIMING.md) | [Resident vector generation and validation took 1.56 ms at the median](results/speed.json) |
+| What does a neural refusal cost? | [Standalone writers](WRITERS.md) | [All 21 fallbacks included, 4.25× paired ratio against GCC -O2](results/writers.json) |
+| Does the advantage survive a fast compiler? | [TinyCC](TINY.md) | [Neural then exact beats TinyCC on 84 of 128 tasks, exact alone on all 128](results/tiny.json) |
+| Can the writer include prompt processing? | [Text timing](../words/TIMING.md) | [4.70 ms through validation versus 6.50 ms for TinyCC](../words/speed.json) |
 
 The two six-step tests used **different samples**. Each credits one
 predicted three-operation prefix followed by an exact suffix search.
