@@ -1,0 +1,312 @@
+{
+  "images_checked": 60660,
+  "measured": 640,
+  "results": {
+    "1": {
+      "checked": {
+        "median_ns": {
+          "cache": 152515.0,
+          "dense": 1586349.5,
+          "encoder": 194388.0,
+          "single": 1577238.0,
+          "specialized": 1586786.0
+        },
+        "per_second": 630.2047030916582,
+        "speedup": {
+          "cache_over_specialized": {
+            "high": 0.16492118373816433,
+            "low": 0.0938866699620818,
+            "ratio": 0.11577277594489546
+          },
+          "dense_over_specialized": {
+            "high": 1.0551995828108613,
+            "low": 0.7007689838968195,
+            "ratio": 0.9552352178392237
+          },
+          "encoder_over_specialized": {
+            "high": 0.23522622397172452,
+            "low": 0.11421192577498682,
+            "ratio": 0.1407753118810111
+          },
+          "single_over_dense": {
+            "high": 1.0752957460232424,
+            "low": 0.9137280919887951,
+            "ratio": 1.0053740907139286
+          },
+          "single_over_specialized": {
+            "high": 1.0100327573135193,
+            "low": 0.8524762321651826,
+            "ratio": 0.9462854114350494
+          }
+        }
+      },
+      "create": {
+        "median_ns": {
+          "cache": 1797.0,
+          "dense": 1386926.5,
+          "encoder": 29546.5,
+          "single": 1355518.5,
+          "specialized": 1385522.0
+        },
+        "per_second": 721.749636599058,
+        "speedup": {
+          "cache_over_specialized": {
+            "high": 0.003561795913719853,
+            "low": 0.0013046328018188403,
+            "ratio": 0.0015123899541362989
+          },
+          "dense_over_specialized": {
+            "high": 1.051060423191066,
+            "low": 0.8728041099264903,
+            "ratio": 0.9752139526861014
+          },
+          "encoder_over_specialized": {
+            "high": 0.05206533540998962,
+            "low": 0.024465256181251883,
+            "ratio": 0.03981514409079816
+          },
+          "single_over_dense": {
+            "high": 1.0261364956062815,
+            "low": 0.9243597937460416,
+            "ratio": 0.9833121554303748
+          },
+          "single_over_specialized": {
+            "high": 1.0360715341186912,
+            "low": 0.910780914343541,
+            "ratio": 0.9492448038969037
+          }
+        }
+      }
+    },
+    "16": {
+      "checked": {
+        "median_ns": {
+          "cache": 1258237.0,
+          "dense": 2721474.5,
+          "encoder": 1789936.0,
+          "single": 15041234.0,
+          "specialized": 2760346.5
+        },
+        "per_second": 5796.373752353192,
+        "speedup": {
+          "cache_over_specialized": {
+            "high": 0.6692041788017198,
+            "low": 0.43602685512587785,
+            "ratio": 0.5209616302562622
+          },
+          "dense_over_specialized": {
+            "high": 1.0981272075483273,
+            "low": 0.8949591057458149,
+            "ratio": 1.0251705832833502
+          },
+          "encoder_over_specialized": {
+            "high": 0.8817545112662204,
+            "low": 0.6574215211033063,
+            "ratio": 0.7643843006017763
+          },
+          "single_over_dense": {
+            "high": 6.759935018159407,
+            "low": 5.167557569756895,
+            "ratio": 5.743319339434817
+          },
+          "single_over_specialized": {
+            "high": 7.006427399184056,
+            "low": 4.487874845176667,
+            "ratio": 5.434021252215295
+          }
+        }
+      },
+      "create": {
+        "median_ns": {
+          "cache": 5133.5,
+          "dense": 1504477.0,
+          "encoder": 597030.0,
+          "single": 13616477.5,
+          "specialized": 1530814.5
+        },
+        "per_second": 10451.95221236799,
+        "speedup": {
+          "cache_over_specialized": {
+            "high": 0.008743615422955212,
+            "low": 0.003173307627899777,
+            "ratio": 0.0035878191380337163
+          },
+          "dense_over_specialized": {
+            "high": 1.1645584346797495,
+            "low": 0.9208669419818395,
+            "ratio": 1.034246980376916
+          },
+          "encoder_over_specialized": {
+            "high": 1.0222209158542728,
+            "low": 0.3591707039578654,
+            "ratio": 0.534056499259585
+          },
+          "single_over_dense": {
+            "high": 17.819330226843164,
+            "low": 9.148591059030956,
+            "ratio": 9.85717418654007
+          },
+          "single_over_specialized": {
+            "high": 20.592211375439973,
+            "low": 8.01789579330552,
+            "ratio": 9.422914043470161
+          }
+        }
+      }
+    },
+    "256": {
+      "checked": {
+        "median_ns": {
+          "cache": 18473567.5,
+          "dense": 21571579.5,
+          "encoder": 26910201.5,
+          "single": 228152533.0,
+          "specialized": 21546511.0
+        },
+        "per_second": 11881.273956604853,
+        "speedup": {
+          "cache_over_specialized": {
+            "high": 0.9276019758501577,
+            "low": 0.8292514746742135,
+            "ratio": 0.8800387154398686
+          },
+          "dense_over_specialized": {
+            "high": 1.0132636853532655,
+            "low": 0.9402018401894677,
+            "ratio": 0.9762484977912125
+          },
+          "encoder_over_specialized": {
+            "high": 1.296622995349706,
+            "low": 1.20660836146505,
+            "ratio": 1.2499829640900675
+          },
+          "single_over_dense": {
+            "high": 11.708399256402096,
+            "low": 9.280643513146213,
+            "ratio": 10.585699768233901
+          },
+          "single_over_specialized": {
+            "high": 11.660453718440122,
+            "low": 9.614902334333982,
+            "ratio": 10.32727231691044
+          }
+        }
+      },
+      "create": {
+        "median_ns": {
+          "cache": 114761.0,
+          "dense": 3157786.5,
+          "encoder": 9266933.5,
+          "single": 207794412.5,
+          "specialized": 3226199.5
+        },
+        "per_second": 79350.3315588512,
+        "speedup": {
+          "cache_over_specialized": {
+            "high": 0.04451165443539239,
+            "low": 0.034314080903526153,
+            "ratio": 0.038285821424978876
+          },
+          "dense_over_specialized": {
+            "high": 1.1811503133612757,
+            "low": 0.9381903215455245,
+            "ratio": 1.025513136805029
+          },
+          "encoder_over_specialized": {
+            "high": 3.0105305916866745,
+            "low": 2.7577106165361815,
+            "ratio": 2.907380998462767
+          },
+          "single_over_dense": {
+            "high": 74.64976212081014,
+            "low": 58.440487867627894,
+            "ratio": 67.15354119088005
+          },
+          "single_over_specialized": {
+            "high": 72.54440100243787,
+            "low": 57.825375547285276,
+            "ratio": 67.26090015599591
+          }
+        }
+      }
+    },
+    "64": {
+      "checked": {
+        "median_ns": {
+          "cache": 4558228.5,
+          "dense": 6706778.5,
+          "encoder": 6784733.0,
+          "single": 58322612.5,
+          "specialized": 6507802.0
+        },
+        "per_second": 9834.349600679308,
+        "speedup": {
+          "cache_over_specialized": {
+            "high": 0.7779759148902385,
+            "low": 0.6912177430540295,
+            "ratio": 0.7314474978367378
+          },
+          "dense_over_specialized": {
+            "high": 1.1637494109653477,
+            "low": 0.9551809736742186,
+            "ratio": 1.0323740470410612
+          },
+          "encoder_over_specialized": {
+            "high": 1.1108545881960115,
+            "low": 0.9810402222873584,
+            "ratio": 1.0529642342297656
+          },
+          "single_over_dense": {
+            "high": 9.37045304942138,
+            "low": 8.144901439231718,
+            "ratio": 8.613171235951793
+          },
+          "single_over_specialized": {
+            "high": 9.437532650645023,
+            "low": 8.279048852624214,
+            "ratio": 8.634335743408723
+          }
+        }
+      },
+      "create": {
+        "median_ns": {
+          "cache": 21999.5,
+          "dense": 1869446.5,
+          "encoder": 2313097.5,
+          "single": 53045575.5,
+          "specialized": 1848152.5
+        },
+        "per_second": 34629.17697538488,
+        "speedup": {
+          "cache_over_specialized": {
+            "high": 0.013922912173686006,
+            "low": 0.011372352659583248,
+            "ratio": 0.012133255853953875
+          },
+          "dense_over_specialized": {
+            "high": 1.1062652840418152,
+            "low": 0.9995188514733226,
+            "ratio": 1.047690099298485
+          },
+          "encoder_over_specialized": {
+            "high": 1.4438984300345354,
+            "low": 1.216793966494377,
+            "ratio": 1.332369721211961
+          },
+          "single_over_dense": {
+            "high": 29.227165502911586,
+            "low": 24.323395797980783,
+            "ratio": 25.65243798115778
+          },
+          "single_over_specialized": {
+            "high": 30.770105923407982,
+            "low": 25.911846036248562,
+            "ratio": 29.35734728194216
+          }
+        }
+      }
+    }
+  },
+  "schedule": "8ae6340662c633824e682d7175d2d8d2ac53b1ca57d6accb6c44a5b54ff73d95",
+  "source": "baa3547874e38a5939bd563e09b3a3aedf140c7c8e87befa18249cafa35b4a6d"
+}
