@@ -8,6 +8,8 @@
 *.pdf binary
 **/bzImage binary
 **/Image binary
+# QEMU serial transcripts preserve carriage returns for byte-level replay.
+hyperscale/**/evidence/**/serial.txt binary
 *.patch diff
 *.md diff
 *.py diff

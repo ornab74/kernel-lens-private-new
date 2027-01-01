@@ -1,0 +1,130 @@
+{
+  "allocation": {
+    "applications": "3166212b3154687d3d1d19eb5d3169e532c3a332448b742280595b68dc2c865c",
+    "exporter": "0896a71a0192ca80601a211447d4aed70891661bf46d34a2e2d459686c414826",
+    "postgres": "109142b79f7e625860aefb57a9be2dea2d45ee17c445ebd29323c9f99c7b89dc",
+    "standard": "c8e80a961ac224f8ef9ffbf37d612c620e5bae4acdf6d1965759c660fc96ec5d"
+  },
+  "code": {
+    "hyperscale/field_response.py": "e3d74aef64dbabaf00e5d343f67557b60b720cf0b70ac4bad4f3cb2357c6091f",
+    "hyperscale/linux_field/collect.py": "5b07b911b7a3a5fd7a92b0b776b058d8afb085c81f6a9aba89a28b0848893992",
+    "hyperscale/linux_field/extract.py": "5e9f1cfd50008a515cd2ea9d5a94d28fd69a645d055eaa8e235fe486f5452d2c",
+    "hyperscale/transport/PLAN.md": "e6fc7771806df1825d23a827efbaa75c548b9332f3ae14f78e9212e40c93d27c",
+    "hyperscale/transport/build.py": "0ed2cc679574dda2fc7d99a680b91146a2094415ee6a0bedf10d23ca11370f08",
+    "hyperscale/transport/design.py": "1351f62ccd75ce0590f7e12e5087309279700e1b52991fbe47ea17271a383743",
+    "hyperscale/transport/linux-6.12.100.config": "719dde68a397f0800edc708c7df7463ba419eb3481dbbcbc6dbdfb0d18dafc5f",
+    "hyperscale/transport/reference.py": "bcc6f5c1993600f6762c0c4513258355d711df844c8656aa056513e895ede87b",
+    "hyperscale/transport/scoring.py": "ff1488723ddc43475d183ef3e98aa8790b49e03db9eaf82038328ca26c34ab99",
+    "hyperscale/transport/study.py": "21f53b2662a0f3df42c925163e7c665eda28b3a2bd40c24f6a4f94f928381ab1",
+    "hyperscale/transport/update.py": "91b4657d01773d7a814ecb4e11668e843db8a5fa8add32abe556eb5ec6be1458",
+    "hyperscale/unseen/PLAN.md": "4b77151ae2fe04e3e02e0553b6b2fccf101ee1e644017019d67af07d1d6a11eb",
+    "hyperscale/unseen/build.py": "81103a50f823e0065e2677eaf032ae2e6b6077cae52938dbf6f4194a71924a01",
+    "hyperscale/unseen/collect.py": "d0274f8ca39592924b589c3cef811ec8d136167ae689e4c6b8bb6f2231de5e79",
+    "hyperscale/unseen/design.py": "1a1172afb9bfbad52a2ce0552ca43ab6c39ae70e07f87e3dedcd05522035bb83",
+    "hyperscale/unseen/model.py": "2abeeeb4a2e1c072480888b34523723e27b9a55ebe7507725aea4b1a32fb6dbd",
+    "hyperscale/unseen/protocol.py": "9b14696b50e574fb3ffd40fe54b27b781f22ca8a988816a0a481813574faccb9",
+    "hyperscale/unseen/quality.py": "901f613e4432dd82c3a422ed3d54aa271ffa5087435df8974abb12cdca3ce6bf",
+    "hyperscale/unseen/records.py": "a3cf628e929f6ba91cf519e8548cab8c942e1fa22b5051f26242f59d10af987c",
+    "hyperscale/unseen/scoring.py": "867fb3fd526588e98dc0d427b58048f9d97e9471161989c4a3a7c60af05e496b",
+    "hyperscale/unseen/study.py": "d2604f48e624099d6745e383f0dd9301ff16a1ee6235b17209738980eaa33560",
+    "hyperscale/unseen/training.py": "4bd978cb0494c27f7d6df5778d1dac617bd46c12ddde8b67c3d8d2cfdcef8287",
+    "kernel-system/config/linux.config": "73b7233912bb339939cd3b9f83beb7c58558495019bab58bdd66285ff8a8264a",
+    "kernel-system/guest/cases.tsv": "354dcb92b1e55b584a61a9f1664132e6e01c051c049970e425328a98d6788f57",
+    "kernel-system/patches/batch.patch": "c987a3a7b64b548e438f3bb18cf671f307dc17888b2bb8f424820432fd4efb90",
+    "kernel-system/patches/digits.patch": "8abdb14f420c3d7917d3c6d04665e7ecf9125bef88280c79ed214df3d564db40",
+    "kernel-system/patches/filemap.patch": "fd0c7daa5dec0b2b7aab878fb13703fc7e95729bbca23c7760a73fa74e283050",
+    "kernel-system/patches/mib.patch": "032cf849e88d12d17f6f351b26bf8717ffd4d0de0c2c278e9efb8e9b83f02ca1",
+    "kernel-system/patches/pairwrite.patch": "c939c966526a3fc023c25a7697d1e18538a1417a2cc6f48f96a78ebde0c7a4d8",
+    "kernel-system/patches/smaps.patch": "cfbdb764705df91182e835a4bd84116a8d3151823783bb192bf2cedb8bd2554b",
+    "kernel-system/patches/vmlookup.patch": "cb07e10dd84fcef48f91f846a331d5dd32343b5eca40ccbf6c2e69b9f6f97134",
+    "kernel-system/tools/appuser.py": "8ddb658e4b33f8c8df3f697c9a2e9bbb5c474eda1f6d1a90e2ef8e92bf486a37",
+    "kernel-system/tools/counter.c": "32ccb4e1f988824170e2f27643f51b6788d073f5258fa7dd435e6e523b1e931e",
+    "kernel-system/tools/fields.py": "43a3ff91cbc6573fdb69377c6324d2c006234612de9cd5297506c51f2b32ba99",
+    "kernel-system/tools/pguser.py": "ac6fe5a5a2db33479615b2448ed294f8414ea6a74d51b8040f589cb73c2412fc",
+    "kernel-system/tools/provenance.py": "84d63e2c857c2acdcc06961c79e7fb988110844283c9b74ed1b7b597d593da57",
+    "kernel-system/tools/run.py": "78fd4b26ec00f2ff7b7b382c3f6cc80c218d6313a92f3efd11cb506544b1bb02"
+  },
+  "files": {
+    "forecasts.json": "dda75610f787abd520f61b70f974bcd943e46986e3da51609b18c309dbf27b81",
+    "images-6.12.100.json": "19f940dfee83cfb1b0d5ef2bbd8be5fa479b4ce5dcedc6a566c804623f980368",
+    "setup/kunit.json.gz": "1dfcce6924a474edd30168b697ee99652918a10b4b08b491e264230a81cb1883",
+    "target-reference.json": "0833d4bf7a659be53b3f741e15767347e18fcaa268f706964dd8847448c3663b",
+    "update.json": "7f691ba437fd049935d27748125e469ef5091470ddb00a6b1da36b836fca6c83"
+  },
+  "kunit": "a1e8d85d6f3eedd7cee35d50a3a0bcad2cb625aab122a27ef4d5c5b991326826",
+  "model_inputs": {
+    "lock.json": "065dc8cd57742707880cb00d43350142c4de929357af936a5cde77346e88dabd",
+    "model.json": "e0acc9911c7cebf29141cd7c6368a2764fafef581e10620dae17cc05460bf79d",
+    "pairs.json": "7967f53f69cf2ae2077284c42ada7fa700f4ebcec7653376c0f7e3c3f5e08ae1",
+    "results.json": "d2be733b8dc6555474e14e6be2e60eac2f75fdb4f3bd47aa4131ab59be64f862",
+    "trial-hashes.json": "dddd1bdc8d2606eed82d7b296cf02463acc1976e56078355f5a00cac129dedc5"
+  },
+  "release": "6.12.100",
+  "schema": 1,
+  "stock_inputs": {
+    "applications/profile": {
+      "digest": "dd8a70af99b0231adaeea4fa8316735c16de62ef51dc751765207301bb491a5a",
+      "trial": "f744a591696e42903620c036fea092b1d3eb0e1e4534d06585dab05178f37d68"
+    },
+    "applications/stock-1": {
+      "digest": "bc554afd91d402c4375bf4dabd5af807431763a13fd480f6a329d70d4e1c4a3f",
+      "trial": "104fc1b956474d93afbbb79e35b98b9305717846058a7cdace8db68dc1ec6b12"
+    },
+    "applications/stock-2": {
+      "digest": "0c4fd870aec2310f2e84a1b454eed6208c0cd8df5b2b4570de904731c9ccf2b0",
+      "trial": "b14b680db42c17aeab899a1f9d039945386e3cf9dfe29f6ebfcfd2d74ec661ef"
+    },
+    "applications/stock-3": {
+      "digest": "fa248bf5fbf86b6f5b56611ac9d7aebc62ee1778e189d7a34a409f8fd01ad498",
+      "trial": "d05eaeddda2b4b1f1ebe11df610a114bfafeff24712ad83b016a4a1905ff07be"
+    },
+    "exporter/profile": {
+      "digest": "478566e0b357e944a0adc215dbaabfc69c93d41bf85c2b6dfc2e56636270d837",
+      "trial": "aad716c5c6ec00d27db7265ed3d8100f39830f69af4aab76f20b0fa31ef42534"
+    },
+    "exporter/stock-1": {
+      "digest": "4d7e6d947d7df989a20dfed103ffdb0b25441c66b6ed3315ef042d5253d86679",
+      "trial": "3f8f07ba63bf7a95bbca9e2be7abceabd05794101d749489a494d03e5ba149fd"
+    },
+    "exporter/stock-2": {
+      "digest": "d75d3f33208f4733f94a61b848a80a8637f420e6eb6676a765abf234dafc0af8",
+      "trial": "9ad22084352e28d2333add43c9e72e3b5857a881e7ba93987ac84981776d2e68"
+    },
+    "exporter/stock-3": {
+      "digest": "3bc7b1b7904483d4c085d9da90024c8ba222596726a8d69eb3c29b5d4fc4a433",
+      "trial": "2a3fcd49e24646b1bf4a2aadf8a0f72375d83a04b68935092d6b84bbda5cd268"
+    },
+    "postgres/profile": {
+      "digest": "df92dd5dcc5fa21f6aaaa13cf3823cd45af35cb4456654dfea5e72d8ceea06e5",
+      "trial": "bfcc5e8edfdf957db7a70f25acba43b1bfd792d36a258ad3cffb8e9cac6634b5"
+    },
+    "postgres/stock-1": {
+      "digest": "ad3cc50d34b0202c457fe1fe8f98c15b3dbd31a65b0d3beb7bc4b8e24ff20424",
+      "trial": "989af2dc6a2366abe0cd5d34435279fbf1149804c4ea5f0d307d09783d2ea556"
+    },
+    "postgres/stock-2": {
+      "digest": "13d7bfd19df6ec434118172a6ef98df76cb4c480c862b2c893d5cbe9580bec6d",
+      "trial": "34b7c25217eb557ceb988162cc40d754af07700e84aa252fa5ac9f0390b758b5"
+    },
+    "postgres/stock-3": {
+      "digest": "adc0024af014fcbaeb16f30b05cd387c223691cc88ff70913d13e18ac41f4f43",
+      "trial": "a6d74fbf373b797bcb7f3de1ca0cdfd02d02d0b690f94e3990c8a96825fdfc4e"
+    },
+    "standard/profile": {
+      "digest": "b5e547f4a98c2f97eb1382af17bdd59501544ec0b770a0823303a94234121ff9",
+      "trial": "3b58394325aa46f515d9a28ef5ed7267096c07016174eb48643d05e2c2355564"
+    },
+    "standard/stock-1": {
+      "digest": "307a5c7d831ca2733a44cf2d0e250df2afe6f1d991b6b6bd257b435f904f3858",
+      "trial": "c4ef553c41e4c718bcaab923bae13504c8ac32a53ad8346a4c56da318cdac717"
+    },
+    "standard/stock-2": {
+      "digest": "ee2ac83162f49d02d555ef14b2bfc7dda7a36173e0621ee626b4bc84f2e69d01",
+      "trial": "a191fea700788fa67e3ce570bbdcfee1607372d7d348e9a188f54e47f3663079"
+    },
+    "standard/stock-3": {
+      "digest": "d0414df4be71a8f3501aa50100e4f7dcfc4d78c108f19ddc83210838ec607c59",
+      "trial": "fbf087f67e163e8f3e3e6b232155462d26d1693e990603dac289f27e455e1787"
+    }
+  }
+}
