@@ -32,9 +32,11 @@ The separate `artifacts` branch contains image data and kernel sources.
 To repeat the additional check recorded when the release was assembled,
 use the exact data commit recorded on `main`. This reads the five source
 archives, verifies their [maintainer signatures](../signatures/README.md)
-and reconstructs all 134 boot images in temporary storage. This additional
-step requires GnuPG, XZ Utils and bsdiff4. Keep
-at least a gigabyte of scratch space free. A shallow clone must fetch
+and reapplies the seven registered performance edits to temporary copies
+of their source files. It compares each source digest to its recorded build,
+reconstructs all 134 boot images and checks their ELF identities and executable
+sections. This additional step requires GnuPG, XZ Utils, patch and bsdiff4.
+Keep at least two gigabytes of scratch space free. A shallow clone must fetch
 the recorded revision if it predates the tip of the branch.
 
 ```sh

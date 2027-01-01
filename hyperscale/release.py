@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import tarfile
 from tempfile import TemporaryDirectory
 
 import restore
@@ -19,7 +20,7 @@ from .measurement import replay as measured
 from .shadow import drill, package
 from .signatures import verify as upstream
 from .transport import design as transport
-from .unseen import design as first, images, protocol, quality, retain, runtime
+from .unseen import build, design as first, images, protocol, quality, retain, runtime
 from .unseen.design import DATA, LAB, fingerprint, require
 from .unseen.records import LIMIT, PANELS, digest, path_for, read, unpack, write_or_verify
 from .unseen.scoring import rounded
@@ -91,6 +92,31 @@ def objects(release):
             "modules_per_image": len(reference["modules"]), "return_checks": len(initial)}
 
 
+def check_edits(release, archive, root, keys):
+    """Independently bind every logged source edit to the signed tar stream."""
+    wanted = {f"linux-{release}/{name}": name for name in set(first.FILES.values())}
+    originals = {}
+    with tarfile.open(archive, "r|xz") as stream:
+        for entry in stream:
+            if entry.name not in wanted:
+                continue
+            name = wanted[entry.name]
+            require(entry.isfile() and 0 < entry.size < 8*1024**2 and name not in originals,
+                    "unexpected source member")
+            originals[name] = stream.extractfile(entry).read()
+    require(originals.keys() == set(wanted.values()), "missing source for patch")
+    with TemporaryDirectory() as tmp:
+        work = Path(tmp)
+        (work/"tmp").mkdir()
+        edits = build.stage(originals, work)
+    hashes = {k: sha256(v).hexdigest() for k, v in originals.items()}
+    for name in keys:
+        doc = read(root/"builds"/release/(name+".json"))
+        changes = {first.FILES[k]: sha256(edits[k]).hexdigest() for k in doc["components"]}
+        require(doc["originals"] == hashes and changes == doc["changed"]
+                and len(changes) == len(doc["components"]), "signed source and build record disagree")
+
+
 def archive(store, ref):
     """Stream a trusted, already fetched artifacts revision without a worktree."""
     def git(*args):
@@ -106,24 +132,25 @@ def archive(store, ref):
         for release, cohort in SUBJECTS.items():
             root = cohort.DATA if cohort else DATA
             name = f"linux-{release}.tar.xz"
+            index = read(root/f"deltas-{release}.json")
             path = ("kernel-lab/" if release == "6.12.123" else "downloads/linux-field/")+name
             require(files[path]["sha256"] == objects(release)["source"], "wrong source archive")
             with TemporaryDirectory(dir=work) as directory:
                 source = Path(directory)/name
                 restore.unpack(files[path], source, blob)
                 signatures[release] = upstream.verify(release, source)
-            index = read(root/f"deltas-{release}.json")
+                check_edits(release, source, root, index)
             for key, doc in index.items():
                 path = f"downloads/linux-field/{release}/{key}.bsdiff"
                 item = files[path]
                 require(item["size"] == doc["bytes"] and item["sha256"] == doc["delta"]
                         and item["group"] == "field-"+release, "different remote image")
                 restore.unpack(item, restore.checked_path(work, path), blob)
-            with redirect_stdout(StringIO()):
-                images.process("verify", work/"downloads/linux-field"/release, None, release,
+            with redirect_stdout(StringIO()), TemporaryDirectory(dir=work) as output:
+                images.process("restore", work/"downloads/linux-field"/release, Path(output), release,
                                dest=root, recipes=cohort.ALL if cohort else first.ALL,
                                linked=bool(cohort))
-            print("Verified source and reconstructed", len(index), "boot images for", release,
+            print("Verified signature, source edits and reconstructed", len(index), "images for", release,
                   flush=True)
     return {"commit": commit, "manifest_sha256": sha256(raw).hexdigest()}, signatures
 

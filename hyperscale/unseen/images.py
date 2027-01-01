@@ -88,7 +88,8 @@ def process(stage, folder, images, release, name=None, dest=DATA, *, recipes=ALL
             out = images / key
             if not out.exists():
                 put(out, raw)
-            image_record(out, meta)
+            decoded = image_record(out, meta)
+            require(all(meta.get(k) == v for k, v in decoded.items()), "decoded ELF payload differs")
         print(key, entry["image"][:12], f'{entry["bytes"]:,} bytes', flush=True)
     if stage == "export":
         require(index.keys() == recipes.keys(), "incomplete artifact collection")
