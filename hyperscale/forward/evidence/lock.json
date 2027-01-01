@@ -1,0 +1,148 @@
+{
+  "allocation": {
+    "applications": "5c960531c1f020e1341ed48b209e8a783d1194e21137c2667c5095d4b51618b9",
+    "exporter": "345a6914864c2e72ae97aa80728a86bc5cf37e9a042cabc758c7af85677ef715",
+    "postgres": "8c849fdc53dd302488a1bef37d6a493a0c82d1b0558599b66102deb1f14f3fe9",
+    "standard": "b647969e29a6444a9064c385412dde459d8f55f67ad504553f4064c0428c2cdc"
+  },
+  "code": {
+    "hyperscale/field_response.py": "e3d74aef64dbabaf00e5d343f67557b60b720cf0b70ac4bad4f3cb2357c6091f",
+    "hyperscale/forward/METHODS.md": "65b85f9f8a3f70453f019061e427107b2ecc334deaaa88bdc04afd3feb276ef9",
+    "hyperscale/forward/PLAN.md": "01bae07fac605b3f544970ede39661ad413919c65c760701280f7de212ef4b73",
+    "hyperscale/forward/build.py": "052a4f51d334543c1a649e18c6e9407f781ec874ab742bb6d59292e2144e4a15",
+    "hyperscale/forward/design.py": "1d2b2affce37006d38ba6c81a16ef3545e5ba2f83098f0cc00e1b3b2c7a3912f",
+    "hyperscale/forward/learn.py": "d6d8a0a62f002f9a932d57bcee005b0936ec14d7ac819e0136d6f6750d6d3408",
+    "hyperscale/forward/reference.py": "37f5edddcdb48b6a81180764ec4c0da790b0ade7ce5e5d83605def76ecb004b7",
+    "hyperscale/forward/scoring.py": "f444375e9a62fcbc1782d389bb71d6064eb7cf09f000b0c8dad09ceb1df4266b",
+    "hyperscale/forward/study.py": "397e6a15a7e598e773405be8e429f354bf58501e1cfd21a302d8698260674507",
+    "hyperscale/linux_field/collect.py": "5b07b911b7a3a5fd7a92b0b776b058d8afb085c81f6a9aba89a28b0848893992",
+    "hyperscale/linux_field/extract.py": "5e9f1cfd50008a515cd2ea9d5a94d28fd69a645d055eaa8e235fe486f5452d2c",
+    "hyperscale/transport/PLAN.md": "e6fc7771806df1825d23a827efbaa75c548b9332f3ae14f78e9212e40c93d27c",
+    "hyperscale/transport/build.py": "0ed2cc679574dda2fc7d99a680b91146a2094415ee6a0bedf10d23ca11370f08",
+    "hyperscale/transport/design.py": "1351f62ccd75ce0590f7e12e5087309279700e1b52991fbe47ea17271a383743",
+    "hyperscale/transport/linux-6.12.100.config": "719dde68a397f0800edc708c7df7463ba419eb3481dbbcbc6dbdfb0d18dafc5f",
+    "hyperscale/transport/reference.py": "bcc6f5c1993600f6762c0c4513258355d711df844c8656aa056513e895ede87b",
+    "hyperscale/transport/scoring.py": "ff1488723ddc43475d183ef3e98aa8790b49e03db9eaf82038328ca26c34ab99",
+    "hyperscale/transport/study.py": "21f53b2662a0f3df42c925163e7c665eda28b3a2bd40c24f6a4f94f928381ab1",
+    "hyperscale/transport/update.py": "91b4657d01773d7a814ecb4e11668e843db8a5fa8add32abe556eb5ec6be1458",
+    "hyperscale/unseen/PLAN.md": "4b77151ae2fe04e3e02e0553b6b2fccf101ee1e644017019d67af07d1d6a11eb",
+    "hyperscale/unseen/build.py": "81103a50f823e0065e2677eaf032ae2e6b6077cae52938dbf6f4194a71924a01",
+    "hyperscale/unseen/collect.py": "d0274f8ca39592924b589c3cef811ec8d136167ae689e4c6b8bb6f2231de5e79",
+    "hyperscale/unseen/design.py": "1a1172afb9bfbad52a2ce0552ca43ab6c39ae70e07f87e3dedcd05522035bb83",
+    "hyperscale/unseen/model.py": "2abeeeb4a2e1c072480888b34523723e27b9a55ebe7507725aea4b1a32fb6dbd",
+    "hyperscale/unseen/protocol.py": "9b14696b50e574fb3ffd40fe54b27b781f22ca8a988816a0a481813574faccb9",
+    "hyperscale/unseen/quality.py": "901f613e4432dd82c3a422ed3d54aa271ffa5087435df8974abb12cdca3ce6bf",
+    "hyperscale/unseen/records.py": "a3cf628e929f6ba91cf519e8548cab8c942e1fa22b5051f26242f59d10af987c",
+    "hyperscale/unseen/scoring.py": "867fb3fd526588e98dc0d427b58048f9d97e9471161989c4a3a7c60af05e496b",
+    "hyperscale/unseen/study.py": "d2604f48e624099d6745e383f0dd9301ff16a1ee6235b17209738980eaa33560",
+    "hyperscale/unseen/training.py": "4bd978cb0494c27f7d6df5778d1dac617bd46c12ddde8b67c3d8d2cfdcef8287",
+    "kernel-system/config/linux.config": "73b7233912bb339939cd3b9f83beb7c58558495019bab58bdd66285ff8a8264a",
+    "kernel-system/guest/cases.tsv": "354dcb92b1e55b584a61a9f1664132e6e01c051c049970e425328a98d6788f57",
+    "kernel-system/patches/batch.patch": "c987a3a7b64b548e438f3bb18cf671f307dc17888b2bb8f424820432fd4efb90",
+    "kernel-system/patches/digits.patch": "8abdb14f420c3d7917d3c6d04665e7ecf9125bef88280c79ed214df3d564db40",
+    "kernel-system/patches/filemap.patch": "fd0c7daa5dec0b2b7aab878fb13703fc7e95729bbca23c7760a73fa74e283050",
+    "kernel-system/patches/mib.patch": "032cf849e88d12d17f6f351b26bf8717ffd4d0de0c2c278e9efb8e9b83f02ca1",
+    "kernel-system/patches/pairwrite.patch": "c939c966526a3fc023c25a7697d1e18538a1417a2cc6f48f96a78ebde0c7a4d8",
+    "kernel-system/patches/smaps.patch": "cfbdb764705df91182e835a4bd84116a8d3151823783bb192bf2cedb8bd2554b",
+    "kernel-system/patches/vmlookup.patch": "cb07e10dd84fcef48f91f846a331d5dd32343b5eca40ccbf6c2e69b9f6f97134",
+    "kernel-system/tools/appuser.py": "8ddb658e4b33f8c8df3f697c9a2e9bbb5c474eda1f6d1a90e2ef8e92bf486a37",
+    "kernel-system/tools/counter.c": "32ccb4e1f988824170e2f27643f51b6788d073f5258fa7dd435e6e523b1e931e",
+    "kernel-system/tools/fields.py": "43a3ff91cbc6573fdb69377c6324d2c006234612de9cd5297506c51f2b32ba99",
+    "kernel-system/tools/pguser.py": "ac6fe5a5a2db33479615b2448ed294f8414ea6a74d51b8040f589cb73c2412fc",
+    "kernel-system/tools/provenance.py": "84d63e2c857c2acdcc06961c79e7fb988110844283c9b74ed1b7b597d593da57",
+    "kernel-system/tools/run.py": "78fd4b26ec00f2ff7b7b382c3f6cc80c218d6313a92f3efd11cb506544b1bb02"
+  },
+  "files": {
+    "corrections.json": "c5082240c75cbf71d93edda497f7b051bd741ec2d614b377233509eef8998ccd",
+    "forecasts.json": "d3240e413ae470cb1d4196502011defa9ac3781b333ddecd7acbf71dad71bf7f",
+    "images-6.12.124.json": "cd8edf852300a5ea5b1220a351ae849fed0e18ec472d045d357624f87ad39eed",
+    "setup/kunit.json.gz": "625380f4d7ba16bdb1dab6a165c1532ade3b1817616c0fde6841cc1aed56cd35",
+    "target-reference.json": "909f79154d474f2f89db87def140bb73ef3f2e48a70a689929d150df71f4191a"
+  },
+  "kunit": "76f8cb04c0a61763065b7db3543aa3c300da3687b951d61c8df5c500de818a99",
+  "release": "6.12.124",
+  "schema": 1,
+  "source_inputs": {
+    "first": {
+      "lock.json": "065dc8cd57742707880cb00d43350142c4de929357af936a5cde77346e88dabd",
+      "model.json": "e0acc9911c7cebf29141cd7c6368a2764fafef581e10620dae17cc05460bf79d",
+      "pairs.json": "7967f53f69cf2ae2077284c42ada7fa700f4ebcec7653376c0f7e3c3f5e08ae1",
+      "results.json": "d2be733b8dc6555474e14e6be2e60eac2f75fdb4f3bd47aa4131ab59be64f862",
+      "trial-hashes.json": "dddd1bdc8d2606eed82d7b296cf02463acc1976e56078355f5a00cac129dedc5"
+    },
+    "second": {
+      "lock.json": "e0f41627a192ed9d39dff61145dac0becd8e1b3f1cd3ebdc00890959301cbac0",
+      "pairs.json": "a9152c1eed9387734e2feb6d1b75382de61c283fb0d045792a270213792dc8d8",
+      "results.json": "5c7d3bfece05e3caef3cc5ab28c944f807290dc8eaa03861681cd8631f523ce7",
+      "target-reference.json": "0833d4bf7a659be53b3f741e15767347e18fcaa268f706964dd8847448c3663b",
+      "trial-hashes.json": "d0425d53aeea8a0da43bdbd86dba4a460eb6d8581f72fac2d0308f2a3c72415c",
+      "update.json": "7f691ba437fd049935d27748125e469ef5091470ddb00a6b1da36b836fca6c83"
+    }
+  },
+  "stock_inputs": {
+    "applications/profile": {
+      "digest": "25f03d10349d66ca2b2c0fba18753b1370a039d92de3339e2a632b91861d378c",
+      "trial": "687311d6baf1516a70cf078dcb11bec2d7c37eb60b1c710f313b02aedcf95250"
+    },
+    "applications/stock-1": {
+      "digest": "335d387e34708386d70ad1c6bde7cb85cf41a42c63911e3cb4dbeb6d04cf0056",
+      "trial": "a9fefe2435a3e3ac5fa457dcfd305a8fb6551fd9bc12973b433de8cf1f47341d"
+    },
+    "applications/stock-2": {
+      "digest": "1003997497da1e531846643bb550f7b3573a9ae0e8f4098aee597ffe227f0cd3",
+      "trial": "238684d928571715838f15851c3d9b745df46420634ebc9ab28f91e28745556f"
+    },
+    "applications/stock-3": {
+      "digest": "fbfc4e33ba85ba20cc436df63b23c9b6c62dbd51c9a18b4b888564dd855ae13b",
+      "trial": "f80f9fd64560ea074c6af823ff2f068b54c22b15b8429bd629439dc93766cf69"
+    },
+    "exporter/profile": {
+      "digest": "1571bfe12d2abc3304870a303ee747ff3d7f81ecf687eed5209863fa861af689",
+      "trial": "6aeea93cc7e41a93b3d21314dbd53e50d635c6f1bee6589ce940be0fd70be6f1"
+    },
+    "exporter/stock-1": {
+      "digest": "bac2a21fc8caeff5fd89b4e55a23892697c2e0f8e3dd1f4dd448fec0274852e0",
+      "trial": "70c9b5f01a8278b30ead8306a78f3cfb1976c3dd0e81490cca3fa315da92b9f9"
+    },
+    "exporter/stock-2": {
+      "digest": "b8cfa91ab2c715047e3759998abdc00a10204e981ba659f24aa85d92334948af",
+      "trial": "6b692814c778b81e9a97ca8041776a46a240217cb390ee273e876ccb7f16c0a8"
+    },
+    "exporter/stock-3": {
+      "digest": "5f437256274d764b37a55de0155699b81af7ffb60be17935dbc1b2226270802b",
+      "trial": "033d5a9dc88c4e4490a1094e6d304439192ca0212e7fec551ba28585682bb706"
+    },
+    "postgres/profile": {
+      "digest": "435d15560a1d0ff722688bc7b7b8c26bdb5f1a1e6cdb6d50f291a7491ed15c53",
+      "trial": "1d0c8cb84338274b19035efa81f9584315afacdddd3ac83a1209a78fce386d1a"
+    },
+    "postgres/stock-1": {
+      "digest": "5d4f3e159f8f48063ea18d25eaea5f154d0f315b51750ae19137c293d0e81c2e",
+      "trial": "5ebbd9aa01448dade69a5f3f6f943e9263240532b78b4ecc7fce13e641643bf9"
+    },
+    "postgres/stock-2": {
+      "digest": "541e3f626cb1c2dc174aabe96bb91d38a2c64f541e22123e14ded2826ae06c0a",
+      "trial": "4ee7040e38ac76bce62806d8f12a376c11cd182b5b92b7dadb7d6a39087e2dee"
+    },
+    "postgres/stock-3": {
+      "digest": "cdd6dbb3a828effcfeff626c1e6ed704150104668f18df1c7fac417b6d1788dc",
+      "trial": "791d075a3ca1040afced06c187f30875581d07d5b6639c417deadb0cf683b1e8"
+    },
+    "standard/profile": {
+      "digest": "3aa2fb5b8d4888b714996341d4fcc2db91a74cee5b7bc15bc62de1b2a9fa0751",
+      "trial": "28294e5fcb9d9a808aa81aa5d0987f0c59f732a4454d9e707f88dc15b2b4b3f9"
+    },
+    "standard/stock-1": {
+      "digest": "8fa0f97475ec6f0ac052ce6f4a5bb8080b0160427af09411211535c37093f947",
+      "trial": "9c2b1d56d40ee74223e0e285d9e2534fd995bcf9a001c4c16d864fc74e635174"
+    },
+    "standard/stock-2": {
+      "digest": "c63d05945458c0a4b9e8d5e3bd8383efb32936911564e388122f460790d1aac1",
+      "trial": "0239b26111500ef6401746deeb255c3c3945cc8829ed75c6a12e66cb5e6d2f94"
+    },
+    "standard/stock-3": {
+      "digest": "51c468130624a13605dc3889c408e1e44d5b46d6fa0b6a02e5557732606f92ee",
+      "trial": "6f484561c6e530a7d6db3d98cdcc6d30231703b62b176a22802f990479f7a9eb"
+    }
+  }
+}
