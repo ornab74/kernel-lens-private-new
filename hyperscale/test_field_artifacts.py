@@ -1,13 +1,17 @@
 """Exercise the public restore path with small local artifacts."""
 
 from hashlib import sha256
+from importlib.util import find_spec
+import json
 from pathlib import Path
+import struct
+import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
 import restore
-from hyperscale.unseen import archive, runtime
+from hyperscale.unseen import archive, images, runtime
 
 
 class ArtifactTests(unittest.TestCase):
@@ -48,6 +52,42 @@ class ArtifactTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unverified"):
             archive.parts(self.root, *self.entry[1:])
         self.assertFalse((self.root / "parts").exists())
+
+    @unittest.skipUnless(find_spec("bsdiff4"), "install bsdiff4 to exercise delta reconstruction")
+    def test_release_relative_deltas_and_single_file_restore(self):
+        def payload(key):
+            data = subprocess.check_output(["gzip", "-n", "-9", "-c"], input=key.encode()*2000)
+            prefix = bytearray(2560)
+            struct.pack_into("<II", prefix, 0x248, 0, len(data))
+            return prefix+data+b"end"
+
+        base = self.root/"base"
+        base.write_bytes(payload("parent"))
+        (self.root/"build.json").write_text("{}")
+        variants = ("reference", "one", "two")
+        records = self.root/"builds/test"
+        records.mkdir(parents=True)
+        for key in variants:
+            raw = payload(key)
+            (self.root/key).write_bytes(raw)
+            meta = {"binary": {"image": sha256(raw).hexdigest()}}
+            (records/(key+".json")).write_text(json.dumps(meta))
+        folder, out = self.root/"delta", self.root/"images"
+        options = dict(release="test", dest=self.root, recipes=dict.fromkeys(variants), linked=True)
+        with patch.object(images, "BASE", base), patch.object(images, "BASE_HASH", images.digest(base)), \
+                patch.object(images, "image_record"), patch("builtins.print"):
+            images.process("export", folder, self.root, **options)
+            images.process("verify", folder, None, **options)
+            images.process("restore", folder, out, name="two", **options)
+            self.assertEqual(list(out.iterdir()), [out/"two"])
+            self.assertEqual((out/"two").read_bytes(), payload("two"))
+            path = self.root/"deltas-test.json"
+            doc = json.loads(path.read_text())
+            self.assertEqual(doc["one"]["parent"], images.digest(self.root/"reference"))
+            doc["one"]["parent"] = images.digest(base)
+            path.write_text(json.dumps(doc))
+            with self.assertRaisesRegex(ValueError, "parent"):
+                images.process("restore", folder, out, name="one", **options)
 
     def test_normalize_only_verified_build_paths(self):
         src, obj = self.root/"src", self.root/"obj"

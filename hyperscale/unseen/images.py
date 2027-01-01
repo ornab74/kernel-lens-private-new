@@ -18,7 +18,11 @@ BASE_HASH = "d62656d4d1f239dbbc4e482d531147e61f7025f80e0b881c83e735274ea243d6"
 
 def expand(image, meta):
     image_record(image, meta)
-    raw = image.read_bytes()
+    return expanded_payload(image.read_bytes())
+
+
+def expanded_payload(raw):
+    """Expand the internal gzip stream of an already authenticated boot image."""
     offset, n = struct.unpack_from("<II", raw, 0x248)
     begin = ((raw[0x1f1] or 4)+1) * 512 + offset
     elf = zlib.decompress(raw[begin:begin+n], 31)
@@ -41,12 +45,17 @@ def restore_bytes(base, delta, entry):
     return raw
 
 
-def process(stage, folder, images, release, name=None, dest=DATA, *, recipes=ALL):
+def process(stage, folder, images, release, name=None, dest=DATA, *, recipes=ALL, linked=False):
     require(digest(BASE) == BASE_HASH, "wrong historical image")
     base, _, _ = expand(BASE, read(BASE.parent / "build.json"))
     manifest = dest / f"deltas-{release}.json"
     index = {} if stage == "export" and not manifest.exists() else read(manifest)
-    for key in ((name,) if name else recipes):
+    keys = (name,) if name else tuple(recipes)
+    if linked:
+        require("reference" in recipes, "missing clean reference")
+        keys = ("reference", *(k for k in keys if k != "reference"))
+    parent = BASE_HASH
+    for key in keys:
         meta = read(dest / "builds" / release / (key + ".json"))["binary"]
         path = folder / (key + ".bsdiff")
         if stage == "export":
@@ -61,12 +70,21 @@ def process(stage, folder, images, release, name=None, dest=DATA, *, recipes=ALL
             entry = {"bytes": path.stat().st_size, "delta": digest(path),
                      "prefix": prefix, "payload": n, "image": meta["image"],
                      "expanded_bytes": int.from_bytes(path.read_bytes()[24:32], "little")}
+            if linked:
+                entry["parent"] = parent
             require(index.setdefault(key, entry) == entry, "different packed image")
         entry = index[key]
+        require(entry.get("parent", None if linked else BASE_HASH) == parent,
+                "incorrect image delta parent")
         require(entry["image"] == meta["image"] and path.stat().st_size == entry["bytes"],
                 "image identity mismatch")
         raw = restore_bytes(base, path.read_bytes(), entry)
-        if stage == "restore":
+        if linked and key == "reference":
+            # Use a single clean image to encode all variants of the same release.
+            # Only bytes reconstructed from the verified delta can become a parent.
+            base, _, _ = expanded_payload(raw)
+            parent = entry["image"]
+        if stage == "restore" and (name is None or key == name):
             out = images / key
             if not out.exists():
                 put(out, raw)

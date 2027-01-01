@@ -73,8 +73,13 @@ python3 -m hyperscale.transport.build restore --folder downloads/linux-field/6.1
     --images "$work/images-6.12.100"
 ```
 
-Each delta encodes differences from the historical base on `main` after
-expanding both internal gzip payloads. The reader verifies the base,
+Each delta encodes differences after expanding both internal gzip
+payloads. The first two series use the historical base on `main`.
+For 6.12.100 and 6.12.124 the reader first reconstructs the release's
+clean reference from that historical base, then uses the clean image
+as the parent of each candidate. This avoids storing the same release
+differences in every candidate. A request for a single candidate still
+requires that release's reference delta. The reader verifies the base,
 delta size and digest, expanded length and hash of the recompressed
 image. It checks the boot header, ELF build ID and text section when
 restoring. Use `verify` in place of `restore` to check reconstructions

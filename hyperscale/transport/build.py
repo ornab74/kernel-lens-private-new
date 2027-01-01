@@ -97,7 +97,7 @@ def main(cohort=design):
         if args.mode == "export" and args.name:
             cli.error("export includes all images")
         images.process(args.mode, args.folder, args.images, cohort.RELEASE, args.name,
-                       args.dest, recipes=cohort.ALL)
+                       args.dest, recipes=cohort.ALL, linked=True)
 
 
 if __name__ == "__main__":
