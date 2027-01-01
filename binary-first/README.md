@@ -1,5 +1,14 @@
 # Proof
 
+**[Twenty ways to write a program before its source exists](INNOVATIONS.md)**
+· **[Run the standalone neural writer](lab/README.md)**
+· **[Draw a curve and export an ELF](studio/README.md)**
+
+The desktop app below tests prompts and source recovery. The
+[native experiment](lab/README.md) goes further. Its generator and
+its output are both Linux executables that can run without Python,
+an assembler, a linker or a compiler.
+
 ![The generated CustomTkinter window displaying hello proof](hello-proof.png)
 
 [Download the Linux x86-64 executable](hello-proof) · [Open the native writer](native.py) · [Read the prompt model](engine.py)

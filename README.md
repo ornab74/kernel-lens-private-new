@@ -6,6 +6,15 @@ This project measures Linux 6.12.123 changes in isolated QEMU guests and traces 
 
 ## Start here
 
+**[Binary-first research](binary-first/INNOVATIONS.md)** explores a separate
+question. Can a model write a working program before any source exists?
+Try the [standalone neural writer](binary-first/lab/README.md), the
+[offline filter studio](binary-first/studio/README.md) or the
+[CustomTkinter prompt demo](binary-first/README.md). The neural executable
+itself is directly encoded x86-64. It produced 6,129 verified programs
+from 15,210 held-out grayscale functions. The exact writer covers all
+15,210. The kernel measurements below still use conventional Linux builds.
+
 1. Open [Workload-Results.html](kernel-system/Workload-Results.html) locally in a desktop browser. Select a workload and compare its paired instruction counts. The page works offline.
 2. To try the smaller end-to-end example, open [Kernel-Lens.html](kernel-lab/Kernel-Lens.html) and choose [the targeted kernel](kernel-lab/bin/targeted/bzImage) in **Identify binary**. No installation, boot or module loading is required.
 3. For the wider experiment, read the [kernel guide](kernel-system/README.md). The [handoff](HANDOFF.md) records which builds have been measured, which reports have been regenerated and which work remains.
@@ -38,6 +47,7 @@ The wider x86-64 comparison pairs `broadopt` with `broadbase`. It combines three
 
 | Directory | What to open |
 |---|---|
+| [binary-first](binary-first/INNOVATIONS.md) | Direct machine-code experiments, a working prompt demo, a trained neural ELF and the exact comparison writer |
 | [kernel-system](kernel-system/README.md) | Workload harnesses, versioned models, source patches, tests and evidence |
 | [hyperscale/linux_field](hyperscale/linux_field/README.md) | Linux image extraction, measured fields, repeat-run forecasts and independent checks |
 | [kernel-lab](kernel-lab/README.md) | Original nine-build sorting study, [methods](kernel-lab/METHODS.md) and [change log](kernel-lab/CHANGES.md) |
