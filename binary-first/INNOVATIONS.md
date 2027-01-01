@@ -313,6 +313,9 @@ The entire generator is a 650,016-byte ELF. It found arithmetic
 solutions on all 15,210 held-out functions, without using the responses
 as cached answers. It has its own value as a strong non-neural baseline.
 The first exact composition may have more bytes than another answer.
+The [extended run](lab/results/join.json) checked all 85,258 distinct
+arithmetic functions and 4,352 cases requiring a data table. It compared
+756,577,230 output bytes across the 89,610 resulting filter processes.
 
 ## IV. Reuse a proven behavior
 

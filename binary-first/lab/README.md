@@ -114,7 +114,7 @@ behavior, not a fresh generalization sample.
 | Can independent bit predictions replace fragments? | [Bit prediction](BITS.md) | [Failed the first six-step comparison, 96 vs 842](results/bit-score.json) |
 | Do earlier generated bits help? | [Conditional test](CAUSAL.md) | [1,379 vs 83 on a new 4,096-case six-step cohort](results/causal-score.json) |
 | Can the neural generator run without Python? | [Neural ELF](BRAIN.md) | [6,129 accepted, 9,081 declined, zero differences from Python](results/brain.json) |
-| Can a small native index handle misses? | [Five-probe join](JOIN.md) | [Independent executable test](validate_join.py) |
+| Can a small native index handle misses? | [Five-probe join](JOIN.md) | [85,258 arithmetic and 4,352 table files, all run and checked](results/join.json) |
 | How long does it take? | [In-process and CLI paths](TIMING.md) | [Matched measurement code](bench.py) |
 | What does a neural refusal cost? | [Standalone writers](WRITERS.md) | [Timing and retry code](writers.py) |
 
