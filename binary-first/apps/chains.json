@@ -1,0 +1,176 @@
+{
+  "examples": {
+    "demo": {
+      "elf": "6bb6a6b34a606b6ad6be6ce8a392fa0a0b20f0448a05627e01eef6471a0e4787",
+      "input": "0b3e2f10060ae76daae63927706f82a4c5175af982ec28aadfffb981485c9786",
+      "output": "b4708ad0c3c37c0af550e5cc1c6d7885626d0dc4a0624420bd8d1d138f65c514",
+      "rows_out": 4,
+      "size": 47,
+      "visits": [
+        6,
+        4,
+        4,
+        4
+      ]
+    },
+    "requests": {
+      "elf": "fa8901e0d85c48355fa337ad9c1f0191e9617865bce2c1a1708c5e76d5eec506",
+      "input": "682e6fd77a7b696a0ceb5b90131cbe38f739dd0fcab0fa949dc941849261b905",
+      "output": "25ac87b7309b7946b51c32e824793ff48b56b735efa16875cf33e4ba67523d91",
+      "rows_out": 1,
+      "size": 5,
+      "visits": [
+        16384,
+        5734,
+        4096
+      ]
+    },
+    "symbols": {
+      "elf": "00d0d1fe6235cfa1f40892eab369b860dd37b040afd8eb1237585bbeeb595d37",
+      "input": "d870c0383fb1ea29b9adfb1c3ffd8222f080a66e392ad71127ea57d17ae85f17",
+      "output": "87a692cef2a8a9c02e940f2a58785d56f34121d5ca26538c46fc4f0bcb1c4355",
+      "rows_out": 30819,
+      "size": 1773056,
+      "visits": [
+        67387,
+        30819,
+        30819,
+        30819
+      ]
+    }
+  },
+  "invalid_prompts": 242,
+  "records": "cf8259e7d55bf7eb0b3b28ac68e7ecc4c42d753feb1ac316a9b578607a9d635b",
+  "seed": 30321109,
+  "sources": {
+    "chain_cases.py": "7b4632e6e24dbc8562a67aa55f4714905817897b70f9a9f3ef33f90e8d8e6236",
+    "chain_eval.py": "d3222381f1a0bc086c8f1856c36819459e20a8f84d208932f37a09b19ea53d70",
+    "chain_training.json": "d3d49329e7d4be366aa4f818b3fe394ceb5bb6338677130a8abaa20dc40600bd",
+    "chain_truth.py": "3726170208591cf96bf58c24968c3847efe2cb08a0762bab309a216fd07abb72",
+    "evidence.py": "b4d40efa96305b99c3750ff9a7b3c8392aa463c0b9f6ca4d865c5375d61f06ff",
+    "inputs/tables.json": "8fc34215af89983b04c18cea9d8e54bc65f3032945a8ba1fd5cd162a3b9ea83f",
+    "oracles.py": "7dd3b998f4a395faaa53c5be04ddb9889ac3cedea884735a02f3526867a25c8a",
+    "proof-pipe": "0b64577730c722f88f6cb7b07b5d4852abe87179e86306fca26751a3d1e058ca",
+    "support.py": "c6d8d9304c498fc1069f4ee78bf6f2cefbe53d2ddd4a0ca56399de81795ab116"
+  },
+  "stats": {
+    "128": {
+      "empty": 256,
+      "last_reached": 384,
+      "max_distance": 999,
+      "median_distance": 847.0,
+      "min_distance": 742,
+      "output_bytes": 163743,
+      "programs": 512,
+      "steps": 65536,
+      "steps_reached": 49996,
+      "survivors": 12833,
+      "visits": 2735727
+    },
+    "16": {
+      "empty": 247,
+      "last_reached": 394,
+      "max_distance": 140,
+      "median_distance": 108.5,
+      "min_distance": 74,
+      "output_bytes": 176716,
+      "programs": 512,
+      "steps": 8192,
+      "steps_reached": 6999,
+      "survivors": 13755,
+      "visits": 391822
+    },
+    "2": {
+      "empty": 142,
+      "last_reached": 508,
+      "max_distance": 19,
+      "median_distance": 13.0,
+      "min_distance": 9,
+      "output_bytes": 252302,
+      "programs": 512,
+      "steps": 1024,
+      "steps_reached": 1020,
+      "survivors": 18714,
+      "visits": 60908
+    },
+    "3": {
+      "empty": 170,
+      "last_reached": 490,
+      "max_distance": 30,
+      "median_distance": 21.0,
+      "min_distance": 12,
+      "output_bytes": 228666,
+      "programs": 512,
+      "steps": 1536,
+      "steps_reached": 1509,
+      "survivors": 17663,
+      "visits": 88366
+    },
+    "32": {
+      "empty": 256,
+      "last_reached": 384,
+      "max_distance": 262,
+      "median_distance": 214.5,
+      "min_distance": 165,
+      "output_bytes": 176901,
+      "programs": 512,
+      "steps": 16384,
+      "steps_reached": 13049,
+      "survivors": 13466,
+      "visits": 733311
+    },
+    "4": {
+      "empty": 173,
+      "last_reached": 476,
+      "max_distance": 38,
+      "median_distance": 27.0,
+      "min_distance": 16,
+      "output_bytes": 222387,
+      "programs": 512,
+      "steps": 2048,
+      "steps_reached": 1981,
+      "survivors": 17075,
+      "visits": 113928
+    },
+    "64": {
+      "empty": 256,
+      "last_reached": 384,
+      "max_distance": 514,
+      "median_distance": 429.0,
+      "min_distance": 362,
+      "output_bytes": 179992,
+      "programs": 512,
+      "steps": 32768,
+      "steps_reached": 25379,
+      "survivors": 13467,
+      "visits": 1430313
+    },
+    "8": {
+      "empty": 222,
+      "last_reached": 424,
+      "max_distance": 73,
+      "median_distance": 54.0,
+      "min_distance": 33,
+      "output_bytes": 185321,
+      "programs": 512,
+      "steps": 4096,
+      "steps_reached": 3744,
+      "survivors": 14369,
+      "visits": 207995
+    },
+    "all": {
+      "empty": 1722,
+      "last_reached": 3444,
+      "max_distance": 999,
+      "median_distance": 73.5,
+      "min_distance": 9,
+      "output_bytes": 1586028,
+      "programs": 4096,
+      "steps": 131584,
+      "steps_reached": 103677,
+      "survivors": 121342,
+      "visits": 5762370
+    }
+  },
+  "training": 256
+}
