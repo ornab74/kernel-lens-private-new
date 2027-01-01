@@ -46,6 +46,14 @@ hyperscale.release gate`. Exit 2 after a successful replay means at least
 one target failed. Other failures require investigation. The command
 never approves a deployment.
 
+With complete Git history, run `python3 -B -m hyperscale.timeline --verify`
+to check the order of the publication commits and that each evidence
+file entered the first-parent history exactly once. This check is
+separate from the offline data replay so an exported archive remains
+usable. The [timeline code](../timeline.py) compares Git graph positions.
+It can show that forecasts were published before the corresponding raw
+records. It cannot determine when an uncommitted guest was first run.
+
 The commands below read raw evidence on `main`. They require neither a
 virtual machine nor Linux source archives. Run them after the matching
 evidence checkpoint has been published.

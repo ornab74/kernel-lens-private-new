@@ -197,6 +197,7 @@ def attempt_history():
 def inventory():
     """Cover the published evidence and its implementation, excluding local caches."""
     selected = {ROOT/"release.py", ROOT/"field_response.py", ROOT.parent/"restore.py"}
+    selected.update(p for p in (ROOT/"timeline.py", ROOT/"timeline.json") if p.is_file())
     selected.update(ROOT.glob("test_field*.py"))
     for directory in ("unseen", "transport", "forward", "crossseries", "decisions", "shadow",
                       "measurement"):

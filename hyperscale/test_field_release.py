@@ -5,10 +5,22 @@ from unittest.mock import patch
 from tempfile import TemporaryDirectory
 from pathlib import Path
 
-from hyperscale import release
+from hyperscale import release, timeline
 
 
 class ReceiptTests(unittest.TestCase):
+    def test_git_order_uses_positions_and_does_not_accept_replacements(self):
+        commits = ["z", "y", "b", "a"]
+        change = {"plan": [(0, "A")], "lock": [(1, "A")], "inputs": [(1, "A")],
+                  "guest": [(2, "A")], "result": [(3, "A")]}
+        labels = ("plan", "lock", ["inputs"], ["guest"], "result")
+        self.assertEqual(timeline.phase(commits, change, *labels)["first_observation"], "b")
+        for invalid in ([(1, "A")], [(0, "A")], [(2, "M")], [(2, "A"), (3, "M")]):
+            with self.assertRaises(ValueError):
+                timeline.phase(commits, {**change, "guest": invalid}, *labels)
+        with self.assertRaisesRegex(ValueError, "inputs"):
+            timeline.phase(commits, {**change, "inputs": [(2, "A")]}, *labels)
+
     def test_all_guest_manifests(self):
         self.assertEqual(release.runtime_receipts(), {"audit": 2721, "standard": 2719,
                          "applications": 10197, "exporter": 2721, "postgres": 3022})
