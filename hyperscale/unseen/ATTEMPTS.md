@@ -24,6 +24,13 @@ checks apply. The first study's registered quality gate stays **failed**
 even if the replacement succeeds. Verification of individual kernel
 tests and eligibility for shadow use are separate questions.
 
+After [publishing the 19 digests and the rejected transcript](https://github.com/ornab74/kernel-lens-private-new/commit/a9a8475),
+the resumed collector verified those records and ran the five open
+slots with up to three workers. All five passed, completing 24 accepted
+application measurements on 6.12.123. All 19 existing records matched
+their original digests after recovery. The [release replay](../release.py)
+checks them again and counts the rejection separately.
+
 ## Retaining evidence of any later measurement failure
 
 The [optional recorder](retain.py) launches the original collector in
