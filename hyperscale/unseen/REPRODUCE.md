@@ -15,13 +15,15 @@ python3 -m unittest discover -s hyperscale -p 'test_field*.py'
 
 ## Recheck saved results
 
-For a completed release, this single offline command replays all four
+For a completed release, this single offline command replays all five
 studies, the numerical audits, measurement checks, model packaging and
 self-tests, the shortlist and workload explorer, and the fresh monitoring
 exercise. The three Linux 6.12 studies share a reader. The Linux 6.14
-study uses two prospective readers, one for each stage.
-It also verifies build identities, return-to-stock receipts, the five
-guest manifests, the timing record structure and the file inventory.
+study uses two prospective readers, one for each stage. The Linux 6.13
+reader handles the eight additional workflows.
+Replay also verifies build identities, return-to-stock receipts, the five
+original guest manifests, the workflow overlay, timing record structure,
+post-incident boot results and the file inventory.
 It does not recreate timing measurements or boot a guest.
 
 ```sh
@@ -30,11 +32,11 @@ python3 -B -m hyperscale.release verify
 
 The separate `artifacts` branch contains image data and kernel sources.
 To repeat the additional check recorded when the release was assembled,
-use the exact data commit recorded on `main`. This reads the five source
+use the exact data commit recorded on `main`. This reads the six source
 archives, verifies their [maintainer signatures](../signatures/README.md)
 and reapplies the seven registered performance edits to temporary copies
 of their source files. It compares each source digest to its recorded build,
-reconstructs all 134 boot images and checks their ELF identities and executable
+reconstructs all 147 boot images and checks their ELF identities and executable
 sections. This additional step requires GnuPG, XZ Utils, patch and bsdiff4.
 Keep at least two gigabytes of scratch space free. A shallow clone must fetch
 the recorded revision if it predates the tip of the branch.
@@ -76,6 +78,9 @@ python3 -m hyperscale.crossseries.study verify
 python3 -m hyperscale.crossseries.audit --scores
 python3 -m hyperscale.crossseries.portable cold --verify
 python3 -m hyperscale.crossseries.portable updated --verify
+python3 -m hyperscale.workloads.study verify
+python3 -m hyperscale.workloads.portable --verify
+python3 -m hyperscale.repeatability.study verify
 python3 -m hyperscale.measurement.replay --verify
 python3 -m hyperscale.decisions.study verify
 python3 -m hyperscale.decisions.view --verify
@@ -131,11 +136,14 @@ python3 -m hyperscale.forward.build restore --folder downloads/linux-field/6.12.
 python3 restore.py --group field-6.14.11
 python3 -m hyperscale.crossseries.build restore --folder downloads/linux-field/6.14.11 \
     --images "$work/images-6.14.11"
+python3 restore.py --group field-6.13.12
+python3 -m hyperscale.workloads.build restore --folder downloads/linux-field/6.13.12 \
+    --images "$work/images-6.13.12"
 ```
 
 Each delta encodes differences after expanding both internal gzip
 payloads. The first two series use the historical base on `main`.
-For 6.12.100, 6.12.124 and 6.14.11 the reader first reconstructs the release's
+For 6.12.100, 6.12.124, 6.14.11 and 6.13.12 the reader reconstructs the release's
 clean reference from that historical base, then uses the clean image
 as the parent of each candidate. This avoids storing the same release
 differences in every candidate. A request for a single candidate still
@@ -205,13 +213,16 @@ python3 -m hyperscale.forward.build compile --source downloads/linux-field/linux
     --work "$work/build-6.12.124" --dest "$work/third" --jobs 4
 python3 -m hyperscale.crossseries.build compile --source downloads/linux-field/linux-6.14.11.tar.xz \
     --work "$work/build-6.14.11" --dest "$work/series" --jobs 4
+python3 -m hyperscale.workloads.build compile --source downloads/linux-field/linux-6.13.12.tar.xz \
+    --work "$work/build-6.13.12" --dest "$work/workflows" --jobs 4
 ```
 
 Absolute paths can affect compiler debug data, the ELF build ID and
 the final compressed image. The original builds used the same path
 `/dev/shm/lens-study` on two disposable filesystems for the first two
 releases, `/dev/shm/challenge` for 6.12.100, `/dev/shm/forward` for
-6.12.124 and `/dev/shm/series` for 6.14.11. A different image needs
+6.12.124, `/dev/shm/series` for 6.14.11 and `/dev/shm/workloads` for
+6.13.12. A different image needs
 its own manifest. To test archived images instead, use fresh result
 directories and copy in only the corresponding `evidence/builds` folder.
 Set `--images` to the restored directory in the commands that follow.
@@ -236,6 +247,8 @@ python3 -m hyperscale.unseen.rebuild "$work/build-6.12.124" \
     --release 6.12.124 --dest "$work/third"
 python3 -m hyperscale.unseen.rebuild "$work/build-6.14.11" \
     --release 6.14.11 --dest "$work/series"
+python3 -m hyperscale.unseen.rebuild "$work/build-6.13.12" \
+    --release 6.13.12 --dest "$work/workflows"
 ```
 
 The `return-to-stock-*.json` records make an incremental build error at
@@ -391,6 +404,67 @@ run_series_guests quality 2
 python3 -m hyperscale.crossseries.study score --dest "$series"
 python3 -m hyperscale.crossseries.study verify --dest "$series"
 python3 -m hyperscale.crossseries.audit --scores --dest "$series"
+```
+
+### Repeat the held-out workload experiment
+
+This experiment uses the four **published** studies as source data.
+The [runtime builder](../workloads/runtime.py) authenticates the base
+runtime and appends a second initramfs archive. Its three entries select
+the eight jobs, dispatch them and supply the application code. Keep the
+base runtime available while running the new jobs. The experiment uses
+the exact same ext4 image and counter plugin. `--rehearse` is optional
+on a new output directory. It verifies outputs on the old unmodified
+kernel without using performance counters.
+
+```sh
+wf="$work/workflows"
+images="$work/build-6.13.12/images"
+python3 -m hyperscale.workloads.build seal --dest "$wf"
+python3 -m hyperscale.workloads.runtime "$work/standard" "$work/workjobs"
+run_workload_guests() {
+    python3 -m hyperscale.workloads.study "$1" --dest "$wf" \
+        --images "$images" --workers "$2" --scratch "$work" \
+        --standard "$work/standard" --jobs "$work/workjobs" --audit "$work/audit"
+}
+run_workload_guests setup 4
+python3 -m hyperscale.workloads.study freeze --dest "$wf"
+python3 -m hyperscale.workloads.study check --dest "$wf"
+python3 -m hyperscale.workloads.portable --dest "$wf" --images "$images"
+```
+
+Archive the full setup, inputs, forecasts, lock, reader, receipt and
+source revision before any of the twelve altered kernels runs. Then
+measure the 80 guests and 24 remaining correctness checks.
+
+```sh
+run_workload_guests evaluate 4
+run_workload_guests quality 2
+python3 -m hyperscale.workloads.study score --dest "$wf"
+python3 -m hyperscale.workloads.study verify --dest "$wf"
+python3 -m hyperscale.workloads.portable --dest "$wf" --images "$images" --verify
+```
+
+### Repeat the post-incident boot study
+
+Use the restored 6.12.123 images. The study requires the original
+`reference` and `digits-bf` by hash. It is independent of the model
+forecasting runs. Keep all sixty outcomes, including a failure to boot.
+The [plan](../repeatability/PLAN.md) gives the time limit and grouping.
+
+```sh
+repeat="$work/two-cpu"
+images="$work/images-6.12.123"
+python3 -m hyperscale.repeatability.study freeze --images "$images" --dest "$repeat"
+```
+
+Publish the lock before the first repetition. Run the pairs sequentially.
+
+```sh
+python3 -m hyperscale.repeatability.study collect --images "$images" \
+    --audit "$work/audit" --scratch "$work" --dest "$repeat"
+python3 -m hyperscale.repeatability.study score --dest "$repeat"
+python3 -m hyperscale.repeatability.study verify --dest "$repeat"
 ```
 
 The measurement guests use QEMU TCG with one virtual CPU, a fixed

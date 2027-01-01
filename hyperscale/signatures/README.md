@@ -1,7 +1,7 @@
 # Check the upstream Linux source
 
 The release replay with `--artifacts` verifies the detached upstream
-signatures for all five source archives. It checks the compressed file
+signatures for all six source archives. It checks the compressed file
 digest, streams the decompressed tar bytes to GnuPG, checks the exit
 status of both programs and requires the full signing fingerprint.
 The check uses a temporary keyring with automatic key retrieval disabled.
