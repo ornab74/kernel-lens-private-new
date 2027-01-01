@@ -156,6 +156,10 @@ def main():
     cli.add_argument("--research", action="store_true",
                      help="inspect a registered estimate even if its study missed targets")
     args = cli.parse_args()
+    if "KERNEL_LENS_DISABLE" in os.environ:
+        print(encode({**BASE, "status": "abstain", "reason": "operator_disabled",
+                      "bundle_id": EXPECTED}).decode(), end="")
+        return 3
     try:
         data = load(Path(sys.argv[0]), EXPECTED)
         if args.self_test:

@@ -5,6 +5,7 @@ measurement is always required. Alerts are for human review only.
 """
 
 import argparse
+import os
 from pathlib import Path
 
 from ..transport.design import DATA as SECOND, RELEASE
@@ -15,6 +16,7 @@ from . import reader
 
 
 def verified_bundle(path):
+    require("KERNEL_LENS_DISABLE" not in os.environ, "operator_disabled")
     manifest = read(path.with_suffix(".json"))
     require(digest(path) == manifest["sha256"] and path.stat().st_size == manifest["bytes"]
             and digest(Path(reader.__file__)) == manifest["reader_sha256"], "wrong reader")

@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 import unittest
 import zipfile
 
-from hyperscale.shadow import monitor, package, reader
+from hyperscale.shadow import monitor, package, qualify, reader
 
 
 class ReleaseTests(unittest.TestCase):
@@ -53,6 +53,12 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(request["band_direction"], "withheld")
         self.assertEqual(request["term_instructions"], {"a": -4., "a*b": 2., "b": -6.})
         self.assertEqual(request["bundle_id"], self.token)
+
+    def test_withdraw_then_restore_exact_reader(self):
+        proof = qualify.checks(self.outfile, self.data, self.image)
+        self.assertTrue(proof["repeat_identical"])
+        self.assertEqual(proof["withdrawn"], "operator_disabled")
+        self.assertEqual(qualify.stats(list(range(1, 21)))["p95_ms"], 19/1e6)
 
     def test_closed_by_default_and_unknown_images(self):
         declined = self.invoke(3, "--image", self.image)
