@@ -101,16 +101,34 @@ values**. [Per-file digests](results/markers.json) identify the original
 logs and transformed bytes. All 16 registered failures remain failures.
 This experiment reran the parser and added zero kernel boots.
 
+## A transfer check on Linux 6.12.100
+
+The [plan](PLAN.md) reserved a second set of serial logs until the
+[workload study was scored](https://github.com/ornab74/kernel-lens-private-new/commit/b631043).
+The writer, reader and first certificate had already been published.
+We then ran the unchanged 634-byte program on all 192 accepted logs
+from that study. Some guests had already run when we planned the
+transfer check. Those logs remained unopened by this experiment until
+scoring of the workload study was complete.
+
+The program normalized 16,344 CRLF pairs in 745,919 input bytes.
+Its 729,575 output bytes matched universal-newline decoding exactly.
+The original validator recovered **4,920 of 4,920 expected check
+values**, and every reconstructed trial field matched its published
+value. [The record](results/transport.json) preserves all 192 identities
+and byte digests. The previously rejected measurement in the kernel
+study remains excluded. These tests assess parsing on new logs, with
+the same protocol and line-ending convention.
+
 ## Repeat
 
 ```sh
 python3 -B -m unittest test_streams
 python3 -B verify.py --verify
 python3 -B replay.py markers --verify
+python3 -B replay.py transport --verify
 ```
 
 The second command uses GCC only for the independent C check. The
-third needs the full repository because it reads the kernel trial
-archives. The [plan](PLAN.md) documents the additional transfer test
-on Linux 6.12.100 logs. Those observations are reserved until the
-original study has been scored and published.
+two replay commands need the full repository because they read
+the kernel trial archives.

@@ -406,6 +406,8 @@ The new file reads the original serial logs. It reproduced 228 expected
 contract values over 16 observed guests. These were known logs. The
 original diagnostic remains a failed measurement check. This is a
 symbolic learning result with access to a finite equivalence teacher.
+An unchanged copy later recovered all 4,920 expected check values
+from [192 additional Linux 6.12.100 logs](streams/results/transport.json).
 
 ## Which costs have actually disappeared?
 

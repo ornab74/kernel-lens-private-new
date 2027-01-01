@@ -13,6 +13,20 @@ The desktop app below tests prompts and source recovery. The
 its output are both Linux executables that can run without Python,
 an assembler, a linker or a compiler.
 
+## Choose a starting point
+
+| Your input | Start here | Output |
+|---|---|---|
+| `halve the brightness then add 37 then invert` | [Word Writer](studio/Word-Writer.html) or `cd words && sh demo.sh` | 525-byte Linux filter with a readable C function |
+| A requested value for every shade of gray | [Bit Writer](studio/Bit-Writer.html) or `cd lab && sh demo.sh` | Neural attempt, exact search and a table alternative |
+| A curve drawn by hand | [Proof Studio](studio/Proof-Studio.html) | Linux filters for x86-64, ARM64 and RISC-V 64 |
+| A stream of text examples | [Learned state transitions](streams/README.md) | Three native text filters with C readback |
+| A request for a window | [Desktop walkthrough](#run-it) | A native entry point to a packaged CustomTkinter app |
+
+On GitHub, use **Download raw file** to save a browser demo. Open the
+saved HTML locally. All three work offline. For the shell demos, start
+from this directory in a trusted writable checkout on x86-64 Linux.
+
 ![The generated CustomTkinter window displaying hello proof](hello-proof.png)
 
 [Download the Linux x86-64 executable](hello-proof) · [Open the native writer](native.py) · [Read the prompt model](engine.py)
@@ -105,6 +119,25 @@ files. Recovery is limited to this exact vocabulary. It reconstructs
 the application calls and copies the packaged runtime.
 
 ## Reproduce
+
+To check all three browser bundles, the writer files, model records,
+stream certificates, desktop package and local tests together, run
+`python3 -B replay.py` from here. The quick check uses the wheels
+already in the desktop package. It expects x86-64 Linux, Python 3.11
+or newer, NumPy and executable temporary storage. Some tests use GCC
+for independent comparison. See [lab requirements](lab/README.md) and
+[browser requirements](studio/README.md).
+
+| Additional option | What it checks |
+|---|---|
+| `--history` | The order of experiments and published evidence in a full Git clone |
+| `--gui` | Native desktop, portable entry point and Tk controls with a display |
+| `--browser` | Controls and saved files in offline Chromium through Playwright |
+| `--full` | Full native process replays on x86-64 and full browser comparisons if requested |
+| `--ports` | ARM64 and RISC-V through QEMU user-mode emulation |
+| `--logs` | The two serial log studies in the full repository |
+
+The next two commands specifically reproduce the desktop app.
 
 ```sh
 python3 -B build.py hello-proof --verify
