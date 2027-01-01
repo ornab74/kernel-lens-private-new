@@ -1,0 +1,24 @@
+[    1.082504] acpi PNP0A03:00: fail to add MMCONFIG information, can't access extended configuration space under this bridge
+[    3.381835] amd_pstate: the _CPC object is not present in SBIOS or ACPI disabled
+[    3.435511] platform regulatory.0: Direct firmware load for regulatory.db failed with error -2
+LENS BOOT 6.14.11 0
+CHECK prepare 5715811
+CHECK invariants 4d28c75202beb862a3d299593c868739c3a5167a1a076f8a4b193251e5cd1a96
+LENS READY measure all
+BEGIN noop
+RESULT noop 0 2176618 50 0 0 0 1272
+BEGIN netprobe
+SCRAPES netprobe 40 262081 1
+CHECK netprobe 40
+RESULT netprobe 0 2192188050 3025 0 0 0 19892
+BEGIN hostprobe
+SCRAPES hostprobe 20 387890 5
+CHECK hostprobe 20
+RESULT hostprobe 0 2115934754 3022 0 0 0 19844
+BEGIN fullprobe
+SCRAPES fullprobe 8 427743 34
+CHECK fullprobe 8
+RESULT fullprobe 0 2153347534 3028 0 0 0 19968
+Terminated
+LENS COMPLETE
+[   14.796464] reboot: Restarting system

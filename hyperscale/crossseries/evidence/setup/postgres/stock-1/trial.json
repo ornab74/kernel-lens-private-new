@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "mode": "measure",
+  "cpus": 1,
+  "image": "ca37a982a989a516060ff0f52c1fb5e634aaa61be6f420fbd049b1ac440ba29a",
+  "qemu": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+  "qemu_sha256": "d3c1a558ad220e77a4412048c8d96b44f8c2b41c7ad2a4ecfe522a4b122fe067",
+  "firmware": "5c9c4b12c4438e3cf11d087263afe6519c8c05dd5896727b8b169b8f5dbf9877",
+  "suite": "postgres",
+  "runtime": {
+    "counter.so": "1f098b27e73a5f997487079442bf8e7f08b99c8d4292d01c5160401ab03a56a5",
+    "ext4.raw": "ead2890b2d9fa327628c42b60f9e7c7a60c22dba315b6a90b480b3163cccdf1c",
+    "guest.cpio": "3ccc55b4dfa277fdcbf1fd5c1e6cc335153dbde5ef5df8b2c59192857f32f0de",
+    "manifest.json": "789059ce6a096023745ee21e48be4a6c219b67cbac0e8e002e50d7b0ea619025",
+    "run": "9bd0216b723c480446e513aebd0b49717e7df538681413bfa4c329cc02fc9ade"
+  },
+  "host_elapsed_s": 122.68,
+  "checks": {
+    "prepare": "5715811",
+    "invariants": "4d28c75202beb862a3d299593c868739c3a5167a1a076f8a4b193251e5cd1a96",
+    "pgread": "512-lookups",
+    "pgwrite": "64-commits",
+    "pggroup": "606-aggregates",
+    "pgbackup": "16384-restored"
+  },
+  "cases": {
+    "noop": {
+      "status": 0,
+      "virtual_ns": 2181114,
+      "minor_faults": 49,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 1272,
+      "kernel": 820067,
+      "user": 264099
+    },
+    "pgread": {
+      "status": 0,
+      "virtual_ns": 1518180494,
+      "minor_faults": 4136,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 16552,
+      "kernel": 95019692,
+      "user": 664070807
+    },
+    "pgwrite": {
+      "status": 0,
+      "virtual_ns": 1479258857,
+      "minor_faults": 4539,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 16492,
+      "kernel": 89834319,
+      "user": 649795056
+    },
+    "pggroup": {
+      "status": 0,
+      "virtual_ns": 1669760624,
+      "minor_faults": 3759,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 0,
+      "maxrss_kb": 16492,
+      "kernel": 46131796,
+      "user": 788745559
+    },
+    "pgbackup": {
+      "status": 0,
+      "virtual_ns": 3929742770,
+      "minor_faults": 7277,
+      "major_faults": 0,
+      "inblock": 0,
+      "oublock": 416,
+      "maxrss_kb": 18404,
+      "kernel": 313242698,
+      "user": 1424408099
+    }
+  },
+  "artifacts": {
+    "counters.csv": "f509a2d51ca2208885bbbda9468fe336dbe33eb108ecffeca4371668b02b81e7",
+    "serial.txt": "aa32182ae51802e7deb66d80837b4d61838551669007043439a452771316b68e"
+  }
+}
