@@ -32,7 +32,7 @@ two numbers answer different questions. The first measures the learned
 writer's coverage. The second establishes what an exact method can do
 for this particular problem.
 
-[Inspect the predicted bits](studio/Bit-Writer.html) · [Draw a new curve](studio/README.md) · [Run the native tests](lab/README.md) ·
+[Start from a text prompt](words/README.md) · [Inspect the predicted bits](studio/Bit-Writer.html) · [Draw a new curve](studio/README.md) · [Run the native tests](lab/README.md) ·
 [See the GUI](README.md) · [Inspect a predicted program](lab/example/README.md)
 
 ## What makes this a fair place to start?
@@ -365,6 +365,29 @@ Draw a curve, inspect the candidate counts, download an executable and
 its test files, then expand the recovered C. Browser inference uses the
 four-head model with exact search. The standalone causal experiment is
 a separate program.
+
+## Can we skip the response table and begin with a sentence?
+
+Combining methods 2, 5, 10 and 12 led to [a second kind of bit
+prediction](words/README.md). The input is a short request such as
+`halve the brightness then add 37 then invert`. A 7,296-byte native
+writer produces the [complete 525-byte executable](words/example-filter).
+An optional reader recovers [this C function](words/pixel.c).
+
+The learner was given 44 phrases paired with arithmetic bytes. Only
+four different numeric operands appeared. The examples were designed
+so that every operand bit followed a different pattern across the four
+rows. Each output bit could be explained as a copy of an input bit or
+as a constant. The resulting model predicted all **502 instruction
+words** for the remaining 251 operands in two instruction families.
+We had tried 37 during development. Excluding it leaves 500 successes
+on 500 words. The handwritten parameterized rule was just as accurate.
+
+The writer also made 4,096 distinct new compositions, each checked
+in its own Linux process on every input value. All command words were
+known and arithmetic had fixed semantics. This is a controlled language
+with learned bit fields. The earlier neural experiment has a different
+input and measures a different ability.
 
 ## What changes when the program has memory?
 

@@ -8,7 +8,8 @@ This project measures Linux 6.12.123 changes in isolated QEMU guests and traces 
 
 **[Binary-first research](binary-first/INNOVATIONS.md)** explores a separate
 question. Can a model write a working program before any source exists?
-Try the [standalone neural writer](binary-first/lab/README.md), the
+Try the [prompt-to-executable demo](binary-first/words/README.md),
+the [standalone neural writer](binary-first/lab/README.md), the
 [offline filter studio](binary-first/studio/README.md) or the
 [CustomTkinter prompt demo](binary-first/README.md). The neural executable
 itself is directly encoded x86-64. It produced 6,129 verified programs

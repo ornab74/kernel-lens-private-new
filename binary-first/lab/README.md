@@ -7,7 +7,7 @@ each raw grayscale byte independently. You provide the desired output
 for each of the 256 possible input values.
 
 [Twenty methods and the science](../INNOVATIONS.md) · [Inspect the bits offline](../studio/Bit-Writer.html) · [Draw and export in a browser](../studio/README.md) ·
-[The custom window](../README.md) · [Example prediction](example/README.md)
+[The custom window](../README.md) · [Example prediction](example/README.md) · [Start from a sentence](../words/README.md)
 
 ## Try it with no compiler, Python or network
 
