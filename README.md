@@ -14,3 +14,11 @@ From a regular clone with the main branch checked out, run the following command
 |---|---|---:|---|
 | kernel-lab/linux-6.12.123.tar.xz | source | 149272836 | 392e4f76ff9c70efabf4dc6d35ed340934b8b8c58e1c02fe8e19c53d842d37d5 |
 | kernel-system/linux-6.12.123.tar.gz | source | 250708021 | 3cff9c72a80503f9a7ba546794b72705d31a0e81578b13a237983b9f38432d30 |
+
+## Linux workload transfer study
+
+The [experiment guide](https://github.com/ornab74/kernel-lens-private-new/tree/main/hyperscale/unseen) documents the sources, build options, forecasts and checks. Each image delta reconstructs a verified Linux boot image using the historical base in the main branch. The source for Linux 6.12.123 is in the source group. The GPL-2.0-only edits and build recipes are on the main branch.
+
+In a regular clone on the main branch, restore the desired group.
+
+    python3 restore.py --group field-source
