@@ -1,0 +1,210 @@
+# Rebuilding and replaying the experiments
+
+Start at the root of a full Git clone. Use Python 3.12, GNU binutils and
+GNU gzip. The second fit and the independent numerical checks use NumPy.
+The optional image reconstruction step uses bsdiff4.
+
+```sh
+set -eu
+python3 -m venv /tmp/lens-venv
+. /tmp/lens-venv/bin/activate
+python3 -m pip install numpy==2.3.5 bsdiff4==1.2.6
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+python3 -m unittest discover -s hyperscale -p 'test_field*.py'
+```
+
+## Recheck saved results
+
+The commands below read raw evidence on `main`. They require neither a
+virtual machine nor Linux source archives. Run them after the matching
+evidence checkpoint has been published.
+
+```sh
+python3 -m hyperscale.unseen.protocol verify
+python3 -m hyperscale.unseen.audit
+python3 -m hyperscale.unseen.study verify
+python3 -m hyperscale.unseen.audit --scores
+python3 -m hyperscale.unseen.uncertainty verify
+python3 -m hyperscale.transport.study verify
+```
+
+`verify` checks reproducibility. To enforce the performance criteria,
+substitute `gate` for `verify` in the two `study` commands. A verified
+study that misses a target returns 2. Treat missing or damaged inputs
+as errors. No exit code authorizes a kernel installation.
+
+Each measurement preserves the assignment, serial output, raw CSV and
+metadata in one gzip JSON record with base64 file bodies. Inspect the
+first measurement in memory with this example.
+
+```sh
+python3 - <<'PY'
+from hyperscale.unseen.design import DATA, schedule
+from hyperscale.unseen.records import path_for, unpack
+row = schedule('6.12.123', 'standard')[0]
+files = unpack(path_for(DATA, row).read_bytes(), row)
+print(row)
+print(files['serial.txt'].decode())
+print(files['counters.csv'].decode())
+PY
+```
+
+## Restore exact images and source
+
+The GitHub ZIP of `main` omits the separate data branch. Use a trusted
+revision. [restore.py](../../restore.py) checks paths, the SHA-256 of
+every part and the full file. Existing files must match. Work in a
+large, disposable directory outside the checkout.
+
+```sh
+git fetch origin artifacts:refs/remotes/origin/artifacts
+python3 restore.py --list
+python3 restore.py --group source
+python3 restore.py --group field-source
+work=$(mktemp -d)
+for v in 6.12.123 6.12.122; do
+    python3 restore.py --group "field-$v"
+    python3 -m hyperscale.unseen.images restore "downloads/linux-field/$v" \
+        --release "$v" --images "$work/images-$v"
+done
+python3 restore.py --group field-6.12.100
+python3 -m hyperscale.transport.build restore --folder downloads/linux-field/6.12.100 \
+    --images "$work/images-6.12.100"
+```
+
+Each delta encodes differences from the historical base on `main` after
+expanding both internal gzip payloads. The reader verifies the base,
+delta size and digest, expanded length and hash of the recompressed
+image. It checks the boot header, ELF build ID and text section when
+restoring. Use `verify` in place of `restore` to check reconstructions
+without writing them. A hash confirms identity relative to a trusted
+record. It cannot authenticate the original producer.
+
+## Prepare an independent measurement machine
+
+Use an x86-64 Debian 13 machine with several CPU cores, 16 GiB RAM and
+tens of GiB of disposable space. Limit parallelism to fit the available
+memory. We used GCC 14.2.0-19, GNU ld 2.44 and QEMU 10.0.13. Compiler,
+headers, Python system modules and libraries affect guest image bytes.
+The collection code checks exact hashes before execution. Keep runs
+with different inputs as a separately named experiment.
+
+`runtime fetch` uses the recorded Debian package lists, verifies the
+packages and unpacks them without installing anything on the host.
+Debian can rotate packages out of its mirror. Keep a verified package
+cache. Continue in the shell with `work` set above.
+
+```sh
+p="$work/packages"
+python3 -m hyperscale.unseen.runtime fetch "$p"
+host="$p/host/local/usr"
+export PATH="$host/bin:$PATH" QEMU_DATA="$host/share/qemu"
+export LD_LIBRARY_PATH="$host/lib/x86_64-linux-gnu"
+export LIBRARY_PATH="$LD_LIBRARY_PATH" C_INCLUDE_PATH="$host/include"
+export M4="$host/bin/m4" BISON_PKGDATADIR="$host/share/bison"
+```
+
+### Build fresh images
+
+Compile the first reference separately to supply fixture headers.
+Build the five guest roles from the fixed Linux 6.12.123 corpus. This
+keeps the inputs and the external module compilation task constant even
+when the booted kernel has a different release. Those fixture modules
+are never loaded. Each kernel build runs `make bzImage modules` and
+compares the boot image’s executable section with the just-linked ELF.
+
+```sh
+run="$work/repetition"
+b="$work/build-6.12.123"
+python3 -m hyperscale.unseen.build "$b" kernel-lab/linux-6.12.123.tar.xz \
+    --jobs 4 --prepare-only
+for role in standard audit applications exporter postgres; do
+    python3 -m hyperscale.unseen.runtime build "$work/$role" --role "$role" \
+        --source "$b/linux-6.12.123" --objects "$b/objects" --packages "$p"
+done
+python3 -m hyperscale.unseen.build "$b" --dest "$run" --jobs 4
+python3 -m hyperscale.unseen.build "$work/build-6.12.122" \
+    downloads/linux-field/linux-6.12.122.tar.xz --release 6.12.122 --dest "$run" --jobs 4
+python3 -m hyperscale.transport.build compile --source downloads/linux-field/linux-6.12.100.tar.xz \
+    --work "$work/build-6.12.100" --dest "$work/second" --jobs 4
+```
+
+Absolute paths can affect compiler debug data, the ELF build ID and
+the final compressed image. The original builds used the same path
+`/dev/shm/lens-study` on two disposable filesystems for the first two
+releases and `/dev/shm/challenge` for 6.12.100. A different image needs
+its own manifest. To test archived images instead, use fresh result
+directories and copy in only the corresponding `evidence/builds` folder.
+Set `--images` to the restored directory in the commands that follow.
+
+### Repeat the first study
+
+Run the calibration before collecting any candidates. The two freezes
+are separate. Publish or independently timestamp both locks before the
+first evaluation guest. Code cannot prove the chronology of a private run.
+
+```sh
+for v in 6.12.123 6.12.122; do
+    python3 -m hyperscale.unseen.protocol seal --release "$v" --dest "$run"
+done
+python3 -m hyperscale.unseen.collect "$work/standard" --train --dest "$run" --workers 4
+python3 -m hyperscale.unseen.protocol freeze --dest "$run"
+python3 -m hyperscale.unseen.uncertainty freeze --dest "$run"
+python3 -m hyperscale.unseen.audit --dest "$run"
+```
+
+A fresh run can yield different observations. Each valid slot is
+immutable. Repeating a collection command verifies completed records
+and resumes only absent slots.
+
+```sh
+for v in 6.12.123 6.12.122; do
+    images="$work/build-$v/images"
+    for panel in standard applications exporter postgres; do
+        python3 -m hyperscale.unseen.collect "$work/$panel" --panel "$panel" \
+            --images "$images" --release "$v" --dest "$run" --workers 4
+    done
+    python3 -m hyperscale.unseen.quality "$work/audit" --images "$images" \
+        --release "$v" --dest "$run" --workers 2
+done
+python3 -m hyperscale.unseen.study score --dest "$run"
+python3 -m hyperscale.unseen.audit --dest "$run" --scores
+python3 -m hyperscale.unseen.uncertainty score --dest "$run"
+```
+
+### Repeat the separate transport experiment
+
+The update requires a complete first study. Its four setup profiles and
+twelve setup measurements use the clean 6.12.100 image. The stock KUnit
+run establishes the release-specific inventory and is counted once.
+
+```sh
+second="$work/second"
+images="$work/build-6.12.100/images"
+python3 -m hyperscale.transport.build seal --dest "$second"
+python3 -m hyperscale.transport.reference "$work/standard" --kunit \
+    --images "$images" --dest "$second"
+for panel in applications exporter postgres; do
+    python3 -m hyperscale.transport.reference "$work/$panel" --panel "$panel" \
+        --images "$images" --dest "$second"
+done
+python3 -m hyperscale.transport.study freeze --original "$run" --dest "$second"
+```
+
+Publish the second lock independently before running the remaining commands.
+
+```sh
+for panel in standard applications exporter postgres; do
+    python3 -m hyperscale.transport.study collect --runtime "$work/$panel" \
+        --panel "$panel" --images "$images" --original "$run" --dest "$second"
+done
+python3 -m hyperscale.transport.study quality --runtime "$work/audit" \
+    --images "$images" --original "$run" --dest "$second" --workers 2
+python3 -m hyperscale.transport.study score --original "$run" --dest "$second"
+```
+
+The measurement guests use QEMU TCG with one virtual CPU, a fixed
+virtual clock configuration, no attached network interface, an initial
+RAM filesystem and a private disk snapshot. The two-CPU contract test
+uses a separate disposable swap disk. Counter results do not measure
+native latency, throughput or energy.

@@ -1,0 +1,40 @@
+{
+  "builder": {
+    "appuser.py": "8ddb658e4b33f8c8df3f697c9a2e9bbb5c474eda1f6d1a90e2ef8e92bf486a37",
+    "counter.c": "32ccb4e1f988824170e2f27643f51b6788d073f5258fa7dd435e6e523b1e931e",
+    "guest.py": "250dc6706af041a6ee0773ab380045695031592a919d61883aa8c30fd9525cac",
+    "pguser.py": "ac6fe5a5a2db33479615b2448ed294f8414ea6a74d51b8040f589cb73c2412fc"
+  },
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "files": {
+    "counter.so": {
+      "bytes": 16376,
+      "sha256": "1f098b27e73a5f997487079442bf8e7f08b99c8d4292d01c5160401ab03a56a5"
+    },
+    "ext4.raw": {
+      "bytes": 268435456,
+      "sha256": "ead2890b2d9fa327628c42b60f9e7c7a60c22dba315b6a90b480b3163cccdf1c"
+    },
+    "guest.cpio": {
+      "bytes": 175685120,
+      "sha256": "3ccc55b4dfa277fdcbf1fd5c1e6cc335153dbde5ef5df8b2c59192857f32f0de"
+    },
+    "manifest.json": {
+      "bytes": 419123,
+      "sha256": "789059ce6a096023745ee21e48be4a6c219b67cbac0e8e002e50d7b0ea619025"
+    },
+    "run": {
+      "bytes": 815392,
+      "sha256": "9bd0216b723c480446e513aebd0b49717e7df538681413bfa4c329cc02fc9ade"
+    }
+  },
+  "manifest_entries": 3022,
+  "package_manifests": {
+    "exporter": "15c3fb0fada07c4e848965b255eb6ef1228ae73bcd86d57ea651ad56aeea8aa7",
+    "extras": "fcbe1872a472df766e88161e1d784804d0ca4d6da77924de2ef8e6ba712d6385",
+    "host": "f6f8d6ad5c6791e53f673cee691b9496bbfaaae1ce4baa0a6aa64134e12fb8e9",
+    "pg-tools": "d4b6f3de70472a83a6ad8cab3cdcf6dda896c5f13b7a8afd6c5b94e53bd8c175",
+    "services": "965e78d9ca026f1d4e81e925d653bf9d1753709e68798598556726f5ca821fa3"
+  },
+  "role": "postgres"
+}
