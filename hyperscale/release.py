@@ -1,0 +1,211 @@
+"""Reproduce the workload studies, offline reader and post-release checks."""
+
+import argparse
+from contextlib import redirect_stdout
+from hashlib import sha256
+from io import StringIO
+import json
+from pathlib import Path
+import re
+import subprocess
+from tempfile import TemporaryDirectory
+
+import restore
+
+from .decisions import study as decisions, view
+from .forward import design as forward
+from .shadow import drill, package
+from .transport import design as transport
+from .unseen import design as first, images, protocol, runtime
+from .unseen.design import DATA, LAB, fingerprint, require
+from .unseen.records import PANELS, digest, read, write_or_verify
+from .unseen.scoring import rounded
+
+
+ROOT = Path(__file__).resolve().parent
+BUNDLE = ROOT/"shadow/lens.pyz"
+RECEIPT = ROOT/"release.json"
+SUBJECTS = {**dict.fromkeys(first.RELEASES), transport.RELEASE: transport,
+            forward.RELEASE: forward}
+
+
+def runtime_receipts():
+    manifests = {}
+    folder = DATA/"runtimes"
+    for role in runtime.ROLES:
+        receipt = read(folder/(role+".json"))
+        prefix = "" if role == "standard" else role+"-"
+        files = read(LAB/"config"/(prefix+"runtime.json"))
+        if role == "audit":
+            params = {**read(LAB/"config/manifest.json"), **read(folder/"audit-overlay.json")}
+            raw = (json.dumps(params, indent=1, sort_keys=True)+"\n").encode()
+        else:
+            raw = (LAB/"config"/(prefix+"manifest.json")).read_bytes()
+        require(sha256(raw).hexdigest() == files["manifest.json"]
+                and len(json.loads(raw)) == receipt["manifest_entries"]
+                and files == {k: v["sha256"] for k, v in receipt["files"].items()}
+                and receipt["role"] == role, "runtime receipt differs for "+role)
+        require(receipt["builder"] == {k: digest(LAB/"tools"/k) for k in
+                                       ("guest.py", "counter.c", "appuser.py", "pguser.py")}
+                and receipt["package_manifests"] ==
+                {k: digest(LAB/"config"/(v+".json")) for k, v in runtime.PACKAGES.items()},
+                "different runtime inputs")
+        manifests[role] = receipt["manifest_entries"]
+    return manifests
+
+
+def objects(release):
+    """Reconcile the initial build, the incremental return and the storage graph."""
+    cohort = SUBJECTS[release]
+    root = cohort.DATA if cohort else DATA
+    options = cohort.PARAMETERS if cohort else {}
+    keys = protocol.seal(root, release, True, **options)
+    folder = root/"builds"/release
+    reference = read(folder/"reference.json")
+    stock = read(root/f"return-to-stock-{release}.json")
+    initial = {**reference["modules"], "arch/x86/boot/bzImage": keys["reference"],
+               "vmlinux": reference["debug_elf"]}
+    require(stock["release"] == release and not stock["differences"]
+            and stock["last"] == list(keys)[-1] and stock["after_return"] == initial
+            and stock["first_record"] == digest(folder/"reference.json")
+            and stock["last_record"] == digest(folder/(stock["last"]+".json")),
+            "reference rebuild differs")
+    index = read(root/f"deltas-{release}.json")
+    require(index.keys() == keys.keys(), "image storage incomplete")
+    sizes, hashes = [], set()
+    for name, key in keys.items():
+        record = read(folder/(name+".json"))
+        parent = keys["reference"] if cohort and name != "reference" else images.BASE_HASH
+        item = index[name]
+        require(item["image"] == key and item.get("parent", images.BASE_HASH) == parent
+                and item["bytes"] > 0 and record["modules"].keys() == reference["modules"].keys(),
+                "published build mismatch")
+        sizes.append(record["binary"]["image_bytes"])
+        hashes.add(record["binary"]["text"])
+    require(len(hashes) == len(keys), "repeated code")
+    return {"images": len(keys), "boot_bytes": sum(sizes), "source": reference["source"],
+            "delta_bytes": sum(r["bytes"] for r in index.values()),
+            "modules_per_image": len(reference["modules"]), "return_checks": len(initial)}
+
+
+def archive(store, ref):
+    """Stream a trusted, already fetched artifacts revision without a worktree."""
+    def git(*args):
+        return subprocess.check_output(["git", "-C", store, *args])
+
+    commit = git("rev-parse", "--verify", "--end-of-options", ref+"^{commit}").decode().strip()
+    blob = lambda path: git("show", commit+":"+path)
+    raw = blob("manifest.json")
+    with TemporaryDirectory() as tmp:
+        work = Path(tmp).resolve()
+        files = restore.verify_manifest(raw, work)
+        for release, cohort in SUBJECTS.items():
+            root = cohort.DATA if cohort else DATA
+            name = f"linux-{release}.tar.xz"
+            path = ("kernel-lab/" if release == "6.12.123" else "downloads/linux-field/")+name
+            require(files[path]["sha256"] == objects(release)["source"], "wrong source archive")
+            restore.unpack(files[path], work/name, blob, verify_only=True)
+            index = read(root/f"deltas-{release}.json")
+            for key, doc in index.items():
+                path = f"downloads/linux-field/{release}/{key}.bsdiff"
+                item = files[path]
+                require(item["size"] == doc["bytes"] and item["sha256"] == doc["delta"]
+                        and item["group"] == "field-"+release, "different remote image")
+                restore.unpack(item, restore.checked_path(work, path), blob)
+            with redirect_stdout(StringIO()):
+                images.process("verify", work/"downloads/linux-field"/release, None, release,
+                               dest=root, recipes=cohort.ALL if cohort else first.ALL,
+                               linked=bool(cohort))
+            print("Verified source and reconstructed", len(index), "boot images for", release,
+                  flush=True)
+    return {"commit": commit, "manifest_sha256": sha256(raw).hexdigest()}
+
+
+def check_anchor(anchor):
+    require(set(anchor) == {"commit", "manifest_sha256"}
+            and re.fullmatch("[0-9a-f]{40}", anchor["commit"])
+            and re.fullmatch("[0-9a-f]{64}", anchor["manifest_sha256"]),
+            "invalid artifact anchor")
+
+
+def inventory():
+    """Cover the published evidence and its implementation, excluding local caches."""
+    selected = {ROOT/"release.py", ROOT/"field_response.py", ROOT.parent/"restore.py"}
+    selected.update(ROOT.glob("test_field*.py"))
+    for directory in ("unseen", "transport", "forward", "decisions", "shadow"):
+        root = ROOT/directory
+        selected.update(root.glob("*.py"))
+        for name in ("PLAN.md", "UNCERTAINTY.md", "DRILL.md", "FORWARD.md", "METHODS.md",
+                     "linux-6.12.100.config", "explorer.html.in", "Workload-Evidence.html",
+                     "lens.pyz", "lens.json", "timing.json"):
+            if (root/name).exists():
+                selected.add(root/name)
+        for name in ("evidence", "results", "exercise"):
+            selected.update(p for p in (root/name).rglob("*") if p.is_file()
+                            and "__pycache__" not in p.parts)
+    require(all(not p.is_symlink() for p in selected), "ambiguous evidence path")
+    records = {str(p.relative_to(ROOT.parent)): digest(p) for p in selected}
+    return {"files": len(records), "sha256": fingerprint(records)}
+
+
+def timing(manifest):
+    report = read(ROOT/"shadow/timing.json")
+    stats = report["checks"]
+    require(report["bundle_sha256"] == manifest["sha256"] and report["rounds"] >= 30
+            and sum(report["scope_decisions"].values()) == manifest["image_panels"]
+            and report["production_authorized"] is False and stats["repeat_identical"] is True
+            and stats["wrong_suite"] == "unmeasured_combination"
+            and stats["changed_image"] == "unknown_image" and stats["withdrawn"] == "operator_disabled"
+            and stats["explicit_replay"] == "research_only", "incomplete reader qualification")
+    for name, scale in (("projection_from_digest", manifest["image_panels"]),
+                        ("cached_image_hash", 1), ("fresh_interpreter_with_cached_image", 1)):
+        result = report[name]
+        for t in ([result] if "observations" in result else result.values()):
+            require(t["observations"] == scale*report["rounds"] and
+                    0 < t["p50_ms"] <= t["p95_ms"] <= t["worst_ms"], "bad timing data")
+
+
+def replay():
+    # Reconstruct every upstream forecast and result before executing the bundle.
+    manifest = package.release(BUNDLE, verify=True)
+    timing(manifest)
+    catalog = {v: objects(v) for v in SUBJECTS}
+    for v, folder in drill.COHORTS.items():
+        doc = rounded(decisions.process(folder, v))
+        write_or_verify(ROOT/"decisions/results"/(v+".json"), doc, True)
+    require(view.render(view.dataset()) == (ROOT/"decisions/Workload-Evidence.html").read_bytes(),
+            "different explorer")
+    drill.results(BUNDLE, drill.ROOT, None, True)
+    slots = [r for p in PANELS for seq in
+             [*(first.schedule(v, p) for v in first.RELEASES), transport.schedule(p), forward.schedule(p)]
+             for r in seq]
+    totals = {"evaluation_guests": len(slots), "pairs": sum(r["build"] != "reference" for r in slots),
+              "job_intervals": sum(len(PANELS[r["panel"]]) for r in slots),
+              "quality_guests": sum(2*d["images"] for d in catalog.values()),
+              "calibration_guests": len(first.calibration()), "monitor_guests": 2*len(list(drill.pairs())),
+              "setup_guests": sum(len(read(c.DATA/"lock.json")["stock_inputs"]) for c in
+                                  (transport, forward))}
+    totals["all_guests"] = sum(v for k, v in totals.items() if k.endswith("_guests"))
+    return {"schema": 1, "scope": "Linux x86-64 QEMU TCG", "builds": catalog,
+            "runtime_entries": runtime_receipts(), "counts": totals, "reader": manifest,
+            "inventory": inventory(), "production_authorized": False}
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("stage", choices=("record", "verify", "gate"))
+    cli.add_argument("--artifacts", help="also reconstruct all images from this local Git ref")
+    cli.add_argument("--store", type=Path, default=ROOT.parent)
+    args = cli.parse_args()
+    if args.stage == "record" and not args.artifacts:
+        cli.error("a release record requires archive verification")
+    receipt = replay()
+    receipt["artifacts"] = (archive(args.store, args.artifacts) if args.artifacts
+                            else read(RECEIPT)["artifacts"])
+    check_anchor(receipt["artifacts"])
+    write_or_verify(RECEIPT, receipt, args.stage != "record")
+    print("Replay verified", receipt["counts"])
+    print("Study targets missed", receipt["reader"]["failed_checks"])
+    print("Production deployment remains disabled.")
+    if args.stage == "gate" and any(receipt["reader"]["failed_checks"].values()):
+        raise SystemExit(2)

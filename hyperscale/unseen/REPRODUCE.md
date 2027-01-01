@@ -1,7 +1,7 @@
 # Rebuilding and replaying the experiments
 
 Start at the root of a full Git clone. Use Python 3.12, GNU binutils and
-GNU gzip. The second fit and the independent numerical checks use NumPy.
+GNU gzip. The later fits and the independent numerical checks use NumPy.
 The optional image reconstruction step uses bsdiff4.
 
 ```sh
@@ -15,6 +15,35 @@ python3 -m unittest discover -s hyperscale -p 'test_field*.py'
 
 ## Recheck saved results
 
+For a completed release, this single offline command replays all three
+studies, the numerical audits, model packaging and self-test, the
+shortlist and workload explorer, and the fresh monitoring exercise.
+It also verifies build identities, return-to-stock receipts, the five
+guest manifests, the timing record structure and the file inventory.
+It does not recreate timing measurements or boot a guest.
+
+```sh
+python3 -B -m hyperscale.release verify
+```
+
+The separate `artifacts` branch contains image data and kernel sources.
+To repeat the additional check recorded when the release was assembled,
+use the exact data commit recorded on `main`. This reads the four source
+archives and reconstructs all 120 boot images in temporary storage. Keep
+at least a gigabyte of scratch space free. A shallow clone must fetch
+the recorded revision if it predates the tip of the branch.
+
+```sh
+git fetch origin artifacts:refs/remotes/origin/artifacts
+revision=$(python3 -c 'import json; print(json.load(open("hyperscale/release.json"))["artifacts"]["commit"])')
+python3 -B -m hyperscale.release verify --artifacts "$revision"
+```
+
+To enforce all lab eligibility targets after replay, run `python3 -B -m
+hyperscale.release gate`. Exit 2 after a successful replay means at least
+one target failed. Other failures require investigation. The command
+never approves a deployment.
+
 The commands below read raw evidence on `main`. They require neither a
 virtual machine nor Linux source archives. Run them after the matching
 evidence checkpoint has been published.
@@ -27,10 +56,15 @@ python3 -m hyperscale.unseen.audit --scores
 python3 -m hyperscale.unseen.uncertainty verify
 python3 -m hyperscale.transport.study verify
 python3 -m hyperscale.transport.audit --scores
+python3 -m hyperscale.forward.study verify
+python3 -m hyperscale.forward.audit --scores
+python3 -m hyperscale.decisions.study verify
+python3 -m hyperscale.decisions.view --verify
+python3 -m hyperscale.shadow.drill verify
 ```
 
 `verify` checks reproducibility. To enforce the performance criteria,
-substitute `gate` for `verify` in the two `study` commands. A verified
+substitute `gate` for `verify` in each experiment's `study` command. A verified
 study that misses a target returns 2. Treat missing or damaged inputs
 as errors. No exit code authorizes a kernel installation.
 
@@ -71,6 +105,9 @@ done
 python3 restore.py --group field-6.12.100
 python3 -m hyperscale.transport.build restore --folder downloads/linux-field/6.12.100 \
     --images "$work/images-6.12.100"
+python3 restore.py --group field-6.12.124
+python3 -m hyperscale.forward.build restore --folder downloads/linux-field/6.12.124 \
+    --images "$work/images-6.12.124"
 ```
 
 Each delta encodes differences after expanding both internal gzip
@@ -141,12 +178,15 @@ python3 -m hyperscale.unseen.build "$work/build-6.12.122" \
     downloads/linux-field/linux-6.12.122.tar.xz --release 6.12.122 --dest "$run" --jobs 4
 python3 -m hyperscale.transport.build compile --source downloads/linux-field/linux-6.12.100.tar.xz \
     --work "$work/build-6.12.100" --dest "$work/second" --jobs 4
+python3 -m hyperscale.forward.build compile --source downloads/linux-field/linux-6.12.124.tar.xz \
+    --work "$work/build-6.12.124" --dest "$work/third" --jobs 4
 ```
 
 Absolute paths can affect compiler debug data, the ELF build ID and
 the final compressed image. The original builds used the same path
 `/dev/shm/lens-study` on two disposable filesystems for the first two
-releases and `/dev/shm/challenge` for 6.12.100. A different image needs
+releases, `/dev/shm/challenge` for 6.12.100 and `/dev/shm/forward` for
+6.12.124. A different image needs
 its own manifest. To test archived images instead, use fresh result
 directories and copy in only the corresponding `evidence/builds` folder.
 Set `--images` to the restored directory in the commands that follow.
@@ -167,6 +207,8 @@ for v in 6.12.123 6.12.122; do
 done
 python3 -m hyperscale.unseen.rebuild "$work/build-6.12.100" \
     --release 6.12.100 --dest "$work/second"
+python3 -m hyperscale.unseen.rebuild "$work/build-6.12.124" \
+    --release 6.12.124 --dest "$work/third"
 ```
 
 The `return-to-stock-*.json` records make an incremental build error at
@@ -239,6 +281,40 @@ python3 -m hyperscale.transport.study quality --runtime "$work/audit" \
     --images "$images" --original "$run" --dest "$second" --workers 2
 python3 -m hyperscale.transport.study score --original "$run" --dest "$second"
 python3 -m hyperscale.transport.audit --scores --original "$run" --dest "$second"
+```
+
+### Repeat the separate forward experiment
+
+Use all 492 verified comparisons from the two previous studies. Keep the
+6.12.124 setup guests separate and publish the forward lock before any
+6.12.124 candidate guest is booted.
+
+```sh
+third="$work/third"
+images="$work/build-6.12.124/images"
+python3 -m hyperscale.forward.build seal --dest "$third"
+python3 -m hyperscale.forward.reference "$work/standard" --kunit \
+    --images "$images" --dest "$third"
+for panel in applications exporter postgres; do
+    python3 -m hyperscale.forward.reference "$work/$panel" --panel "$panel" \
+        --images "$images" --dest "$third"
+done
+python3 -m hyperscale.forward.study freeze --first-study "$run" --second-study "$second" --dest "$third"
+python3 -m hyperscale.forward.audit --original "$run" --earlier "$second" --dest "$third"
+```
+
+After publication, collect all 268 measurement guests and the remaining
+quality records. The stock unit-test guest counts once.
+
+```sh
+for panel in standard applications exporter postgres; do
+    python3 -m hyperscale.forward.study collect --runtime "$work/$panel" --panel "$panel" \
+        --images "$images" --first-study "$run" --second-study "$second" --dest "$third" --workers 4
+done
+python3 -m hyperscale.forward.study quality --runtime "$work/audit" --images "$images" \
+    --first-study "$run" --second-study "$second" --dest "$third" --workers 2
+python3 -m hyperscale.forward.study score --first-study "$run" --second-study "$second" --dest "$third"
+python3 -m hyperscale.forward.audit --scores --original "$run" --earlier "$second" --dest "$third"
 ```
 
 The measurement guests use QEMU TCG with one virtual CPU, a fixed
