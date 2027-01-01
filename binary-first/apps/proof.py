@@ -10,32 +10,40 @@ import subprocess
 
 from language import command, ROOT
 import pipe_source
+import packed_reader
 import readback
 
 
 def describe(raw):
     try:
-        family, fields, literal = readback.decode(raw)
+        reader = packed_reader if len(raw) == 80 else readback
+        family, fields, literal = reader.decode(raw)
     except ValueError:
         col, steps, mode = pipe_source.decode(raw)
         text = " | ".join([f"column {col}", *(f"{w} {n}" for w, n in steps), mode])
         family, reader = "pipe", pipe_source
     else:
         text = command(family, tuple(fields.values()), literal).decode("ascii")
-        reader = readback
     return {"target": family, "bytes": len(raw), "sha256": sha256(raw).hexdigest(),
             "prompt": text}, reader
 
 
-def checked(prompt):
+def checked_writer(name):
     if platform.system() != "Linux" or platform.machine() != "x86_64":
         raise ValueError("the native writers require Linux x86-64")
-    name = "proof-pipe" if prompt.startswith("column ") else "proof-apps"
     writer = ROOT/name
     digests = {file: digest for digest, file in (line.split() for line in
                (ROOT/"WRITERS.sha256").read_text().splitlines())}
     if sha256(writer.read_bytes()).hexdigest() != digests[name]:
         raise ValueError("writer checksum differs")
+    return writer
+
+
+def checked(prompt, compact=False):
+    if compact and not prompt.startswith("accept telemetry "):
+        raise ValueError("--compact is for the telemetry policy")
+    name = "proof-pipe" if prompt.startswith("column ") else "proof-apps"
+    writer = checked_writer("compact/proof-apps" if compact else name)
     raw_prompt = prompt.encode("ascii")
     if len(raw_prompt) >= 4095:
         raise ValueError("too long")
@@ -65,6 +73,7 @@ def main():
     write = cmds.add_parser("write", help="generate a file and independently check its decoded behavior")
     write.add_argument("prompt")
     write.add_argument("output", type=Path)
+    write.add_argument("--compact", action="store_true", help="emit the certified ten-instruction policy")
     for k in ("read", "recover"):
         p = cmds.add_parser(k, help="identify an image" if k == "read" else "write readable C")
         p.add_argument("image", type=Path)
@@ -73,7 +82,7 @@ def main():
     args = cli.parse_args()
     try:
         if args.action == "write":
-            info, raw = checked(args.prompt)
+            info, raw = checked(args.prompt, args.compact)
             save(args.output, raw, info["target"] != "gate")
         else:
             with args.image.open("rb") as f:

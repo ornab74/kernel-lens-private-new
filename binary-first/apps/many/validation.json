@@ -1,0 +1,27 @@
+{
+  "checks": {
+    "proof-dense": {
+      "batches": 16,
+      "duplicate_requests": 4,
+      "executed": 4096,
+      "rejected_batches": 251
+    },
+    "proof-many": {
+      "batches": 16,
+      "duplicate_requests": 4,
+      "executed": 4096,
+      "rejected_batches": 251
+    }
+  },
+  "sources": {
+    "chain_cases.py": "7b4632e6e24dbc8562a67aa55f4714905817897b70f9a9f3ef33f90e8d8e6236",
+    "chain_truth.py": "3726170208591cf96bf58c24968c3847efe2cb08a0762bab309a216fd07abb72",
+    "chains.json.gz": "c35be002cd5847db591961eb4ec67762fcadf32cdbee34949a0505aa096ecaf2",
+    "many/models.json": "56e4d34e83334381b6af1b17d2382ba80d15da91e884c9b61a77e7c8b15f2832",
+    "many/proof-dense": "5b3136101cfffca607e541b844fa03f1aed2439fa421ff5f13864132f86b7798",
+    "many/proof-many": "885dc3e68e0e30e5f0113a995b74562fa6152af6d89b903a8439d4d13156b146",
+    "many_validate.py": "b18e2fbbce8fef47b34560894dfe0ae17aaae56d8dbedf614bdfad31b7376c86",
+    "many_writer.py": "e800bf75aa4403bc9cb00f66be2da93d2d14b3703c828777d10777bca297dfa5",
+    "pipe_source.py": "a18c9e948a58af2777009b10b971dbff97d9e4cd0ff55a0092c0bdb4a5f2416d"
+  }
+}
