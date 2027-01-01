@@ -15,7 +15,7 @@ import restore
 
 from . import recovery as checkpoints
 from .crossseries import audit as new_audit, design as crossseries, portable, study as new_study
-from .decisions import figures, study as decisions, view
+from .decisions import figures, study as decisions, synthesis, view
 from .forward import design as forward
 from .measurement import markers, replay as measured
 from .repeatability import study as repeats
@@ -277,7 +277,8 @@ def inventory():
                       "measurement", "workloads", "repeatability"):
         root = ROOT/directory
         selected.update(root.glob("*.py"))
-        for name in ("PLAN.md", "UNCERTAINTY.md", "DRILL.md", "FORWARD.md", "METHODS.md", "READER.md",
+        for name in ("PLAN.md", "SYNTHESIS.md", "UNCERTAINTY.md", "DRILL.md", "FORWARD.md",
+                     "METHODS.md", "READER.md",
                      "linux-6.12.100.config", "linux-6.14.11.config", "linux-6.13.12.config",
                      "config.sha256", "runtime.json", "MARKERS.md", "markers.c",
                      "explorer.html.in", "Workload-Evidence.html",
@@ -328,6 +329,7 @@ def replay():
     require(view.render(view.dataset()) == (ROOT/"decisions/Workload-Evidence.html").read_bytes(),
             "different explorer")
     figures.run(True)
+    synthesis.run(True)
     drill.results(BUNDLE, drill.ROOT, None, True)
     slots = [r for p in PANELS for seq in
              [*(first.schedule(v, p) for v in first.RELEASES), transport.schedule(p),

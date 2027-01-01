@@ -144,6 +144,12 @@ def inspect():
     saved = immutable(changes, original+"pre-retry-6.12.123-applications.json")
     require(saved < immutable(changes, original+"trials/6.12.123/applications/04-4-pair-sv.json.gz"),
             "recovery appeared before checkpoint")
+    plan = immutable(changes, "hyperscale/decisions/SYNTHESIS.md")
+    implementation = immutable(changes, "hyperscale/decisions/synthesis.py")
+    derived = immutable(changes, "hyperscale/decisions/results/synthesis.json")
+    require(max(plan, implementation) < immutable(changes, original+"results.json")
+            and immutable(changes, prior) < derived, "secondary analysis published out of order")
+    report["synthesis"] = {"plan": order[plan], "code": order[implementation], "result": order[derived]}
     proof = [f"hyperscale/{d}/evidence/" for d in dirs]+[prefix, repeated, counted]
     files = [f for f in changes if f.startswith(tuple(proof))]
     checkpoints = {}
