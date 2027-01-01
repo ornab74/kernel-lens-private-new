@@ -7,9 +7,13 @@ edits that went into a new build, and observations of **other builds**.
 It predicts the percentage change in guest kernel instructions for each
 workload and for the complete suite.
 
-This is the first of two experiments. The [second study](../transport/PLAN.md)
+This is the first of four experiments. The [second study](../transport/PLAN.md)
 asks whether a model updated from completed experiments can transfer to
-an earlier Linux release and new combinations of edits.
+an earlier Linux release and new combinations of edits. The
+[third study](../forward/PLAN.md) holds back all remaining combinations
+for the next patch release. A [fourth test](../crossseries/PLAN.md)
+compares a cold forecast with an update from a single additional build
+on Linux 6.14.11.
 
 ## What was known before testing?
 

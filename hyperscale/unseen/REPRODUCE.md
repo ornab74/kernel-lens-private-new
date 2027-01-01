@@ -15,9 +15,11 @@ python3 -m unittest discover -s hyperscale -p 'test_field*.py'
 
 ## Recheck saved results
 
-For a completed release, this single offline command replays all three
-studies, the numerical audits, model packaging and self-test, the
-shortlist and workload explorer, and the fresh monitoring exercise.
+For a completed release, this single offline command replays all four
+studies, the numerical audits, measurement checks, model packaging and
+self-tests, the shortlist and workload explorer, and the fresh monitoring
+exercise. The three Linux 6.12 studies share a reader. The Linux 6.14
+study uses two prospective readers, one for each stage.
 It also verifies build identities, return-to-stock receipts, the five
 guest manifests, the timing record structure and the file inventory.
 It does not recreate timing measurements or boot a guest.
@@ -28,8 +30,8 @@ python3 -B -m hyperscale.release verify
 
 The separate `artifacts` branch contains image data and kernel sources.
 To repeat the additional check recorded when the release was assembled,
-use the exact data commit recorded on `main`. This reads the four source
-archives and reconstructs all 120 boot images in temporary storage. Keep
+use the exact data commit recorded on `main`. This reads the five source
+archives and reconstructs all 134 boot images in temporary storage. Keep
 at least a gigabyte of scratch space free. A shallow clone must fetch
 the recorded revision if it predates the tip of the branch.
 
@@ -58,6 +60,11 @@ python3 -m hyperscale.transport.study verify
 python3 -m hyperscale.transport.audit --scores
 python3 -m hyperscale.forward.study verify
 python3 -m hyperscale.forward.audit --scores
+python3 -m hyperscale.crossseries.study verify
+python3 -m hyperscale.crossseries.audit --scores
+python3 -m hyperscale.crossseries.portable cold --verify
+python3 -m hyperscale.crossseries.portable updated --verify
+python3 -m hyperscale.measurement.replay --verify
 python3 -m hyperscale.decisions.study verify
 python3 -m hyperscale.decisions.view --verify
 python3 -m hyperscale.decisions.figures --verify
@@ -109,11 +116,14 @@ python3 -m hyperscale.transport.build restore --folder downloads/linux-field/6.1
 python3 restore.py --group field-6.12.124
 python3 -m hyperscale.forward.build restore --folder downloads/linux-field/6.12.124 \
     --images "$work/images-6.12.124"
+python3 restore.py --group field-6.14.11
+python3 -m hyperscale.crossseries.build restore --folder downloads/linux-field/6.14.11 \
+    --images "$work/images-6.14.11"
 ```
 
 Each delta encodes differences after expanding both internal gzip
 payloads. The first two series use the historical base on `main`.
-For 6.12.100 and 6.12.124 the reader first reconstructs the release's
+For 6.12.100, 6.12.124 and 6.14.11 the reader first reconstructs the release's
 clean reference from that historical base, then uses the clean image
 as the parent of each candidate. This avoids storing the same release
 differences in every candidate. A request for a single candidate still
@@ -181,13 +191,15 @@ python3 -m hyperscale.transport.build compile --source downloads/linux-field/lin
     --work "$work/build-6.12.100" --dest "$work/second" --jobs 4
 python3 -m hyperscale.forward.build compile --source downloads/linux-field/linux-6.12.124.tar.xz \
     --work "$work/build-6.12.124" --dest "$work/third" --jobs 4
+python3 -m hyperscale.crossseries.build compile --source downloads/linux-field/linux-6.14.11.tar.xz \
+    --work "$work/build-6.14.11" --dest "$work/series" --jobs 4
 ```
 
 Absolute paths can affect compiler debug data, the ELF build ID and
 the final compressed image. The original builds used the same path
 `/dev/shm/lens-study` on two disposable filesystems for the first two
-releases, `/dev/shm/challenge` for 6.12.100 and `/dev/shm/forward` for
-6.12.124. A different image needs
+releases, `/dev/shm/challenge` for 6.12.100, `/dev/shm/forward` for
+6.12.124 and `/dev/shm/series` for 6.14.11. A different image needs
 its own manifest. To test archived images instead, use fresh result
 directories and copy in only the corresponding `evidence/builds` folder.
 Set `--images` to the restored directory in the commands that follow.
@@ -210,6 +222,8 @@ python3 -m hyperscale.unseen.rebuild "$work/build-6.12.100" \
     --release 6.12.100 --dest "$work/second"
 python3 -m hyperscale.unseen.rebuild "$work/build-6.12.124" \
     --release 6.12.124 --dest "$work/third"
+python3 -m hyperscale.unseen.rebuild "$work/build-6.14.11" \
+    --release 6.14.11 --dest "$work/series"
 ```
 
 The `return-to-stock-*.json` records make an incremental build error at
@@ -316,6 +330,55 @@ python3 -m hyperscale.forward.study quality --runtime "$work/audit" --images "$i
     --first-study "$run" --second-study "$second" --dest "$third" --workers 2
 python3 -m hyperscale.forward.study score --first-study "$run" --second-study "$second" --dest "$third"
 python3 -m hyperscale.forward.audit --scores --original "$run" --earlier "$second" --dest "$third"
+```
+
+### Repeat the independent cross-series experiment
+
+The [6.14.11 experiment](../crossseries/PLAN.md) deliberately fixes
+the **published** three source studies in the checkout. Local repetitions
+of earlier studies do not replace them. Use the fresh build directory
+above, or copy only the `hyperscale/crossseries/evidence/builds` directory
+into a new `$work/series` and point `images` at the restored kernels.
+The stock kernel establishes the two schema digests for the new series.
+Each program retains its historical output checks.
+
+```sh
+series="$work/series"
+images="$work/build-6.14.11/images"
+python3 -m hyperscale.crossseries.build seal --dest "$series"
+run_series_guests() {
+    python3 -m hyperscale.crossseries.study "$1" --dest "$series" \
+        --images "$images" --workers "$2" --scratch "$work" \
+        --standard "$work/standard" --audit "$work/audit" \
+        --applications "$work/applications" --exporter "$work/exporter" \
+        --postgres "$work/postgres"
+}
+run_series_guests setup 4
+python3 -m hyperscale.crossseries.study freeze --dest "$series"
+python3 -m hyperscale.crossseries.audit --dest "$series"
+python3 -m hyperscale.crossseries.portable cold --dest "$series" --images "$images"
+```
+
+Publish the setup evidence, cold lock, predictions, reader and receipt
+before collecting the single calibration build and its controls.
+
+```sh
+run_series_guests anchor 4
+python3 -m hyperscale.crossseries.study update --dest "$series"
+python3 -m hyperscale.crossseries.audit --update --dest "$series"
+python3 -m hyperscale.crossseries.portable updated --dest "$series" --images "$images"
+```
+
+Publish the second lock, update, reader, receipt and calibration records
+before executing the twelve other targets. The measurements below
+compare both forecast stages on identical pairs.
+
+```sh
+run_series_guests evaluate 4
+run_series_guests quality 2
+python3 -m hyperscale.crossseries.study score --dest "$series"
+python3 -m hyperscale.crossseries.study verify --dest "$series"
+python3 -m hyperscale.crossseries.audit --scores --dest "$series"
 ```
 
 The measurement guests use QEMU TCG with one virtual CPU, a fixed
