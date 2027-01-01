@@ -11,6 +11,7 @@ This project measures Linux 6.12.123 changes in isolated QEMU guests and traces 
 3. For the wider experiment, read the [kernel guide](kernel-system/README.md). The [handoff](HANDOFF.md) records which builds have been measured, which reports have been regenerated and which work remains.
 4. Try the [executable field calculus](hyperscale/FIELD_CALCULUS.md). It propagates simultaneous changes, measures how much each input affects an output, and checks its predictions against two compiled filters and recorded Linux workloads.
 5. [Extract a Linux execution field](hyperscale/linux_field/README.md) or forecast a candidate run from one new reference measurement. The study links 14 verified boot images to 35 workloads each and checks its predictions on fresh QEMU guests.
+6. [Forecast an unmeasured Linux build](hyperscale/unseen/README.md). The new study publishes predictions before the first candidate boot and checks them across releases and workload suites.
 
 The tool matches recorded hashes, uses compiler location records and ranks possible source locations when a prior label is missing. It can abstain. It cannot recover the original source of an arbitrary binary. Only verified locations become navigation links.
 
