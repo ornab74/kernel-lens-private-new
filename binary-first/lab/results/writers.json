@@ -1,0 +1,208 @@
+{
+  "fallback_tasks": 21,
+  "measured_programs": 800,
+  "neural_tasks_accepted": 11,
+  "paired": {
+    "factory_vs_gcc0": {
+      "create": {
+        "interval": [
+          15.43402,
+          15.86324
+        ],
+        "ratio": 15.66161
+      },
+      "total": {
+        "interval": [
+          6.52112,
+          7.50378
+        ],
+        "ratio": 6.70737
+      }
+    },
+    "factory_vs_gcc2": {
+      "create": {
+        "interval": [
+          16.80602,
+          17.38507
+        ],
+        "ratio": 17.10207
+      },
+      "total": {
+        "interval": [
+          6.91877,
+          7.59291
+        ],
+        "ratio": 7.08355
+      }
+    },
+    "join_vs_gcc0": {
+      "create": {
+        "interval": [
+          14.74511,
+          15.24368
+        ],
+        "ratio": 15.07958
+      },
+      "total": {
+        "interval": [
+          4.84445,
+          5.74831
+        ],
+        "ratio": 5.22136
+      }
+    },
+    "join_vs_gcc2": {
+      "create": {
+        "interval": [
+          16.14446,
+          17.02863
+        ],
+        "ratio": 16.54878
+      },
+      "total": {
+        "interval": [
+          5.18165,
+          6.01522
+        ],
+        "ratio": 5.51633
+      }
+    },
+    "learned_vs_factory": {
+      "create": {
+        "interval": [
+          0.41058,
+          0.54898
+        ],
+        "ratio": 0.42204
+      },
+      "total": {
+        "interval": [
+          0.54296,
+          0.61624
+        ],
+        "ratio": 0.5729
+      }
+    },
+    "learned_vs_gcc0": {
+      "create": {
+        "interval": [
+          6.48094,
+          8.70451
+        ],
+        "ratio": 6.59019
+      },
+      "total": {
+        "interval": [
+          3.75794,
+          4.25769
+        ],
+        "ratio": 3.98698
+      }
+    },
+    "learned_vs_gcc2": {
+      "create": {
+        "interval": [
+          7.02662,
+          9.49983
+        ],
+        "ratio": 7.39465
+      },
+      "total": {
+        "interval": [
+          3.94851,
+          4.47015
+        ],
+        "ratio": 4.25043
+      }
+    },
+    "learned_vs_join": {
+      "create": {
+        "interval": [
+          0.42914,
+          0.5688
+        ],
+        "ratio": 0.43778
+      },
+      "total": {
+        "interval": [
+          0.69294,
+          0.77383
+        ],
+        "ratio": 0.73687
+      }
+    }
+  },
+  "tasks": 32,
+  "times": {
+    "factory": {
+      "create_ms": {
+        "median": 1.533155,
+        "p95": 1.878256
+      },
+      "total_ms": {
+        "median": 4.208755,
+        "p95": 4.934636
+      },
+      "validate_ms": {
+        "median": 2.726123,
+        "p95": 3.384764
+      }
+    },
+    "gcc0": {
+      "create_ms": {
+        "median": 24.299795,
+        "p95": 30.625907
+      },
+      "total_ms": {
+        "median": 27.626967,
+        "p95": 37.664159
+      },
+      "validate_ms": {
+        "median": 3.446975,
+        "p95": 5.025061
+      }
+    },
+    "gcc2": {
+      "create_ms": {
+        "median": 26.708126,
+        "p95": 31.801791
+      },
+      "total_ms": {
+        "median": 29.372405,
+        "p95": 35.248865
+      },
+      "validate_ms": {
+        "median": 2.865158,
+        "p95": 3.638044
+      }
+    },
+    "join": {
+      "create_ms": {
+        "median": 1.611918,
+        "p95": 1.963648
+      },
+      "total_ms": {
+        "median": 5.22296,
+        "p95": 6.567
+      },
+      "validate_ms": {
+        "median": 3.546362,
+        "p95": 4.910718
+      }
+    },
+    "learned": {
+      "create_ms": {
+        "median": 3.656937,
+        "p95": 4.262574
+      },
+      "total_ms": {
+        "median": 7.047967,
+        "p95": 8.694758
+      },
+      "validate_ms": {
+        "median": 3.752509,
+        "p95": 4.892138
+      }
+    }
+  }
+}

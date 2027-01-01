@@ -1,0 +1,58 @@
+{
+  "tasks": 128,
+  "builds": 1280,
+  "full_runs": 768,
+  "times": {
+    "words": {
+      "create_ms": {
+        "median": 1.502451,
+        "p95": 1.786302
+      },
+      "total_ms": {
+        "median": 4.703133,
+        "p95": 6.401288
+      },
+      "run_ms": {
+        "median": 11.533138,
+        "p95": 18.376173
+      }
+    },
+    "tiny": {
+      "create_ms": {
+        "median": 2.501917,
+        "p95": 3.781688
+      },
+      "total_ms": {
+        "median": 6.496716,
+        "p95": 8.258936
+      },
+      "run_ms": {
+        "median": 13.398035,
+        "p95": 19.452996
+      }
+    }
+  },
+  "paired": {
+    "create": {
+      "median_ratio": 1.695618,
+      "interval": [
+        1.634397,
+        1.916792
+      ],
+      "faster": 128,
+      "slower": 0,
+      "tied": 0
+    },
+    "total": {
+      "median_ratio": 1.36234,
+      "interval": [
+        1.333812,
+        1.407967
+      ],
+      "faster": 128,
+      "slower": 0,
+      "tied": 0
+    }
+  },
+  "primary_pass": true
+}

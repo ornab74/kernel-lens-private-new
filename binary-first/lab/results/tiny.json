@@ -1,0 +1,174 @@
+{
+  "creations": 3200,
+  "methods": {
+    "factory": {
+      "create_ms": {
+        "median": 1.522253,
+        "p95": 1.752465
+      },
+      "median_bytes": 4352.0,
+      "run_ms": {
+        "median": 6.748681,
+        "p95": 8.228799
+      },
+      "total_ms": {
+        "median": 4.254502,
+        "p95": 5.007681
+      }
+    },
+    "join": {
+      "create_ms": {
+        "median": 1.587258,
+        "p95": 1.80144
+      },
+      "median_bytes": 535.0,
+      "run_ms": {
+        "median": 12.824958,
+        "p95": 18.334497
+      },
+      "total_ms": {
+        "median": 5.067089,
+        "p95": 6.426191
+      }
+    },
+    "learned": {
+      "create_ms": {
+        "median": 3.48908,
+        "p95": 4.048517
+      },
+      "median_bytes": 535.0,
+      "run_ms": {
+        "median": 12.874061,
+        "p95": 18.270849
+      },
+      "total_ms": {
+        "median": 6.625663,
+        "p95": 8.312115
+      }
+    },
+    "tiny": {
+      "create_ms": {
+        "median": 3.203038,
+        "p95": 3.957448
+      },
+      "median_bytes": 1012.0,
+      "run_ms": {
+        "median": 14.445494,
+        "p95": 20.201361
+      },
+      "total_ms": {
+        "median": 7.017311,
+        "p95": 8.87074
+      }
+    },
+    "tiny_table": {
+      "create_ms": {
+        "median": 3.182244,
+        "p95": 3.865866
+      },
+      "median_bytes": 1156.0,
+      "run_ms": {
+        "median": 9.362032,
+        "p95": 10.628218
+      },
+      "total_ms": {
+        "median": 5.843941,
+        "p95": 7.419498
+      }
+    }
+  },
+  "neural_tasks": 56,
+  "pairs": {
+    "factory_vs_tiny_table": {
+      "create": {
+        "faster": 128,
+        "interval": [
+          1.953801,
+          2.086124
+        ],
+        "median_ratio": 2.048406,
+        "slower": 0,
+        "tied": 0
+      },
+      "total": {
+        "faster": 128,
+        "interval": [
+          1.461567,
+          1.541954
+        ],
+        "median_ratio": 1.513308,
+        "slower": 0,
+        "tied": 0
+      }
+    },
+    "join_vs_tiny": {
+      "create": {
+        "faster": 128,
+        "interval": [
+          1.928968,
+          2.032453
+        ],
+        "median_ratio": 1.991595,
+        "slower": 0,
+        "tied": 0
+      },
+      "total": {
+        "faster": 128,
+        "interval": [
+          1.339537,
+          1.428711
+        ],
+        "median_ratio": 1.400861,
+        "slower": 0,
+        "tied": 0
+      }
+    },
+    "learned_vs_join": {
+      "create": {
+        "faster": 0,
+        "interval": [
+          0.43982,
+          0.673809
+        ],
+        "median_ratio": 0.452914,
+        "slower": 128,
+        "tied": 0
+      },
+      "total": {
+        "faster": 1,
+        "interval": [
+          0.729861,
+          0.786361
+        ],
+        "median_ratio": 0.760242,
+        "slower": 127,
+        "tied": 0
+      }
+    },
+    "learned_vs_tiny": {
+      "create": {
+        "faster": 57,
+        "interval": [
+          0.903838,
+          1.097488
+        ],
+        "median_ratio": 0.933105,
+        "slower": 71,
+        "tied": 0
+      },
+      "total": {
+        "faster": 84,
+        "interval": [
+          1.03819,
+          1.106066
+        ],
+        "median_ratio": 1.064373,
+        "slower": 44,
+        "tied": 0
+      }
+    }
+  },
+  "primary_pass": true,
+  "stream_runs": 1920,
+  "tasks": 128
+}
