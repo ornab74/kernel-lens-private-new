@@ -11,10 +11,11 @@ from ..forward import design as forward
 from ..transport import design as second
 from ..unseen.design import RELEASES, require
 from ..unseen.records import digest
+from ..workloads import design as workloads
 
 
 ROOT = Path(__file__).resolve().parent
-SOURCES = {**RELEASES, **second.SOURCES, **forward.SOURCES, **cross.SOURCES}
+SOURCES = {**RELEASES, **second.SOURCES, **forward.SOURCES, **cross.SOURCES, **workloads.SOURCES}
 PUBLIC = ROOT/"release-signer.gpg"
 KEY_HASH = "acd713ad5bd4e788a326393df87abe1e8f7064b790ea6aefb65e9f8110a281cc"
 FINGERPRINT = "647F28654894E3BD457199BE38DBBDC86092693E"

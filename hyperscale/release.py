@@ -25,13 +25,15 @@ from .unseen.design import DATA, LAB, fingerprint, require
 from .unseen.model import TRAIN
 from .unseen.records import LIMIT, PANELS, digest, path_for, read, unpack, write_or_verify
 from .unseen.scoring import rounded
+from .workloads import design as workloads
 
 
 ROOT = Path(__file__).resolve().parent
 BUNDLE = ROOT/"shadow/lens.pyz"
 RECEIPT = ROOT/"release.json"
 SUBJECTS = {**dict.fromkeys(first.RELEASES), transport.RELEASE: transport,
-            forward.RELEASE: forward, crossseries.RELEASE: crossseries}
+            forward.RELEASE: forward, crossseries.RELEASE: crossseries,
+            workloads.RELEASE: workloads}
 
 
 def runtime_receipts():
@@ -145,7 +147,7 @@ def census():
             modules += len(doc["modules"])
         added[v] = len(seen)-size
     expected = {frozenset(z) for z in forward.grid().values()}
-    require(seen == expected and len(seen) == 96 and len(ids) == 134 and changed == 129,
+    require(seen == expected and len(seen) == 96 and len(ids) == 147 and changed == 141,
             "unexpected population of edits")
     return {"unique_boot_images": len(ids), "unique_executable_sections": len(code),
             "changed_images": changed, "module_records": modules, "distinct_recipes": len(seen),
@@ -269,11 +271,12 @@ def inventory():
     selected.update(p for p in (ROOT/"signatures").glob("*") if p.suffix in (".py", ".gpg", ".sign"))
     selected.update(ROOT.glob("test_field*.py"))
     for directory in ("unseen", "transport", "forward", "crossseries", "decisions", "shadow",
-                      "measurement"):
+                      "measurement", "workloads"):
         root = ROOT/directory
         selected.update(root.glob("*.py"))
         for name in ("PLAN.md", "UNCERTAINTY.md", "DRILL.md", "FORWARD.md", "METHODS.md", "READER.md",
-                     "linux-6.12.100.config", "linux-6.14.11.config", "config.sha256",
+                     "linux-6.12.100.config", "linux-6.14.11.config", "linux-6.13.12.config",
+                     "config.sha256",
                      "explorer.html.in", "Workload-Evidence.html",
                      "lens.pyz", "lens.json", "timing.json"):
             if (root/name).exists():

@@ -9,9 +9,10 @@ from .records import digest, read, write_or_verify
 from ..transport import design as transport
 from ..forward import design as forward
 from ..crossseries import design as crossseries
+from ..workloads import design as workloads
 
 
-COHORTS = {cohort.RELEASE: cohort for cohort in (transport, forward, crossseries)}
+COHORTS = {cohort.RELEASE: cohort for cohort in (transport, forward, crossseries, workloads)}
 
 
 def check(work, release, jobs, dest):
