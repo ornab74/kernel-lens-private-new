@@ -1,0 +1,606 @@
+{
+  "6.12.122": {
+    "digits-bf-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "ffc25283aa8e036118f53bb3e4bf4a2330af72f7b340cf6b89c57688b142b2fd",
+      "swap_in": 21933,
+      "verified_pages": 24576
+    },
+    "digits-bf-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "2db61047bac14efae99be99ec291f09fca343ad1a96211722c8e568cb3c5cddb",
+      "skipped": 1,
+      "suites": 14
+    },
+    "digits-bv-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "d73f93e97ebd263d7c7c238738ef03dd11adbc91d18648b547dad3a0ae9c6a9c",
+      "swap_in": 23196,
+      "verified_pages": 24576
+    },
+    "digits-bv-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "e89dd402875e8bcc3a51acb072c53068da200f9f0acb866ff32133af5876d45b",
+      "skipped": 1,
+      "suites": 14
+    },
+    "digits-sf-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "2c4b48d8129cf6e25cac73b83b346f8d9f4f955ceeee4e65e854e009849789a4",
+      "swap_in": 21317,
+      "verified_pages": 24576
+    },
+    "digits-sf-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "c9544516f42d3dccb82593f3229f22c415a09c0e21655599522e7660eda2798c",
+      "skipped": 1,
+      "suites": 14
+    },
+    "digits-sv-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "2da41d1e3ed037f204bff3a6eccb3fa18b7953cd50b4dd9f4d68dde57d3e433e",
+      "swap_in": 21859,
+      "verified_pages": 24576
+    },
+    "digits-sv-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "bcea4ac9f11b5c366ee624b2009a9c262e2f2b0eef093f0be97f63feb7de6d48",
+      "skipped": 1,
+      "suites": 14
+    },
+    "mib-bf-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "480635e703b3214d268f5176e2a8d32f6775dac2c75eb66c8982ed2493e2558d",
+      "swap_in": 22767,
+      "verified_pages": 24576
+    },
+    "mib-bf-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "eb2ac70f355d48e9a613cd9b3e1a16baee9212348d0127a80c3ec23dc9b0af53",
+      "skipped": 1,
+      "suites": 14
+    },
+    "mib-bv-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "e050c70edf3a459c8fd361ad1e1485b6655f4a41fea4c8da9346c17d5110f007",
+      "swap_in": 23376,
+      "verified_pages": 24576
+    },
+    "mib-bv-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "48dfa37d4b37f791db8db2d47ee9aa51231d4db893c916db94068616d02e7a0c",
+      "skipped": 1,
+      "suites": 14
+    },
+    "mib-digits-bf-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "e976ca10801e0b0743edb573b36d0c1da02ddf992849fa2a94f8d2f502b960e4",
+      "swap_in": 21288,
+      "verified_pages": 24576
+    },
+    "mib-digits-bf-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "aaf882254ff1424c5983abb9627128f285a6daad9ee218e316b253a8794b2c2a",
+      "skipped": 1,
+      "suites": 14
+    },
+    "mib-digits-bv-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "d1d22c9020aa27d319be3688ed9a41d2502ed4dd79470350669778de327a2b9d",
+      "swap_in": 22007,
+      "verified_pages": 24576
+    },
+    "mib-digits-bv-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "8f7430edef8a55cfc52e56758aaa0da64dfc393532fddfcf3af8e96cdbc55c84",
+      "skipped": 1,
+      "suites": 14
+    },
+    "mib-digits-sf-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "e2e1324cf0f4f024e0969a7ec3b28172cf6827a4383070b0d0659daa52ac862b",
+      "swap_in": 24297,
+      "verified_pages": 24576
+    },
+    "mib-digits-sf-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "b9b4072e097fd78404ebd7e266e9e5c938a73bb80135bc3194717ec74a239c2f",
+      "skipped": 1,
+      "suites": 14
+    },
+    "mib-digits-sv-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "34ea054e627b21465646bfaeab04db5e399672d073fa02ea3fcd2d6aba3b6c1c",
+      "swap_in": 21852,
+      "verified_pages": 24576
+    },
+    "mib-digits-sv-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "cc2404b778d9f3e90ca4dcc126bd92b3caf802702ceb52047de03c8d3fba60e3",
+      "skipped": 1,
+      "suites": 14
+    },
+    "mib-pair-bf-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "aa8da47fc6dc103deca9ee22174ee48c64df76c7d37f390d7eb57ae1489c585c",
+      "swap_in": 20882,
+      "verified_pages": 24576
+    },
+    "mib-pair-bf-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "3269838e7e36c729a8504c6020347ab6fc8fb32d8bba6fb20a1b754c3252e195",
+      "skipped": 1,
+      "suites": 14
+    },
+    "mib-pair-bv-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "15856de878b6487cc6ea8bb7175159e4c7e96940400bdae9882642c5899ad165",
+      "swap_in": 22366,
+      "verified_pages": 24576
+    },
+    "mib-pair-bv-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "7de6e9ca75131d66c016313767abd228211e6dcc071c5433291e76596478729f",
+      "skipped": 1,
+      "suites": 14
+    },
+    "mib-pair-sf-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "6cac2ebe37bc2916883a1cda7e2f6fada5ca6b4b9f6621e5715b020ac1f659b0",
+      "swap_in": 22148,
+      "verified_pages": 24576
+    },
+    "mib-pair-sf-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "ed9c40f6178559dcc0823d2dc3bb6fe7ee5436de2b6458e0582231dd2005dd7a",
+      "skipped": 1,
+      "suites": 14
+    },
+    "mib-pair-sv-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "af9feafbab1ccb6b6b69083de9af441241e714a103cfa1b8c629dfe29bb2f4e0",
+      "swap_in": 22569,
+      "verified_pages": 24576
+    },
+    "mib-pair-sv-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "a15c87b9267945061a923a1319a9dda2fdad167adf36df3e7eca0f0ca4271f76",
+      "skipped": 1,
+      "suites": 14
+    },
+    "mib-sf-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "8ef2a54dba6e39324acb46e29fb69357ed51ce6b656fea2ee22872498c9d288f",
+      "swap_in": 24474,
+      "verified_pages": 24576
+    },
+    "mib-sf-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "30cfa50e19f71066f801a3341919bb5597dc34de2fd047970bbe8827a1b5793d",
+      "skipped": 1,
+      "suites": 14
+    },
+    "mib-sv-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "44718aadd8fc270c60f3e8f66ec99fa8980f000ec8de7ea1c101103bb9ace948",
+      "swap_in": 22990,
+      "verified_pages": 24576
+    },
+    "mib-sv-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "293a1dca47c073c8cfede300fd3d14fbefcfb15b29875bf091da39d7a416c2bb",
+      "skipped": 1,
+      "suites": 14
+    },
+    "pair-bf-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "095c7f36a43c514c0761bfc1eb01e0a943af975d4633485d04d2b7a053025438",
+      "swap_in": 24416,
+      "verified_pages": 24576
+    },
+    "pair-bf-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "3342aec07bc06b3ee68e06b1c78419b0d4a24170649517297137566f1f152ded",
+      "skipped": 1,
+      "suites": 14
+    },
+    "pair-bv-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "fc426217698608173b9c84e6be835ccebcc048a9e72e29432d5994452003dc50",
+      "swap_in": 24556,
+      "verified_pages": 24576
+    },
+    "pair-bv-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "91374032a6299601e1eb350b330073ed0965a09b172a3d31389af252a3693b1e",
+      "skipped": 1,
+      "suites": 14
+    },
+    "pair-sf-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "d18eab16f31fbe7cde828d6a50e0d1e21ca1c5fb79463b04523b8ea546f16420",
+      "swap_in": 23074,
+      "verified_pages": 24576
+    },
+    "pair-sf-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "c6682736857b7db831be5f0bc845c5d40660ed33f633bf20820b8cb91980487d",
+      "skipped": 1,
+      "suites": 14
+    },
+    "pair-sv-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "ae95f29f37c25dd39d9977ace88d00879596888cd237f00e7ac7028266bf1aa7",
+      "swap_in": 22166,
+      "verified_pages": 24576
+    },
+    "pair-sv-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "8fb64518d67a31e430ec4e923548ccb2e3d81342cb402f6794344ea04ebac0c3",
+      "skipped": 1,
+      "suites": 14
+    },
+    "reference-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "ad006be0c2533a59b09f59482a88b669da10a4491cb8f541f0c26408cd27721d",
+      "swap_in": 24466,
+      "verified_pages": 24576
+    },
+    "reference-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "7fd9371a6e16e0c4dfcd279f564fe0bd79215fcf58735c8c9f05683a984ca148",
+      "skipped": 1,
+      "suites": 14
+    },
+    "stock-bf-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "09a4b67189e9ec805d98e6d6c8bd745be7a960ad674d9482b022c9eb59ccc842",
+      "swap_in": 23423,
+      "verified_pages": 24576
+    },
+    "stock-bf-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "d7a954381431b79fc66bd3dc37cc28088beaa1b45b5ee2fe2c0ad098353effc1",
+      "skipped": 1,
+      "suites": 14
+    },
+    "stock-bv-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "4e9f3effb6f13f16b688332f67c019d709d2666a64111a4a3af8dab635636325",
+      "swap_in": 21291,
+      "verified_pages": 24576
+    },
+    "stock-bv-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "3e518a41debd70f46e3e69073c69b3ddba414243797e3d24fa7b8edc2dca87fe",
+      "skipped": 1,
+      "suites": 14
+    },
+    "stock-sf-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "042cd031535532012e6f46074817d0fe1c12de2ff3ca81290177cfd070b03b58",
+      "swap_in": 22407,
+      "verified_pages": 24576
+    },
+    "stock-sf-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "b5d5324170a6df9dcacb26584d2e4237c573f2f72131e2dd22b797f223cf211b",
+      "skipped": 1,
+      "suites": 14
+    },
+    "stock-sv-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "e98c03914e25fb3a485d7a8a90290bf721529d4cc01a503b3af54b7bc0330787",
+      "swap_in": 24395,
+      "verified_pages": 24576
+    },
+    "stock-sv-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "c3c5cdad3ad92e7bc2e37816e3968b7759cf5cd64db7e0eddce9fc82d082931e",
+      "skipped": 1,
+      "suites": 14
+    }
+  },
+  "6.12.123": {
+    "digits-bf-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "a5e29d84ff4a9394f4514849c94aa984a2b947899409fb8647ef8be78b6328f1",
+      "swap_in": 22811,
+      "verified_pages": 24576
+    },
+    "digits-bf-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "37d080fba5affc679a9d93922de9d323e3c4b28fe274415f036933ce36d7ce06",
+      "skipped": 1,
+      "suites": 14
+    },
+    "digits-bv-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "298a2814a6b346ccb5c90f044f00076168a94f21f3853bfe2b4cc4b97d9d5c85",
+      "swap_in": 20914,
+      "verified_pages": 24576
+    },
+    "digits-bv-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "f1588c6c6bf7472f67ef3b7956a816dadea65789571cfa65133f6b723a019309",
+      "skipped": 1,
+      "suites": 14
+    },
+    "digits-sf-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "c6c54c46a99f4acd876c629433e245955fbdf971f5d8b3da7795df6cf56564f5",
+      "swap_in": 20705,
+      "verified_pages": 24576
+    },
+    "digits-sf-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "ba5da3ca96e4ba0952b1e3c5b751d5a1b0735adcf0741b68a33f7f2d5452cc9c",
+      "skipped": 1,
+      "suites": 14
+    },
+    "digits-sv-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "cfeacb1f0f04190bbc0948d72803e86bb12f4dc2abb07744f3e00c7f8cb023f6",
+      "swap_in": 21672,
+      "verified_pages": 24576
+    },
+    "digits-sv-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "fdd93a6376d16c1527ecb68a02ac643f898ab87ee831f959c447ff0a94be5dfb",
+      "skipped": 1,
+      "suites": 14
+    },
+    "mib-bf-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "c87bc8acdd6d76a59db4d4fdfb4dc887ee4d981309da8d70043c080baa1b7045",
+      "swap_in": 21326,
+      "verified_pages": 24576
+    },
+    "mib-bf-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "37f899798c1ffafc7f59ce0578682556cf04935ff49e3758e77181a187d51a64",
+      "skipped": 1,
+      "suites": 14
+    },
+    "mib-bv-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "bf1bd4ff762ec78894f3fb534d4e5ef457fd0fb584d078916c32aff28e0abe95",
+      "swap_in": 22502,
+      "verified_pages": 24576
+    },
+    "mib-bv-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "f82575643806d006f092088b0da887a7b356d574930e67df2186aa4f60fb2de0",
+      "skipped": 1,
+      "suites": 14
+    },
+    "mib-digits-bf-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "e477462b8ae26a98ce6f42ad8fc65553d6569704fb6bf6cbc225cc420a65b100",
+      "swap_in": 24095,
+      "verified_pages": 24576
+    },
+    "mib-digits-bf-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "599a7dec84dad2c73dd87f211d8b7c0e82c4bcf9953d8cdb3438ae648e46ae54",
+      "skipped": 1,
+      "suites": 14
+    },
+    "mib-digits-bv-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "8024cc1aa74d0b52df7fa56f613049809268863cceaa60ce055ea186d621d879",
+      "swap_in": 22922,
+      "verified_pages": 24576
+    },
+    "mib-digits-bv-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "75a5df1acb970ead490838211a0c29ee89555a8f663f5c7d53f77df5e7b5847c",
+      "skipped": 1,
+      "suites": 14
+    },
+    "mib-digits-sf-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "a3906630d22953f1e598b28d83ee7d832200212feaafad2270259367373cfa86",
+      "swap_in": 22223,
+      "verified_pages": 24576
+    },
+    "mib-digits-sf-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "e982c1c2fe6f8372ab06c161422c4d291450ce2a63db658a3f0eb6198e933b44",
+      "skipped": 1,
+      "suites": 14
+    },
+    "mib-digits-sv-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "100ab80adcf3e773ed89b5585c0ff4c3c9e9c61d1daa16df0cda1c76b6c814f8",
+      "swap_in": 21337,
+      "verified_pages": 24576
+    },
+    "mib-digits-sv-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "5c7b5c3373c9dc4ed312610667e0ff6f95f7dca183715723b5d33033c4afc496",
+      "skipped": 1,
+      "suites": 14
+    },
+    "mib-pair-bf-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "79de763688f258409c387718d3bad92e1212c80df0b68a7920234305c270aaac",
+      "swap_in": 23249,
+      "verified_pages": 24576
+    },
+    "mib-pair-bf-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "dc74cfee88373627f84acf683d0be18c87e7b7ff75cc6d355dac1e94e4712f6c",
+      "skipped": 1,
+      "suites": 14
+    },
+    "mib-pair-bv-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "2598094255ccf00796a2f50c67fa6455805c022c4b30de8f18aa4b29de39e17b",
+      "swap_in": 21739,
+      "verified_pages": 24576
+    },
+    "mib-pair-bv-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "fd0cb1020d51494026896041d00bbfd50e58d5939ee6c5084b616c888c0e85bc",
+      "skipped": 1,
+      "suites": 14
+    },
+    "mib-pair-sf-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "631e2bd4954c5844dc29c6dd21685fe32fd417ad3b42c6e7a5ca153f783f2eb5",
+      "swap_in": 24577,
+      "verified_pages": 24576
+    },
+    "mib-pair-sf-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "9ececa4426e622ed9f08b424df5373da9213f705d833bcc1fab83a714c2024b8",
+      "skipped": 1,
+      "suites": 14
+    },
+    "mib-pair-sv-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "5821c71625331358499aa21705923e0ad79a73e659ccabc6cc9af0cbd752077d",
+      "swap_in": 21175,
+      "verified_pages": 24576
+    },
+    "mib-pair-sv-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "25e564236285e26f3c1bd694c8621f1500e1d7c8efedfb38de523615271859cd",
+      "skipped": 1,
+      "suites": 14
+    },
+    "mib-sf-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "ee381dbb86a965e0a893f360b0c07b55a5651a36129070f23f232917fbcb420f",
+      "swap_in": 20858,
+      "verified_pages": 24576
+    },
+    "mib-sf-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "1f47a84cf12079d131a0e6e7a76de052872adbd70214df3582a57816a361c5ce",
+      "skipped": 1,
+      "suites": 14
+    },
+    "mib-sv-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "d44f482a5e0afe1771b5b170d87bb7d8e6d63b8416de9ca572c53a6ffa28b113",
+      "swap_in": 21200,
+      "verified_pages": 24576
+    },
+    "mib-sv-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "e2da9abfd2eff8d4ee29d6d13c2b77768fa89ebd15895a8b3c16a9aff1129fa5",
+      "skipped": 1,
+      "suites": 14
+    },
+    "pair-bf-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "5cddcfa9ca4a6e4c5a172b16e55aba21f2e529539bf814731c6461ca93ef2800",
+      "swap_in": 22887,
+      "verified_pages": 24576
+    },
+    "pair-bf-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "c85ce8d1859d51d5f9aa18d87dab035b0eaa476f36669741ab2121fb7374817a",
+      "skipped": 1,
+      "suites": 14
+    },
+    "pair-bv-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "95dec5f365ad1b4b05b0ba7f3451982e17b3471210dab97aa0cc656cbdb6e243",
+      "swap_in": 21782,
+      "verified_pages": 24576
+    },
+    "pair-bv-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "05d7d71431548de4d1bc07ee4b8ca211d9a9eeee0909e8bbe64de52ef85cb701",
+      "skipped": 1,
+      "suites": 14
+    },
+    "pair-sf-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "689606d4fb287c8e38f852a842cfb9ae5a45e2439bde13fc1289f359458ae010",
+      "swap_in": 20463,
+      "verified_pages": 24576
+    },
+    "pair-sf-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "768242172c30f0f0e7afac703796a8eff84f97b39766fd11e43a9139a43cd8a0",
+      "skipped": 1,
+      "suites": 14
+    },
+    "pair-sv-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "cb3124392448a979ed1ff1749e22dc83fa3bb005be4987df4dc4610fb1627c70",
+      "swap_in": 21486,
+      "verified_pages": 24576
+    },
+    "pair-sv-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "53a13783b233f846579c5933262d1ff866e67a67bb0b30b7bcf2247d7f3ab23e",
+      "skipped": 1,
+      "suites": 14
+    },
+    "reference-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "ecf3e6974b92d937b237fdf28690d322c58e3cdeb830fe65d1277f648d605e4f",
+      "swap_in": 22890,
+      "verified_pages": 24576
+    },
+    "reference-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "666052369b94c657153cf5e5c5dbc37f143b4a6fdb4fd9942a84433530035c01",
+      "skipped": 1,
+      "suites": 14
+    },
+    "stock-bf-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "003160f7c632921a4be5bea3f8ea52cfe6351d7ea01e1bea3a110ebfb70449a5",
+      "swap_in": 22145,
+      "verified_pages": 24576
+    },
+    "stock-bf-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "60384456f6c87cb2108ce5b29eb88b2fc2d63841d94fe48a8febfb59add513b5",
+      "skipped": 1,
+      "suites": 14
+    },
+    "stock-bv-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "ce115c2e5e780a869d83af00f35c8024dfe950aeddcd36e39ec5d240cdc3a239",
+      "swap_in": 21516,
+      "verified_pages": 24576
+    },
+    "stock-bv-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "7084b4746bd88df9a6f4c7eb50b94ca88c8dbf10c21503de5bf914ca1d853ac2",
+      "skipped": 1,
+      "suites": 14
+    },
+    "stock-sf-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "d716c18f9c7fb5165f87cd04c3388c7daff3dd886bddf2acf447b5c2cee4000a",
+      "swap_in": 23519,
+      "verified_pages": 24576
+    },
+    "stock-sf-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "80f07555f44b2318d139b6db3ac344295881ad3cfabf5e3e15a1d7e5afd38ba1",
+      "skipped": 1,
+      "suites": 14
+    },
+    "stock-sv-audit.json.gz": {
+      "jobs": 35,
+      "sha256": "2be5f2666292e82f768340c62c3e0b7c232a7d2be59e6d4dc97096084f58e9a4",
+      "swap_in": 22138,
+      "verified_pages": 24576
+    },
+    "stock-sv-kunit.json.gz": {
+      "passed": 153,
+      "sha256": "65b1edb1588d715cabbc2c0b7eae7dad1c6192af258b340abe057e4fe003a3c7",
+      "skipped": 1,
+      "suites": 14
+    }
+  }
+}
