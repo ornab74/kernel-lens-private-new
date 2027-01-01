@@ -6,11 +6,24 @@ from itertools import combinations, product
 import unittest
 import xml.etree.ElementTree as ET
 
-from hyperscale.decisions import figures
+from hyperscale.decisions import figures, view
 from hyperscale.decisions.study import budgets, probabilities
 
 
 class DecisionTests(unittest.TestCase):
+    def test_explorer_uses_raw_pairs_for_error_and_cells_for_the_scatter(self):
+        point = {"suite_pct": {"cold": -1.}, "job_pct": {"cold": {"job": -1.}}}
+        rows = [{"build": "a", "error_pp": {"cold": 2.}, "cycle": cycle,
+                 "measured_pct": y, "predictions_pct": point["suite_pct"], "job_pct": {"job": y}}
+                for cycle, y in ((2, 1.), (1, -3.))]
+        chart = view.series(rows, {"a": point}, ["job"])
+        self.assertEqual(chart["mae"]["cold"], 2.)
+        self.assertEqual(chart["dots"][0]["mean"], -1.)
+        self.assertEqual(chart["dots"][0]["actual"], [-1.])
+        self.assertEqual(chart["dots"][0]["runs"], [-3., 1.])
+        with self.assertRaisesRegex(ValueError, "different forecast"):
+            view.series(rows, {"a": {**point, "suite_pct": {"cold": -4.}}}, ["job"])
+
     def test_plot_includes_zero_and_labels_each_build(self):
         for values in ([0.], [-5., -1.5], [2.1], [-.1, .3]):
             lo, hi, ticks = figures.scale(values)

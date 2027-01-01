@@ -24,6 +24,8 @@ grid-template-columns:108px 1fr 70px;padding:6px 8px;color:#1e323c;font:14px sys
 #scatter{width:100%;display:block;margin:12px 0 4px}svg text{font:13px system-ui;fill:#405a65}
 .dot{fill:#077771;stroke:white;stroke-width:1.5;cursor:pointer}.dot:hover,.picked{fill:#b75324;stroke:#6d300e;stroke-width:2}
 .line{stroke:#86a0ae;stroke-dasharray:5 4;stroke-width:1.5}.grid{stroke:#e1e7e6}
+.context{margin-top:19px;padding:15px 16px;background:#e7f0ec;border-radius:5px}
+.context strong{color:#075d59;font-size:16px;font-weight:600}
 figure{margin:0}table{border-collapse:collapse;width:100%;font-size:15px;margin:18px 0}
 td,th{border-bottom:1px solid #d4dedd;padding:9px 6px}td:first-child,th:first-child{text-align:left}
 th:not(:first-child){text-align:right}td:first-child{font-weight:500}.adverse{color:#9d411b}
@@ -52,6 +54,7 @@ td:first-child{max-width:128px;overflow-wrap:anywhere}.method{grid-template-colu
 <small id="size"></small>
 <svg viewBox="0 0 540 352" id="scatter" role="img" aria-label="Predicted percentage change on the horizontal axis and measured change on the vertical axis"></svg>
 <figcaption>Each point is a build averaged over cycles. The dashed line marks perfect agreement. Select a point or use the build list below.</figcaption>
+<div id="reference" class="context" hidden><strong>What if the kernel stays the same?</strong><small id="spread"></small></div>
 </figure>
 <div>
 <h2>Mean absolute error</h2><p class="metric" id="mae"></p><small>Percentage points across individual paired runs. Lower is better.</small>
@@ -70,9 +73,9 @@ td:first-child{max-width:128px;overflow-wrap:anywhere}.method{grid-template-colu
 <table><thead><tr><th>Job</th><th>Forecast</th><th>Observed</th><th>Gap (pp)</th></tr></thead><tbody id="jobs"></tbody></table></div>
 </section>
 <footer class="foot"><strong>Reading this evidence</strong>
-<p>Linux 6.12.123 and 6.12.122 are the original composition study. The 6.12.100 experiment tests an earlier release, with repeated combinations shown separately. Linux 6.12.124 tests the remaining 38 combinations on a newer release. The bars show one suite and release. Study decisions use the full registered populations.</p>
+<p>Linux 6.12.123 and 6.12.122 are the original composition study. The 6.12.100 experiment tests an earlier release, with repeated combinations shown separately. Linux 6.12.124 tests the remaining 38 combinations on a newer release. On 6.14.11, compare the cold forecast with a revision informed by one separate build. The bars show one suite and release. Study decisions use the full registered populations.</p>
 <p>Instruction counts measure work under emulation. They do not establish native throughput, latency or production safety.</p>
-<details><summary>Forecast lock for this study</summary><code id="lock"></code></details></footer>
+<details><summary>Forecast lock for this method</summary><code id="lock"></code></details></footer>
 </main>
 <script type="application/json" id="payload">@@DATA@@</script>
 <script>
@@ -80,7 +83,7 @@ td:first-child{max-width:128px;overflow-wrap:anywhere}.method{grid-template-colu
 const $=id=>document.getElementById(id);
 const {data,titles}=JSON.parse($("payload").textContent);
 const panels={standard:"Standard suite",applications:"Application suite",exporter:"Node Exporter",postgres:"PostgreSQL 17",anchors:"Standard · repeated recipes"};
-const methods={ensemble:"Ensemble",empirical:"Zero prior",corrected:"Field prior",diagonal:"Diagonal",updated:"Updated",field:"Field",reprofiled:"Reprofiled",exposure:"Exposure",joint:"Joint",sum:"Sum",nearest:"Nearest",historical:"Historical",zero:"Zero"};
+const methods={cold:"Cold",frozen:"Frozen",refit:"Refit",copied:"Copy error",ensemble:"Ensemble",empirical:"Zero prior",corrected:"Field prior",diagonal:"Diagonal",updated:"Updated",field:"Field",reprofiled:"Reprofiled",exposure:"Exposure",joint:"Joint",sum:"Sum",nearest:"Nearest",historical:"Historical",zero:"Zero"};
 const checks={quality:"quality evidence",positive_in_both_releases:"improvement in both releases",
 relative_gain_at_least_10_percent:"10% lower error than the standalone sum",
 positive_interval:"positive lower confidence limit",standard_mean:"mean error at most 0.20 pp",
@@ -88,8 +91,22 @@ standard_p95:"95th percentile error at most 0.50 pp",sum_gain:"improvement over 
 improves_on_both_field_models:"improvement over both earlier forecasts",
 gain_over_reprofiled:"gain over the reprofiled field",gain_over_updated:"gain over the updated field",
 prior_contribution:"evidence for the field prior",standard_gain:"standard suite improvement over the sum",
-applications:"application suite",postgres:"PostgreSQL suite",exporter:"Node Exporter suite"};
+applications:"application suite",postgres:"PostgreSQL suite",exporter:"Node Exporter suite",
+complete_quality:"quality evidence",cold_gain:"10% lower error than the refit",cold_interval:"positive lower bound for cold gain",
+update_over_cold:"evidence of improvement after one build",update_over_copy:"improvement over copying the error"};
+for(const m of ["cold","updated"]){
+  checks[m+"_standard"]=methods[m]+" standard mean error";
+  checks[m+"_p95"]=methods[m]+" standard tail error";
+  for(const p of ["applications","exporter","postgres"]){
+    checks[m+"_"+p+"_mae"]=methods[m]+" "+panels[p]+" absolute error";
+    checks[m+"_"+p+"_gain"]=methods[m]+" "+panels[p]+" gain over zero";
+  }
+}
 const descriptions={
+cold:"Learns from 698 earlier comparisons. Whole releases are held out during tuning. No changed Linux 6.14.11 image supplied a measurement.",
+copied:"Applies the entire error from one separate 6.14.11 build to every target in this suite.",
+refit:"Trains the earlier ensemble again using the same 698 comparisons available to the cold model.",
+frozen:"Keeps the learner trained on 492 earlier comparisons and uses the clean 6.14.11 reference.",
 ensemble:"Averages eight selections of the prior and correction strength. Each fit accounts for comparisons sharing the same control.",
 empirical:"Fits job corrections to all previous comparisons, starting from zero. Uses no field rates.",
 corrected:"Starts every fit from the field forecast and learns job corrections from prior comparisons.",
@@ -147,8 +164,12 @@ function render(){
   const active=chart.dots.find(x=>x.id===$("build").value);
   $("gate").textContent=release.failed.length?"Study targets missed · "+release.failed.map(x=>checks[x]||x.replaceAll("_"," ")).join(", ")+". Research use only.":"Study targets met for this lab. Production use remains unapproved.";
   $("size").textContent=chart.dots.length+" builds · "+chart.n+" paired runs · "+chart.jobs.length+" workloads";
-  $("lock").textContent=release.lock;$("mae").textContent=format(chart.mae[method])+" pp";
-  $("bars").replaceChildren();$("explain").textContent=descriptions[method];
+  const changed=release.update&&["updated","copied"].includes(method);
+  $("lock").textContent=changed?release.update:release.lock;$("mae").textContent=format(chart.mae[method])+" pp";
+  $("reference").hidden=!chart.reference;
+  if(chart.reference)$("spread").textContent="Across "+chart.reference.n+" unchanged reference guests in this suite and release, the average absolute difference within a cycle was "+format(chart.reference.spread)+" pp. This gives context for the errors. It is not a lower bound.";
+  $("bars").replaceChildren();$("explain").textContent=changed&&method==="updated"?
+    "Adjusts the cold forecast using one separate calibration build. Only terms shared with that build can transmit its measured error.":descriptions[method];
   const max=Math.max(...Object.values(chart.mae),1e-10);
   for(const [name,value] of Object.entries(chart.mae).sort((a,b)=>a[1]-b[1])){
     const button=document.createElement("button");button.className="method";

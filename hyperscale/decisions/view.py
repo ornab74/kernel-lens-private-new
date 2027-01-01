@@ -7,7 +7,9 @@ import json
 from pathlib import Path
 from statistics import mean
 
+from ..crossseries import design as cross
 from ..forward import design as forward
+from ..measurement import replay as instrument
 from ..transport.design import ANCHORS, DATA as SECOND, RELEASE
 from ..unseen.design import DATA, LAB, RELEASES, require
 from ..unseen.records import PANELS, digest, put, read
@@ -24,7 +26,7 @@ EXTRA = {"kbuild": "Compile two external kernel modules", "repack": "Git repack 
          "pggroup": "PostgreSQL 17 aggregates", "pgbackup": "PostgreSQL 17 backup and restore"}
 
 
-def series(records, points, jobs, method):
+def series(records, points, jobs):
     """One point per build, preserving all per-run errors in the summary."""
     cells = defaultdict(list)
     for r in records:
@@ -38,7 +40,7 @@ def series(records, points, jobs, method):
         pred = points[name]
         require(all(r["predictions_pct"] == pred["suite_pct"] for r in obs), "different forecast")
         runs = [r["measured_pct"] for r in sorted(obs, key=lambda v: v["cycle"])]
-        by_job = [mean((r["job_pct"] if method in ("updated", "ensemble") else
+        by_job = [mean((r["job_pct"] if "job_pct" in r else
                         r["observed_jobs_pct"])[j] for r in obs) for j in jobs]
         dots.append({"id": name, "mean": mean(runs), "runs": runs, "actual": by_job,
                      "prediction": pred["suite_pct"], "byJob": {
@@ -46,30 +48,44 @@ def series(records, points, jobs, method):
     return {"n": count, "mae": means, "dots": dots, "jobs": jobs}
 
 
-def dataset(root=DATA, second=SECOND, third=forward.DATA):
+def dataset(root=DATA, second=SECOND, third=forward.DATA, fourth=cross.DATA):
     with (LAB/"guest/cases.tsv").open() as stream:
         titles = {r["id"]: r["title"] for r in csv.DictReader(stream, delimiter="\t")
                   if r["id"] != "noop"}
     titles.update(EXTRA)
     require(set(titles) == {j for v in PANELS.values() for j in v}, "missing job titles")
     data = {}
-    for release in (*RELEASES, RELEASE, forward.RELEASE):
+    measured = read(instrument.REPORT)["releases"]
+    for release in (*RELEASES, RELEASE, forward.RELEASE, cross.RELEASE):
         is_transport = release == RELEASE
-        path = {RELEASE: second, forward.RELEASE: third}.get(release, root)
+        path = {RELEASE: second, forward.RELEASE: third, cross.RELEASE: fourth}.get(release, root)
         report = read(path / "results.json")
-        require(all(digest(path/k) == v for k, v in report["hashes"].items()), "altered result")
-        lock = read(path/"lock.json")
-        require(digest(path/"forecasts.json") == (lock["files"]["forecasts.json"]
-                if release not in RELEASES else lock["forecasts_sha256"]), "different forecast lock")
-        forecast = read(path/"forecasts.json")
+        if release == cross.RELEASE:
+            require(all(digest(path/k) == v for k, v in report["inputs"].items()), "altered result")
+            lock_hash = digest(path/"cold-lock.json")
+            lock = read(path/"update-lock.json")
+            require(lock["cold_lock"] == lock_hash and lock["forecasts"] == digest(path/"updated.json"),
+                    "different sequential locks")
+            forecast = read(path/"updated.json")
+        else:
+            require(all(digest(path/k) == v for k, v in report["hashes"].items()), "altered result")
+            lock_hash = digest(path/"lock.json")
+            lock = read(path/"lock.json")
+            require(digest(path/"forecasts.json") == (lock["files"]["forecasts.json"]
+                    if release not in RELEASES else lock["forecasts_sha256"]), "different forecast lock")
+            forecast = read(path/"forecasts.json")
         rows = [r for r in read(path/"pairs.json") if r.get("release", release) == release]
         panels = {}
-        method = {RELEASE: "updated", forward.RELEASE: "ensemble"}.get(release, "field")
+        method = {RELEASE: "updated", forward.RELEASE: "ensemble", cross.RELEASE: "cold"}.get(
+            release, "field")
         for name in [*PANELS, *(["anchors"] if is_transport else [])]:
             panel = "standard" if name == "anchors" else name
             selected = [r for r in rows if r["panel"] == panel and
                         (not is_transport or (r["build"] in ANCHORS) == (name == "anchors"))]
-            panels[name] = series(selected, forecast[panel], PANELS[panel], method)
+            panels[name] = series(selected, forecast[panel], PANELS[panel])
+            measurement = measured[release][panel]
+            panels[name]["reference"] = {"n": measurement["references"],
+                                         "spread": measurement["reference_pairs"]["mean_pp"]}
             if release in RELEASES and panel == "standard":
                 panels[name]["band"] = read(path/"bands.json")["half_widths_pp"]["90"]
             elif release == forward.RELEASE:
@@ -77,8 +93,10 @@ def dataset(root=DATA, second=SECOND, third=forward.DATA):
         require(sum(d["n"] for d in panels.values()) == len(rows), "wrong number of comparisons")
         data[release] = {"method": method, "panels": panels,
                          "failed": [k for k, ok in report["checks"].items() if not ok],
-                         "lock": digest(path/"lock.json")}
-    require(sum(p["n"] for r in data.values() for p in r["panels"].values()) == 698,
+                         "lock": lock_hash}
+        if release == cross.RELEASE:
+            data[release]["update"] = digest(path/"update-lock.json")
+    require(sum(p["n"] for r in data.values() for p in r["panels"].values()) == 842,
             "incomplete study")
     return rounded({"titles": titles, "data": data})
 
