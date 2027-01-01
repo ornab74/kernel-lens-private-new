@@ -15,6 +15,12 @@ Use a trusted checkout on **Linux x86-64**. Start in this directory with
 a fresh scratch folder. The executables below are ordinary static ELF
 programs. None requires elevated privileges or installation.
 
+For the entire example, run **`sh demo.sh`**. It checks the published
+files, runs all three native writers and leaves their results and pixel
+tests in a new folder. If the checkout lost its executable flags, restore
+them with `chmod +x hello-proof-native proof-brain proof-join proof-factory`.
+To follow each step individually, continue below.
+
 ```sh
 work=$(mktemp -d)
 ./hello-proof-native
