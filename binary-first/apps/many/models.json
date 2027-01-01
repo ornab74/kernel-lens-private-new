@@ -1,0 +1,126 @@
+{
+  "dependencies": {
+    "chain_training.json": "d3d49329e7d4be366aa4f818b3fe394ceb5bb6338677130a8abaa20dc40600bd",
+    "chain_writer.py": "dc51b57b366591611e8321eda924eb29252fec214b5ba458a1425c4f62e04168",
+    "many_writer.py": "e800bf75aa4403bc9cb00f66be2da93d2d14b3703c828777d10777bca297dfa5",
+    "wire.py": "2864d4a9ad8b255e297364e01cc86c2c2ccf86881dc37b0f6a7fb0b2d9e52f9e"
+  },
+  "projection": {
+    "above": {
+      "bytes": 9,
+      "input_bytes": 4,
+      "offset": 1
+    },
+    "annotate": {
+      "bytes": 7,
+      "input_bytes": 0,
+      "offset": 0
+    },
+    "at least": {
+      "bytes": 9,
+      "input_bytes": 4,
+      "offset": 1
+    },
+    "at most": {
+      "bytes": 9,
+      "input_bytes": 4,
+      "offset": 1
+    },
+    "below": {
+      "bytes": 9,
+      "input_bytes": 4,
+      "offset": 1
+    },
+    "cap": {
+      "bytes": 10,
+      "input_bytes": 4,
+      "offset": 1
+    },
+    "column": {
+      "bytes": 7,
+      "input_bytes": 2,
+      "offset": 2
+    },
+    "count": {
+      "bytes": 7,
+      "input_bytes": 0,
+      "offset": 0
+    },
+    "divide": {
+      "bytes": 9,
+      "input_bytes": 4,
+      "offset": 1
+    },
+    "equals": {
+      "bytes": 9,
+      "input_bytes": 4,
+      "offset": 1
+    },
+    "exclude": {
+      "bytes": 9,
+      "input_bytes": 4,
+      "offset": 1
+    },
+    "floor": {
+      "bytes": 10,
+      "input_bytes": 4,
+      "offset": 1
+    },
+    "mask": {
+      "bytes": 5,
+      "input_bytes": 4,
+      "offset": 1
+    },
+    "minus": {
+      "bytes": 5,
+      "input_bytes": 4,
+      "offset": 1
+    },
+    "mod": {
+      "bytes": 11,
+      "input_bytes": 4,
+      "offset": 1
+    },
+    "or": {
+      "bytes": 5,
+      "input_bytes": 4,
+      "offset": 1
+    },
+    "plus": {
+      "bytes": 5,
+      "input_bytes": 4,
+      "offset": 1
+    },
+    "sum": {
+      "bytes": 7,
+      "input_bytes": 0,
+      "offset": 0
+    },
+    "times": {
+      "bytes": 6,
+      "input_bytes": 4,
+      "offset": 2
+    },
+    "values": {
+      "bytes": 7,
+      "input_bytes": 0,
+      "offset": 0
+    },
+    "xor": {
+      "bytes": 5,
+      "input_bytes": 4,
+      "offset": 1
+    }
+  },
+  "source": "0b64577730c722f88f6cb7b07b5d4852abe87179e86306fca26751a3d1e058ca",
+  "writers": {
+    "proof-dense": {
+      "sha256": "5b3136101cfffca607e541b844fa03f1aed2439fa421ff5f13864132f86b7798",
+      "size": 12944
+    },
+    "proof-many": {
+      "sha256": "885dc3e68e0e30e5f0113a995b74562fa6152af6d89b903a8439d4d13156b146",
+      "size": 9424
+    }
+  }
+}
