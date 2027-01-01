@@ -13,6 +13,7 @@ from .transport import design as second
 from .unseen import design as first, quality
 from .unseen.design import require
 from .unseen.records import PANELS, path_for, write_or_verify
+from .workloads import design as workloads
 
 
 ROOT = Path(__file__).resolve().parent
@@ -65,8 +66,8 @@ def inspect():
     order, changes = history()
     report = {}
     prior = None
-    dirs = ("unseen", "transport", "forward", "crossseries")
-    for module, name in zip((first, second, forward, cross), dirs, strict=True):
+    dirs = ("unseen", "transport", "forward", "crossseries", "workloads")
+    for module, name in zip((first, second, forward, cross, workloads), dirs, strict=True):
         path = Path("hyperscale")/name
         root = path/"evidence"
         prefix = str(root)+"/"
@@ -84,11 +85,17 @@ def inspect():
             images = prefix+f"images-{v}.json"
             build_keys = [prefix+f"builds/{v}/{k}.json" for k in module.ALL]
             trials, checks = [], []
-            for p in PANELS:
-                allocated = first.schedule(v, p) if module is first else module.schedule(p)
-                trials.extend(str(path_for(root, r)) for r in allocated)
+            if module is workloads:
+                trials.extend(str(path_for(root, r)) for r in module.schedule())
+                inputs.extend([prefix+f for f in ("setup.json", "learner.json",
+                                                  "workloads.pyz", "workloads-reader.json")])
+                inputs.append(str(path/"runtime.json"))
+            else:
+                for p in PANELS:
+                    allocated = first.schedule(v, p) if module is first else module.schedule(p)
+                    trials.extend(str(path_for(root, r)) for r in allocated)
             for case in quality.assignments(v, module.ALL):
-                if module is not cross or case["build"] != "reference":
+                if module not in (cross, workloads) or case["build"] != "reference":
                     checks.append(str(quality.location(root, case)))
             if module is first:
                 # The predictions apply to recipes on both releases. Image registries

@@ -25,7 +25,7 @@ from .unseen.design import DATA, LAB, fingerprint, require
 from .unseen.model import TRAIN
 from .unseen.records import LIMIT, PANELS, digest, path_for, read, unpack, write_or_verify
 from .unseen.scoring import rounded
-from .workloads import design as workloads
+from .workloads import design as workloads, portable as work_reader, study as applications
 
 
 ROOT = Path(__file__).resolve().parent
@@ -276,7 +276,7 @@ def inventory():
         selected.update(root.glob("*.py"))
         for name in ("PLAN.md", "UNCERTAINTY.md", "DRILL.md", "FORWARD.md", "METHODS.md", "READER.md",
                      "linux-6.12.100.config", "linux-6.14.11.config", "linux-6.13.12.config",
-                     "config.sha256",
+                     "config.sha256", "runtime.json",
                      "explorer.html.in", "Workload-Evidence.html",
                      "lens.pyz", "lens.json", "timing.json"):
             if (root/name).exists():
@@ -312,7 +312,9 @@ def replay():
     timing(manifest)
     extra = new_study.score(crossseries.DATA, True)
     new_audit.run(crossseries.DATA, scores=True)
+    extension = applications.score(workloads.DATA, True)
     prospective = {s: portable.build(crossseries.DATA, s) for s in ("cold", "updated")}
+    prospective["workloads"] = work_reader.build(workloads.DATA)
     intervals = measured.run(True)
     catalog = {v: objects(v) for v in SUBJECTS}
     for v, folder in drill.COHORTS.items():
@@ -335,18 +337,31 @@ def replay():
               "setup_guests": sum(len(read(c.DATA/"lock.json")["stock_inputs"]) for c in
                                   (transport, forward))+
                               sum("name" in r for r in new_study.guests.subjects("setup"))}
-    totals["all_guests"] = sum(v for k, v in totals.items() if k.endswith("_guests"))
     history = attempt_history()
     history["crossseries"] = {"rejected": len(extra["failed_attempts"]),
                               "files": extra["failed_attempts"]}
+    history["workloads"] = {"rejected": len(extension["failed_attempts"]),
+                            "files": extension["failed_attempts"]}
     totals["archived_rejections"] = sum(doc["rejected"] for doc in history.values())
     require(intervals["counts"]["comparisons"] == totals["pairs"]
             and intervals["counts"]["intervals"] == totals["job_intervals"]+totals["evaluation_guests"],
             "interval and guest totals disagree")
+    # The additional panel has a separate program manifest and population.
+    # The historical stability study and its original units remain unchanged.
+    new_slots = workloads.schedule()
+    totals["evaluation_guests"] += len(new_slots)
+    totals["pairs"] += sum(r["build"] != "reference" for r in new_slots)
+    totals["job_intervals"] += len(workloads.JOBS)*len(new_slots)
+    totals["setup_guests"] += sum("name" in r for r in applications.guests.subjects("setup"))
+    totals["all_guests"] = sum(v for k, v in totals.items() if k.endswith("_guests"))
+    require(totals["quality_guests"] == 294 and totals["all_guests"] == 1634 and
+            totals["evaluation_guests"] == 1176 and totals["pairs"] == 902
+            and totals["job_intervals"] == 25896, "unexpected release totals")
     missed = sorted(k for k, passed in extra["checks"].items() if not passed)
     return {"schema": 1, "scope": "Linux x86-64 QEMU TCG", "builds": catalog, "population": census(),
             "runtime_entries": runtime_receipts(), "counts": totals, "reader": manifest,
             "attempts": history, "inventory": inventory(), "cross_series_failed_checks": missed,
+            "workload_failed_checks": sorted(k for k, v in extension["checks"].items() if not v),
             "userspace_review_flags": intervals["review_intervals"],
             "prospective_readers": prospective,
             "production_authorized": False}
@@ -373,7 +388,8 @@ if __name__ == "__main__":
     print("Replay verified", receipt["counts"])
     print("Study targets missed", receipt["reader"]["failed_checks"])
     print("Cross-series targets missed", receipt["cross_series_failed_checks"])
+    print("New workload targets missed", receipt["workload_failed_checks"])
     print("Production deployment remains disabled.")
-    if args.stage == "gate" and (receipt["cross_series_failed_checks"] or
+    if args.stage == "gate" and (receipt["cross_series_failed_checks"] or receipt["workload_failed_checks"] or
                                  any(receipt["reader"]["failed_checks"].values())):
         raise SystemExit(2)

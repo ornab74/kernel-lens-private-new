@@ -81,7 +81,7 @@ def exercise(data, bundle, identifier, images):
             "prospective reader self-test failed")
     answers = {}
     for key, entry in data["images"].items():
-        for panel in PANELS:
+        for panel in entry["verified_panels"]:
             arguments = ["--panel", panel, "--jobs"]
             for research in (False, True):
                 code = 0 if research else 3
@@ -96,7 +96,7 @@ def exercise(data, bundle, identifier, images):
                     require(actual == (code, response), "CLI forecast differs")
                 name = "/".join((entry["name"], panel, "research" if research else "default"))
                 answers[name] = reader.checksum(reader.encode(response))
-    case = next(iter(TARGETS))
+    case = next(iter(data["images"].values()))["name"]
     if images is not None:
         code, unknown = qualify.invoke(bundle, "--image", images/"reference", "--research")
         require(code == 3 and unknown["reason"] == "unknown_image", "reference admitted")
