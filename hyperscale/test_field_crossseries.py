@@ -2,11 +2,13 @@
 
 from collections import Counter
 from copy import deepcopy
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
 import numpy as np
 
-from hyperscale.crossseries import design, learn
+from hyperscale.crossseries import audit, design, guests, learn, scoring, study
 from hyperscale.forward import design as forward, learn as prior
 from hyperscale.test_field_forward import artificial
 from hyperscale.unseen.records import PANELS
@@ -123,3 +125,64 @@ class TransferTests(unittest.TestCase):
         anchor = {"build": design.ANCHOR, "measured_pct": -1., "panel": p}
         doc, _ = learn.update(stock, cold, anchor, [100]*3, p)
         self.assertTrue(all(v == 0 for v in doc["slopes"].values()))
+
+    def test_whitening_matches_weighted_normal_equations(self):
+        p = "applications"
+        samples = learn.history(*self.rows, self.stocks, p)
+        rng = np.random.default_rng(1741)
+        samples.y[:] += rng.normal(size=samples.y.shape)
+        scales = {v: rng.uniform(0, 10, size=(len(PANELS[p]), 9)) for v in self.stocks}
+        info = {v: (None, s, None) for v, s in scales.items()}
+        rows = [(v, token, None, tuple(label for label, x in zip(learn.TERMS[:7], features[:7])
+                                       if x), y, None, f, mix)
+                for v, token, features, y, f, mix in
+                zip(samples.releases, samples.controls, samples.x, samples.y, samples.prior,
+                    samples.mix, strict=True)]
+        a, w = audit.direct(rows, info)
+        b, d = learn.fit(samples, scales)
+        np.testing.assert_array_equal(a, b)
+        for i, option in enumerate(learn.OPTIONS):
+            if option in d:
+                np.testing.assert_allclose(w[i], d[option], atol=1e-11, rtol=1e-10)
+        v = learn.combine(samples, scales)
+        for i, row in enumerate(rows):
+            rows[i] = (*row[:5], samples.suite[i], *row[6:])
+        self.assertEqual(audit.votes(rows, info, v), v["votes"])
+
+    def test_lock_and_phase_separation(self):
+        self.assertEqual([len(list(guests.subjects(m))) for m in study.STAGES], [18, 8, 192, 26])
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            with self.assertRaisesRegex(ValueError, "evaluation preceded"):
+                study.no_targets(root)
+            for row in guests.subjects("anchor"):
+                path = guests.path(root, row)
+                path.parent.mkdir(exist_ok=True, parents=True)
+                path.touch()
+            study.no_targets(root)
+            with self.assertRaisesRegex(ValueError, "late cold"):
+                study.freeze(root, False)
+            guests.path(root, next(guests.subjects("evaluate"))).touch()
+            with self.assertRaisesRegex(ValueError, "evaluation preceded"):
+                study.no_targets(root)
+
+    def test_known_gains_and_attempt_failure(self):
+        trials = [{**r, "trial": str(i), "counts": dict.fromkeys(PANELS[r["panel"]],
+                   100 if r["build"] == "reference" else 99)}
+                  for i, r in enumerate(guests.subjects("evaluate"))]
+        suite = {k: (-1. if k == "cold" else 0.) for k in scoring.METHODS}
+        estimates = {p: {k: {"suite_pct": suite,
+                              "job_pct": {m: dict.fromkeys(jobs, v) for m, v in suite.items()}}
+                         for k in design.TARGETS} for p, jobs in PANELS.items()}
+        pairs = scoring.pairs(trials, estimates)
+        self.assertEqual(len(pairs), 144)
+        report = scoring.analyze(pairs, estimates, {"a": "failed attempt"})
+        np.testing.assert_allclose(report["block_gain_95_pp"]["cold"]["refit"], (1., 1.))
+        self.assertEqual(report["macro_mae_pp"]["cold"], 0.)
+        self.assertTrue(report["checks"]["cold_gain"])
+        self.assertFalse(report["checks"]["complete_quality"])
+        self.assertFalse(report["checks"]["update_over_cold"])
+        with self.assertRaisesRegex(ValueError, "assignment"):
+            scoring.pairs(trials[1:]+[trials[-1]], estimates)
+        with self.assertRaisesRegex(ValueError, "assignment"):
+            scoring.pairs(trials, estimates, anchor=True)
