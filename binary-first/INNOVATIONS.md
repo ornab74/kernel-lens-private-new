@@ -366,6 +366,21 @@ its test files, then expand the recovered C. Browser inference uses the
 four-head model with exact search. The standalone causal experiment is
 a separate program.
 
+## What changes when the program has memory?
+
+The [stream experiment](streams/README.md) applies the observation
+and counterexample ideas to a concrete issue in the Linux study. Two
+line readers interpreted the same bytes differently. A one-state
+candidate failed on the shortest distinguishing input, CR followed
+by LF. The learner split that state, emitted a 634-byte executable,
+decoded it and checked all reachable state pairs against a separate
+reference specification.
+
+The new file reads the original serial logs. It reproduced 228 expected
+contract values over 16 observed guests. These were known logs. The
+original diagnostic remains a failed measurement check. This is a
+symbolic learning result with access to a finite equivalence teacher.
+
 ## Which costs have actually disappeared?
 
 The direct paths remove a **per-request conventional source build**.
@@ -384,7 +399,7 @@ time.
 The [Linux workload research](../hyperscale/README.md) is a different
 experiment. Those kernels underwent conventional source builds. Their
 instruction counts cannot be reported as gains from these writers.
-Moving beyond byte functions would require a model of state, memory
+Moving beyond bounded stream functions would require a model of memory
 effects, error behavior, concurrency and a much richer independent
-oracle. The useful result here is a complete, measurable path through
-that problem at a scale where every local answer can still be checked.
+oracle. This lab covers two small domains where every local answer
+can still be checked.

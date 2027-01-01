@@ -4,6 +4,7 @@
 · **[Run the standalone neural writer](lab/README.md)**
 · **[Explore individual predicted bits](studio/Bit-Writer.html)**
 · **[Draw a curve and export an ELF](studio/README.md)**
+· **[Learn a stateful line reader](streams/README.md)**
 
 The desktop app below tests prompts and source recovery. The
 [native experiment](lab/README.md) goes further. Its generator and

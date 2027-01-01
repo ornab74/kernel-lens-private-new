@@ -1,0 +1,332 @@
+{
+  "code": {
+    "../lab/raster.py": "f0d2e90f6ccf356687f438854cbf9b5669c590f2b00a252919abaf056215682e",
+    "PLAN.md": "874e0639c14f0fc729318b1f8f58192b1d9a1e30bc422ffb58116c4576a9e30c",
+    "machines.py": "4270d11c81f105c5a1bab9ce480ac5f68d989f70459230e58f89a05f821320f5",
+    "verify.py": "e8ab8f18deb7a1cf0052963372970abbf2c8aef04c90b008eddbe9d726a45c58",
+    "writer.py": "76bf5a652d331007173f6bc743f770763c675ce3c59e314a80da2b88d85ebf4b"
+  },
+  "domain": 256,
+  "programs": {
+    "lines": {
+      "access": [
+        "",
+        "0d"
+      ],
+      "checks_sha256": "b308b9200ad16488064634d6570e1d4e64f843db7e1747060cf78ecd8ce5da73",
+      "equivalence_queries": 2,
+      "image_bytes": 634,
+      "image_sha256": "07be29859f1ab9a70c38b8d3bf5f65f0a9af9372407c2d16ef999342be1a82f1",
+      "input_bytes_per_method": 732591,
+      "intervals": [
+        [
+          [
+            12,
+            0,
+            256
+          ],
+          [
+            13,
+            1,
+            10
+          ],
+          [
+            255,
+            0,
+            256
+          ]
+        ],
+        [
+          [
+            9,
+            0,
+            256
+          ],
+          [
+            10,
+            0,
+            -1
+          ],
+          [
+            12,
+            0,
+            256
+          ],
+          [
+            13,
+            1,
+            10
+          ],
+          [
+            255,
+            0,
+            256
+          ]
+        ]
+      ],
+      "machine_sha256": "42bf0be2b99f770a265eae305f44cfb279827d848de2c39f3a4aeca8810a3ba6",
+      "membership_queries": 1024,
+      "native_runs": 1079,
+      "output_bytes_per_method": 724369,
+      "product_arcs": 512,
+      "product_states": 2,
+      "query_sha256": "819d5da704665ca704114d4178d05845d2f73e4de9870400e7e9b49fec4f2a16",
+      "recovered_c_runs": 1079,
+      "source_sha256": "8032c1f16fa2b7a9291298803768dde1bde5f52305c76d12897512209c47cbc3",
+      "states": 2,
+      "suffixes": [
+        "0a"
+      ],
+      "transitions": 512,
+      "witnesses": [
+        {
+          "actual": "0a0a",
+          "expected": "0a",
+          "input": "0d0a",
+          "states": 1
+        }
+      ]
+    },
+    "paragraphs": {
+      "access": [
+        "",
+        "0a",
+        "0d",
+        "0a0a"
+      ],
+      "checks_sha256": "16bc7a6fd9e064f38e713ec886fd5cd98bd508bca161442786df5f1bb18ec8b4",
+      "equivalence_queries": 3,
+      "image_bytes": 800,
+      "image_sha256": "e860884744f47ad87ea424800c2f96d22ac687b4f7534b2cdc6b17c6520b6cd3",
+      "input_bytes_per_method": 739762,
+      "intervals": [
+        [
+          [
+            9,
+            0,
+            256
+          ],
+          [
+            10,
+            1,
+            256
+          ],
+          [
+            12,
+            0,
+            256
+          ],
+          [
+            13,
+            2,
+            10
+          ],
+          [
+            255,
+            0,
+            256
+          ]
+        ],
+        [
+          [
+            9,
+            0,
+            256
+          ],
+          [
+            10,
+            3,
+            256
+          ],
+          [
+            12,
+            0,
+            256
+          ],
+          [
+            13,
+            3,
+            10
+          ],
+          [
+            255,
+            0,
+            256
+          ]
+        ],
+        [
+          [
+            9,
+            0,
+            256
+          ],
+          [
+            10,
+            1,
+            -1
+          ],
+          [
+            12,
+            0,
+            256
+          ],
+          [
+            13,
+            3,
+            10
+          ],
+          [
+            255,
+            0,
+            256
+          ]
+        ],
+        [
+          [
+            9,
+            0,
+            256
+          ],
+          [
+            10,
+            3,
+            -1
+          ],
+          [
+            12,
+            0,
+            256
+          ],
+          [
+            13,
+            3,
+            -1
+          ],
+          [
+            255,
+            0,
+            256
+          ]
+        ]
+      ],
+      "machine_sha256": "001901326c4c9a9b4253ee1fbc5686aa0a21da081bbcd8f4cc76ec273e87e56d",
+      "membership_queries": 3067,
+      "native_runs": 3128,
+      "output_bytes_per_method": 509829,
+      "product_arcs": 1280,
+      "product_states": 5,
+      "query_sha256": "22872070e779f0929f7c296cb9104e951b7f7a80126ef2d1efd79ae14aa3c372",
+      "recovered_c_runs": 3128,
+      "source_sha256": "8ae45c374164ab2cc7479d4410f79af279cef2cef73d8916ef23af337b994a4e",
+      "states": 4,
+      "suffixes": [
+        "0a",
+        "0a0a"
+      ],
+      "transitions": 1024,
+      "witnesses": [
+        {
+          "actual": "0a0a",
+          "expected": "0a",
+          "input": "0d0a",
+          "states": 1
+        },
+        {
+          "actual": "0a0a0a",
+          "expected": "0a0a",
+          "input": "0a0a0a",
+          "states": 2
+        }
+      ]
+    },
+    "spaces": {
+      "access": [
+        "",
+        "09"
+      ],
+      "checks_sha256": "0624e41b0cd8c98fc7900a7cd066133917d623d460b4a9f18ea48e8e21afc289",
+      "equivalence_queries": 2,
+      "image_bytes": 656,
+      "image_sha256": "04762a30d3f343a47a9781006372700e64ede949321d96bdd408c9630e0fec5b",
+      "input_bytes_per_method": 732591,
+      "intervals": [
+        [
+          [
+            8,
+            0,
+            256
+          ],
+          [
+            9,
+            1,
+            32
+          ],
+          [
+            31,
+            0,
+            256
+          ],
+          [
+            32,
+            1,
+            256
+          ],
+          [
+            255,
+            0,
+            256
+          ]
+        ],
+        [
+          [
+            8,
+            0,
+            256
+          ],
+          [
+            9,
+            1,
+            -1
+          ],
+          [
+            31,
+            0,
+            256
+          ],
+          [
+            32,
+            1,
+            -1
+          ],
+          [
+            255,
+            0,
+            256
+          ]
+        ]
+      ],
+      "machine_sha256": "ba6631873035ac0e18c0b57f382477a4cbc954b244e1f6be92bf673703eefa22",
+      "membership_queries": 1024,
+      "native_runs": 1079,
+      "output_bytes_per_method": 613512,
+      "product_arcs": 512,
+      "product_states": 2,
+      "query_sha256": "1b081e9dacd1dda394e1fb656febe980e7909f0334a8cba6576a9d025908fa57",
+      "recovered_c_runs": 1079,
+      "source_sha256": "b0c168a0dedf9e1e147e8cc17f20150ec35f7ddcfc73a9916b3bb9ec961b5de1",
+      "states": 2,
+      "suffixes": [
+        "09"
+      ],
+      "transitions": 512,
+      "witnesses": [
+        {
+          "actual": "2020",
+          "expected": "20",
+          "input": "0909",
+          "states": 1
+        }
+      ]
+    }
+  }
+}
