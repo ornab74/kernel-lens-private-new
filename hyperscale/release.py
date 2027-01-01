@@ -12,6 +12,7 @@ from tempfile import TemporaryDirectory
 
 import restore
 
+from .crossseries import audit as new_audit, design as crossseries, study as new_study
 from .decisions import figures, study as decisions, view
 from .forward import design as forward
 from .shadow import drill, package
@@ -26,7 +27,7 @@ ROOT = Path(__file__).resolve().parent
 BUNDLE = ROOT/"shadow/lens.pyz"
 RECEIPT = ROOT/"release.json"
 SUBJECTS = {**dict.fromkeys(first.RELEASES), transport.RELEASE: transport,
-            forward.RELEASE: forward}
+            forward.RELEASE: forward, crossseries.RELEASE: crossseries}
 
 
 def runtime_receipts():
@@ -189,11 +190,12 @@ def inventory():
     """Cover the published evidence and its implementation, excluding local caches."""
     selected = {ROOT/"release.py", ROOT/"field_response.py", ROOT.parent/"restore.py"}
     selected.update(ROOT.glob("test_field*.py"))
-    for directory in ("unseen", "transport", "forward", "decisions", "shadow"):
+    for directory in ("unseen", "transport", "forward", "crossseries", "decisions", "shadow"):
         root = ROOT/directory
         selected.update(root.glob("*.py"))
         for name in ("PLAN.md", "UNCERTAINTY.md", "DRILL.md", "FORWARD.md", "METHODS.md",
-                     "linux-6.12.100.config", "explorer.html.in", "Workload-Evidence.html",
+                     "linux-6.12.100.config", "linux-6.14.11.config", "config.sha256",
+                     "explorer.html.in", "Workload-Evidence.html",
                      "lens.pyz", "lens.json", "timing.json"):
             if (root/name).exists():
                 selected.add(root/name)
@@ -226,6 +228,8 @@ def replay():
     # Reconstruct every upstream forecast and result before executing the bundle.
     manifest = package.release(BUNDLE, verify=True)
     timing(manifest)
+    extra = new_study.score(crossseries.DATA, True)
+    new_audit.run(crossseries.DATA, scores=True)
     catalog = {v: objects(v) for v in SUBJECTS}
     for v, folder in drill.COHORTS.items():
         doc = rounded(decisions.process(folder, v))
@@ -235,20 +239,28 @@ def replay():
     figures.run(True)
     drill.results(BUNDLE, drill.ROOT, None, True)
     slots = [r for p in PANELS for seq in
-             [*(first.schedule(v, p) for v in first.RELEASES), transport.schedule(p), forward.schedule(p)]
+             [*(first.schedule(v, p) for v in first.RELEASES), transport.schedule(p),
+              forward.schedule(p), crossseries.schedule(p)]
              for r in seq]
     totals = {"evaluation_guests": len(slots), "pairs": sum(r["build"] != "reference" for r in slots),
               "job_intervals": sum(len(PANELS[r["panel"]]) for r in slots),
               "quality_guests": sum(2*d["images"] for d in catalog.values()),
-              "calibration_guests": len(first.calibration()), "monitor_guests": 2*len(list(drill.pairs())),
+              "calibration_guests": len(first.calibration())+
+                                    sum(len(crossseries.schedule(p, True)) for p in PANELS),
+              "monitor_guests": 2*len(list(drill.pairs())),
               "setup_guests": sum(len(read(c.DATA/"lock.json")["stock_inputs"]) for c in
-                                  (transport, forward))}
+                                  (transport, forward))+
+                              sum("name" in r for r in new_study.guests.subjects("setup"))}
     totals["all_guests"] = sum(v for k, v in totals.items() if k.endswith("_guests"))
     history = attempt_history()
+    history["crossseries"] = {"rejected": len(extra["failed_attempts"]),
+                              "files": extra["failed_attempts"]}
     totals["archived_rejections"] = sum(doc["rejected"] for doc in history.values())
+    missed = sorted(k for k, passed in extra["checks"].items() if not passed)
     return {"schema": 1, "scope": "Linux x86-64 QEMU TCG", "builds": catalog,
             "runtime_entries": runtime_receipts(), "counts": totals, "reader": manifest,
-            "attempts": history, "inventory": inventory(), "production_authorized": False}
+            "attempts": history, "inventory": inventory(), "cross_series_failed_checks": missed,
+            "production_authorized": False}
 
 
 if __name__ == "__main__":
@@ -266,6 +278,8 @@ if __name__ == "__main__":
     write_or_verify(RECEIPT, receipt, args.stage != "record")
     print("Replay verified", receipt["counts"])
     print("Study targets missed", receipt["reader"]["failed_checks"])
+    print("Cross-series targets missed", receipt["cross_series_failed_checks"])
     print("Production deployment remains disabled.")
-    if args.stage == "gate" and any(receipt["reader"]["failed_checks"].values()):
+    if args.stage == "gate" and (receipt["cross_series_failed_checks"] or
+                                 any(receipt["reader"]["failed_checks"].values())):
         raise SystemExit(2)
