@@ -1,0 +1,368 @@
+. build.py hello-proof --verify --wheels <wheel-directory>
+{
+  "target": "Linux x86-64",
+  "python": "3.13",
+  "calls": [
+    [
+      "palette",
+      "mint"
+    ],
+    [
+      "message",
+      "hello proof"
+    ],
+    [
+      "composer",
+      "prompt"
+    ]
+  ],
+  "bytes": 426201,
+  "native_prefix_bytes": 16384,
+  "sha256": "71cc7b44d73e94a23b083e9541fb97c7ff126c299f5573c5d9ddef3c2cc311c6",
+  "runtime_sha256": "bee22dad68f99fa63f603b246f15ba2b3389c63a06d7dad7946479e26c8fc818"
+}
+Confirmed publication order for the stream, prompt, vector and batch studies.
+. -m unittest test_proof
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 2.552s
+
+OK
+streams -m unittest test_streams
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.101s
+
+OK
+words emit.py
+7296 612 98fb025cbc96bfdf3a3fb5004c81a71ac6d9e44a9aaea64fa2b4841d0e2e5c01
+words -m unittest test_words
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.418s
+
+OK
+lanes machine.py
+7072 476 77af409e46c6c298eee9d519d66f3fe50d01280ae55a918da09efedca003597b
+lanes -m unittest test_lanes
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.218s
+
+OK
+lanes measure.py verify
+First qualifying sizes {'text': 437552, 'curve': 65536}
+batch packager.py
+8452 891 71d4557b51731720f127ed419f300cfbae482855e816929a7cb9379529bf003d
+batch -m unittest test_batch
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.896s
+
+OK
+batch time_batch.py verify
+{'create_ns': {'ratio': 73.079771, 'interval': [62.093471, 90.644253], 'required': 10.0, 'pass': True}, 'through_ns': {'ratio': 1.737757, 'interval': [1.678499, 1.765797], 'required': 1.1, 'pass': True}}
+studio wordpage.py --verify
+64829 a3291c270631d80c334c9e1cf4af62c1ff8354506769f670fdac686ce6f6153e
+words timing.py verify
+True {'median_ratio': 1.36234, 'interval': [1.333812, 1.407967], 'faster': 128, 'slower': 0, 'tied': 0}
+streams replay.py markers --verify
+markers 16 logs {'input_bytes': 71436, 'output_bytes': 70568, 'crlf': 868, 'checks': 228}
+streams replay.py transport --verify
+transport 192 logs {'input_bytes': 745919, 'output_bytes': 729575, 'crlf': 16344, 'checks': 4920}
+lab verify.py --history --full --ports --browser
+Checked 18 records, 107 source references and three frozen networks.
+Checked publication order and frozen contents for 27 files.
+Checking bench.py verify
+{
+  "scalar_vs_gcc0": {
+    "build": {
+      "median_ratio": 335.81588,
+      "interval_95": [
+        311.34399,
+        350.63497
+      ]
+    },
+    "total": {
+      "median_ratio": 9.10758,
+      "interval_95": [
+        8.33711,
+        10.09262
+      ]
+    }
+  },
+  "vector_vs_gcc0": {
+    "build": {
+      "median_ratio": 247.13624,
+      "interval_95": [
+        238.52138,
+        267.67465
+      ]
+    },
+    "total": {
+      "median_ratio": 23.18507,
+      "interval_95": [
+        22.17756,
+        23.65929
+      ]
+    }
+  },
+  "cli_vs_gcc0": {
+    "build": {
+      "median_ratio": 0.47185,
+      "interval_95": [
+        0.30411,
+        0.47921
+      ]
+    },
+    "total": {
+      "median_ratio": 0.48766,
+      "interval_95": [
+        0.32296,
+        0.49885
+      ]
+    }
+  },
+  "scalar_vs_gcc2": {
+    "build": {
+      "median_ratio": 337.21145,
+      "interval_95": [
+        309.40362,
+        352.02765
+      ]
+    },
+    "total": {
+      "median_ratio": 9.42178,
+      "interval_95": [
+        8.32728,
+        10.38024
+      ]
+    }
+  },
+  "vector_vs_gcc2": {
+    "build": {
+      "median_ratio": 256.11109,
+      "interval_95": [
+        241.08708,
+        271.73546
+      ]
+    },
+    "total": {
+      "median_ratio": 23.05186,
+      "interval_95": [
+        21.91174,
+        23.41073
+      ]
+    }
+  },
+  "cli_vs_gcc2": {
+    "build": {
+      "median_ratio": 0.47352,
+      "interval_95": [
+        0.3249,
+        0.47813
+      ]
+    },
+    "total": {
+      "median_ratio": 0.47816,
+      "interval_95": [
+        0.34414,
+        0.49194
+      ]
+    }
+  },
+  "neural_vs_exact": {
+    "build": {
+      "median_ratio": 0.86692,
+      "interval_95": [
+        0.66735,
+        1.1436
+      ]
+    },
+    "total": {
+      "median_ratio": 0.95905,
+      "interval_95": [
+        0.8976,
+        1.0656
+      ]
+    }
+  }
+}
+Checking writers.py verify
+11 accepted by model {'create': {'ratio': 7.39465, 'interval': [7.02662, 9.49983]}, 'total': {'ratio': 4.25043, 'interval': [3.94851, 4.47015]}}
+Checking tiny.py verify
+True {'create': {'median_ratio': 0.933105, 'interval': [0.903838, 1.097488], 'faster': 57, 'tied': 0, 'slower': 71}, 'total': {'median_ratio': 1.064373, 'interval': [1.03819, 1.106066], 'faster': 84, 'tied': 0, 'slower': 44}}
+Checking -m unittest test_lab test_writers
+...........................
+----------------------------------------------------------------------
+Ran 27 tests in 2.699s
+
+OK
+Checking direct.py check
+20 literal bodies, 8832860 pixel outputs checked, e0d6ea9f1df52c167bc40afa92a78b04fa14d716205df11d901cbe469ff77fea
+Checking build.py --verify
+Proof-Studio.html 904858 3262818315e794f2ce8360388bca4e7078cb43dab0c11aea495f4ee395b67439
+Checking bitpage.py --verify
+Bit-Writer.html 2024817 0fb83f47baf6dce8c47ec17fb628c2f973ea6f3bc88d0963ce7260ec861799b2
+Checking learn.py verify
+{'population': {'programs': 837931, 'functions': 85258, 'collisions': 752673, 'training': 70048, 'held_out': 15210, 'new_by_depth': [1, 30, 606, 8121, 76500]}, 'held_out_digest': 'e55e8d11612e8598b7be2838c1c4ea47454bea3915fcb0c5368e9c3c9bd09f57', 'training_sha256': 'b383e4e9617839cb9ec5bfd5cd76cb1dea4550052f5dd8c494c6d8c1f5cb6757', 'response_and_choice_sha256': '05aee2cac66beef4a4d0f96d98fc433a34a2cd9df2f3af053ec285d75e014df6', 'misses': 5433, 'top1_token_accuracy': [0.7890203813280736, 0.5685075608152531, 0.4046679815910585, 0.4172912557527942], 'neural': {'1': 630, '16': 5537, '64': 9777}, 'position_frequency': {'1': 0, '16': 0, '64': 0}}
+Checking reason.py --verify
+{'weights_sha256': '77e9f7dea049d51613311c283b81f692845e7ea0f75d5e44b55297fa7d47a800', 'backward': {'responses': 15210, 'choice_sha256': '1b7a67779236889a3624b335fed40399cf13f70269d85a699fd20143b1bf7454', 'index_size': 637, 'order': {'short_first': {'prefixes': {'mean': 97.875674, 'median': 80.0, 'p95': 231, 'worst': 455}, 'proposals': {'mean': 319.76167, 'median': 213.0, 'p95': 998, 'worst': 3754}}, 'neural_order': {'prefixes': {'mean': 2.405983, 'median': 1.0, 'p95': 8, 'worst': 130}, 'proposals': {'mean': 7.461473, 'median': 3.0, 'p95': 22, 'worst': 814}}}}, 'repair': {'miss': 8724, 'repaired_with_one_substitution': 5856, 'first_guess': 630}, 'queries': {'first_greedy_pixel': 117, 'cases': 64, 'library': 85258, 'probes': {'adaptive': {'mean': 4.1875, 'median': 4.0, 'p95': 7, 'worst': 8}, 'even': {'mean': 26.890625, 'median': 23.5, 'p95': 64, 'worst': 66}, 'sequential': {'mean': 147.671875, 'median': 137.0, 'p95': 253, 'worst': 253}}}}
+Checking validate.py --verify
+1280 tasks verified, 3840 programs
+2560 tasks verified, 7680 programs
+3840 tasks verified, 11520 programs
+5120 tasks verified, 15360 programs
+6400 tasks verified, 19200 programs
+7680 tasks verified, 23040 programs
+8960 tasks verified, 26880 programs
+10240 tasks verified, 30720 programs
+11520 tasks verified, 34560 programs
+12800 tasks verified, 38400 programs
+14080 tasks verified, 42240 programs
+15210 tasks verified, 45630 programs
+{'task_count': 15210, 'programs': 45630, 'raster_runs': 96, 'edge_runs': 2016, 'filter_processes': 47646, 'factory_processes': 60, 'total_pixel_outputs_checked': 431652330}
+Checking depth.py --verify
+512 length-five functions
+1024 length-five functions
+1536 length-five functions
+2048 length-five functions
+2560 length-five functions
+3072 length-five functions
+3584 length-five functions
+4096 length-five functions
+{'strategies': {'short': {'mean': 369.880371, 'median': 246.0, 'p95': 1147, 'worst': 3531}, 'transitions': {'mean': 113.712891, 'median': 9.0, 'p95': 629, 'worst': 3119}, 'neural': {'mean': 11.196289, 'median': 5.0, 'p95': 32, 'worst': 1479}}, 'paired': {'short': {'neural_wins': 4089, 'ties': 0, 'neural_losses': 7, 'mean_reduction': 358.68408203125, 'mean_ratio': 33.03597906672481, 'paired_interval': [347.666015625, 370.157958984375]}, 'transitions': {'neural_wins': 2362, 'ties': 786, 'neural_losses': 948, 'mean_reduction': 102.5166015625, 'mean_ratio': 10.15630178805059, 'paired_interval': [94.8232421875, 110.397216796875]}}, 'functions': 4096, 'draws': 24669, 'outputs_checked': 34076808, 'prefix_count': 637, 'suffix_count': 8758, 'all_neural_means_lower': True}
+Checking bitstudy.py --verify
+Four raw {'malformed': 14705, 'collapsed': 26, 'exact': 372, 'incorrect': 104, 'short': 3}
+Four constrained {'exact': 3532, 'incorrect': 7198, 'collapsed': 3139, 'short': 1341}
+Six {'draws': 63939, 'excluded_functions': 616367}
+Six raw {'malformed': 3946, 'exact': 96, 'no_suffix': 29, 'collapsed': 25}
+Six constrained {'exact': 1076, 'no_suffix': 1558, 'collapsed': 1430, 'short': 32}
+Six original {'exact': 842, 'collapsed': 1838, 'no_suffix': 1416}
+Six short {'no_suffix': 4080, 'exact': 16}
+Six transitions {'no_suffix': 3020, 'exact': 1076}
+Raw less original success fractions {'raw_only': 23, 'original_only': 769, 'ties': 3304, 'difference': -0.18212890625, 'interval': [-0.1943359375, -0.169677734375]}
+Checking causal_study.py --verify
+New targets {'draws': 65042, 'excluded': 620463}
+Fresh causal {'collapsed': 744, 'no_suffix': 1883, 'exact': 1379, 'malformed': 88, 'short': 2}
+Fresh raw {'malformed': 3960, 'exact': 83, 'collapsed': 22, 'no_suffix': 31}
+Fresh constrained {'collapsed': 1355, 'no_suffix': 1644, 'exact': 1073, 'short': 24}
+Fresh original {'collapsed': 1877, 'no_suffix': 1446, 'exact': 773}
+Fresh transitions {'no_suffix': 3036, 'exact': 1060}
+Diagnostic four {'exact': 6129, 'incorrect': 7197, 'short': 977, 'collapsed': 799, 'malformed': 108}
+Diagnostic six {'collapsed': 747, 'exact': 1418, 'no_suffix': 1851, 'malformed': 79, 'short': 1}
+Causal minus parallel raw {'causal_only': 1298, 'other_only': 2, 'both': 81, 'neither': 2715, 'difference': 0.31640625, 'interval': [0.30224609375, 0.33056640625]}
+Checking validate_brain.py --verify
+2560 neural processes, {'executed': 1495, 'refused': 1065}
+5120 neural processes, {'executed': 2697, 'refused': 2423}
+7680 neural processes, {'executed': 3421, 'refused': 4259}
+10240 neural processes, {'executed': 3823, 'refused': 6417}
+12800 neural processes, {'executed': 5063, 'refused': 7737}
+15210 neural processes, {'executed': 6129, 'refused': 9081}
+{'executed': 6129, 'refused': 9081} mismatches 0 output bytes 51747147
+Checking validate_join.py --verify
+held 8192 written and executed
+held 15210 written and executed
+training 8192 written and executed
+training 16384 written and executed
+training 24576 written and executed
+training 32768 written and executed
+training 40960 written and executed
+training 49152 written and executed
+training 57344 written and executed
+training 65536 written and executed
+training 70048 written and executed
+depth5 4096 written and executed
+alternating 256 written and executed
+{'held': {'programs': 15210, 'outputs_checked': 128418030, 'form': 'arithmetic'}, 'training': {'programs': 70048, 'outputs_checked': 591415264, 'form': 'arithmetic'}, 'depth5': {'programs': 4096, 'outputs_checked': 34582528, 'form': 'lookup'}, 'alternating': {'programs': 256, 'outputs_checked': 2161408, 'form': 'lookup'}}
+Checking validate_ports.py --verify
+512 functions on both targets
+1024 functions on both targets
+1536 functions on both targets
+2048 functions on both targets
+2560 functions on both targets
+3072 functions on both targets
+3584 functions on both targets
+4096 functions on both targets
+4608 functions on both targets
+5120 functions on both targets
+5632 functions on both targets
+6144 functions on both targets
+6656 functions on both targets
+7168 functions on both targets
+7680 functions on both targets
+8192 functions on both targets
+8704 functions on both targets
+9216 functions on both targets
+9728 functions on both targets
+10240 functions on both targets
+10752 functions on both targets
+11264 functions on both targets
+11776 functions on both targets
+12288 functions on both targets
+12800 functions on both targets
+13312 functions on both targets
+13824 functions on both targets
+14336 functions on both targets
+14848 functions on both targets
+15210 functions on both targets
+{'functions': 15210, 'emulated_processes': 30420, 'real_raster_runs': 64, 'pixel_outputs_checked': 163975502}
+Checking check.py --full --ports
+Checked 10 downloads, preview, presets, targets, keyboard, drawing, C and 10 viewport sizes.
+Native process runs 8 emulated 2
+Agreed on every x86-64 byte and candidate count for 15210 tasks e0872d12a192570d3ac59436d90999db25aa3bda46f507de72fc4202b6045782
+Passed offline with no requests or page errors in Chromium 156.0.8078.79
+Checking check_bits.py --full
+21 presets, 11 native filters, 10 refusals, ten widths
+2560 browser/native matches
+5120 browser/native matches
+7680 browser/native matches
+10240 browser/native matches
+12800 browser/native matches
+15210 decisions, 6129 ELF files, f8cd512cd23854f6402d2ba69e91f553241a87caa6577c218179de97f0c058f9
+No requests or page errors.
+All requested checks passed.
+streams verify.py --verify
+lines 634 bytes 1079 native and 1079 C runs
+spaces 656 bytes 1079 native and 1079 C runs
+paragraphs 800 bytes 3128 native and 3128 C runs
+words validate_words.py
+single {'add_fresh': 1000, 'add_exploratory': 4, 'add_training': 16, 'subtract_fresh': 1000, 'subtract_exploratory': 4, 'subtract_training': 16, 'fixed': 7} 0 mismatches
+compositions {'3_clauses': 1477, '2_clauses': 1034, '4_clauses': 1585} 0 mismatches
+lanes validate_lanes.py
+single {'requests': 1027, 'verified_bytes': 134626349, 'correct': 1027} discrepancies 0
+held 4096 completed
+held 8192 completed
+held 12288 completed
+held {'requests': 15210, 'verified_bytes': 128418030, 'correct': 15210} discrepancies 0
+text 4096 completed
+text {'requests': 6143, 'verified_bytes': 51865349, 'correct': 6143} discrepancies 0
+novel 4096 completed
+novel {'requests': 4096, 'verified_bytes': 34582528, 'correct': 4096} discrepancies 0
+batch validate_batch.py
+earlier 1024 passed, 0 errors
+earlier 2048 passed, 0 errors
+earlier 3072 passed, 0 errors
+earlier 4096 passed, 0 errors
+earlier 5120 passed, 0 errors
+earlier 6143 passed, 0 errors
+additional 1024 passed, 0 errors
+additional 2048 passed, 0 errors
+additional 3072 passed, 0 errors
+additional 4096 passed, 0 errors
+additional 5120 passed, 0 errors
+additional 6144 passed, 0 errors
+additional 7168 passed, 0 errors
+additional 8192 passed, 0 errors
+{'earlier': {'requests': 6143, 'archives': 24, 'programs_checked': 6143, 'distinct': 4609, 'bytes_checked': 2664384961, 'ordered_sha256': '007dc3ea2b607ffbca62a153bf054ebbe46cb0f6f4fc4baeff18f0b4f9b79a28'}, 'additional': {'requests': 8192, 'archives': 32, 'programs_checked': 8192, 'distinct': 8192, 'bytes_checked': 3553091584, 'ordered_sha256': '03ff602695f2ca4ca7f2486153dfd3caa1a5ed1f00fa631229d216a595d4f213'}}
+studio check_words.py --full
+Both layouts, four prompts, bit edits, invalid input and eleven widths passed.
+6143 scalar files matched the native writer. de192e8626748ff3fd58f593cd4511a8885bfaf4586233b34cdd644ebbb08871
+6143 vector files matched the native writer. a456340c59007691a383b5b45ebeb84b4b5f4829c584c018d74d45d9f15daefb
+No requests or page errors.
+studio check_batch.py --full
+Examples, downloads, first and final errors, 256 members and 11 widths passed.
+earlier 6143 matching programs 007dc3ea2b607ffbca62a153bf054ebbe46cb0f6f4fc4baeff18f0b4f9b79a28
+additional 8192 matching programs 03ff602695f2ca4ca7f2486153dfd3caa1a5ed1f00fa631229d216a595d4f213
+No requests or page errors.
+All selected Proof replays passed.

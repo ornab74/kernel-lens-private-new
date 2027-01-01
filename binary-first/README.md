@@ -126,6 +126,9 @@ the application calls and copies the packaged runtime.
 
 ## Reproduce
 
+The [complete replay record](verification/README.md) includes the
+command, tested commit and console output from a fresh GitHub checkout.
+
 To check all three browser bundles, the writer files, model records,
 stream certificates, desktop package and local tests together, run
 `python3 -B replay.py` from here. The quick check uses the wheels
