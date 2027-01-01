@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Proof · Native filter studio</title>
+<style>
+:root{--bg:#f5f6f3;--paper:#fff;--ink:#132d29;--muted:#4c655f;--leaf:#12674f;--line:#d7e1dc;--night:#0c2725;--mint:#92f5c4;--mono:"DejaVu Sans Mono",Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1192px;margin:auto;padding:22px 30px 45px}header,.logo,.toolbar,.row,.sections,.dls,.hist,.output{display:flex;align-items:center;gap:12px}
+header,.row,.toolbar,.hist{justify-content:space-between}header{border-bottom:1px solid var(--line);padding-bottom:20px}
+.logo{letter-spacing:-.045em;font-size:23px;font-weight:730}.logo svg{width:36px}.logo span{letter-spacing:0;font-weight:450;font-size:14px;color:var(--muted)}
+.eyebrow,small,label{font:600 11px/1.45 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}header small{display:flex;gap:8px;align-items:center}
+header small:before{content:"";width:7px;height:7px;border-radius:50%;background:#258261}
+h1{letter-spacing:-.045em;font-size:clamp(28px,3.7vw,42px);line-height:1.12;margin:23px 0 9px;font-weight:650}
+p{margin:0;color:var(--muted)}h2{font-size:17px;font-weight:650;margin:0;letter-spacing:-.02em}.lead{font-size:16px;max-width:800px}
+button,select{border:1px solid var(--line);color:var(--ink);background:var(--paper);cursor:pointer;font:550 14px/1.4 system-ui,sans-serif;border-radius:9px;padding:9px 14px}
+button:hover,select:hover{background:#eef5f0}button:disabled{opacity:.5;cursor:default}button:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #19966e;outline-offset:3px}
+button[aria-pressed="true"]{color:#fff;background:var(--leaf);border-color:var(--leaf)}
+.toolbar,.dls,.sections{flex-wrap:wrap}.toolbar{margin:22px 0 15px}.sections{gap:7px}.toolbar button{padding:7px 12px}
+.toolgrid{display:grid;grid-template-columns:1fr 1.14fr 1fr;gap:14px;align-items:stretch}
+.block{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:19px;min-width:0}
+.block .row{margin-bottom:17px}.hint{font-size:13px;margin-top:13px}.tiny{font-size:12px}
+.axis{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font:12px/1.4 var(--mono);margin-top:7px}
+canvas{display:block;width:100%}#curve{aspect-ratio:1.24;cursor:crosshair;touch-action:none;border-radius:9px}
+#sample{aspect-ratio:4/3;border-radius:10px;object-fit:contain;background:var(--bg)}
+.color{color:var(--leaf)}#coordinate{font:12px var(--mono)}#reset,.smallbutton{font-size:12px;padding:4px 8px}
+.dark{background:var(--night);color:#f6fff9;border-color:var(--night);display:flex;flex-direction:column}
+.dark p,.dark small{color:#b2cbc3}.dark .row{margin-bottom:14px}.dark .eyebrow{color:var(--mint)}
+.method{font-weight:600;font-size:20px;letter-spacing:-.02em;margin-bottom:9px}
+.ops{font:14px/1.7 var(--mono);min-height:116px}.op{display:flex;justify-content:space-between;gap:5px}
+.op span{overflow-wrap:anywhere}.op code{font:13px/1.8 var(--mono);color:var(--mint);letter-spacing:.02em}
+.verdict{font:12px/1.6 var(--mono);color:var(--mint);border-top:1px solid #30534d;padding:13px 0 0;margin-top:auto}
+#method-detail{font-size:13px;line-height:1.5;margin-top:10px}#sample-status{font:12px var(--mono)}
+.output{margin-top:14px;justify-content:space-between;flex-wrap:wrap;padding:18px 22px}
+#file{font:14px var(--mono);font-weight:700}.primary{border-color:var(--leaf);background:var(--leaf);color:#fff}.primary:hover{background:#0e4d3c}
+.secondary{font-size:13px;padding:7px 10px}.dls{gap:8px}
+.lower{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}
+.hist{font-size:14px;gap:10px;align-items:center;margin:10px 0}.hist>span{width:128px;flex:none}.bar{height:10px;background:#dfebe6;flex:1;border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--leaf)}.bar .rule{background:#72978c}.hist b{font:14px var(--mono);min-width:46px;text-align:right}
+pre{overflow:auto;background:#e5ede9;color:#224840;line-height:1.7;padding:14px;border-radius:12px}
+.lower article{min-width:0}#commands{white-space:pre-wrap;overflow-wrap:anywhere}
+#source{max-height:315px;background:#102c27;color:#dff8ee;font-size:14px}
+details{border-top:1px solid var(--line);margin-top:24px;padding:17px 0}summary{font-weight:600;cursor:pointer}details p{margin:10px 0}
+.error{color:#a03121;padding-top:12px}footer{color:var(--muted);font-size:12px}
+@media(max-width:960px){.toolgrid{grid-template-columns:1fr 1fr}.dark{grid-column:1/-1}.ops{min-height:48px;max-width:410px}.verdict{margin-top:16px}.toolbar{align-items:flex-start}.output{padding:17px}.dls{width:100%}}
+@media(max-width:660px){main{padding:15px}.lead{font-size:14px}.toolgrid,.lower{grid-template-columns:1fr}.block{padding:15px}.logo{font-size:20px;gap:8px}.logo span{font-size:12px}header small{font-size:10px;letter-spacing:0}.logo svg{width:29px}header{gap:4px;padding-bottom:13px}.sections{gap:6px}.toolbar button{font-size:12px;padding:7px 9px}.output{padding:14px}.dls .primary{order:-1;width:100%}pre{font-size:12px}.lower{gap:12px}.dls .secondary{flex:1}.hist>span{width:113px;font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="logo"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#102b27"/><path d="M9 15v6m4.5-10v14M18 7v22m4.5-16v10M27 16v4" stroke="#97f8c6" stroke-linecap="round" stroke-width="2"/></svg>Proof<span>Native studio</span></div>
+<small>Offline model</small>
+</header>
+<h1>Draw a curve. Get a Linux program.</h1>
+<p class="lead">Change the output brightness for each input gray level. The model ranks native instructions, and the solver checks all 256 levels before export.</p>
+<noscript>This offline tool needs JavaScript enabled.</noscript>
+<p role="alert" class="error" id="error" hidden></p>
+<div class="toolbar">
+<div class="sections" id="presets" aria-label="Tone curve presets"></div>
+<div class="sections"><label for="arch">Target</label><select id="arch">
+<option value="x86_64">Linux x86-64</option><option value="aarch64">Linux ARM64</option><option value="riscv64">Linux RISC-V 64</option>
+</select></div>
+</div>
+<section class="toolgrid">
+<article class="block">
+<div class="row"><h2>Tone curve</h2><span id="coordinate"></span><button id="reset">Reset</button></div>
+<canvas id="curve" width="620" height="500" tabindex="0" aria-label="Edit brightness. Left and right select the input. Up and down edit its output."></canvas>
+<div class="axis"><span>0</span><span>Input gray level</span><span>255</span></div>
+<p class="hint">Draw directly on the curve. Use the arrow keys for individual levels.</p>
+</article>
+<article class="block">
+<div class="row"><h2>Live output</h2><button id="original" class="smallbutton" aria-pressed="false">Show input</button></div>
+<canvas id="sample" width="760" height="570" aria-label="Image rendered from the Proof application capture"></canvas>
+<p class="hint">One channel of the actual CustomTkinter window. The preview applies the requested curve locally.</p>
+</article>
+<article class="block dark">
+<div class="row"><span class="eyebrow">Native program</span><small id="size"></small></div>
+<div class="method" id="method"></div>
+<div class="ops" id="ops"></div>
+<div class="verdict" id="check" aria-live="polite"></div>
+<p id="method-detail"></p>
+</article>
+</section>
+<section class="block output">
+<div><div id="file"></div><p class="tiny">Reads raw bytes from stdin and writes the result to stdout.</p></div>
+<div class="dls"><button class="secondary" id="input" disabled>Sample input</button><button class="secondary" id="expected" disabled>Expected output</button><button class="primary" id="download" disabled>Download ELF ↓</button></div>
+</section>
+<section class="lower">
+<article>
+<h2>How many candidate programs did it check?</h2>
+<div class="hist"><span>Model order</span><div class="bar"><i id="b-model"></i></div><b id="n-model"></b></div>
+<div class="hist"><span>Short code first</span><div class="bar"><i class="rule" id="b-rule"></i></div><b id="n-rule"></b></div>
+<p id="help" class="hint"></p>
+</article>
+<article>
+<h2>Verify on the selected Linux machine</h2>
+<pre id="commands"></pre>
+<p class="hint">Download all three files to one folder. A successful <code>cmp</code> prints nothing. Only run binaries from a copy you trust.</p>
+</article>
+</section>
+<details>
+<summary>Read the C function recovered from this ELF</summary>
+<p>The reader recognizes the exported bytes and re-encodes them for an exact file comparison. It reconstructs the pixel function below. The surrounding stream loop is fixed.</p>
+<pre id="source"></pre>
+<button class="secondary" id="save-c" disabled>Download pixel.c</button>
+</details>
+<details>
+<summary>How the decoder works and where it stops</summary>
+<p>The local neural network has 159,484 parameters. It learned from 70,048 grayscale functions. It ranks short arithmetic prefixes, and exact search rules out suffixes that would produce the wrong pixels. The search is limited to four fragments. We chose the high contrast preset to illustrate a large difference. Other curves can favor the shorter code order.</p>
+<p>The x86-64 writer can embed the arithmetic directly. If there is no exact arithmetic sequence, a fixed native loop reads a 256-byte table from a non-executable page. ARM64 and RISC-V always use that table form. No pixel data executes as code. The check covers the pixel function. It cannot certify every machine, kernel, stream or file-handling condition.</p>
+<p>This page runs locally and exports only this family of grayscale filters. It does not execute ELF programs in a browser. Use the supplied inputs to verify the exported program on a compatible Linux computer.</p>
+</details>
+<footer>Kernel Lens · Binary-first lab · No network or compiler required</footer>
+</main>
+<script>
+"use strict";
+const data = @@DATA@@;
+@@ENGINE@@
+@@UI@@
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+# Proof Studio
+
+Download [Proof-Studio.html](Proof-Studio.html) and open the saved file in a current
+browser. GitHub displays the source when you click the file. Use **Download raw
+file** to get the working page. The trained model, code, screenshot channel,
+instruction set and executable layouts are all inside. It works offline.
+
+Choose a preset or draw the output intensity for each input value. The left and
+right arrows move the cursor. Up and down adjust a value. Hold Shift for steps
+of eight. **Reset** restores the identity. **Show input** lets you check the
+source pixels. The demonstration image uses the green channel of
+[the desktop window](../hello-proof.png).
+
+Choose the architecture of your Linux machine and download **Sample input**,
+**Expected output** and **Download ELF**. The page prints commands for that
+target. Use a fresh directory, a trusted copy and ordinary user privileges.
+The tiny programs operate on headerless unsigned 8-bit samples. Feeding
+them a compressed image would transform every byte, including the header.
+The raw sample has 760 columns and 570 rows.
+
+## Follow a drawn curve to its bytes
+
+1. JavaScript evaluates the [frozen network](../lab/results/training.json)
+   locally. Its first two output heads score the two halves of a prefix.
+2. The [inverse solver](../lab/BACKWARD.md) pairs prefixes with suffixes.
+   It performs a second search with the same constraints in short-code
+   order so you can see the marginal benefit or cost of ranking.
+3. For x86-64 the first exact solution becomes a variable-length region
+   of arithmetic machine instructions. An unmatched request uses a fixed
+   loop and a read-only table. ARM64 and RISC-V 64 use the table for all
+   curves. There is no C compiler, assembler or linker on this path.
+4. The reader decodes the resulting file, regenerates it, checks every
+   byte, and compares the recovered behavior with all 256 input-output
+   pairs. Expand **Read the C function** for the recovered function.
+   You can save that function without compiling it.
+
+The preview uses the requested values. The host browser never loads the ELF
+as executable code. The 256 checks concern the decoded pixel function. Use
+the downloaded test pair to exercise the whole program. The short-code
+comparison counts candidate functions, excluding index construction and
+model inference. The opening preset was selected for a large difference
+in that count. See the [whole population](../lab/results/backward.json)
+for a fairer comparison.
+
+## Verify or rebuild
+
+Run from this directory with Python 3.11 or later. Verification reads the
+existing lab artifacts. The builder refuses to overwrite files.
+
+```sh
+python3 -B build.py --verify
+python3 -B build.py --out /tmp/my-studio.html
+python3 -B check.py
+OPENBLAS_NUM_THREADS=1 python3 -B check.py --full --ports
+```
+
+The browser test uses Playwright for Python and an installed Chromium on
+Linux x86-64. It denies network access, operates the visible controls,
+checks downloads against the independent Python implementation, runs
+the recognized x86-64 files, and checks layouts down to 320 pixels.
+`--ports` adds QEMU user-mode execution of two foreign downloads.
+`--full` uses NumPy to compare every scalar ELF and both search counts
+against Python on the entire 15,210-function holdout. These tests need an
+executable temporary directory and a browser with BigInt and DecompressionStream.
