@@ -1,0 +1,140 @@
+{
+  "functions": 8192,
+  "groups": 32,
+  "group_size": 256,
+  "rounds": 5,
+  "generated_and_verified": 204800,
+  "stream_bytes": 55500800,
+  "methods": {
+    "original": {
+      "create_ns": {
+        "group_ms": {
+          "median": 172.453342,
+          "p95": 218.240703
+        },
+        "median_per_program_us": 673.645865,
+        "programs_per_second_at_median": 1484.459494,
+        "paired_over_all": 91.586099,
+        "groups_all_faster": 32
+      },
+      "through_ns": {
+        "group_ms": {
+          "median": 354.367668,
+          "p95": 437.316374
+        },
+        "median_per_program_us": 1384.248701,
+        "programs_per_second_at_median": 722.413537,
+        "paired_over_all": 1.936526,
+        "groups_all_faster": 32
+      }
+    },
+    "one": {
+      "create_ns": {
+        "group_ms": {
+          "median": 128.76011,
+          "p95": 169.922144
+        },
+        "median_per_program_us": 502.96918,
+        "programs_per_second_at_median": 1988.193393,
+        "paired_over_all": 73.079771,
+        "groups_all_faster": 32
+      },
+      "through_ns": {
+        "group_ms": {
+          "median": 316.480484,
+          "p95": 362.394247
+        },
+        "median_per_program_us": 1236.251891,
+        "programs_per_second_at_median": 808.89664,
+        "paired_over_all": 1.737757,
+        "groups_all_faster": 32
+      }
+    },
+    "sixteen": {
+      "create_ns": {
+        "group_ms": {
+          "median": 9.135934,
+          "p95": 14.279158
+        },
+        "median_per_program_us": 35.687244,
+        "programs_per_second_at_median": 28021.216658,
+        "paired_over_all": 4.952217,
+        "groups_all_faster": 32
+      },
+      "through_ns": {
+        "group_ms": {
+          "median": 197.335566,
+          "p95": 248.215917
+        },
+        "median_per_program_us": 770.842055,
+        "programs_per_second_at_median": 1297.28262,
+        "paired_over_all": 1.085164,
+        "groups_all_faster": 29
+      }
+    },
+    "all": {
+      "create_ns": {
+        "group_ms": {
+          "median": 2.095787,
+          "p95": 2.612721
+        },
+        "median_per_program_us": 8.186668,
+        "programs_per_second_at_median": 122149.817706,
+        "paired_over_all": 1.0,
+        "groups_all_faster": 0
+      },
+      "through_ns": {
+        "group_ms": {
+          "median": 183.895981,
+          "p95": 217.918289
+        },
+        "median_per_program_us": 718.343676,
+        "programs_per_second_at_median": 1392.091326,
+        "paired_over_all": 1.0,
+        "groups_all_faster": 0
+      }
+    },
+    "resident": {
+      "create_ns": {
+        "group_ms": {
+          "median": 2.68616,
+          "p95": 3.279132
+        },
+        "median_per_program_us": 10.492812,
+        "programs_per_second_at_median": 95303.332638,
+        "paired_over_all": 1.355455,
+        "groups_all_faster": 32
+      },
+      "through_ns": {
+        "group_ms": {
+          "median": 181.433256,
+          "p95": 218.424828
+        },
+        "median_per_program_us": 708.723656,
+        "programs_per_second_at_median": 1410.98719,
+        "paired_over_all": 0.984596,
+        "groups_all_faster": 12
+      }
+    }
+  },
+  "primary": {
+    "create_ns": {
+      "ratio": 73.079771,
+      "interval": [
+        62.093471,
+        90.644253
+      ],
+      "required": 10.0,
+      "pass": true
+    },
+    "through_ns": {
+      "ratio": 1.737757,
+      "interval": [
+        1.678499,
+        1.765797
+      ],
+      "required": 1.1,
+      "pass": true
+    }
+  }
+}
