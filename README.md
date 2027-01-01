@@ -12,6 +12,7 @@ Use a [small checkout](binary-first/CHECKOUT.md) to skip the archived
 kernel builds.
 Try the [prompt-to-executable demo](binary-first/words/README.md),
 the [batch writer for up to 256 programs](binary-first/batch/README.md),
+the [standalone checker for the whole archive](binary-first/check/README.md),
 the [standalone neural writer](binary-first/lab/README.md), the
 [offline filter studio](binary-first/studio/README.md) or the
 [CustomTkinter prompt demo](binary-first/README.md). The neural executable
@@ -45,7 +46,7 @@ The wider x86-64 comparison pairs `broadopt` with `broadbase`. It combines three
 | Suite | Workloads | Kernel | Including userspace |
 |---|---:|---:|---:|
 | Main workloads | 35 | −7.472% | −1.749% |
-| Applications | 7 | −6.155% | 
+| Applications | 7 | −6.155% | −0.666% |
 | Node Exporter | 3 | −11.325% | −0.822% |
 | PostgreSQL | 4 | −5.679% | −0.761% |
 
