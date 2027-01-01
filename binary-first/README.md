@@ -1,0 +1,106 @@
+# Proof
+
+![The generated CustomTkinter window displaying hello proof](hello-proof.png)
+
+[Download the Linux x86-64 executable](hello-proof) · [Open the native writer](native.py) · [Read the prompt model](engine.py)
+
+The first output of this experiment is a program you can run. It displays
+**hello proof**, accepts a short prompt, generates a new native program in
+memory and decodes that program to update the preview. **Save executable**
+writes a separate ELF file. **View source** reads back the native
+calls and lets you save an editable Python project.
+
+## Run it
+
+Use a graphical Linux session. The native executable targets x86-64,
+glibc, `libpython3.13.so.1.0` and Python 3.13 with Tk. On Debian 13 the
+relevant packages are `libpython3.13` and `python3-tk`. The executable
+includes CustomTkinter 5.2.2, darkdetect 0.8.0 and packaging 25.0.
+Use a trusted copy and compare its SHA-256 with [the checksum](SHA256SUMS).
+
+```sh
+cd binary-first
+sha256sum -c SHA256SUMS
+chmod +x hello-proof
+./hello-proof
+```
+
+For a different Python installation, the same file doubles as a Python
+zip application. Run `python3 -I hello-proof` with Python 3.10 or later
+and Tk. This fallback interprets the decoded widget calls. For a native
+build targeting a different supported CPython library, use for example
+`python3 -I hello-proof --python 12 --output proof-312`.
+
+Try these prompts. Use quotes to keep the words inside a message literal.
+
+- `Show "hello proof" in mint`
+- `A violet counter called "Small wins"`
+- `A blue clock titled "Local time"`
+
+Press Enter or **Build**. The counter has plus and minus controls.
+Ctrl+L selects the prompt. Ctrl+S exports the current window. Output
+files and recovered project folders must have new names. No cloud model,
+API key, compiler, link editor or network is required to create a variant.
+
+## Verify the binary-to-source round trip
+
+```sh
+./hello-proof --inspect
+./hello-proof --prompt 'A blue clock titled "Local time"' --output my-clock
+./my-clock --source
+./my-clock --recover my-project
+python3 my-project/window.py --output second-clock
+cmp my-clock second-clock
+./my-clock --smoke-test
+```
+
+Only the last command needs a display. It opens the window, reads the
+actual text on screen, exercises the counter, clock and Build controls,
+opens the source view and exits. To edit a recovered project, change
+the calls in `window.py`. The three widget functions are `message`,
+`counter` and `clock`. Run `python3 my-project/window.py` to preview it.
+
+## What is native
+
+An LLM wrote the x86-64 instruction encodings, ABI setup, ELF layout,
+relocations, inverse decoder and desktop runtime for this experiment.
+The local prompt engine learns two small text classifiers from 64
+illustrative phrases. It picks a widget and color. The quoted words
+travel separately as data. Unknown requests can be misclassified.
+This is a deliberately small language for generating windows.
+
+The [writer](native.py) emits a position-independent ELF with separate
+read-only data, executable code and writable imports. The native program
+initializes isolated CPython and issues three widget calls in its
+150-byte `.proofui` section. Each instruction sequence loads the
+method and literal addresses relative to the instruction pointer. The
+decoder reads those operands and requires exact re-encoding of the
+16 KiB native prefix. Inspect it with the following commands.
+
+```sh
+readelf -lW hello-proof
+objdump -d -j .proofui hello-proof
+```
+
+An identical appended ZIP supplies the shared runtime and dependencies
+for all variants. CustomTkinter uses its regular Python and Tk rendering
+stack. CPython can translate the shared Python modules to bytecode at
+startup. The native GUI program skips a per-window source build. The
+runtime, libraries and operating system were built previously. Recognition
+of the native prefix does not authenticate the ZIP or validate untrusted
+files. Recovery is limited to this exact vocabulary. It reconstructs
+the application calls and copies the packaged runtime.
+
+## Reproduce
+
+```sh
+python3 -B build.py hello-proof --verify
+python3 -B -m unittest test_proof -v
+```
+
+The builder downloads three pinned wheels from PyPI and verifies each
+SHA-256 before use. For offline reproduction, give it `--wheels my-project/wheel`
+after recovering the project above. The wheels include upstream license
+files in their `.dist-info` directories. [Dependency notices](NOTICE.md)
+identify the projects and versions. Desktop tests require a display.
+The native launch test requires the target runtime.
