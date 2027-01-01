@@ -146,6 +146,28 @@ its own manifest. To test archived images instead, use fresh result
 directories and copy in only the corresponding `evidence/builds` folder.
 Set `--images` to the restored directory in the commands that follow.
 
+### Check the return to an unmodified build
+
+The builder reuses an object tree within each release. Immediately after
+the last variant, the edited source files are back at their original
+contents, but the most recent build still reflects the last variant.
+Run this optional check once per completed series, before disposing
+of its tree. It builds the unmodified version again and compares the
+resulting boot image, linked ELF and every module with the initial
+reference. It also checks the metadata and the source hashes.
+
+```sh
+for v in 6.12.123 6.12.122; do
+    python3 -m hyperscale.unseen.rebuild "$work/build-$v" --release "$v" --dest "$run"
+done
+python3 -m hyperscale.unseen.rebuild "$work/build-6.12.100" \
+    --release 6.12.100 --dest "$work/second"
+```
+
+The `return-to-stock-*.json` records make an incremental build error at
+the end of a series observable. A matching reference cannot rule out
+every transient error in an intermediate build.
+
 ### Repeat the first study
 
 Run the calibration before collecting any candidates. The two freezes
