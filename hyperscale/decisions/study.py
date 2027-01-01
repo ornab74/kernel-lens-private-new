@@ -1,4 +1,4 @@
-"""Offline secondary analyses of two *complete* performance evaluations."""
+"""Offline secondary analyses of complete performance evaluations."""
 
 import argparse
 from collections import defaultdict
@@ -7,6 +7,7 @@ from fractions import Fraction
 from math import comb
 from pathlib import Path
 
+from ..forward import design as forward
 from ..transport.design import DATA as SECOND, NEW, RELEASE, schedule as challenge
 from ..unseen.design import DATA, LAB, RECIPES, RELEASES, require, schedule
 from ..unseen.records import PANELS, digest, inspect_pack, path_for, read, tag, write_or_verify
@@ -43,9 +44,10 @@ def probabilities(forecast, previous, budget):
 def budgets(rows):
     by_cell = group(rows, "build")
     by_cycle = group(rows, "cycle")
-    require(len(by_cell) == 24 and len(by_cycle) in (3, 5), "wrong rank study population")
+    n = len(by_cell)
+    require((n, len(by_cycle)) in ((24, 3), (24, 5), (38, 4)), "wrong rank study population")
     expected = {k[0] for k in by_cell}
-    require(all(len(v) == 24 and {r["build"] for r in v} == expected for v in by_cycle.values()),
+    require(all(len(v) == n and {r["build"] for r in v} == expected for v in by_cycle.values()),
             "unbalanced cycles")
     methods = sorted(rows[0]["predictions_pct"])
     fixed = {m: {k[0]: cell[0]["predictions_pct"][m] for k, cell in by_cell.items()}
@@ -53,16 +55,16 @@ def budgets(rows):
     require(all(r["predictions_pct"][m] == fixed[m][r["build"]] for r in rows for m in methods),
             "forecast depends on hidden cycle")
     fixed["random"] = dict.fromkeys(fixed[methods[0]], 0)
-    scores = {b: defaultdict(list) for b in BUDGETS}
+    scores = {b: defaultdict(list) for b in (*BUDGETS, n)}
     for (cycle,), test in sorted(by_cycle.items()):
         other = {k[0]: avg(r["measured_pct"] for r in v if r["cycle"] != cycle)
                  for k, v in by_cell.items()}
         label = {r["build"]: r["measured_pct"] for r in test}
-        for budget in BUDGETS:
+        for budget in scores:
             for method, points in fixed.items():
                 choice = probabilities(points, other, budget)
                 scores[budget][method].append(sum(float(p)*label[k] for k, p in choice.items()))
-    all_candidates = avg(scores[24]["random"])
+    all_candidates = avg(scores[n]["random"])
     report = {}
     for b, results in scores.items():
         uniform = avg(results["random"])
@@ -70,13 +72,16 @@ def budgets(rows):
                               "advantage_over_random_pp": uniform-avg(values),
                               "gap_to_all_pp": avg(values)-all_candidates}
                           for k, values in results.items()}
-    require(all(abs(v["gap_to_all_pp"]) < 1e-10 for v in report["24"].values()),
+    require(all(abs(v["gap_to_all_pp"]) < 1e-10 for v in report[str(n)].values()),
             "shortlist of all builds must give the same outcome")
     return report
 
 
 def raw_standard(dest, release, recipes):
-    assignments = challenge("standard") if release == RELEASE else schedule(release, "standard")
+    if release == forward.RELEASE:
+        assignments = forward.schedule("standard")
+    else:
+        assignments = challenge("standard") if release == RELEASE else schedule(release, "standard")
     seals = read(dest/f"images-{release}.json")["images"]
     receipts = read(dest/"trial-hashes.json")
     data = {}
@@ -135,19 +140,18 @@ def stress(rows, raw, forecast, method):
 
 
 def process(dest, release):
-    second = release == RELEASE
-    population = NEW if second else RECIPES
+    population = {RELEASE: NEW, forward.RELEASE: forward.CANDIDATES}.get(release, RECIPES)
     doc = read(dest/"results.json")
     require(all(digest(dest/k) == v for k, v in doc["hashes"].items()), "changed result inputs")
     points = read(dest/"forecasts.json")["standard"]
     require(digest(dest/"forecasts.json") == (read(dest/"lock.json")["files"]["forecasts.json"]
-            if second else read(dest/"lock.json")["forecasts_sha256"]), "forecasts differ")
+            if release not in RELEASES else read(dest/"lock.json")["forecasts_sha256"]), "forecasts differ")
     rows = [r for r in read(dest/"pairs.json") if r["panel"] == "standard"
-            and r.get("release", RELEASE) == release and r["build"] in population]
+            and r.get("release", release) == release and r["build"] in population]
     require(all(r["predictions_pct"] == points[r["build"]]["suite_pct"] for r in rows),
             "prediction not from lock")
     raw = raw_standard(dest, release, population)
-    method = "updated" if second else "field"
+    method = {RELEASE: "updated", forward.RELEASE: "ensemble"}.get(release, "field")
     return {"source": digest(dest/"results.json"), "pairs": len(rows),
             "shortlists": budgets(rows), "workloads": stress(rows, raw, points, method)}
 
@@ -155,13 +159,15 @@ def process(dest, release):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("mode", choices=("score", "verify"))
-    cli.add_argument("--release", choices=(*RELEASES, RELEASE))
+    cli.add_argument("--release", choices=(*RELEASES, RELEASE, forward.RELEASE))
     cli.add_argument("--first", type=Path, default=DATA)
     cli.add_argument("--second", type=Path, default=SECOND)
+    cli.add_argument("--third", type=Path, default=forward.DATA)
     cli.add_argument("--out", type=Path, default=HERE/"results")
     args = cli.parse_args()
-    for version in ([args.release] if args.release else [*RELEASES, RELEASE]):
-        summary = process(args.second if version == RELEASE else args.first, version)
+    for version in ([args.release] if args.release else [*RELEASES, RELEASE, forward.RELEASE]):
+        root = {RELEASE: args.second, forward.RELEASE: args.third}.get(version, args.first)
+        summary = process(root, version)
         write_or_verify(args.out/(version+".json"), rounded(summary), args.mode == "verify")
         method = summary["workloads"]["method"]
         print(version, "one-candidate choice", rounded(summary["shortlists"]["1"][method]),

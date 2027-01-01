@@ -37,6 +37,14 @@ class DecisionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "hidden cycle"):
             budgets(rows)
 
+    def test_forward_shortlists_use_all_38_as_ceiling(self):
+        rows = [{"cycle": cy, "build": str(i), "measured_pct": -i,
+                 "predictions_pct": {"order": -i, "flat": 0}} for cy in range(4) for i in range(38)]
+        stats = budgets(rows)
+        self.assertEqual(set(stats), {"1", "3", "6", "24", "38"})
+        self.assertEqual(stats["38"]["random"]["held_out_pct"], stats["1"]["order"]["held_out_pct"])
+        self.assertEqual(stats["38"]["flat"]["mean_change_pct"], -37)
+
 
 if __name__ == "__main__":
     unittest.main()

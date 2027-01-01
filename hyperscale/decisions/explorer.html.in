@@ -62,6 +62,7 @@ td:first-child{max-width:128px;overflow-wrap:anywhere}.method{grid-template-colu
 <div><h2>Inside one build</h2><label>Edit combination<select id="build"></select></label>
 <div class="outcome"><div><span class="small">Forecast</span><strong id="predicted"></strong></div>
 <div><span class="small">Measured mean</span><strong id="observed"></strong></div></div>
+<small id="band" aria-live="polite"></small>
 <table><thead><tr><th>Cycle</th><th>Measured</th><th>Abs. error</th></tr></thead><tbody id="cycles"></tbody></table>
 <small>Every cycle uses an assigned control. Multiple builds can share a control. Individual errors are in percentage points.</small>
 </div>
@@ -69,7 +70,7 @@ td:first-child{max-width:128px;overflow-wrap:anywhere}.method{grid-template-colu
 <table><thead><tr><th>Job</th><th>Forecast</th><th>Observed</th><th>Gap (pp)</th></tr></thead><tbody id="jobs"></tbody></table></div>
 </section>
 <footer class="foot"><strong>Reading this evidence</strong>
-<p>Linux 6.12.123 and 6.12.122 are the original composition study. The separate 6.12.100 experiment tests transport to an earlier release. Its repeated combinations are shown separately. The bar chart is specific to your selected panel and release. Study decisions use the full preregistered populations.</p>
+<p>Linux 6.12.123 and 6.12.122 are the original composition study. The 6.12.100 experiment tests an earlier release, with repeated combinations shown separately. Linux 6.12.124 tests the remaining 38 combinations on a newer release. The bars show one suite and release. Study decisions use the full registered populations.</p>
 <p>Instruction counts measure work under emulation. They do not establish native throughput, latency or production safety.</p>
 <details><summary>Forecast lock for this study</summary><code id="lock"></code></details></footer>
 </main>
@@ -79,17 +80,23 @@ td:first-child{max-width:128px;overflow-wrap:anywhere}.method{grid-template-colu
 const $=id=>document.getElementById(id);
 const {data,titles}=JSON.parse($("payload").textContent);
 const panels={standard:"Standard suite",applications:"Application suite",exporter:"Node Exporter",postgres:"PostgreSQL 17",anchors:"Standard · repeated recipes"};
-const methods={updated:"Updated",field:"Field",reprofiled:"Reprofiled",exposure:"Exposure",joint:"Joint",sum:"Sum",nearest:"Nearest",historical:"Historical",zero:"Zero"};
+const methods={ensemble:"Ensemble",empirical:"Zero prior",corrected:"Field prior",diagonal:"Diagonal",updated:"Updated",field:"Field",reprofiled:"Reprofiled",exposure:"Exposure",joint:"Joint",sum:"Sum",nearest:"Nearest",historical:"Historical",zero:"Zero"};
 const checks={quality:"quality evidence",positive_in_both_releases:"improvement in both releases",
 relative_gain_at_least_10_percent:"10% lower error than the standalone sum",
 positive_interval:"positive lower confidence limit",standard_mean:"mean error at most 0.20 pp",
 standard_p95:"95th percentile error at most 0.50 pp",sum_gain:"improvement over the standalone sum",
 improves_on_both_field_models:"improvement over both earlier forecasts",
+gain_over_reprofiled:"gain over the reprofiled field",gain_over_updated:"gain over the updated field",
+prior_contribution:"evidence for the field prior",standard_gain:"standard suite improvement over the sum",
 applications:"application suite",postgres:"PostgreSQL suite",exporter:"Node Exporter suite"};
 const descriptions={
+ensemble:"Averages eight selections of the prior and correction strength. Each fit accounts for comparisons sharing the same control.",
+empirical:"Fits job corrections to all previous comparisons, starting from zero. Uses no field rates.",
+corrected:"Starts every fit from the field forecast and learns job corrections from prior comparisons.",
+diagonal:"Repeats ensemble training while ignoring the correlation from shared controls.",
 updated:"Uses earlier paired observations to update shared and job-specific rates, then applies the new reference exposures.",
 field:"Uses 14 learned channels, including four interaction terms, with the historical reference workloads.",
-reprofiled:"Keeps the original rates and replaces the reference exposures and counts with Linux 6.12.100 measurements.",
+reprofiled:"Keeps the original rates and replaces reference exposures and counts with measurements on the selected release.",
 exposure:"Fits ten event channels using only individual historical edits and the reference.",
 joint:"Corrects the standalone sum with observed historical joint effects.",
 sum:"Adds the historical cost changes of the component edits.",
@@ -154,6 +161,8 @@ function render(){
   }
   draw(chart,method,active.id);
   const forecast=active.prediction[method];$("predicted").textContent=pct(forecast);$("observed").textContent=pct(active.mean);
+  $("band").textContent=method===release.method&&Number.isFinite(chart.band)
+    ?"Historical range for one run, "+pct(forecast-chart.band)+" to "+pct(forecast+chart.band)+". Coverage can change on new builds.":"";
   $("cycles").replaceChildren();active.runs.forEach((v,i)=>row($("cycles"),[i+1,pct(v),format(Math.abs(v-forecast))]));
   const jobs=chart.jobs.map((k,i)=>[titles[k],active.byJob[method][i],active.actual[i]]);
   const gap=a=>Math.abs(a[1]-a[2]);jobs.sort((a,b)=>gap(b)-gap(a));
