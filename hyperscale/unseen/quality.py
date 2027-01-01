@@ -13,8 +13,8 @@ from .records import (PANELS, digest, pack, put, read, reference, unpack, valida
 FILES = ("serial.txt", "trial.json")
 
 
-def assignments(release):
-    for name in ALL:
+def assignments(release, names=ALL):
+    for name in names:
         for mode in ("kunit", "audit"):
             yield {"release": release, "build": name, "mode": mode}
 
@@ -23,7 +23,7 @@ def location(dest, case):
     return dest / "quality" / case["release"] / f'{case["build"]}-{case["mode"]}.json.gz'
 
 
-def inspect(raw, case, key):
+def inspect(raw, case, key, *, kunit_expected=None):
     mode = case["mode"]
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp)
@@ -41,7 +41,8 @@ def inspect(raw, case, key):
         reconstructed = validate(log, ["noop", *PANELS["standard"]], mode, folder)
         require(all(actual[k] == v for k, v in reconstructed.items()), "quality record changed")
         if mode == "kunit":
-            expected = read(LAB / "logs/base/kunit/trial.json")
+            expected = (read(LAB / "logs/base/kunit/trial.json")
+                        if kunit_expected is None else kunit_expected)
             require(f'Linux version {case["release"]} ' in log and all(
                 actual[k] == expected[k] for k in ("passed", "skipped", "suites")),
                 "different KUnit coverage or kernel version")
@@ -58,14 +59,15 @@ def inspect(raw, case, key):
                 "swap_in": actual["audit"][1]["swap_in"], "jobs": len(actual["cases"])-1}
 
 
-def verify(dest, release, keys):
+def verify(dest, release, keys, *, names=ALL, kunit_expected=None):
     records = {}
-    expected = {location(dest, c) for c in assignments(release)}
+    require(set(keys) == set(names), "wrong quality population")
+    expected = {location(dest, c) for c in assignments(release, names)}
     require(set((dest / "quality" / release).glob("*.json.gz")) == expected,
             "quality evidence missing or unexpected")
-    for case in assignments(release):
+    for case in assignments(release, names):
         path = location(dest, case)
-        result = inspect(path.read_bytes(), case, keys[case["build"]])
+        result = inspect(path.read_bytes(), case, keys[case["build"]], kunit_expected=kunit_expected)
         records[path.name] = dict(result, sha256=digest(path))
     return records
 
@@ -73,6 +75,12 @@ def verify(dest, release, keys):
 def collect(dest, runtime, release, images, scratch, workers):
     from .protocol import check_lock
     keys = check_lock(dest, release)
+    run_checks(dest, runtime, release, images, scratch, workers, keys)
+
+
+def run_checks(dest, runtime, release, images, scratch, workers, keys, *, names=ALL,
+               kunit_expected=None):
+    require(set(keys) == set(names), "wrong quality population")
     expected = read(LAB / "config/audit-runtime.json")
     require(read(runtime / "runtime.json") == expected
             and all(digest(runtime / path) == h for path, h in expected.items()),
@@ -83,7 +91,7 @@ def collect(dest, runtime, release, images, scratch, workers):
     def execute(case):
         path, key = location(dest, case), keys[case["build"]]
         if path.exists():
-            inspect(path.read_bytes(), case, key)
+            inspect(path.read_bytes(), case, key, kunit_expected=kunit_expected)
             return
         with tempfile.TemporaryDirectory(dir=scratch, prefix="quality-") as tmp:
             work = Path(tmp)
@@ -92,7 +100,7 @@ def collect(dest, runtime, release, images, scratch, workers):
                 run_guest(images / case["build"], runtime, work, mode, "standard",
                           cpus=2 if mode == "audit" else 1)
                 raw = pack(case, work, FILES)
-                result = inspect(raw, case, key)
+                result = inspect(raw, case, key, kunit_expected=kunit_expected)
                 put(path, raw)
                 print(path.name, result, flush=True)
             except Exception:
@@ -105,8 +113,9 @@ def collect(dest, runtime, release, images, scratch, workers):
                 raise
 
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        list(pool.map(execute, assignments(release)))
-    print("Verified", len(verify(dest, release, keys)), "quality guests", flush=True)
+        list(pool.map(execute, assignments(release, names)))
+    records = verify(dest, release, keys, names=names, kunit_expected=kunit_expected)
+    print("Verified", len(records), "quality guests", flush=True)
 
 
 if __name__ == "__main__":

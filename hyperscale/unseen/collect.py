@@ -41,6 +41,13 @@ def collect(runtime, panel, release, images, dest, scratch, workers, train, firs
         from .protocol import check_lock
         check_lock(dest, release)
         rows = schedule(release, panel)
+    run_schedule(rows, runtime, panel, release, images, dest, scratch, workers, train, first, last)
+
+
+def run_schedule(rows, runtime, panel, release, images, dest, scratch, workers, train=False,
+                 first=1, last=None):
+    require(all(r["release"] == release and r["panel"] == panel for r in rows),
+            "assignment belongs to a different cohort")
     preflight(runtime, panel)
     last = len(rows) if last is None else last
     require(1 <= first <= last <= len(rows), "invalid schedule slice")

@@ -56,20 +56,20 @@ def freeze(dest, verify):
           "forecast digest", protocol["forecasts_sha256"], flush=True)
 
 
-def image_keys(dest, release):
+def image_keys(dest, release, *, config_for=config_bytes, sources=RELEASES, recipes=ALL):
     """Match the factorial design to unique, separately attested linked images."""
     known = {read(path)["text"] for path in (LAB / "builds").glob("*/build.json")}
     folder = dest / "builds" / release
-    records = {k: read(folder / (k+".json")) for k in ALL}
-    require({f.stem for f in folder.glob("*.json")} == ALL.keys(), "unexpected build records")
+    records = {k: read(folder / (k+".json")) for k in recipes}
+    require({f.stem for f in folder.glob("*.json")} == recipes.keys(), "unexpected build records")
     inputs = records["reference"]["originals"]
     require(set(inputs) == set(FILES.values()), "missing source identities")
     hashes, versions = {}, {}
-    for name, recipe in ALL.items():
+    for name, recipe in recipes.items():
         doc = records[name]
         binary = doc["binary"]
-        require(doc["release"] == release and doc["source"] == RELEASES[release]
-                and doc["config"] == sha256(config_bytes(release)).hexdigest()
+        require(doc["release"] == release and doc["source"] == sources[release]
+                and doc["config"] == sha256(config_for(release)).hexdigest()
                 and doc["modules"] and doc["compiler"] == records["reference"]["compiler"],
                 "wrong source, options, compiler or modules")
         require(doc["components"] == list(recipe) and doc["originals"] == inputs
@@ -83,14 +83,15 @@ def image_keys(dest, release):
         require(name == "reference" or binary["text"] not in known, "repeated candidate code")
         known.add(binary["text"])
         hashes[name] = binary["image"]
-    require(len(set(hashes.values())) == len(ALL), "repeated boot image")
+    require(len(set(hashes.values())) == len(recipes), "repeated boot image")
     return hashes
 
 
-def seal(dest, release, verify):
+def seal(dest, release, verify, *, config_for=config_bytes, sources=RELEASES, recipes=ALL):
     folder = dest / "builds" / release
-    seal = {"release": release, "images": image_keys(dest, release),
-            "records": {k: digest(folder / (k+".json")) for k in ALL}}
+    keys = image_keys(dest, release, config_for=config_for, sources=sources, recipes=recipes)
+    seal = {"release": release, "images": keys,
+            "records": {k: digest(folder / (k+".json")) for k in recipes}}
     path = dest / ("images-"+release+".json")
     if not verify:
         require(not (dest/"trials"/release).exists() and not (dest/"quality"/release).exists(),

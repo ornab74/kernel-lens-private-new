@@ -41,12 +41,12 @@ def restore_bytes(base, delta, entry):
     return raw
 
 
-def process(stage, folder, images, release, name=None, dest=DATA):
+def process(stage, folder, images, release, name=None, dest=DATA, *, recipes=ALL):
     require(digest(BASE) == BASE_HASH, "wrong historical image")
     base, _, _ = expand(BASE, read(BASE.parent / "build.json"))
     manifest = dest / f"deltas-{release}.json"
     index = {} if stage == "export" and not manifest.exists() else read(manifest)
-    for key in ((name,) if name else ALL):
+    for key in ((name,) if name else recipes):
         meta = read(dest / "builds" / release / (key + ".json"))["binary"]
         path = folder / (key + ".bsdiff")
         if stage == "export":
@@ -73,7 +73,7 @@ def process(stage, folder, images, release, name=None, dest=DATA):
             image_record(out, meta)
         print(key, entry["image"][:12], f'{entry["bytes"]:,} bytes', flush=True)
     if stage == "export":
-        require(index.keys() == ALL.keys(), "incomplete artifact collection")
+        require(index.keys() == recipes.keys(), "incomplete artifact collection")
         write_or_verify(manifest, index)
 
 

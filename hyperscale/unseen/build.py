@@ -30,11 +30,11 @@ def config_bytes(release):
     return raw.replace(b"6.12.123 Kernel Configuration", release.encode() + b" Kernel Configuration")
 
 
-def compile_kernel(work, name, jobs, release):
+def compile_kernel(work, name, jobs, release, *, config_for=config_bytes):
     src = work / ("linux-" + release)
     obj = work / "objects"
     config = obj / ".config"
-    require(config.read_bytes() == config_bytes(release), "unexpected input configuration")
+    require(config.read_bytes() == config_for(release), "unexpected input configuration")
     env = dict(os.environ, **STAMP, LC_ALL="C", TMPDIR=str(work / "tmp"))
     cmd = ["make", "-C", str(src), "O=" + str(obj), "ARCH=x86_64", f"-j{jobs}",
            "bzImage", "modules"]
@@ -45,7 +45,7 @@ def compile_kernel(work, name, jobs, release):
     if run.returncode:
         print(log.read_text(errors="replace")[-2500:], flush=True)
         run.check_returncode()
-    require(config.read_bytes() == config_bytes(release), "configuration changed during build")
+    require(config.read_bytes() == config_for(release), "configuration changed during build")
     require((obj / "include/config/kernel.release").read_text().strip() == release,
             "unexpected kernel release")
     image = obj / "arch/x86/boot/bzImage"
@@ -54,27 +54,27 @@ def compile_kernel(work, name, jobs, release):
     return image
 
 
-def prepare(work, archive, jobs, release):
-    require(digest(archive) == RELEASES[release], "unexpected source archive")
+def prepare(work, archive, jobs, release, *, config_for=config_bytes, sources=RELEASES):
+    require(digest(archive) == sources[release], "unexpected source archive")
     work.mkdir(exist_ok=False)
     (work / "tmp").mkdir()
     (work / "objects").mkdir()
     (work / "images").mkdir()
     subprocess.run(["tar", "--no-same-owner", "-xJf", archive, "-C", work], check=True)
-    (work / "objects/.config").write_bytes(config_bytes(release))
+    (work / "objects/.config").write_bytes(config_for(release))
     print("Release extracted", flush=True)
-    image = compile_kernel(work, "reference", jobs, release)
+    image = compile_kernel(work, "reference", jobs, release, config_for=config_for)
     shutil.copyfile(image, work / "images/reference")
     print("Reference ready", flush=True)
 
 
-def attest(work, release, name, before):
+def attest(work, release, name, before, *, config_for=config_bytes, sources=RELEASES, recipes=ALL):
     """Cross-check the compressed boot image against the just-linked ELF."""
     src, obj = work / ("linux-" + release), work / "objects"
     image = work / "images" / name
     elf = obj / "vmlinux"
     require(digest(obj / "arch/x86/boot/bzImage") == digest(image), "stale boot image")
-    require((obj / ".config").read_bytes() == config_bytes(release), "configuration mismatch")
+    require((obj / ".config").read_bytes() == config_for(release), "configuration mismatch")
     notes = subprocess.check_output(["readelf", "-n", elf], text=True)
     ids = re.findall(r"Build ID: ([0-9a-f]+)", notes)
     require(len(ids) == 1, "missing or ambiguous ELF build ID")
@@ -87,13 +87,13 @@ def attest(work, release, name, before):
     binary["image_bytes"] = image.stat().st_size
     after = {path: digest(src / path) for path in before}
     changed = {p: value for p, value in after.items() if value != before[p]}
-    require(set(changed) == {FILES[k] for k in ALL[name]}, "incomplete source change")
+    require(set(changed) == {FILES[k] for k in recipes[name]}, "incomplete source change")
     modules = {str(p.relative_to(obj)): digest(p) for p in sorted(obj.rglob("*.ko"))}
     require(modules, "missing modules")
-    return {"release": release, "source": RELEASES[release], "config": digest(obj / ".config"),
+    return {"release": release, "source": sources[release], "config": digest(obj / ".config"),
             "compiler": (obj / "include/generated/compile.h").read_text().splitlines()[-1],
-            "components": list(ALL[name]), "originals": before, "changed": changed,
-            "patches": {key: digest(LAB / "patches" / (key + ".patch")) for key in ALL[name]},
+            "components": list(recipes[name]), "originals": before, "changed": changed,
+            "patches": {key: digest(LAB / "patches" / (key + ".patch")) for key in recipes[name]},
             "binary": binary, "modules": modules, "debug_elf": digest(elf)}
 
 
@@ -112,7 +112,7 @@ def stage(originals, work):
     return content
 
 
-def materialize(work, release, jobs, dest):
+def materialize(work, release, jobs, dest, *, config_for=config_bytes, sources=RELEASES, recipes=ALL):
     """Use only the study's private source tree. Never install the kernel."""
     src = work / ("linux-" + release)
     originals = {p: (src / p).read_bytes() for p in sorted(set(FILES.values()))}
@@ -124,7 +124,7 @@ def materialize(work, release, jobs, dest):
     texts = {row["text"] for row in known}
     current = dict(originals)
     try:
-        for name, recipe in ALL.items():
+        for name, recipe in recipes.items():
             target = work / "images" / name
             if name != "reference":
                 desired = {**originals, **{FILES[c]: staged[c] for c in recipe}}
@@ -133,9 +133,10 @@ def materialize(work, release, jobs, dest):
                         require((src / path).read_bytes() == current[path], "unexpected tree edit")
                         (src / path).write_bytes(data)
                         current[path] = data
-                image = compile_kernel(work, name, jobs, release)
+                image = compile_kernel(work, name, jobs, release, config_for=config_for)
                 shutil.copyfile(image, target)
-            info = attest(work, release, name, before)
+            info = attest(work, release, name, before, config_for=config_for, sources=sources,
+                          recipes=recipes)
             marker = info["binary"]["text"]
             require(name == "reference" or marker not in texts, f"repeated .text for {name}")
             texts.add(marker)

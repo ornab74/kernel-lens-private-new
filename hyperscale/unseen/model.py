@@ -164,14 +164,14 @@ def controls(model, recipe, panel):
     return chart
 
 
-def predictions(model):
+def predictions(model, *, recipes=RECIPES):
     """Calculate every forecast in exact rationals after micro-instruction rounding."""
     forecasts = {}
     for panel in PANELS:
         base = means(model, panel)
         graphs = {"field": graph(model, panel), "exposure": graph(model, panel, False)}
         forecasts[panel] = {}
-        for name, recipe in RECIPES.items():
+        for name, recipe in recipes.items():
             changed = controls(model, recipe, panel)
             contribution = {}
             for key, solver in graphs.items():
