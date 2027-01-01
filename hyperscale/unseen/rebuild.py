@@ -6,13 +6,17 @@ from pathlib import Path
 from . import build
 from .design import DATA, RELEASES, require
 from .records import digest, read, write_or_verify
-from ..transport.design import DATA as SECOND, PARAMETERS, RELEASE
+from ..transport import design as transport
+from ..forward import design as forward
+
+
+COHORTS = {cohort.RELEASE: cohort for cohort in (transport, forward)}
 
 
 def check(work, release, jobs, dest):
     folder = dest/"builds"/release
     original = read(folder/"reference.json")
-    options = PARAMETERS if release == RELEASE else {}
+    options = COHORTS[release].PARAMETERS if release in COHORTS else {}
     src = work/("linux-"+release)
     obj = work/"objects"
     require(all(digest(src/k) == h for k, h in original["originals"].items()),
@@ -40,9 +44,9 @@ def check(work, release, jobs, dest):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("work", type=Path)
-    cli.add_argument("--release", choices=(*RELEASES, RELEASE), required=True)
+    cli.add_argument("--release", choices=(*RELEASES, *COHORTS), required=True)
     cli.add_argument("--jobs", type=int, choices=range(1, 65), default=2)
     cli.add_argument("--dest", type=Path)
     args = cli.parse_args()
     check(args.work.resolve(), args.release, args.jobs,
-          args.dest or (SECOND if args.release == RELEASE else DATA))
+          args.dest or (COHORTS[args.release].DATA if args.release in COHORTS else DATA))
