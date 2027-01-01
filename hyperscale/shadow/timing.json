@@ -1,0 +1,55 @@
+{
+  "bundle_sha256": "fe4e340922066d1cdef1fdf9b8491c4fdf1e1b97b324a8b7dbb0d7aa8a551dd6",
+  "cached_image_hash": {
+    "elapsed": {
+      "observations": 30,
+      "p50_ms": 18.150082,
+      "p95_ms": 20.936733,
+      "worst_ms": 26.754311
+    },
+    "process_cpu": {
+      "observations": 30,
+      "p50_ms": 18.06345,
+      "p95_ms": 20.935694,
+      "worst_ms": 26.707872
+    }
+  },
+  "checks": {
+    "changed_image": "unknown_image",
+    "explicit_replay": "research_only",
+    "repeat_identical": true,
+    "valid_default": "abstain",
+    "withdrawn": "operator_disabled",
+    "wrong_suite": "unmeasured_combination"
+  },
+  "fresh_interpreter_with_cached_image": {
+    "observations": 30,
+    "p50_ms": 108.625919,
+    "p95_ms": 156.430697,
+    "worst_ms": 177.480726
+  },
+  "image_bytes": 14419456,
+  "image_sha256": "b23053a3d70d71c3ea7aca74e955c1b0b3364526b1f14ba74d3b3964f61db8e4",
+  "machine": "x86_64",
+  "production_authorized": false,
+  "projection_from_digest": {
+    "elapsed": {
+      "observations": 5640,
+      "p50_ms": 0.825952,
+      "p95_ms": 2.990457,
+      "worst_ms": 20.577256
+    },
+    "process_cpu": {
+      "observations": 5640,
+      "p50_ms": 0.822804,
+      "p95_ms": 2.968927,
+      "worst_ms": 8.821961
+    }
+  },
+  "python": "3.12.14",
+  "rounds": 30,
+  "schema": 1,
+  "scope_decisions": {
+    "abstain": 188
+  }
+}
