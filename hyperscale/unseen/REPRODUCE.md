@@ -60,6 +60,7 @@ python3 -m hyperscale.forward.study verify
 python3 -m hyperscale.forward.audit --scores
 python3 -m hyperscale.decisions.study verify
 python3 -m hyperscale.decisions.view --verify
+python3 -m hyperscale.decisions.figures --verify
 python3 -m hyperscale.shadow.drill verify
 ```
 

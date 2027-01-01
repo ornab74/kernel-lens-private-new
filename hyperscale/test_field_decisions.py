@@ -4,11 +4,26 @@ from collections import Counter
 from fractions import Fraction
 from itertools import combinations, product
 import unittest
+import xml.etree.ElementTree as ET
 
+from hyperscale.decisions import figures
 from hyperscale.decisions.study import budgets, probabilities
 
 
 class DecisionTests(unittest.TestCase):
+    def test_plot_includes_zero_and_labels_each_build(self):
+        for values in ([0.], [-5., -1.5], [2.1], [-.1, .3]):
+            lo, hi, ticks = figures.scale(values)
+            self.assertIn(0, ticks)
+            self.assertTrue(all(lo < v < hi for v in values))
+        data = {p: {v: {"a&b": -.3, "c": .1} for v in figures.RELEASES_IN_ORDER}
+                for p in figures.PANELS}
+        svg = figures.effects(data)
+        self.assertEqual(figures.effects(data), svg)
+        root = ET.fromstring(svg)
+        self.assertEqual(len(root.findall(".//{*}circle")), 32)
+        self.assertIn(b"a&amp;b", svg)
+
     def test_all_cutoff_partitions(self):
         previous = dict(enumerate([2, 3, 0, 0, -2]))
         for ranks in product(range(3), repeat=5):

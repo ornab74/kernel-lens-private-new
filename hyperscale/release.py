@@ -12,7 +12,7 @@ from tempfile import TemporaryDirectory
 
 import restore
 
-from .decisions import study as decisions, view
+from .decisions import figures, study as decisions, view
 from .forward import design as forward
 from .shadow import drill, package
 from .transport import design as transport
@@ -175,6 +175,7 @@ def replay():
         write_or_verify(ROOT/"decisions/results"/(v+".json"), doc, True)
     require(view.render(view.dataset()) == (ROOT/"decisions/Workload-Evidence.html").read_bytes(),
             "different explorer")
+    figures.run(True)
     drill.results(BUNDLE, drill.ROOT, None, True)
     slots = [r for p in PANELS for seq in
              [*(first.schedule(v, p) for v in first.RELEASES), transport.schedule(p), forward.schedule(p)]
