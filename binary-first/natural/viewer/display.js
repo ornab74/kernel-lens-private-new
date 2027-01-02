@@ -10,7 +10,7 @@ const encode=str=>new TextEncoder().encode(str);
 const ms=ns=>ns<1e6?(ns/1e3).toFixed(1)+' μs':ns<1e9?(ns/1e6).toFixed(2)+' ms':ns<60e9?(ns/1e9).toFixed(2)+' s':(ns/60e9).toFixed(1)+' min';
 const bytes=x=>num(x)+' B';
 const mode={assistant:'Coding assistant',original:'Local model',autonomous:'Local model',paraphrase:'Rephrased prompt',interactive:'Interactive model',search:'Edited model'};
-const author=a=>a.source==='search'?'Edited · '+a.policies.join(' + ')+(a.original.endsWith('-again')?' · rephrased':''):
+const author=a=>a.source==='dialect'?'Translated loop':a.source==='search'?'Edited · '+a.policies.join(' + ')+(a.original.endsWith('-again')?' · rephrased':''):
   a.source==='interactive'?(a.method==='model'?'Local model':'Local model · '+a.method):mode[a.source];
 const groups={original:'Original requests',paraphrase:'Rephrasings',negative:'Clarify or decline',autonomous:'Additional requests',interactive:'Interactive requests'};
 const tabs={try:'Try input',model:'Model answer',bytes:'Machine code',source:'Recovered C',measure:'Measurements'};
@@ -243,7 +243,7 @@ function answerPane(pane,a,p){
     <div><h3>${safe(author(a))}</h3><p class="caption">${num(p.actions.length)} normalized actions · ${num(ProofBytes.from64(a.plan).length)} B typed plan</p></div>
     <div class="actions"><button class="outline" id="copy-answer">${svg('copy')}Copy</button><button class="outline" id="plan-file" ${state.ready?'':'disabled'}>${svg('download')}Plan</button></div>
     </div>${codeBox(a.answer,'Program answer')}</div>
-    <p class="hint">${a.source==='assistant'?'The coding assistant chose these operations in a separate track. This does not count as an autonomous success.':a.source==='search'||(a.live&&a.method!=='model')?'Local search modified a response using only the two visible examples. See Model results for the original answers.':'This is the unedited answer that passed the full Linux suite. All earlier attempts remain in Model results.'} The binary model predicts byte intervals from the typed actions. Use ${a.live?'live/emit':'portable/emit'} with this plan.</p>`;
+    <p class="hint">${a.source==='assistant'?'The coding assistant chose these operations in a separate track. This does not count as an autonomous success.':a.source==='dialect'?'An optional translator converted inclusive loops from the first model answer. This was a selected development example.':a.source==='search'||(a.live&&a.method!=='model')?'Local search modified a response using only the two visible examples. See Model results for the original answers.':'This is the unedited answer that passed the full Linux suite. All earlier attempts remain in Model results.'} The binary model predicts byte intervals from the typed actions. Use ${a.live?'live/emit':'portable/emit'} with this plan.</p>`;
   byId('copy-answer').onclick=()=>copy(a.answer);
   byId('plan-file').onclick=()=>download(a.name+(a.live?'.liv':'.act'),ProofBytes.from64(a.plan));
 }
@@ -321,7 +321,7 @@ function detail(row){
     const count=r.assigned?` · ${r.passed}/${r.assigned} tests`:'';
     return `<h3>Attempt ${i+1} · ${r.solved?'Passed':r.decision}${count} · ${ms(r.ns)}</h3>${observed}<pre class="shell">${safe(r.answer||'(empty answer)')}</pre>`;
   }).join('');
-  const programs=DB.apps.filter(x=>(x.name===row.name&&x.source===row.track)||(x.source==='search'&&x.original===row.name));
+  const programs=DB.apps.filter(x=>(x.name===row.name&&x.source===row.track)||(x.original&&x.original===row.name));
   let policies='';
   if(row.edits) policies='<h3>Automatic edits</h3>'+['early','late'].map(k=>{
     const p=row.edits[k];
@@ -329,6 +329,7 @@ function detail(row){
     return `<p>${k==='early'?'Before retrying':'After retries'} · ${p.calls} model call(s) · ${safe(p.method)} · ${verdict}</p>`;
   }).join('');
   if(row.selected) policies=`<h3>Selected program</h3><p>${safe(row.selected.method)} · ${row.selected.passed}/${row.selected.assigned} sessions</p>`;
+  if(row.translation) policies+=`<h3>Loop translation</h3><p>${row.translation.passed}/${row.translation.assigned} tests on a separate development example using the first response.</p>`;
   dialog(row.track==='negative'?row.target:title(row.target),`<p>${safe(row.request)}</p>
     <div class="actions">${programs.map((p,i)=>`<button data-program="${i}" class="solid">Open · ${safe(author(p))}</button>`).join('')}</div>${policies}${attempts}`);
   for(const link of byId('modal').querySelectorAll('[data-program]')) link.onclick=()=>{

@@ -129,6 +129,7 @@ def main():
         if not partial:
             modules(["portable.guest verify","portable.extended interactive verify","portable.extended repairs verify",
                      "replication.examine audit all","dialect.evidence audit","viewer.bundle"])
+            python("scorecard.py")
         if args.phase in ("replay","extended"):
             replay()
         if args.phase=="extended":

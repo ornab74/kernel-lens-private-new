@@ -1,0 +1,54 @@
+{
+  "index": 3,
+  "invocation": 1,
+  "model": {
+    "constraint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "elapsed_ns": 777187605393,
+    "engine": "local",
+    "fingerprint": "b13895-af9545a50",
+    "finish": "stop",
+    "guide": "8d7e5e6b6d771b556bde457a6564dc2ebac117b3af3ed0d2ad066d6d0534a865",
+    "parameters": {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      },
+      "max_tokens": 3600,
+      "model": "local",
+      "seed": 135018,
+      "stream": false,
+      "temperature": 0.35
+    },
+    "payload": "2ae0e88a11175a05d5b4b8da5179b4536bfebe201c2227cd0ed097e03ad14ad9",
+    "request": "Simulate a pool of identical workers, initially idle at time 0. Read a worker count from 1 to 32, then pairs of integers (nonnegative arrival time and positive duration) to EOF, all whitespace separated and in arrival order. Assign each job to the worker with the earliest free time, breaking ties by lowest zero-based worker ID, even when several are idle. Its start is the later of arrival and that free time. For each job write worker ID, start and finish, single spaces between, newline after.",
+    "text": "PROGRAM\nw = token()\nif w == -1 { stop }\nw = int(w)\nif w < 1 || w > 32 { invalid }\nworker_free = array of size w\nwhile true {\n  arrival = token()\n  if arrival == -1 { break }\n  arrival = int(arrival)\n  duration = token()\n  if duration == -1 { invalid }\n  duration = int(duration)\n  min_time = 999999999999999999\n  min_worker = -1\n  i = 0\n  while i < w {\n    if worker_free[i] < min_time {\n      min_time = worker_free[i]\n      min_worker = i\n    }\n    i = i + 1\n  }\n  start = max(arrival, min_time)\n  finish = start + duration\n  worker_free[min_worker] = finish\n  print(min_worker)\n  emit(\" \")\n  print(start)\n  emit(\" \")\n  print(finish)\n  nl()\n}\nstop\nEND",
+    "timings": {
+      "cache_n": 1067,
+      "predicted_ms": 752796.081,
+      "predicted_n": 810,
+      "predicted_per_second": 1.0746602173132196,
+      "predicted_per_token_ms": 930.5266761433869,
+      "prompt_ms": 23301.842,
+      "prompt_n": 319,
+      "prompt_per_second": 13.68990485816529,
+      "prompt_per_token_ms": 73.04652664576803
+    },
+    "usage": {
+      "completion_tokens": 810,
+      "prompt_tokens": 1386,
+      "prompt_tokens_details": {
+        "cached_tokens": 1067
+      },
+      "total_tokens": 2196
+    }
+  },
+  "name": "queue",
+  "outcome": {
+    "check_ns": 3793938,
+    "message": "line 10: extra tokens in operation",
+    "status": "FORMAT",
+    "visible": []
+  },
+  "schedule": "ebb2151d6292f2bf648ddb10a13921258c7bbe8ff41a3144abc4988abc316b7d",
+  "since_start_ns": 6613998762648,
+  "started_ns": 3276869771877
+}

@@ -148,9 +148,27 @@ def edited_solutions(shared):
                    time=times["search/"+key])
 
 
+def counted_solutions(shared):
+    from study.fixtures import visible
+    times = read("dialect/timing-results.json")["measurements"]
+    proposals = read("dialect/selection.json")["answers"]
+    for name,meta in read("dialect/rebuild.json")["applications"].items():
+        path = ROOT/"dialect/generated"/name
+        plan = (path/"plan.act").read_bytes()
+        check(sha(plan)==meta["plan"] and filehash(path/"app")==meta["image"],"counted-loop program")
+        cases = read("study/cases.json")[name]
+        yield dict(key="dialect/"+name,source="dialect",name=name,target=name,original=name,
+                   prompt=(path/"request.txt").read_text().strip(),answer=read(path/"reply.json")["text"],
+                   cases=len(cases),workload=cases["workload"],model_ns=proposals[name]["language_ns"],
+                   calls=1,files=sources(path,shared,"batch"),plan=b64(plan),plan_sha=sha(plan),
+                   sha=meta["image"],sample=[[b64(x),b64(y[1])] for x,y in visible(name)],
+                   time=times["dialect/"+name])
+
+
 def decisions():
     rows = []
     policies = read("repair/native.json")["requests"]
+    counted = read("dialect/native.json")["answers"]
     for extra in (False,True):
         group = "extra" if extra else "study"
         observations = read("extra/autonomous-native.json" if extra else "study/autonomous/native.json")["answers"]
@@ -165,7 +183,7 @@ def decisions():
                                  answer=step["model"]["text"], passed=a.get("passed"), assigned=a.get("assigned"),
                                  message=step["outcome"].get("message"), failure=a.get("failure",{}).get("label")))
             rows.append(dict(name=name, track=track, target=target, request=responses[0]["model"]["request"],
-                             attempts=seen,edits=policies.get(name)))
+                             attempts=seen,edits=policies.get(name),translation=counted.get(name)))
     for name,entry in read("live/local-native.json")["answers"].items():
         seen = []
         for i,step in enumerate(entry["raw"],1):
@@ -191,10 +209,11 @@ def data(demo):
     records.extend(live_solutions(shared,demo))
     if not demo:
         records.extend(edited_solutions(shared))
+        records.extend(counted_solutions(shared))
         check(all(r["time"] for r in records),"missing measurements")
     check({q["target"] for q in records}==set(NAMES) and len({q["key"] for q in records})==len(records),
           "coverage of successful examples")
-    priority = {"assistant":3, "search":2, "paraphrase":1}
+    priority = {"assistant":4, "dialect":3, "search":2, "paraphrase":1}
     records.sort(key=lambda a:(list(NAMES).index(a["target"]),priority.get(a["source"],0)))
     return dict(spec=model, cPrefix=shared, apps=records, titles=NAMES, demo=demo,
                 results=[] if demo else decisions())
