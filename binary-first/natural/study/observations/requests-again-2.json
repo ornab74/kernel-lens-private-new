@@ -1,0 +1,54 @@
+{
+  "index": 2,
+  "invocation": 1,
+  "model": {
+    "constraint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "elapsed_ns": 1591664669650,
+    "engine": "local",
+    "fingerprint": "b13895-af9545a50",
+    "finish": "stop",
+    "guide": "8d7e5e6b6d771b556bde457a6564dc2ebac117b3af3ed0d2ad066d6d0534a865",
+    "parameters": {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      },
+      "max_tokens": 3600,
+      "model": "local",
+      "seed": 135017,
+      "stream": false,
+      "temperature": 0.25
+    },
+    "payload": "9d2bc2d9a47aca481a6e7978706a459a7e477bf7f4433c98e3eb8a9f6c1b9759",
+    "request": "Give me a tab-separated status breakdown, with one row per observed HTTP response code in ascending order. Columns should be code, frequency and sum of sizes. The incoming lines are tab-separated code (100-599), size (integer >= 0), URL. No headings on either side. Zero records means zero rows.",
+    "text": "PROGRAM\ncode_count = 0\ncode_size = 0\nwhile true {\n  line = line()\n  if line == -1 {\n    break\n  }\n  code_str = part(line, \"\\t\", 0)\n  if code_str == -1 {\n    continue\n  }\n  if isint(code_str) == 0 {\n    continue\n  }\n  code = int(code_str)\n  if code < 100 or code > 599 {\n    continue\n  }\n  size_str = part(line, \"\\t\", 1)\n  if size_str == -1 {\n    continue\n  }\n  if isint(size_str) == 0 {\n    continue\n  }\n  size = int(size_str)\n  if size < 0 {\n    continue\n  }\n  code_count[code] = code_count[code] + 1\n  code_size[code] = code_size[code] + size\n}\ni = 100\nwhile i < 600 {\n  if code_count[i] > 0 {\n    emit(str(i))\n    emit(\"\\t\")\n    print(code_count[i])\n    emit(\"\\t\")\n    print(code_size[i])\n    nl()\n  }\n  i = i + 1\n}\nstop\nEND",
+    "timings": {
+      "cache_n": 1027,
+      "predicted_ms": 1566131.128,
+      "predicted_n": 2344,
+      "predicted_per_second": 1.4960433121536167,
+      "predicted_per_token_ms": 668.4298454972258,
+      "prompt_ms": 24730.261,
+      "prompt_n": 379,
+      "prompt_per_second": 15.32535382461188,
+      "prompt_per_token_ms": 65.25134828496041
+    },
+    "usage": {
+      "completion_tokens": 2344,
+      "prompt_tokens": 1406,
+      "prompt_tokens_details": {
+        "cached_tokens": 1027
+      },
+      "total_tokens": 3750
+    }
+  },
+  "name": "requests-again",
+  "outcome": {
+    "check_ns": 2313903,
+    "message": "line 17: extra tokens in condition",
+    "status": "FORMAT",
+    "visible": []
+  },
+  "schedule": "ebb2151d6292f2bf648ddb10a13921258c7bbe8ff41a3144abc4988abc316b7d",
+  "since_start_ns": 16885030662253,
+  "started_ns": 13535666435740
+}

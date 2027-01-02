@@ -1,0 +1,54 @@
+{
+  "index": 3,
+  "invocation": 1,
+  "model": {
+    "constraint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "elapsed_ns": 851808425259,
+    "engine": "local",
+    "fingerprint": "b13895-af9545a50",
+    "finish": "stop",
+    "guide": "8d7e5e6b6d771b556bde457a6564dc2ebac117b3af3ed0d2ad066d6d0534a865",
+    "parameters": {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      },
+      "max_tokens": 3600,
+      "model": "local",
+      "seed": 135018,
+      "stream": false,
+      "temperature": 0.35
+    },
+    "payload": "9a9f3f9e243eaa5927887e470b633bb989d606b59123cefd595beafd149b8658",
+    "request": "How many single-character edits does it take to change the first line into the second? Take the cheapest combination of unit-cost substitutions, deletions and insertions. Print the number and a line break. Each of the two lines may be empty or hold up to 256 ASCII characters including spaces. Line terminators aren't part of the strings.",
+    "text": "PROGRAM\ns1 = line()\ns2 = line()\nif s1 == -1 {\n  s1 = \"\"\n}\nif s2 == -1 {\n  s2 = \"\"\n}\nn1 = len(s1)\nn2 = len(s2)\ndp = array[66000]\nj = 0\nwhile j <= n2 {\n  dp[j] = j\n  j = j + 1\n}\ni = 1\nwhile i < n1 + 1 {\n  j = 1\n  while j < n2 + 1 {\n    cost = 0\n    if char(s1, i-1) != char(s2, j-1) {\n      cost = 1\n    }\n    dp[i * (n2 + 1) + j] = min(\n      dp[(i-1) * (n2 + 1) + j] + 1,\n      dp[i * (n2 + 1) + (j-1)] + 1,\n      dp[(i-1) * (n2 + 1) + (j-1)] + cost\n    )\n    j = j + 1\n  }\n  i = i + 1\n}\nresult = dp[n1 * (n2 + 1) + n2]\nprint(result)\nnl()\nEND",
+    "timings": {
+      "cache_n": 1397,
+      "predicted_ms": 849936.037,
+      "predicted_n": 1689,
+      "predicted_per_second": 1.9860318030026063,
+      "predicted_per_token_ms": 503.5166095971564,
+      "prompt_ms": 1332.914,
+      "prompt_n": 4,
+      "prompt_per_second": 3.0009437968241013,
+      "prompt_per_token_ms": 333.2285
+    },
+    "usage": {
+      "completion_tokens": 1689,
+      "prompt_tokens": 1401,
+      "prompt_tokens_details": {
+        "cached_tokens": 1397
+      },
+      "total_tokens": 3090
+    }
+  },
+  "name": "distance-again",
+  "outcome": {
+    "check_ns": 2041356,
+    "message": "line 26: missing operand",
+    "status": "FORMAT",
+    "visible": []
+  },
+  "schedule": "ebb2151d6292f2bf648ddb10a13921258c7bbe8ff41a3144abc4988abc316b7d",
+  "since_start_ns": 17896355432095,
+  "started_ns": 14679024931538
+}
