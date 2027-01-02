@@ -1,0 +1,54 @@
+{
+  "index": 1,
+  "invocation": 1,
+  "model": {
+    "constraint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "elapsed_ns": 1283686056362,
+    "engine": "local",
+    "fingerprint": "b13895-af9545a50",
+    "finish": "stop",
+    "guide": "8d7e5e6b6d771b556bde457a6564dc2ebac117b3af3ed0d2ad066d6d0534a865",
+    "parameters": {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      },
+      "max_tokens": 3600,
+      "model": "local",
+      "seed": 135016,
+      "stream": false,
+      "temperature": 0.15
+    },
+    "payload": "784056316f70a2f87cd01dad508667744ad18c4097975ce56a8dc794c0816c46",
+    "request": "Find the connected components of an undirected network. Read n m, then m endpoint pairs numbered from 0 to n-1, as whitespace separated integers. There are 1 to 100 vertices. Include isolated vertices and tolerate repeated edges and self-loops. Print the number of components followed by one space and the size of the largest component, on a single line.",
+    "text": "PROGRAM\nn = -1\nm = -1\nwhile n == -1 {\n  s = token()\n  if s == -1 { invalid }\n  n = int(s)\n}\nwhile m == -1 {\n  s = token()\n  if s == -1 { invalid }\n  m = int(s)\n}\nfor i = 0 to n-1 {\n  parent[i] = i\n  size[i] = 1\n}\nfor i = 0 to m-1 {\n  u = -1\n  v = -1\n  while u == -1 {\n    s = token()\n    if s == -1 { invalid }\n    u = int(s)\n  }\n  while v == -1 {\n    s = token()\n    if s == -1 { invalid }\n    v = int(s)\n  }\n  root_u = u\n  while parent[root_u] != root_u {\n    root_u = parent[root_u]\n  }\n  root_v = v\n  while parent[root_v] != root_v {\n    root_v = parent[root_v]\n  }\n  if root_u != root_v {\n    parent[root_u] = root_v\n    size[root_v] = size[root_v] + size[root_u]\n  }\n}\nnum_components = 0\nmax_size = 0\nfor i = 0 to n-1 {\n  if parent[i] == i {\n    num_components = num_components + 1\n    if size[i] > max_size {\n      max_size = size[i]\n    }\n  }\n}\nprint(num_components)\nemit(\" \")\nprint(max_size)\nnl()\nEND",
+    "timings": {
+      "cache_n": 953,
+      "predicted_ms": 1275938.512,
+      "predicted_n": 1614,
+      "predicted_per_second": 1.2641675008865942,
+      "predicted_per_token_ms": 791.0344153750775,
+      "prompt_ms": 6995.384,
+      "prompt_n": 87,
+      "prompt_per_second": 12.43677259175479,
+      "prompt_per_token_ms": 80.40671264367816
+    },
+    "usage": {
+      "completion_tokens": 1614,
+      "prompt_tokens": 1040,
+      "prompt_tokens_details": {
+        "cached_tokens": 953
+      },
+      "total_tokens": 2654
+    }
+  },
+  "name": "regions",
+  "outcome": {
+    "check_ns": 1629297,
+    "message": "line 18: expected =",
+    "status": "FORMAT",
+    "visible": []
+  },
+  "schedule": "ebb2151d6292f2bf648ddb10a13921258c7bbe8ff41a3144abc4988abc316b7d",
+  "since_start_ns": 5561328487879,
+  "started_ns": 4277639084459
+}

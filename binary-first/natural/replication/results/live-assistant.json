@@ -1,0 +1,76 @@
+{
+  "applications": {
+    "bins": {
+      "passed": true,
+      "record": "c37763966b8456bf4ac88863b4ab3b6a4b337b1a8b7452d3dd521f9e4c274e6f",
+      "task": "live/bins"
+    },
+    "calendar": {
+      "passed": true,
+      "record": "b4d99ffb9c4e9d50102a3739b11f97d74b96358fb221ab7710bc19f068b596f6",
+      "task": "live/calendar"
+    },
+    "canvas": {
+      "passed": true,
+      "record": "15ed3d1bfdae5e728df5acd59e261f76d810de6d4c96771fe9b0a91986774389",
+      "task": "live/canvas"
+    },
+    "draft": {
+      "passed": true,
+      "record": "e4a6c4b36fd6a8fcc56946ca3b83834c8c71aa3cf71756ec5442b62ed3d72b09",
+      "task": "live/draft"
+    },
+    "lexicon": {
+      "passed": true,
+      "record": "d84b316bbc6879bcf30c49ee0b77d764db602e5f415b7ee91f1aab8ff649cb7f",
+      "task": "live/lexicon"
+    },
+    "median": {
+      "passed": true,
+      "record": "f8fd8727cf0bb6f0dfed139767021d485929cada28ed1ce4bf4bb8f3073b382b",
+      "task": "live/median"
+    },
+    "meter": {
+      "passed": true,
+      "record": "f48aab278e3b5fb3e5a5db733059c4552e9e1814565fb933c673122956f46cbf",
+      "task": "live/meter"
+    },
+    "tickets": {
+      "passed": true,
+      "record": "d9b515ec518c53930980ae4a06cb6d58bc72e77b779166a5dd7c9d93516b479d",
+      "task": "live/tickets"
+    }
+  },
+  "binding": {
+    "catalog": "f4163198802354f7a75dac6e9922dc2635914b2b53abbfdfed10dfcd61d80960",
+    "group": "live-assistant",
+    "registry": "f475a16865d643eeb9b47f984cfe2e4c46ebc0f57690dc5684ba89b1d04c4bdc",
+    "sources": {
+      "check.py": "8e2de90fa0dd5b3a762eb1a0af33aed3899290255c8f486eba6cfcdc1a376b56",
+      "direct.py": "c3bbd3bede62ee93234f669962c1ae1f90ffb380b77d307cf43628ae8c296ed5",
+      "live/engine.py": "c5627f5227e55a8093008e2ce4b272305bd800d13df66d0fee9e55b0aadf3d0e",
+      "live/protocol.py": "e54c056870c3e566f69118dda6286b666e2712e1ea49c3b3d1dc84ba946abf39",
+      "live/target.py": "c63cfc14d5999ec6882566ca9624cb0df67775052423ced80996316b4e05098e",
+      "readable.py": "8798840b6ec328caf625943ca9da4144ebc386e50f57b28b5a5eceb2aa66dbb2",
+      "reader.py": "0a4a48ae66b0e2541198a1ce44c3b986e15b2d52c0ab004b24be336dc9c33a4f",
+      "recover.py": "352d70c35efaa00597df94448ffbbed06d4f521e6b5b1eeab043c231b1f7f76e",
+      "replication/examine.py": "b9a7a25cadd2a1b19417b66aa21a4fdac0b2573bd7870d6eec6c8925bd450284",
+      "shared.py": "e1689ce9720184fdaee9fb88a6770aa03e7ff477233f0021d4f68d2392073585"
+    },
+    "timeout": 10
+  },
+  "counts": {
+    "native": 4096,
+    "readable-gcc": 4096,
+    "readable-tcc": 4096,
+    "recovered-gcc": 4096,
+    "recovered-tcc": 4096
+  },
+  "totals": {
+    "assigned": 4096,
+    "commands": 194560,
+    "complete": 8,
+    "programs": 8,
+    "timeouts": 0
+  }
+}
