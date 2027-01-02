@@ -1,0 +1,54 @@
+{
+  "index": 3,
+  "invocation": 1,
+  "model": {
+    "constraint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "elapsed_ns": 1143187809552,
+    "engine": "local",
+    "fingerprint": "b13895-af9545a50",
+    "finish": "stop",
+    "guide": "8d7e5e6b6d771b556bde457a6564dc2ebac117b3af3ed0d2ad066d6d0534a865",
+    "parameters": {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      },
+      "max_tokens": 3600,
+      "model": "local",
+      "seed": 135018,
+      "stream": false,
+      "temperature": 0.35
+    },
+    "payload": "7fc9e6b14fcebd0a63e1783f5ffae87925edae077750e09007a1e3d703583d79",
+    "request": "Process access records from our local web server. Each line contains a three-digit HTTP code from 100 through 599, the nonnegative byte count and a URL, separated by tabs. For every distinct status that occurs, output the code, number of requests and total bytes, separated by tabs. One line each, lowest code first, without a header. No lines for an empty input.",
+    "text": "PROGRAM\nx = 0\ny = 0\nz = 0\nstatus_codes = 0\ncounts = 0\ntotal_bytes = 0\nnum_unique = 0\n\nwhile true {\n  line = line()\n  if line == -1 {\n    break\n  }\n  \n  status_str = part(line, \"\\t\", 0)\n  bytes_str = part(line, \"\\t\", 1)\n  url = part(line, \"\\t\", 2)\n  \n  if status_str == -1 or bytes_str == -1 {\n    continue\n  }\n  \n  status = int(status_str)\n  bytes_count = int(bytes_str)\n  \n  found = 0\n  i = 0\n  while i < num_unique {\n    if status_codes[i] == status {\n      found = 1\n      break\n    }\n    i = i + 1\n  }\n  \n  if found == 0 {\n    status_codes[num_unique] = status\n    counts[num_unique] = 1\n    total_bytes[num_unique] = bytes_count\n    num_unique = num_unique + 1\n  } else {\n    counts[i] = counts[i] + 1\n    total_bytes[i] = total_bytes[i] + bytes_count\n  }\n}\n\ni = 0\nj = 0\nwhile i < num_unique {\n  j = i + 1\n  while j < num_unique {\n    if status_codes[i] > status_codes[j] {\n      temp = status_codes[i]\n      status_codes[i] = status_codes[j]\n      status_codes[j] = temp\n      temp = counts[i]\n      counts[i] = counts[j]\n      counts[j] = temp\n      temp = total_bytes[i]\n      total_bytes[i] = total_bytes[j]\n      total_bytes[j] = temp\n    }\n    j = j + 1\n  }\n  i = i + 1\n}\n\ni = 0\nwhile i < num_unique {\n  emit(str(status_codes[i]))\n  emit(\"\\t\")\n  emit(str(counts[i]))\n  emit(\"\\t\")\n  emit(str(total_bytes[i]))\n  nl()\n  i = i + 1\n}\n\nstop\nEND",
+    "timings": {
+      "cache_n": 1041,
+      "predicted_ms": 1106320.954,
+      "predicted_n": 1417,
+      "predicted_per_second": 1.2799179070778046,
+      "predicted_per_token_ms": 781.300108757062,
+      "prompt_ms": 36117.22,
+      "prompt_n": 572,
+      "prompt_per_second": 15.837320812620682,
+      "prompt_per_token_ms": 63.14199300699301
+    },
+    "usage": {
+      "completion_tokens": 1417,
+      "prompt_tokens": 1613,
+      "prompt_tokens_details": {
+        "cached_tokens": 1041
+      },
+      "total_tokens": 3030
+    }
+  },
+  "name": "requests",
+  "outcome": {
+    "check_ns": 3198629,
+    "message": "line 17: extra tokens in condition",
+    "status": "FORMAT",
+    "visible": []
+  },
+  "schedule": "ebb2151d6292f2bf648ddb10a13921258c7bbe8ff41a3144abc4988abc316b7d",
+  "since_start_ns": 3687317364945,
+  "started_ns": 2136707
+}

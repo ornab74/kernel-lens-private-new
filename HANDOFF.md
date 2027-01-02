@@ -1,5 +1,13 @@
 # Project handoff
 
+## Model backups and natural-language experiments
+
+Start with [the free-form Linux writer](binary-first/natural), which
+includes a saved-response example. The [main model inventory](model-archive)
+can be checked against Git independently of the [language weights](binary-first/natural/backup).
+The large weights use a separate Git LFS branch. Keep ordinary source
+checkouts on `main`. Use the pinned upstream downloads for routine use.
+
 ## Linux applications and local kernel filters
 
 Open the [new prompt studio](binary-first/apps/Studio.html) offline or

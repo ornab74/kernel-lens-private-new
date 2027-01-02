@@ -10,12 +10,16 @@ we build or run the next one.
 
 ## Start here
 
-**[Generate a Linux application from a prompt](binary-first/apps/README.md)**
+**[Free-form requests to Linux executables](binary-first/natural/README.md)**
+· [Model inventory](model-archive)
+· [Restore the 4B and 9B weights](binary-first/natural/backup)
+
+**[Generate a Linux application from a structured prompt](binary-first/apps/README.md)**
 · [Offline studio](binary-first/apps/Studio.html)
 · [Results](binary-first/apps/RESULTS.md)
 · [Small checkout and replay](binary-first/apps/REPRODUCE.md)
 
-The latest experiment learns byte encodings for search, sorting, HTTP
+The structured-prompt experiment learns byte encodings for search, sorting, HTTP
 reports, PNG encoding, table queries and a Linux socket filter. The
 native writers turn structured prompts into files without calling a
 compiler. The reader recovers equivalent C for those families. All 4,608

@@ -1,8 +1,10 @@
 # Proof
 
+**[Free-form Linux requests](natural)** · **[4B and 9B backups](natural/backup)** · **[Full model index](../model-archive)**
+
 **[Try the Linux application writer](apps/README.md)** · **[Offline studio](apps/Studio.html)** · **[Benchmarks](apps/RESULTS.md)** · **[Reproduce](apps/REPRODUCE.md)**
 
-The latest writers generate standalone Linux x86-64 search, sort,
+The structured writers generate standalone Linux x86-64 search, sort,
 HTTP, PNG and table programs plus a classic BPF filter for one local
 socket. A separate reader checks the files and produces equivalent C.
 Start with `cd binary-first/apps` from the repository root and run
