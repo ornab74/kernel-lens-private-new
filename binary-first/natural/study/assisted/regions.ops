@@ -1,0 +1,52 @@
+PROGRAM
+token s
+int n s
+token s
+int m s
+set components n
+set largest 1
+set i 0
+initial:
+store parent i i
+store weight i 1
+add i i 1
+jlt i n initial
+edge:
+je m 0 report
+sub m m 1
+token s
+int a s
+token s
+int b s
+findA:
+load x parent a
+je x a findB
+set a x
+jump findA
+findB:
+load y parent b
+je y b join
+set b y
+jump findB
+join:
+je a b edge
+sub components components 1
+load u weight a
+load v weight b
+add sum u v
+max largest largest sum
+jlt u v attachA
+store parent b a
+store weight a sum
+jump edge
+attachA:
+store parent a b
+store weight b sum
+jump edge
+report:
+print components
+put 32
+print largest
+nl
+stop
+END

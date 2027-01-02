@@ -1,0 +1,59 @@
+PROGRAM
+token t
+int n t
+token t
+int m t
+read:
+je m 0 select
+sub m m 1
+token t
+int a t
+token t
+int b t
+mul idx a n
+add idx idx b
+store edges idx 1
+load c waiting b
+add c c 1
+store waiting b c
+jump read
+select:
+je used n out
+set i 0
+look:
+je i n cycle
+load c waiting i
+je c 0 choose
+add i i 1
+jump look
+choose:
+store order used i
+add used used 1
+store waiting i -1
+mul base i n
+set j 0
+visit:
+add idx base j
+load edge edges idx
+je edge 0 next
+load c waiting j
+sub c c 1
+store waiting j c
+next:
+add j j 1
+jlt j n visit
+jump select
+cycle:
+emit "CYCLE"
+nl
+stop
+out:
+set i 0
+each:
+load id order i
+print id
+nl
+add i i 1
+jlt i n each
+stop
+END

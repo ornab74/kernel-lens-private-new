@@ -1,0 +1,27 @@
+PROGRAM
+token first
+je first -1 done
+int lo first
+token t
+int hi t
+next:
+token s
+je s -1 flush
+token t
+int a s
+int b t
+jgt a hi flush
+max hi hi b
+jump next
+flush:
+print lo
+put 32
+print hi
+nl
+je s -1 done
+set lo a
+set hi b
+jump next
+done:
+stop
+END

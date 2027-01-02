@@ -1,0 +1,74 @@
+PROGRAM
+token t
+int n t
+token t
+int m t
+readEdge:
+je m 0 init
+sub m m 1
+token t
+int a t
+token t
+int b t
+token t
+int w t
+mul k a n
+add k k b
+add w w 1
+load old graph k
+je old 0 write
+jle old w readEdge
+write:
+store graph k w
+jump readEdge
+init:
+set i 1
+fill:
+jge i n choose
+store dist i 1000000000
+add i i 1
+jump fill
+choose:
+set best 1000000000
+set v -1
+set i 0
+inspect:
+load closed marked i
+jne closed 0 skip
+load d dist i
+jge d best skip
+set best d
+set v i
+skip:
+add i i 1
+jlt i n inspect
+je v -1 report
+store marked v 1
+mul base v n
+set i 0
+relax:
+add k base i
+load w graph k
+je w 0 next
+sub w w 1
+add cost best w
+load d dist i
+min d d cost
+store dist i d
+next:
+add i i 1
+jlt i n relax
+jump choose
+report:
+set i 0
+out:
+load d dist i
+jne d 1000000000 show
+set d -1
+show:
+print d
+nl
+add i i 1
+jlt i n out
+stop
+END

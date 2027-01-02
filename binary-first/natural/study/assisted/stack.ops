@@ -1,0 +1,32 @@
+PROGRAM
+read:
+token word
+je word -1 done
+isint numeric word
+je numeric 0 compute
+int value word
+jump push
+compute:
+sub depth depth 1
+load right stack depth
+sub depth depth 1
+load left stack depth
+je word "+" plus
+je word "-" minus
+mul value left right
+jump push
+plus:
+add value left right
+jump push
+minus:
+sub value left right
+push:
+store stack depth value
+add depth depth 1
+jump read
+done:
+load result stack 0
+print result
+nl
+stop
+END

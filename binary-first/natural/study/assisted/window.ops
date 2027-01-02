@@ -1,0 +1,30 @@
+PROGRAM
+token t
+int width t
+next:
+token t
+je t -1 report
+int value t
+mod slot count width
+load old ring slot
+store ring slot value
+sub sum sum old
+add sum sum value
+add count count 1
+jlt count width next
+je count width first
+max best best sum
+jump next
+first:
+set best sum
+jump next
+report:
+jlt count width tooShort
+print best
+nl
+stop
+tooShort:
+emit "NA"
+nl
+stop
+END

@@ -1,0 +1,17 @@
+PROGRAM
+read:
+line row
+je row -1 report
+part field row "\t" 1
+int bytes field
+jlt bytes 1024 read
+add count count 1
+add total total bytes
+jump read
+report:
+print count
+put 9
+print total
+nl
+stop
+END

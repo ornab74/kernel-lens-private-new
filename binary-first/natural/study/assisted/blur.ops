@@ -1,0 +1,42 @@
+PROGRAM
+byte w 0
+byte h 1
+put w
+put h
+set r 0
+rows:
+sub top r 1
+max top top 0
+add bottom r 2
+min bottom bottom h
+set c 0
+cols:
+sub left c 1
+max left left 0
+add right c 2
+min right right w
+set sum 0
+set y top
+vertical:
+mul base y w
+add base base 2
+set x left
+horizontal:
+add idx base x
+byte sample idx
+add sum sum sample
+add x x 1
+jlt x right horizontal
+add y y 1
+jlt y bottom vertical
+sub countY bottom top
+sub countX right left
+mul count countY countX
+div average sum count
+put average
+add c c 1
+jlt c w cols
+add r r 1
+jlt r h rows
+stop
+END

@@ -1,0 +1,40 @@
+PROGRAM
+record:
+line s
+je s -1 finished
+part key s "\t" 0
+part field s "\t" 1
+int change field
+load visited seen key
+jne visited 0 apply
+store seen key 1
+store keys length key
+add length length 1
+apply:
+load prior balance key
+add after prior change
+store balance key after
+jlt prior 0 record
+jge after 0 record
+load n crosses key
+add n n 1
+store crosses key n
+jump record
+finished:
+set i 0
+report:
+jge i length done
+load key keys i
+load x balance key
+load y crosses key
+emit key
+put 9
+print x
+put 9
+print y
+nl
+add i i 1
+jump report
+done:
+stop
+END

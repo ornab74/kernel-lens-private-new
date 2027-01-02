@@ -1,0 +1,32 @@
+PROGRAM
+nextRow:
+line row
+je row -1 beginReport
+part codeText row "\t" 0
+part lengthText row "\t" 1
+int status codeText
+int amount lengthText
+load n freq status
+add n n 1
+store freq status n
+load old totals status
+add sum old amount
+store totals status sum
+jump nextRow
+beginReport:
+set status 100
+eachStatus:
+load n freq status
+je n 0 skip
+load sum totals status
+print status
+put 9
+print n
+put 9
+print sum
+nl
+skip:
+add status status 1
+jlt status 600 eachStatus
+stop
+END

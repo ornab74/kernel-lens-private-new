@@ -1,0 +1,23 @@
+PROGRAM
+size total
+je total 0 done
+byte current 0
+set start 0
+set i 1
+scan:
+byte next i
+je current next again
+sub count i start
+print current
+put 32
+print count
+nl
+je i total done
+set start i
+set current next
+again:
+add i i 1
+jump scan
+done:
+stop
+END

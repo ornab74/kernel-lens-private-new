@@ -1,0 +1,39 @@
+PROGRAM
+line a
+line b
+len n a
+len m b
+set j 0
+init:
+store costs j j
+add j j 1
+jle j m init
+set i 0
+row:
+jge i n output
+char ca a i
+set diagonal i
+add i i 1
+store costs 0 i
+set left i
+set j 0
+col:
+jge j m row
+char cb b j
+add j j 1
+load above costs j
+min value left above
+add value value 1
+je ca cb same
+add diagonal diagonal 1
+same:
+min left value diagonal
+store costs j left
+set diagonal above
+jump col
+output:
+load result costs m
+print result
+nl
+stop
+END

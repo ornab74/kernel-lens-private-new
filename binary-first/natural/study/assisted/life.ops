@@ -1,0 +1,59 @@
+PROGRAM
+line header
+part rs header "" 0
+part cs header "" 1
+int height rs
+int width cs
+set r 0
+readRow:
+line text
+store rows r text
+add r r 1
+jlt r height readRow
+set r 0
+yloop:
+sub y0 r 1
+max y0 y0 0
+add y1 r 2
+min y1 y1 height
+load row rows r
+set c 0
+xloop:
+sub x0 c 1
+max x0 x0 0
+add x1 c 2
+min x1 x1 width
+set count 0
+char center row c
+jne center 35 scan
+set count -1
+scan:
+set y y0
+ynear:
+load near rows y
+set x x0
+xnear:
+char cell near x
+jne cell 35 skip
+add count count 1
+skip:
+add x x 1
+jlt x x1 xnear
+add y y 1
+jlt y y1 ynear
+je count 3 alive
+jne count 2 dead
+je center 35 alive
+dead:
+put 46
+jump next
+alive:
+put 35
+next:
+add c c 1
+jlt c width xloop
+nl
+add r r 1
+jlt r height yloop
+stop
+END

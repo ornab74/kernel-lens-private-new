@@ -1,0 +1,48 @@
+PROGRAM
+read:
+token s
+je s -1 begin
+lower word s
+load n count word
+jne n 0 bump
+store keys length word
+add length length 1
+bump:
+add n n 1
+store count word n
+jump read
+begin:
+set i 0
+select:
+jge i length done
+set best i
+load top keys best
+load maximum count top
+add j i 1
+choose:
+jge j length publish
+load w keys j
+load n count w
+jgt n maximum better
+jlt n maximum advance
+cmp c w top
+jge c 0 advance
+better:
+set best j
+set top w
+set maximum n
+advance:
+add j j 1
+jump choose
+publish:
+load prior keys i
+store keys best prior
+emit top
+put 9
+print maximum
+nl
+add i i 1
+jump select
+done:
+stop
+END

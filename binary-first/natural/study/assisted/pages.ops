@@ -1,0 +1,47 @@
+PROGRAM
+token x
+int capacity x
+next:
+token x
+je x -1 report
+int key x
+add clock clock 1
+load slot position key
+je slot 0 miss
+add hits hits 1
+jump stamp
+miss:
+add misses misses 1
+jge active capacity evict
+add active active 1
+set slot active
+jump place
+evict:
+set slot 1
+load oldest time 1
+set i 2
+look:
+jgt i capacity clear
+load t time i
+jge t oldest other
+set oldest t
+set slot i
+other:
+add i i 1
+jump look
+clear:
+load victim page slot
+store position victim 0
+place:
+store page slot key
+store position key slot
+stamp:
+store time slot clock
+jump next
+report:
+print hits
+put 32
+print misses
+nl
+stop
+END

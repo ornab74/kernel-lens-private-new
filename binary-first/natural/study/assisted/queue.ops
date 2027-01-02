@@ -1,0 +1,35 @@
+PROGRAM
+token x
+int workers x
+job:
+token x
+je x -1 done
+int arrival x
+token x
+int duration x
+set chosen 0
+load earliest free 0
+set i 1
+search:
+jge i workers book
+load t free i
+jge t earliest skip
+set chosen i
+set earliest t
+skip:
+add i i 1
+jump search
+book:
+max begin arrival earliest
+add end begin duration
+store free chosen end
+print chosen
+put 32
+print begin
+put 32
+print end
+nl
+jump job
+done:
+stop
+END
