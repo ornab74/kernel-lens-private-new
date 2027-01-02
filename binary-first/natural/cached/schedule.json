@@ -1,0 +1,62 @@
+{
+  "block": 4,
+  "files": {
+    "cached/PLAN.md": "21c986c89666e52b58933b62242dbb40e6ecc9951ed25cd952c61ac35ffe671c",
+    "cached/bench.py": "57aafeabd7ae9e361e1b754a08a0ca37880b6d29f8542f9f6d1ba56718dbbccd",
+    "check.py": "8e2de90fa0dd5b3a762eb1a0af33aed3899290255c8f486eba6cfcdc1a376b56",
+    "extra/answers.py": "30bbc4b87256f154f21f4254e212755a3b286836b75e4381f8c0a5306170a338",
+    "extra/cases.json": "2a762d7983bb99a2e1e70872dfa858dc8b1634cc891c26b8516fdde2ac121df9",
+    "extra/data.py": "acbc44ab514221a4293be096a8e6e25eb960aa18879eae181a20332994dc0bc7",
+    "lib/runtime.c": "53a469cdc07b3436619ff8d0c2a08be4cd26291acba120663cef479618babb83",
+    "live/build.json": "3b2aa24303b9853b1109f4f951769f2efd399ace22240a1ff35e155b419bd4e6",
+    "live/cases.json": "fd439ce6c9e1b839973ee8c65b1281d8a954f5034d9821020261fd2dfadc3f94",
+    "live/emit": "daacde0f52d7f84fcf2b507d5586af5b0e2a113ba4614d8103f5cefa3ce580f3",
+    "live/fixtures.py": "bbe63d0e85247d3c038b1309f6191f2f8fd7ad554461bbc13c8384b720107764",
+    "live/lib/runtime.c": "b006a6e6ed340eece3baf3583dc36a879994af779ca7ed038b431830698c505d",
+    "live/protocol.py": "e54c056870c3e566f69118dda6286b666e2712e1ea49c3b3d1dc84ba946abf39",
+    "live/references.py": "63c32ce2ec50d7871fa8a1caf4478d5523cf3432d102a5aba438bb0964387a4a",
+    "portable/build.json": "2da163c0c31d0c419abdec18afbc8a5ba81f3b76fc1fb27ad67c7da60699f2a7",
+    "portable/emit": "055e018677254ee8140a8687920dbac3c3db0e439ea64c8856d5d654f874e17d",
+    "replication/examine.py": "b9a7a25cadd2a1b19417b66aa21a4fdac0b2573bd7870d6eec6c8925bd450284",
+    "shared.py": "e1689ce9720184fdaee9fb88a6770aa03e7ff477233f0021d4f68d2392073585",
+    "study/bench.py": "e70fc02a94cd7a8929d53bab37e7b50bfe51fb61b24a341e525f871bc2246edc",
+    "study/cases.json": "3f2a2001518ad5ff80ee292b4c577cf1daf3fd28a8d8905328fc86c2dea8c956",
+    "study/fixtures.py": "9a0bc8e5d09925feeca1982323f1ae2b183403b8ce138ebc73b984ee56b0e61c",
+    "study/references.py": "500dd76bc4c91c2c58df55f6919ee7c4ac0bff617a53d1430ffefeffe1b28a64"
+  },
+  "gcc": [
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fPIE"
+  ],
+  "groups": [
+    "assistant",
+    "autonomous",
+    "supplement",
+    "repairs",
+    "live-assistant",
+    "live-local"
+  ],
+  "link": [
+    "-pie",
+    "-Wl,-z,now,-z,relro,-z,noexecstack"
+  ],
+  "methods": [
+    "direct",
+    "recovered-gcc",
+    "recovered-tcc",
+    "readable-gcc",
+    "readable-tcc"
+  ],
+  "phases": [
+    "create",
+    "run"
+  ],
+  "resamples": 2000,
+  "rounds": 20,
+  "seed": 839002,
+  "warmups": 2
+}

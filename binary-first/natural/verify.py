@@ -100,7 +100,7 @@ def replay():
              "portable.catalog assistant","portable.catalog autonomous","portable.catalog supplement",
              "live.distribute assistant","live.distribute local","study.bench verify","study.aggregate",
              "extra.measure summary","repair.measure summary","portable.latency summary",
-             "live.measure summary","viewer.audit"])
+             "live.measure summary","cached.bench summary","viewer.audit"])
 
 
 def main():
