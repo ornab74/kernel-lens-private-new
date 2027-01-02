@@ -1,0 +1,1 @@
+I am monitoring a sensor stream. The first integer is a positive window width k, at most 10000, followed by signed integer readings until EOF. Whitespace separates the numbers. Output the maximum sum of any k consecutive readings as a single line. If fewer than k readings arrive, print NA and a newline. Values fit in 64 bits.

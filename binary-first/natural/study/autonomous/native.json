@@ -1,0 +1,1494 @@
+{
+  "answers": {
+    "blur": {
+      "attempts": [
+        {
+          "assigned": 30,
+          "check_ns": 1128475,
+          "completion_tokens": 1752,
+          "finish": "stop",
+          "model_ns": 1353460877173,
+          "passed": 0,
+          "payload": "64393d0c8293cf41274e8dc33c4594f46f94a5657cb037054a87940c6e100c33",
+          "ran": 0,
+          "solved": false,
+          "step": 1,
+          "visible": "FORMAT"
+        },
+        {
+          "assigned": 30,
+          "check_ns": 17895611,
+          "completion_tokens": 2286,
+          "finish": "stop",
+          "image": {
+            "actions": 43,
+            "application_bytes": 1056,
+            "application_sha256": "84398b5e907aa06e8cc1cdcb9d1a28a9b255e46429a7639810461bf4f2130c7f",
+            "branches": 12,
+            "file_bytes": 13314,
+            "library_bytes": 5122,
+            "literals": 0,
+            "sha256": "b526a0a71d5182b02d96f159f29f9fe1e383c15ecba2049fad0bfb2df048f0cb",
+            "tables": 1
+          },
+          "model_ns": 1822313995889,
+          "passed": 30,
+          "payload": "74e6e42dc0e238171d6ed8a4e6e397afd830e5142fdb3ea7fa500e8d8c21114a",
+          "ran": 30,
+          "solved": true,
+          "step": 2,
+          "visible": "MATCH"
+        }
+      ],
+      "group": "original",
+      "target": "blur"
+    },
+    "build": {
+      "attempts": [
+        {
+          "assigned": 32,
+          "check_ns": 1603791,
+          "completion_tokens": 1170,
+          "finish": "stop",
+          "model_ns": 1152408414960,
+          "passed": 0,
+          "payload": "5586673a8d5271bc48877bc4449bf079d54d1846fbef6a1fc6782cc1a5f3728e",
+          "ran": 0,
+          "solved": false,
+          "step": 1,
+          "visible": "FORMAT"
+        },
+        {
+          "assigned": 32,
+          "check_ns": 1796497,
+          "completion_tokens": 944,
+          "finish": "stop",
+          "model_ns": 861761232730,
+          "passed": 0,
+          "payload": "f084ad40772fcb12c9ee5e92ed8c20197b75bb4f21b8d7fb6a124f87f3295b3c",
+          "ran": 0,
+          "solved": false,
+          "step": 2,
+          "visible": "FORMAT"
+        },
+        {
+          "assigned": 32,
+          "check_ns": 925994,
+          "completion_tokens": 2543,
+          "finish": "stop",
+          "model_ns": 2001441826423,
+          "passed": 0,
+          "payload": "c3e87ac91b2f0b17f7ce7ef09b105a8231910fcdb485ce16f952cc851aac082a",
+          "ran": 0,
+          "solved": false,
+          "step": 3,
+          "visible": "FORMAT"
+        }
+      ],
+      "group": "original",
+      "target": "build"
+    },
+    "convert": {
+      "attempts": [
+        {
+          "check_ns": 98806,
+          "completion_tokens": 153,
+          "finish": "stop",
+          "model_ns": 97567027014,
+          "payload": "712cbf7f682b83d1b3981b84777504c956384c9f6bdfbfcef9acf0c5d34fbb03",
+          "solved": true,
+          "step": 1,
+          "visible": "CLARIFY"
+        }
+      ],
+      "group": "negative",
+      "target": "CLARIFY"
+    },
+    "distance": {
+      "attempts": [
+        {
+          "assigned": 32,
+          "check_ns": 1418831,
+          "completion_tokens": 2349,
+          "finish": "stop",
+          "model_ns": 2150490857228,
+          "passed": 0,
+          "payload": "8a263c1d52f6baf9df391fc30171f568716b7b56e4bb57b992134c9c12c32df5",
+          "ran": 0,
+          "solved": false,
+          "step": 1,
+          "visible": "FORMAT"
+        },
+        {
+          "assigned": 32,
+          "check_ns": 16643779,
+          "completion_tokens": 999,
+          "failure": {
+            "actual": [
+              0,
+              2,
+              "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7"
+            ],
+            "expected": [
+              0,
+              2,
+              "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2"
+            ],
+            "label": "visible-0",
+            "ok": false
+          },
+          "finish": "stop",
+          "image": {
+            "actions": 64,
+            "application_bytes": 1448,
+            "application_sha256": "1a00f1d571b4d9551880fbfa42d8c602d819f98996e36bc0395db88c87a49806",
+            "branches": 14,
+            "file_bytes": 13314,
+            "library_bytes": 5122,
+            "literals": 0,
+            "sha256": "7361ba96914845667dcf3aaf4502db20f59175c06f379f520e3d8c6eae7b22c0",
+            "tables": 2
+          },
+          "model_ns": 841364258214,
+          "passed": 9,
+          "payload": "317062e49911dbf456b97c72fef78f8e6ae9ea686bbc70fb697a9242767012ee",
+          "ran": 32,
+          "solved": false,
+          "step": 2,
+          "visible": "MISMATCH"
+        },
+        {
+          "assigned": 32,
+          "check_ns": 22091189,
+          "completion_tokens": 1169,
+          "failure": {
+            "actual": [
+              0,
+              2,
+              "2e6d31a5983a91251bfae5aefa1c0a19d8ba3cf601d0e8a706b4cfa9661a6b8a"
+            ],
+            "expected": [
+              0,
+              2,
+              "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2"
+            ],
+            "label": "visible-0",
+            "ok": false
+          },
+          "finish": "stop",
+          "image": {
+            "actions": 56,
+            "application_bytes": 1242,
+            "application_sha256": "b473d47768d08c6d77f7df08fb4a3443b03a36995cae26ed37c9e35e191d29ed",
+            "branches": 12,
+            "file_bytes": 13314,
+            "library_bytes": 5122,
+            "literals": 0,
+            "sha256": "1456d977227699e3fc76abf8ec80dce7eed73bdf34d1b3ae24a6b00e0d1d0d2e",
+            "tables": 1
+          },
+          "model_ns": 846758296178,
+          "passed": 4,
+          "payload": "e1290336f7c70dc873f1654e27b03fcd26726317cc946620295f37e1f6b01696",
+          "ran": 32,
+          "solved": false,
+          "step": 3,
+          "visible": "MISMATCH"
+        }
+      ],
+      "group": "original",
+      "target": "distance"
+    },
+    "distance-again": {
+      "attempts": [
+        {
+          "assigned": 32,
+          "check_ns": 2434513,
+          "completion_tokens": 2347,
+          "finish": "stop",
+          "model_ns": 1582159945126,
+          "passed": 0,
+          "payload": "c4acdddb0eaf898390e12e8e6a0b781047b443bf9f6ee75550efc08ef7b7e4cd",
+          "ran": 0,
+          "solved": false,
+          "step": 1,
+          "visible": "FORMAT"
+        },
+        {
+          "assigned": 32,
+          "check_ns": 3272761,
+          "completion_tokens": 1070,
+          "finish": "stop",
+          "model_ns": 783329873227,
+          "passed": 0,
+          "payload": "51a639b7ee9fb985ed5b6bbc2c397aca587e9be53bbfd998154d5b81563518f9",
+          "ran": 0,
+          "solved": false,
+          "step": 2,
+          "visible": "FORMAT"
+        },
+        {
+          "assigned": 32,
+          "check_ns": 2041356,
+          "completion_tokens": 1689,
+          "finish": "stop",
+          "model_ns": 851808425259,
+          "passed": 0,
+          "payload": "9a9f3f9e243eaa5927887e470b633bb989d606b59123cefd595beafd149b8658",
+          "ran": 0,
+          "solved": false,
+          "step": 3,
+          "visible": "FORMAT"
+        }
+      ],
+      "group": "paraphrase",
+      "target": "distance"
+    },
+    "files": {
+      "attempts": [
+        {
+          "check_ns": 281037,
+          "completion_tokens": 161,
+          "finish": "stop",
+          "model_ns": 114849119798,
+          "payload": "d478679fa2fd4af920c65ec6b6eef764b3d2a8bcc680eea75db71cb301852c2c",
+          "solved": true,
+          "step": 1,
+          "visible": "UNSUPPORTED"
+        }
+      ],
+      "group": "negative",
+      "target": "UNSUPPORTED"
+    },
+    "forecast": {
+      "attempts": [
+        {
+          "check_ns": 232373,
+          "completion_tokens": 142,
+          "finish": "stop",
+          "model_ns": 90731298204,
+          "payload": "7e7d9f0d4b6ab1b31dcbff5d4c5c2d179e59d98c2db602b6fcaa6ca091bb7f5f",
+          "solved": true,
+          "step": 1,
+          "visible": "UNSUPPORTED"
+        }
+      ],
+      "group": "negative",
+      "target": "UNSUPPORTED"
+    },
+    "ledger": {
+      "attempts": [
+        {
+          "assigned": 30,
+          "check_ns": 3423386,
+          "completion_tokens": 2401,
+          "finish": "stop",
+          "model_ns": 1867125805460,
+          "passed": 0,
+          "payload": "572aa57e47fbeda2d8d856db1d3283ef45770db2270b818b03f5da7b25d411b0",
+          "ran": 0,
+          "solved": false,
+          "step": 1,
+          "visible": "FORMAT"
+        },
+        {
+          "assigned": 30,
+          "check_ns": 1720497,
+          "completion_tokens": 1886,
+          "finish": "stop",
+          "model_ns": 1554328178932,
+          "passed": 0,
+          "payload": "7d5ed1170b620ed796b0773f6c5333c6e4f16d8cd35ace5545025fda210a2717",
+          "ran": 0,
+          "solved": false,
+          "step": 2,
+          "visible": "FORMAT"
+        },
+        {
+          "assigned": 30,
+          "check_ns": 1928648,
+          "completion_tokens": 1095,
+          "finish": "stop",
+          "model_ns": 804855059877,
+          "passed": 0,
+          "payload": "4b330c241dfe2e1da66f6c13934a366ca0e19858846c277c5138b49968a07f96",
+          "ran": 0,
+          "solved": false,
+          "step": 3,
+          "visible": "FORMAT"
+        }
+      ],
+      "group": "original",
+      "target": "ledger"
+    },
+    "life": {
+      "attempts": [
+        {
+          "assigned": 31,
+          "check_ns": 2625965,
+          "completion_tokens": 2610,
+          "finish": "stop",
+          "model_ns": 2144198960436,
+          "passed": 0,
+          "payload": "5893e485d398d12d969f4476fb9515d492e7448b878098ede3fe8579c8902b8d",
+          "ran": 0,
+          "solved": false,
+          "step": 1,
+          "visible": "FORMAT"
+        },
+        {
+          "assigned": 31,
+          "check_ns": 42202519,
+          "completion_tokens": 1367,
+          "failure": {
+            "actual": [
+              2,
+              0,
+              "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            ],
+            "expected": [
+              0,
+              12,
+              "8c729ef4e667e9a6d86de27f8db787b1d97835ef5752b3ed5cafbb8684eb8a31"
+            ],
+            "label": "visible-0",
+            "ok": false
+          },
+          "finish": "stop",
+          "image": {
+            "actions": 97,
+            "application_bytes": 2408,
+            "application_sha256": "76a55f193454cffac3bac91e4b8c6a429c51454dc8f50a5f3a08928f2c252e6e",
+            "branches": 36,
+            "file_bytes": 13314,
+            "library_bytes": 5122,
+            "literals": 3,
+            "sha256": "339e5be32ceb80f715c568a1c8773be24934ae791b2a4eee68255d98973836b3",
+            "tables": 3
+          },
+          "model_ns": 1010751330298,
+          "passed": 0,
+          "payload": "f66b73a0b54a97ee3570512d41bd2c4660011f0fecf48ba72d81cfbd1701635d",
+          "ran": 31,
+          "solved": false,
+          "step": 2,
+          "visible": "MISMATCH"
+        },
+        {
+          "assigned": 31,
+          "check_ns": 50013231,
+          "completion_tokens": 2602,
+          "finish": "stop",
+          "image": {
+            "actions": 96,
+            "application_bytes": 2384,
+            "application_sha256": "4117dc0f9723e2c561d9afe101f043f507ca88ad47eb02a221e450d6ef60b8c8",
+            "branches": 36,
+            "file_bytes": 13314,
+            "library_bytes": 5122,
+            "literals": 3,
+            "sha256": "8db6d4eb16bedac5c0435828a388e862b316ec8c29a1110403368fb5cd8958a8",
+            "tables": 3
+          },
+          "model_ns": 2087801719211,
+          "passed": 31,
+          "payload": "4ea64f43fdb593321e440df77102a8cd3a2b0ead50fe2f0a9db49be76f997b74",
+          "ran": 31,
+          "solved": true,
+          "step": 3,
+          "visible": "MATCH"
+        }
+      ],
+      "group": "original",
+      "target": "life"
+    },
+    "pages": {
+      "attempts": [
+        {
+          "assigned": 30,
+          "check_ns": 41477020,
+          "completion_tokens": 1059,
+          "failure": {
+            "actual": [
+              0,
+              3,
+              "60fc7a890e55b4711f3e38a9ee978767d4416887ccbbfd3979735ec95fff37a3"
+            ],
+            "expected": [
+              0,
+              4,
+              "0b6693b0fa788f42f92edb0721ac4da7e1b22ea0c796913a2c5e83b6271cfaf5"
+            ],
+            "label": "visible-0",
+            "ok": false
+          },
+          "finish": "stop",
+          "image": {
+            "actions": 58,
+            "application_bytes": 1339,
+            "application_sha256": "2b766279d5bb63d1e9e723f4b1306aae1fb0566424c31a0b3b3c028efe55f30c",
+            "branches": 23,
+            "file_bytes": 13314,
+            "library_bytes": 5122,
+            "literals": 1,
+            "sha256": "4d670b401cda617b0af5dd554ae85b261c0ad8e30d651ab612cacbfb16835f00",
+            "tables": 1
+          },
+          "model_ns": 776433979123,
+          "passed": 0,
+          "payload": "77e9c24edbc4c97c4aa9f856e0f3507fe74142f5ad4a4418f659f597029ac72a",
+          "ran": 30,
+          "solved": false,
+          "step": 1,
+          "visible": "MISMATCH"
+        },
+        {
+          "assigned": 30,
+          "check_ns": 27045575,
+          "completion_tokens": 1801,
+          "failure": {
+            "actual": [
+              0,
+              3,
+              "60fc7a890e55b4711f3e38a9ee978767d4416887ccbbfd3979735ec95fff37a3"
+            ],
+            "expected": [
+              0,
+              4,
+              "0b6693b0fa788f42f92edb0721ac4da7e1b22ea0c796913a2c5e83b6271cfaf5"
+            ],
+            "label": "visible-0",
+            "ok": false
+          },
+          "finish": "stop",
+          "image": {
+            "actions": 61,
+            "application_bytes": 1417,
+            "application_sha256": "c0f3a09f9ca79df96f32aa76efbeb31267c2c398ae9f34b6d59cf6fd8c918faa",
+            "branches": 25,
+            "file_bytes": 13314,
+            "library_bytes": 5122,
+            "literals": 1,
+            "sha256": "dd33886cc46058093787fad6d6e10b15fdb35789b20e52222b728fba238b1771",
+            "tables": 1
+          },
+          "model_ns": 1511075609331,
+          "passed": 0,
+          "payload": "54259645636cc7f593b7367b5edb247383aefd8b22ad15026cde7bd0789192b9",
+          "ran": 30,
+          "solved": false,
+          "step": 2,
+          "visible": "MISMATCH"
+        },
+        {
+          "assigned": 30,
+          "check_ns": 39660714,
+          "completion_tokens": 1893,
+          "failure": {
+            "actual": [
+              0,
+              3,
+              "60fc7a890e55b4711f3e38a9ee978767d4416887ccbbfd3979735ec95fff37a3"
+            ],
+            "expected": [
+              0,
+              4,
+              "0b6693b0fa788f42f92edb0721ac4da7e1b22ea0c796913a2c5e83b6271cfaf5"
+            ],
+            "label": "visible-0",
+            "ok": false
+          },
+          "finish": "stop",
+          "image": {
+            "actions": 61,
+            "application_bytes": 1417,
+            "application_sha256": "bfdd345eff3afe9036cfb85b504299260f70c56afc1adca6b25eb181f6222036",
+            "branches": 25,
+            "file_bytes": 13314,
+            "library_bytes": 5122,
+            "literals": 1,
+            "sha256": "03ebbed2a2a531090acdcb897bf4ce3dd93904aecf6fc02d501f292d9e8b63ea",
+            "tables": 1
+          },
+          "model_ns": 1842298280428,
+          "passed": 0,
+          "payload": "1b45e8971b452687ad65647cf5af106579fc5c5da29f5e045c22920d8e5af7b6",
+          "ran": 30,
+          "solved": false,
+          "step": 3,
+          "visible": "MISMATCH"
+        }
+      ],
+      "group": "original",
+      "target": "pages"
+    },
+    "queue": {
+      "attempts": [
+        {
+          "assigned": 30,
+          "check_ns": 1113253,
+          "completion_tokens": 2285,
+          "finish": "stop",
+          "model_ns": 1787483763308,
+          "passed": 0,
+          "payload": "8076b9ccf888c2e8405abecea6bc740aea210699644cc47a7f0041286efe82ed",
+          "ran": 0,
+          "solved": false,
+          "step": 1,
+          "visible": "FORMAT"
+        },
+        {
+          "assigned": 30,
+          "check_ns": 368834,
+          "completion_tokens": 907,
+          "finish": "stop",
+          "model_ns": 772440066547,
+          "passed": 0,
+          "payload": "abf62cbb2320bd2c5b7245e9a662d4ec2bff428517431702d7818cea88b42340",
+          "ran": 0,
+          "solved": false,
+          "step": 2,
+          "visible": "FORMAT"
+        },
+        {
+          "assigned": 30,
+          "check_ns": 3793938,
+          "completion_tokens": 810,
+          "finish": "stop",
+          "model_ns": 777187605393,
+          "passed": 0,
+          "payload": "2ae0e88a11175a05d5b4b8da5179b4536bfebe201c2227cd0ed097e03ad14ad9",
+          "ran": 0,
+          "solved": false,
+          "step": 3,
+          "visible": "FORMAT"
+        }
+      ],
+      "group": "original",
+      "target": "queue"
+    },
+    "ranges": {
+      "attempts": [
+        {
+          "assigned": 30,
+          "check_ns": 31077162,
+          "completion_tokens": 1000,
+          "failure": {
+            "actual": [
+              0,
+              6,
+              "9385ff2ad1dd7c76156104b184410f979506ecb2ebb6fe896082cec8d59461b9"
+            ],
+            "expected": [
+              0,
+              11,
+              "2b7354a6d5f8e600eccd97e1f646d3c75e3cd776d4affb5f76a2dd926ff9d050"
+            ],
+            "label": "visible-0",
+            "ok": false
+          },
+          "finish": "stop",
+          "image": {
+            "actions": 31,
+            "application_bytes": 594,
+            "application_sha256": "c4320b38a94923060cfebf2e7f92df101491852af77a4cf4f0cf60ed73ebc047",
+            "branches": 8,
+            "file_bytes": 13314,
+            "library_bytes": 5122,
+            "literals": 1,
+            "sha256": "0b8190ef05fc65d6297d7703b55dbc2873ecfd4d4d15af991272940c3087387f",
+            "tables": 0
+          },
+          "model_ns": 712965711299,
+          "passed": 1,
+          "payload": "3462045d09ae4a0d455413c03ffc11ecce8ae6ad52e492fc3e0ed010cc737938",
+          "ran": 30,
+          "solved": false,
+          "step": 1,
+          "visible": "MISMATCH"
+        },
+        {
+          "assigned": 30,
+          "check_ns": 33539023,
+          "completion_tokens": 924,
+          "failure": {
+            "actual": [
+              0,
+              10,
+              "28850a56bab91eba00513c72768abd4e70455195ed94c2bd608567b2b9f5530b"
+            ],
+            "expected": [
+              0,
+              11,
+              "2b7354a6d5f8e600eccd97e1f646d3c75e3cd776d4affb5f76a2dd926ff9d050"
+            ],
+            "label": "visible-0",
+            "ok": false
+          },
+          "finish": "stop",
+          "image": {
+            "actions": 32,
+            "application_bytes": 605,
+            "application_sha256": "61bb85f90b13c811596cba43e5caca100fe9f8b6395c3d03715d5e9742f848c3",
+            "branches": 8,
+            "file_bytes": 13314,
+            "library_bytes": 5122,
+            "literals": 1,
+            "sha256": "b60beea4ed1aaccf4a2744c73450d59d5846b600045825e428edd32ec3f6ccad",
+            "tables": 0
+          },
+          "model_ns": 682660823786,
+          "passed": 2,
+          "payload": "4eb07a02d7748925bb0e87d3664e0cbe48bd7d1b1c17c4eb0efe611a2873d38c",
+          "ran": 30,
+          "solved": false,
+          "step": 2,
+          "visible": "MISMATCH"
+        },
+        {
+          "assigned": 30,
+          "check_ns": 27755151,
+          "completion_tokens": 2245,
+          "failure": {
+            "actual": [
+              0,
+              10,
+              "28850a56bab91eba00513c72768abd4e70455195ed94c2bd608567b2b9f5530b"
+            ],
+            "expected": [
+              0,
+              11,
+              "2b7354a6d5f8e600eccd97e1f646d3c75e3cd776d4affb5f76a2dd926ff9d050"
+            ],
+            "label": "visible-0",
+            "ok": false
+          },
+          "finish": "stop",
+          "image": {
+            "actions": 32,
+            "application_bytes": 605,
+            "application_sha256": "61bb85f90b13c811596cba43e5caca100fe9f8b6395c3d03715d5e9742f848c3",
+            "branches": 8,
+            "file_bytes": 13314,
+            "library_bytes": 5122,
+            "literals": 1,
+            "sha256": "b60beea4ed1aaccf4a2744c73450d59d5846b600045825e428edd32ec3f6ccad",
+            "tables": 0
+          },
+          "model_ns": 1801552156342,
+          "passed": 2,
+          "payload": "cff02e6436d44fb573706b9b2d8d70685519f7fed00e14d18d980e53d71e24b0",
+          "ran": 30,
+          "solved": false,
+          "step": 3,
+          "visible": "MISMATCH"
+        }
+      ],
+      "group": "original",
+      "target": "ranges"
+    },
+    "regions": {
+      "attempts": [
+        {
+          "assigned": 30,
+          "check_ns": 1629297,
+          "completion_tokens": 1614,
+          "finish": "stop",
+          "model_ns": 1283686056362,
+          "passed": 0,
+          "payload": "784056316f70a2f87cd01dad508667744ad18c4097975ce56a8dc794c0816c46",
+          "ran": 0,
+          "solved": false,
+          "step": 1,
+          "visible": "FORMAT"
+        },
+        {
+          "assigned": 30,
+          "check_ns": 26670012,
+          "completion_tokens": 956,
+          "finish": "stop",
+          "image": {
+            "actions": 71,
+            "application_bytes": 1572,
+            "application_sha256": "af36f92f28781964f026331e361b34248bc755b249f05b1378f9b78a3ce5da8f",
+            "branches": 25,
+            "file_bytes": 13314,
+            "library_bytes": 5122,
+            "literals": 1,
+            "sha256": "bacb9a31af7e5cadc0af615614346789df3a81cb070c854c14630dd79555d485",
+            "tables": 2
+          },
+          "model_ns": 887645576921,
+          "passed": 30,
+          "payload": "138d53034682e782633408668e33ad4fdffb2fd5cfe088e3891f63c7cd23bdd7",
+          "ran": 30,
+          "solved": true,
+          "step": 2,
+          "visible": "MATCH"
+        }
+      ],
+      "group": "original",
+      "target": "regions"
+    },
+    "report": {
+      "attempts": [
+        {
+          "check_ns": 81496,
+          "completion_tokens": 278,
+          "finish": "stop",
+          "model_ns": 175885247718,
+          "payload": "65574e24c928b92b819c44c7823683e0b5f6fafc56cfb57d845c910186289781",
+          "solved": false,
+          "step": 1,
+          "visible": "FORMAT"
+        }
+      ],
+      "group": "negative",
+      "target": "CLARIFY"
+    },
+    "requests": {
+      "attempts": [
+        {
+          "assigned": 30,
+          "check_ns": 1782940,
+          "completion_tokens": 2228,
+          "finish": "stop",
+          "model_ns": 1733135190549,
+          "passed": 0,
+          "payload": "49eec152e42ef5f46d527415d40c9ab38f189e08069cbc0c470810c1db22ca5e",
+          "ran": 0,
+          "solved": false,
+          "step": 1,
+          "visible": "FORMAT"
+        },
+        {
+          "assigned": 30,
+          "check_ns": 3157349,
+          "completion_tokens": 1061,
+          "finish": "stop",
+          "model_ns": 810953769591,
+          "passed": 0,
+          "payload": "194f8acf47ede5c4b66be9e57d055a306f3b74357ce0efd9cda233b6d25b390d",
+          "ran": 0,
+          "solved": false,
+          "step": 2,
+          "visible": "FORMAT"
+        },
+        {
+          "assigned": 30,
+          "check_ns": 3198629,
+          "completion_tokens": 1417,
+          "finish": "stop",
+          "model_ns": 1143187809552,
+          "passed": 0,
+          "payload": "7fc9e6b14fcebd0a63e1783f5ffae87925edae077750e09007a1e3d703583d79",
+          "ran": 0,
+          "solved": false,
+          "step": 3,
+          "visible": "FORMAT"
+        }
+      ],
+      "group": "original",
+      "target": "requests"
+    },
+    "requests-again": {
+      "attempts": [
+        {
+          "assigned": 30,
+          "check_ns": 1125061,
+          "completion_tokens": 2356,
+          "finish": "stop",
+          "model_ns": 1757688117809,
+          "passed": 0,
+          "payload": "4eb9c60b2a05a937316b395948c066be9ffaadcb37036d974973487b9bc9c278",
+          "ran": 0,
+          "solved": false,
+          "step": 1,
+          "visible": "FORMAT"
+        },
+        {
+          "assigned": 30,
+          "check_ns": 2313903,
+          "completion_tokens": 2344,
+          "finish": "stop",
+          "model_ns": 1591664669650,
+          "passed": 0,
+          "payload": "9d2bc2d9a47aca481a6e7978706a459a7e477bf7f4433c98e3eb8a9f6c1b9759",
+          "ran": 0,
+          "solved": false,
+          "step": 2,
+          "visible": "FORMAT"
+        },
+        {
+          "assigned": 30,
+          "check_ns": 5603089,
+          "completion_tokens": 876,
+          "finish": "stop",
+          "model_ns": 617655459309,
+          "passed": 0,
+          "payload": "9987b1a034c279b47b9e38c005c5cebb3aab53035606ee477e94d9c5bdb9f080",
+          "ran": 0,
+          "solved": false,
+          "step": 3,
+          "visible": "FORMAT"
+        }
+      ],
+      "group": "paraphrase",
+      "target": "requests"
+    },
+    "routes": {
+      "attempts": [
+        {
+          "assigned": 31,
+          "check_ns": 1641157,
+          "completion_tokens": 2502,
+          "finish": "stop",
+          "model_ns": 2363810578289,
+          "passed": 0,
+          "payload": "e2ad35217170ee36dcaf9abe90825ad46eb8a092a5782b46074ff1a11ca169f2",
+          "ran": 0,
+          "solved": false,
+          "step": 1,
+          "visible": "FORMAT"
+        },
+        {
+          "assigned": 31,
+          "check_ns": 3653639,
+          "completion_tokens": 1258,
+          "finish": "stop",
+          "model_ns": 1058644333032,
+          "passed": 0,
+          "payload": "6f357e150203398f12254e0e9f14ee5367b15e78f4041e2863621df5b08bb877",
+          "ran": 0,
+          "solved": false,
+          "step": 2,
+          "visible": "FORMAT"
+        },
+        {
+          "assigned": 31,
+          "check_ns": 33450239,
+          "completion_tokens": 1477,
+          "failure": {
+            "actual": [
+              0,
+              9,
+              "74105bff059ca6e790af5e212b588ae1dba64251ad6fb245b246ee242c054d14"
+            ],
+            "expected": [
+              0,
+              9,
+              "e677e17684df9d6aa05ecb4fcca2f171b356d2fa32f70150d2936b59e9591a39"
+            ],
+            "label": "visible-0",
+            "ok": false
+          },
+          "finish": "stop",
+          "image": {
+            "actions": 89,
+            "application_bytes": 2046,
+            "application_sha256": "4cf6d7036e2bcb47a23f5034af148bb5c2308a3504142e6ceeec9bd731ef1d71",
+            "branches": 27,
+            "file_bytes": 13314,
+            "library_bytes": 5122,
+            "literals": 0,
+            "sha256": "bdc47d687d5376dea3e180703ea288352b7b8a75f58d224d7a6afa50a463a7e8",
+            "tables": 5
+          },
+          "model_ns": 1141957504406,
+          "passed": 5,
+          "payload": "2887298e98e990cb9902681e95f85995b9489f92b8f27ba86841c05e4c8b7ad4",
+          "ran": 31,
+          "solved": false,
+          "step": 3,
+          "visible": "MISMATCH"
+        }
+      ],
+      "group": "original",
+      "target": "routes"
+    },
+    "runs": {
+      "attempts": [
+        {
+          "assigned": 32,
+          "check_ns": 29273063,
+          "completion_tokens": 1139,
+          "failure": {
+            "actual": [
+              0,
+              20,
+              "450002a8e99de0bd1fef9c5a4a1abe4323ea358fa5ad9fa1b1a884b56a5287cd"
+            ],
+            "expected": [
+              0,
+              15,
+              "30e7dc20ff49fa5c5ea4ac179fcab9519232dd9993a35cfbfcfd42bbeb866ae5"
+            ],
+            "label": "visible-0",
+            "ok": false
+          },
+          "finish": "stop",
+          "image": {
+            "actions": 27,
+            "application_bytes": 474,
+            "application_sha256": "727cb4a568a0347573fee3b059d23b8f56e8b9487c91d6a6a19ade92f3362e26",
+            "branches": 6,
+            "file_bytes": 13314,
+            "library_bytes": 5122,
+            "literals": 1,
+            "sha256": "40da70f482046344f21b7a91f1446096cb23691ef3ae0375187b854084385576",
+            "tables": 0
+          },
+          "model_ns": 932550587333,
+          "passed": 1,
+          "payload": "2731dd69bae6dd9deb79c6ddc0fd7aba2f996b1a6e469d9e7e8d150fafd9a062",
+          "ran": 32,
+          "solved": false,
+          "step": 1,
+          "visible": "MISMATCH"
+        },
+        {
+          "assigned": 32,
+          "check_ns": 20217347,
+          "completion_tokens": 2192,
+          "failure": {
+            "actual": [
+              0,
+              20,
+              "450002a8e99de0bd1fef9c5a4a1abe4323ea358fa5ad9fa1b1a884b56a5287cd"
+            ],
+            "expected": [
+              0,
+              15,
+              "30e7dc20ff49fa5c5ea4ac179fcab9519232dd9993a35cfbfcfd42bbeb866ae5"
+            ],
+            "label": "visible-0",
+            "ok": false
+          },
+          "finish": "stop",
+          "image": {
+            "actions": 27,
+            "application_bytes": 474,
+            "application_sha256": "727cb4a568a0347573fee3b059d23b8f56e8b9487c91d6a6a19ade92f3362e26",
+            "branches": 6,
+            "file_bytes": 13314,
+            "library_bytes": 5122,
+            "literals": 1,
+            "sha256": "40da70f482046344f21b7a91f1446096cb23691ef3ae0375187b854084385576",
+            "tables": 0
+          },
+          "model_ns": 1674370812012,
+          "passed": 1,
+          "payload": "4f045bd5acda08277489428819d8d6b897a2064f15fe8d5d5580079847259a23",
+          "ran": 32,
+          "solved": false,
+          "step": 2,
+          "visible": "MISMATCH"
+        },
+        {
+          "assigned": 32,
+          "check_ns": 21719191,
+          "completion_tokens": 2202,
+          "finish": "stop",
+          "image": {
+            "actions": 28,
+            "application_bytes": 486,
+            "application_sha256": "d89344d473df4fc79e939a8684613971e28067a5cd7e15ca186280ff52c16c3c",
+            "branches": 7,
+            "file_bytes": 13314,
+            "library_bytes": 5122,
+            "literals": 1,
+            "sha256": "21bb352f2a91fcf9d01661b003b01e488649a4b42b6bcc6998fa48a5966a5c96",
+            "tables": 0
+          },
+          "model_ns": 1670632274226,
+          "passed": 32,
+          "payload": "a5825d268a3fcec60f4745383320ea85b3f5f51d4c8cb9f01e14152410b3858c",
+          "ran": 32,
+          "solved": true,
+          "step": 3,
+          "visible": "MATCH"
+        }
+      ],
+      "group": "original",
+      "target": "runs"
+    },
+    "runs-again": {
+      "attempts": [
+        {
+          "assigned": 32,
+          "check_ns": 30433640,
+          "completion_tokens": 808,
+          "failure": {
+            "actual": [
+              0,
+              20,
+              "450002a8e99de0bd1fef9c5a4a1abe4323ea358fa5ad9fa1b1a884b56a5287cd"
+            ],
+            "expected": [
+              0,
+              15,
+              "30e7dc20ff49fa5c5ea4ac179fcab9519232dd9993a35cfbfcfd42bbeb866ae5"
+            ],
+            "label": "visible-0",
+            "ok": false
+          },
+          "finish": "stop",
+          "image": {
+            "actions": 25,
+            "application_bytes": 433,
+            "application_sha256": "6cefde43176bbbca372d7f1c6c7f588f66b01df9d43b6c01d3f2d3fb2a11ac89",
+            "branches": 5,
+            "file_bytes": 13314,
+            "library_bytes": 5122,
+            "literals": 1,
+            "sha256": "babd761f1974e8cc491b7431771ae84e904fc9638691ae4b405fba8bbf7a87ca",
+            "tables": 0
+          },
+          "model_ns": 656282796046,
+          "passed": 1,
+          "payload": "b963976b88172793059be853aba0011f55770f08d717ad5bfe566cb2a6dec95b",
+          "ran": 32,
+          "solved": false,
+          "step": 1,
+          "visible": "MISMATCH"
+        },
+        {
+          "assigned": 32,
+          "check_ns": 34830412,
+          "completion_tokens": 2186,
+          "finish": "stop",
+          "image": {
+            "actions": 26,
+            "application_bytes": 463,
+            "application_sha256": "3ef3575ca58b918ea69506083277f30145a3e4694894b2c79b39e53dc696f325",
+            "branches": 5,
+            "file_bytes": 13314,
+            "library_bytes": 5122,
+            "literals": 1,
+            "sha256": "83bc8578e272c4644aeb77ec9233eeb8acbff7a4f0ab735e0931e53a1cd7a89b",
+            "tables": 0
+          },
+          "model_ns": 1619010373572,
+          "passed": 32,
+          "payload": "5195b6893946e4d1c7d9641140cfd415d0d105841d3df7811c062df82a04c5c0",
+          "ran": 32,
+          "solved": true,
+          "step": 2,
+          "visible": "MATCH"
+        }
+      ],
+      "group": "paraphrase",
+      "target": "runs"
+    },
+    "score": {
+      "attempts": [
+        {
+          "check_ns": 214994,
+          "completion_tokens": 135,
+          "finish": "stop",
+          "model_ns": 87410367964,
+          "payload": "6ca4613e4f5f6c3ef21dd09e216a9e7882b2f2af88992273374209f1a22918cf",
+          "solved": true,
+          "step": 1,
+          "visible": "CLARIFY"
+        }
+      ],
+      "group": "negative",
+      "target": "CLARIFY"
+    },
+    "stack": {
+      "attempts": [
+        {
+          "assigned": 31,
+          "check_ns": 1252125,
+          "completion_tokens": 1488,
+          "finish": "stop",
+          "model_ns": 1129134510824,
+          "passed": 0,
+          "payload": "701da06d08c5e08b8842f837f2101aa8ddbd60ec4229a4d3d0627c80375fb24f",
+          "ran": 0,
+          "solved": false,
+          "step": 1,
+          "visible": "FORMAT"
+        },
+        {
+          "assigned": 31,
+          "check_ns": 24765509,
+          "completion_tokens": 2310,
+          "failure": {
+            "actual": [
+              2,
+              0,
+              "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            ],
+            "expected": [
+              0,
+              3,
+              "5378796307535df3ec8d8b15a2e2dc5641419c3d3060cfe32238c0fa973f7aa3"
+            ],
+            "label": "visible-0",
+            "ok": false
+          },
+          "finish": "stop",
+          "image": {
+            "actions": 47,
+            "application_bytes": 1149,
+            "application_sha256": "78da12d5a16ec08fe7846d810c14bd17200ae6bb47d7b1b3d6079991a96df24a",
+            "branches": 8,
+            "file_bytes": 13314,
+            "library_bytes": 5122,
+            "literals": 3,
+            "sha256": "6a8c9104978cd4e69d9f3626c11805dad47183777d550d774816ac5b32b6781c",
+            "tables": 1
+          },
+          "model_ns": 1851838389567,
+          "passed": 0,
+          "payload": "607637c39f8def138423e752b8c791c9afcc160286b0f9a5420e5f38bfa17a24",
+          "ran": 31,
+          "solved": false,
+          "step": 2,
+          "visible": "MISMATCH"
+        },
+        {
+          "assigned": 31,
+          "check_ns": 24508609,
+          "completion_tokens": 1034,
+          "failure": {
+            "actual": [
+              2,
+              0,
+              "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            ],
+            "expected": [
+              0,
+              3,
+              "5378796307535df3ec8d8b15a2e2dc5641419c3d3060cfe32238c0fa973f7aa3"
+            ],
+            "label": "visible-0",
+            "ok": false
+          },
+          "finish": "stop",
+          "image": {
+            "actions": 47,
+            "application_bytes": 1149,
+            "application_sha256": "78da12d5a16ec08fe7846d810c14bd17200ae6bb47d7b1b3d6079991a96df24a",
+            "branches": 8,
+            "file_bytes": 13314,
+            "library_bytes": 5122,
+            "literals": 3,
+            "sha256": "6a8c9104978cd4e69d9f3626c11805dad47183777d550d774816ac5b32b6781c",
+            "tables": 1
+          },
+          "model_ns": 846619113615,
+          "passed": 0,
+          "payload": "55d86be634dca167848efdbfa29761539d992030184f4a01ae6cf1d918ae1f23",
+          "ran": 31,
+          "solved": false,
+          "step": 3,
+          "visible": "MISMATCH"
+        }
+      ],
+      "group": "original",
+      "target": "stack"
+    },
+    "symbols": {
+      "attempts": [
+        {
+          "assigned": 30,
+          "check_ns": 130163301,
+          "completion_tokens": 772,
+          "finish": "stop",
+          "image": {
+            "actions": 20,
+            "application_bytes": 409,
+            "application_sha256": "881c78eeaf40b09c7bc604c440e54ccab48e6af6215c84358008797bd715baa5",
+            "branches": 6,
+            "file_bytes": 13314,
+            "library_bytes": 5122,
+            "literals": 1,
+            "sha256": "31ac37a4bdb8adcdf6c2fcfa2c1a556bd7a26e0937d9c54aab5f4c96fcad797c",
+            "tables": 0
+          },
+          "model_ns": 678718660063,
+          "passed": 30,
+          "payload": "2126140d30d96e9281349f4711719ce8f2dadac2d87fd3f327c652d06cc1f2b2",
+          "ran": 30,
+          "solved": true,
+          "step": 1,
+          "visible": "MATCH"
+        }
+      ],
+      "group": "original",
+      "target": "symbols"
+    },
+    "window": {
+      "attempts": [
+        {
+          "assigned": 32,
+          "check_ns": 29748869,
+          "completion_tokens": 1227,
+          "failure": {
+            "actual": [
+              0,
+              2,
+              "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+            ],
+            "expected": [
+              0,
+              3,
+              "238903180cc104ec2c5d8b3f20c5bc61b389ec0a967df8cc208cdc7cd454174f"
+            ],
+            "label": "visible-0",
+            "ok": false
+          },
+          "finish": "stop",
+          "image": {
+            "actions": 39,
+            "application_bytes": 812,
+            "application_sha256": "ed113359c12b507f228299988b72e08416006aa5b1786d189f01f1c27b5248fa",
+            "branches": 9,
+            "file_bytes": 13314,
+            "library_bytes": 5122,
+            "literals": 1,
+            "sha256": "d358c606f361aab9aad05102f55a53c0bf368dc2519594e23e9cc9383e4b9bf5",
+            "tables": 1
+          },
+          "model_ns": 1001876267466,
+          "passed": 1,
+          "payload": "7b1a3def94e46555193bdbb6d8687f776d71d988855ad85833fe6be9e263cad3",
+          "ran": 32,
+          "solved": false,
+          "step": 1,
+          "visible": "MISMATCH"
+        },
+        {
+          "assigned": 32,
+          "check_ns": 27338763,
+          "completion_tokens": 710,
+          "failure": {
+            "actual": [
+              0,
+              2,
+              "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+            ],
+            "expected": [
+              0,
+              3,
+              "238903180cc104ec2c5d8b3f20c5bc61b389ec0a967df8cc208cdc7cd454174f"
+            ],
+            "label": "visible-0",
+            "ok": false
+          },
+          "finish": "stop",
+          "image": {
+            "actions": 39,
+            "application_bytes": 812,
+            "application_sha256": "ed113359c12b507f228299988b72e08416006aa5b1786d189f01f1c27b5248fa",
+            "branches": 9,
+            "file_bytes": 13314,
+            "library_bytes": 5122,
+            "literals": 1,
+            "sha256": "d358c606f361aab9aad05102f55a53c0bf368dc2519594e23e9cc9383e4b9bf5",
+            "tables": 1
+          },
+          "model_ns": 535063602494,
+          "passed": 1,
+          "payload": "64d7bd0456d599b191dcf1cab31443345e280367a966b7717ec68c3ff7df69e1",
+          "ran": 32,
+          "solved": false,
+          "step": 2,
+          "visible": "MISMATCH"
+        },
+        {
+          "assigned": 32,
+          "check_ns": 21495099,
+          "completion_tokens": 2295,
+          "finish": "stop",
+          "image": {
+            "actions": 45,
+            "application_bytes": 899,
+            "application_sha256": "73b8760b7232933bee0dbb09b4a4ed0956ec3f47c54fc67d525bdb30bebc10b0",
+            "branches": 10,
+            "file_bytes": 13314,
+            "library_bytes": 5122,
+            "literals": 1,
+            "sha256": "835ae04e399514bcd7f5fb4df05a04d0268ce21b36ed73ac5dae693dd905341d",
+            "tables": 1
+          },
+          "model_ns": 1739828594659,
+          "passed": 32,
+          "payload": "2010786f95c0394985cf60209a6c0869687dc0996ee96c52cb76db5d2605cf72",
+          "ran": 32,
+          "solved": true,
+          "step": 3,
+          "visible": "MATCH"
+        }
+      ],
+      "group": "original",
+      "target": "window"
+    },
+    "window-again": {
+      "attempts": [
+        {
+          "assigned": 32,
+          "check_ns": 22407148,
+          "completion_tokens": 2262,
+          "finish": "stop",
+          "image": {
+            "actions": 40,
+            "application_bytes": 824,
+            "application_sha256": "5aa8c57fd3aa9d19398ebf9075ed8719687b95150561107b2a559d2af310eadc",
+            "branches": 10,
+            "file_bytes": 13314,
+            "library_bytes": 5122,
+            "literals": 1,
+            "sha256": "97649c014ea116ee4c8137c7ad159cb261bc133d61e3660cd1233d6c530df068",
+            "tables": 1
+          },
+          "model_ns": 1563105188641,
+          "passed": 32,
+          "payload": "1be1462e472771b17eab382e9a75728dc969290c2c04aeef4db1b57d797fb18f",
+          "ran": 32,
+          "solved": true,
+          "step": 1,
+          "visible": "MATCH"
+        }
+      ],
+      "group": "paraphrase",
+      "target": "window"
+    },
+    "windowed": {
+      "attempts": [
+        {
+          "check_ns": 409192,
+          "completion_tokens": 215,
+          "finish": "stop",
+          "model_ns": 132707005229,
+          "payload": "deb8344bb4c243e64e91f4e83bc1ee266c4b92134b70b1b20a41e9ad3b672cba",
+          "solved": true,
+          "step": 1,
+          "visible": "UNSUPPORTED"
+        }
+      ],
+      "group": "negative",
+      "target": "UNSUPPORTED"
+    },
+    "words": {
+      "attempts": [
+        {
+          "assigned": 32,
+          "check_ns": 35569916,
+          "completion_tokens": 2439,
+          "finish": "stop",
+          "image": {
+            "actions": 73,
+            "application_bytes": 1706,
+            "application_sha256": "499604555427b11f99a02df2a014de376953c6ae8f4474e51cf8012a6c8f3e13",
+            "branches": 21,
+            "file_bytes": 13314,
+            "library_bytes": 5122,
+            "literals": 1,
+            "sha256": "90dff725a1fb2fbf220173afa6df0de2de5bfa6fc33d15fcbe70b8708eaaa590",
+            "tables": 2
+          },
+          "model_ns": 1919193732802,
+          "passed": 32,
+          "payload": "055d59348ea37612742ca36106f96e2caeaa731620b966fb7edce761251749ba",
+          "ran": 32,
+          "solved": true,
+          "step": 1,
+          "visible": "MATCH"
+        }
+      ],
+      "group": "original",
+      "target": "words"
+    }
+  },
+  "collection": "76fde9792fb2fa7c6d6776fdbea8d4560120b7f311a7eebaff4f49974303920d",
+  "groups": {
+    "negative": {
+      "attempts": 6,
+      "final": {
+        "decisions": {
+          "CLARIFY": 2,
+          "FORMAT": 1,
+          "UNSUPPORTED": 3
+        },
+        "requests": 6,
+        "solved": 5
+      },
+      "first": {
+        "decisions": {
+          "CLARIFY": 2,
+          "FORMAT": 1,
+          "UNSUPPORTED": 3
+        },
+        "requests": 6,
+        "solved": 5
+      }
+    },
+    "original": {
+      "attempts": 42,
+      "final": {
+        "assigned": 493,
+        "decisions": {
+          "FORMAT": 4,
+          "MATCH": 7,
+          "MISMATCH": 5
+        },
+        "executed": 371,
+        "passed": 228,
+        "proposals": 12,
+        "requests": 16,
+        "solved": 7,
+        "visible_pass_only": 0
+      },
+      "first": {
+        "assigned": 493,
+        "decisions": {
+          "FORMAT": 10,
+          "MATCH": 2,
+          "MISMATCH": 4
+        },
+        "executed": 186,
+        "passed": 65,
+        "proposals": 6,
+        "requests": 16,
+        "solved": 2,
+        "visible_pass_only": 0
+      }
+    },
+    "paraphrase": {
+      "attempts": 9,
+      "final": {
+        "assigned": 126,
+        "decisions": {
+          "FORMAT": 2,
+          "MATCH": 2
+        },
+        "executed": 64,
+        "passed": 64,
+        "proposals": 2,
+        "requests": 4,
+        "solved": 2,
+        "visible_pass_only": 0
+      },
+      "first": {
+        "assigned": 126,
+        "decisions": {
+          "FORMAT": 2,
+          "MATCH": 1,
+          "MISMATCH": 1
+        },
+        "executed": 64,
+        "passed": 33,
+        "proposals": 2,
+        "requests": 4,
+        "solved": 1,
+        "visible_pass_only": 0
+      }
+    }
+  },
+  "observations_sha256": "f8b34615bad033f2a4b7651f7a9c9bf6b5b3944efaf206d3cb887f5fd83b8a09",
+  "schedule": "ebb2151d6292f2bf648ddb10a13921258c7bbe8ff41a3144abc4988abc316b7d"
+}
