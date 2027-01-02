@@ -1,0 +1,256 @@
+{
+  "counter": "32ccb4e1f988824170e2f27643f51b6788d073f5258fa7dd435e6e523b1e931e",
+  "errors": "38835419c5dce669ae6d9747af88308880f76aeaf892281d5c2b074ca729dbc3",
+  "excluded": 8,
+  "executables": [
+    "init",
+    "tables",
+    "writer"
+  ],
+  "header": "ceca12f3ba448340b38223617b1c66d7b92e0e0d78687d1e108c42287542836e",
+  "images": {
+    "6.12.100": "6fb074f86e47bf03c8bef61c09e4dc8a8bf9bd1b80c872ec6d870bb5c8346dcd",
+    "6.12.122": "48ac7f3c21945fdb04ca6b13215dc0778b7142312a102bbf149842e105f510e5",
+    "6.12.123": "bd6b6a3e55bcdd17ea78d6d7b1ac545dff0ea86250a752bf78f5cc8fce7a2be3",
+    "6.12.124": "0329168671421daa799cdb066e967ac77d0fbc1993ddd063f53634044c91b413",
+    "6.13.12": "40fc3f62785b2a8b6b9cfbc7597c3592f301db21c0c51e3b5625809a857c8596",
+    "6.14.11": "ca37a982a989a516060ff0f52c1fb5e634aaa61be6f420fbd049b1ac440ba29a"
+  },
+  "input": {
+    "app.py": "2a12b81b123fca7aad035494b69bf12f4d0546282bdfe1f5b1cbc683ca921e01",
+    "boot/PLAN.md": "2dc2f84db46f45753cff279b2e377f1b12a97b97e4e43bea2395ac76c1d75bfe",
+    "boot/check.c": "0ff4a936c984fb898c50893f3d768bdbf71d4287a3b6d419a5f3515516b8f094",
+    "boot/guest.py": "9c7e6776fd5ea41f659328a51c4ec2866e5a6dc1eda74f40bf030e8b820879ae",
+    "boot/run.py": "76cfe70dadc7e3d224b089bea2d959637e0555dd4cd856c8e5039d9dd613686c",
+    "compact/admit.cbpf": "ffde3ee388967ebc5ad641468898921bc0d83042bdb83e794d3ec444888b16b0",
+    "compact/schedule.json": "e8f5b465aefd81060fb5f0a4a50ef384bf0a19a5503a54a4e3b4ec1221f409ae",
+    "evidence.py": "b4d40efa96305b99c3750ff9a7b3c8392aa463c0b9f6ca4d865c5375d61f06ff",
+    "inputs/manifest.json": "d9615eea58ea990664e1430331159a51d51d1ca83d79aa122c7b21f5e418a107",
+    "kernel/measure.c": "7722790ede110826bd8d4c37f695225d479fbab595f25690cb6daea8ca240420",
+    "kernel_prep.py": "9958a0f5673463472cb2ffd2a87646aa6630e5836981c8cb3a529e80fbb09493",
+    "kernel_run.py": "b83c1550142d798a22e627a74205ce776e3106c1a1941b0b8a27d31aa0194c1a",
+    "packed_bench.py": "e1be10b089e0e58167bc37438d22d752eec4385b028c7d842dd38f0db1cf6378",
+    "support.py": "c6d8d9304c498fc1069f4ee78bf6f2cefbe53d2ddd4a0ca56399de81795ab116",
+    "table/data.json": "c8c6cb9c7c3d4cf0aaa271e60618aacbb088ef0e73db26757d4d4d8c50ea2524",
+    "table/data.py": "5d4d3b36b3b767ed8fd75273adf872b5fbaa3172e41213860adf914ad217d8df",
+    "table/proof-table": "3e9f1cfd0abfc99efeb925f325329e532281c88507f35c102db4f3a20703463e",
+    "table/schedule.json": "869917c94ba9bb742497c80a17a0fa16bbf7445bad01388ad239eb39b31f8a3e",
+    "wide/inputs/sources.json": "a5fe4344882d1320a1859f07d0cfb968993299d85d47c2e7a2a1e377e7c09c16",
+    "wide/proof-apps": "0aec6e51016c82c0b2469aad1693346b5eaecbf6f5b9bc9846b5948aee55c655",
+    "wide/schedule.json": "39eb2eaa293204c80227a41b1adcd267c8c61eca72ace451246ec085a3a6497b",
+    "wide_data.py": "11527aceee3e03486fce86bcf0a67fd6360c20577dad51b82148afc92a629e44"
+  },
+  "inventory": {
+    "TRAILER!!!": {
+      "bytes": 0,
+      "mode": "0o0",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "bad.prompt": {
+      "bytes": 28,
+      "mode": "0o100444",
+      "sha256": "fad29488f54375b86b5dc20d990ebd011df1b74e2f595e60e6cde86925095378"
+    },
+    "dev": {
+      "bytes": 0,
+      "mode": "0o40755",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "dev/console": {
+      "bytes": 0,
+      "mode": "0o20600",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "dev/null": {
+      "bytes": 0,
+      "mode": "0o20666",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "find.in": {
+      "bytes": 1304836,
+      "mode": "0o100444",
+      "sha256": "f34e5b688f3a429ad47ed089044d673994d36122bfa4a183cd41aec4d527b94f"
+    },
+    "find.prompt": {
+      "bytes": 56,
+      "mode": "0o100444",
+      "sha256": "6feb130facce12613301f1bb444f0efe724970f084bb39dea8840d7c96d0ec18"
+    },
+    "gate.prompt": {
+      "bytes": 90,
+      "mode": "0o100444",
+      "sha256": "5b082608826ea25ff3cf97fece68cb31d66c656174a011848c409e03ba7ca2e4"
+    },
+    "hist.prompt": {
+      "bytes": 30,
+      "mode": "0o100444",
+      "sha256": "7b13535f6f813a9e57cda1b38f198944836fe8c9102d7c2d757a928eff979aae"
+    },
+    "http.prompt": {
+      "bytes": 66,
+      "mode": "0o100444",
+      "sha256": "14e40ee82bc694c9a06633ce8acd09f37264daf9e7d54a68f8b9a578d78f9098"
+    },
+    "init": {
+      "bytes": 821576,
+      "mode": "0o100755",
+      "sha256": "0f1e041d013953ff9cc7765e21389e4e06645adf0879b18c6aa1909c81f722c1"
+    },
+    "messages": {
+      "bytes": 4194304,
+      "mode": "0o100444",
+      "sha256": "7fe9ec973e647c078df7c93728d814ea12d8e45449442adc3daf301ec381473a"
+    },
+    "png.in": {
+      "bytes": 2948416,
+      "mode": "0o100444",
+      "sha256": "fd3f2492a547201dcc979eb6620427a945c399d30849e51d0c9bab750bce39dd"
+    },
+    "png.prompt": {
+      "bytes": 67,
+      "mode": "0o100444",
+      "sha256": "95d231e30e38d2166c22a9b183db2a8d143e3617fdf5bba99b4022d746e64e51"
+    },
+    "query.prompt": {
+      "bytes": 46,
+      "mode": "0o100444",
+      "sha256": "244ab0114cc5a9f148e2bf64886b6b5b43d4ba9150f7e04c8f2afaeb61428334"
+    },
+    "sort.in": {
+      "bytes": 525799,
+      "mode": "0o100444",
+      "sha256": "1de8e57b0a3f05ec667872c56c6650f8c2e0cc920925cd43cf89a15ec9fb11bd"
+    },
+    "sort.prompt": {
+      "bytes": 67,
+      "mode": "0o100444",
+      "sha256": "ef59580f06e3a9bbcdcfc0a687e323249f89f55941b549f4a53faca12152b4d6"
+    },
+    "stats.prompt": {
+      "bytes": 26,
+      "mode": "0o100444",
+      "sha256": "5e66257679b0ddef6a5169674835ba6dba07c65fef4a9563a32d357783175f7d"
+    },
+    "table.in": {
+      "bytes": 11974413,
+      "mode": "0o100444",
+      "sha256": "b433726c85cb9eab2d1851a8cdf224b3433fa880e5bcd1ac5f313c7f8b4a1c68"
+    },
+    "tables": {
+      "bytes": 13328,
+      "mode": "0o100755",
+      "sha256": "3e9f1cfd0abfc99efeb925f325329e532281c88507f35c102db4f3a20703463e"
+    },
+    "verdicts": {
+      "bytes": 16384,
+      "mode": "0o100444",
+      "sha256": "9627084c3705406c3146f1841c6a8986956694d3463693b5e2e78175ccd0cd67"
+    },
+    "writer": {
+      "bytes": 228256,
+      "mode": "0o100755",
+      "sha256": "0aec6e51016c82c0b2469aad1693346b5eaecbf6f5b9bc9846b5948aee55c655"
+    }
+  },
+  "jobs": [
+    {
+      "count": 2,
+      "image": "4a681077c549c5dabef13cb969ed4588a9ad08d81622806372e7a6ff41b54c89",
+      "input": "find.in",
+      "name": "find",
+      "output": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 4608,
+      "writer": "writer"
+    },
+    {
+      "count": 5914,
+      "image": "4a7e2ed98f7da4668ea12692a500f50ceb5269dedf392d5ab2ad48c8b19d4ea4",
+      "input": "sort.in",
+      "name": "sort",
+      "output": "9f1cb6cddf8fed4eb726272c525f74bbc72fd7d591c0772c04256e76cf8bcf03",
+      "size": 4608,
+      "writer": "writer"
+    },
+    {
+      "count": 2953503,
+      "image": "91c4aaaa1c38371b9fa8fc385abbe19310859377d1d83f5ab661efe71e44a660",
+      "input": "png.in",
+      "name": "png",
+      "output": "3d78db979c5c7e86cfab22a2ea7def81039df5208f322629762bda5035a84c52",
+      "size": 4608,
+      "writer": "writer"
+    },
+    {
+      "count": 0,
+      "image": "ffde3ee388967ebc5ad641468898921bc0d83042bdb83e794d3ec444888b16b0",
+      "input": "",
+      "name": "gate",
+      "output": "",
+      "size": 80,
+      "writer": "writer"
+    },
+    {
+      "count": 63,
+      "image": "a92dc6b3873a46be00c8bdd6b9facedb791794d817f45aadcf69502634c82f39",
+      "input": "work/errors.log",
+      "name": "http",
+      "output": "5610aad8937926108c15d0ea2f695f5d9df7028f492eb16be994ec81add6a506",
+      "size": 4608,
+      "writer": "writer"
+    },
+    {
+      "count": 45273,
+      "image": "14c15781f891066aa5b5887f5299fd2d780fab171b963276bc61afaf3a96255e",
+      "input": "table.in",
+      "name": "query",
+      "output": "600a327b6a48774abfc01f55decd5180659f48601bc87a6aed1c2d7bb85705c5",
+      "size": 4608,
+      "writer": "tables"
+    },
+    {
+      "count": 25,
+      "image": "285bc8ca3d261a21420452bab3533893b2b6c296fa11cca025f2b994372b5b35",
+      "input": "table.in",
+      "name": "stats",
+      "output": "635b344cbd0adee1206bea2c520693965269bc4b59560d7682e4e09117f67526",
+      "size": 4608,
+      "writer": "tables"
+    },
+    {
+      "count": 34144,
+      "image": "443bed4220f9d5278c5553a31c108afabae6be2729c2a7bd6236d004f1a95207",
+      "input": "table.in",
+      "name": "hist",
+      "output": "43bd5d1120e7e3b2b03c882ea4a1aec776b03160b02f0b4eb4733c5520d07b98",
+      "size": 4608,
+      "writer": "tables"
+    }
+  ],
+  "options": [
+    "-nodefaults",
+    "-no-user-config",
+    "-display",
+    "none",
+    "-monitor",
+    "none",
+    "-serial",
+    "stdio",
+    "-nic",
+    "none",
+    "-no-reboot",
+    "-machine",
+    "pc,accel=tcg",
+    "-cpu",
+    "max",
+    "-smp",
+    "1",
+    "-m",
+    "768M",
+    "-rtc",
+    "base=2027-01-01T00:00:00,clock=vm",
+    "-icount",
+    "shift=1,align=off,sleep=off",
+    "-append",
+    "console=ttyS0,115200 panic=1 loglevel=4 kunit.enable=0 -- proof"
+  ]
+}
