@@ -1,0 +1,95 @@
+PROGRAM
+set v0 -1
+set v1 -1
+L2:
+jne v0 -1 L8
+token v2
+jne v2 -1 L6
+invalid
+L6:
+int v0 v2
+jump L2
+L8:
+jne v1 -1 L14
+token v2
+jne v2 -1 L12
+invalid
+L12:
+int v1 v2
+jump L8
+L14:
+set v3 0
+L15:
+jge v3 v0 L20
+store A0 v3 v3
+store A1 v3 1
+add v3 v3 1
+jump L15
+L20:
+set v3 0
+L21:
+jge v3 v1 L54
+set v4 -1
+set v5 -1
+L24:
+jne v4 -1 L30
+token v2
+jne v2 -1 L28
+invalid
+L28:
+int v4 v2
+jump L24
+L30:
+jne v5 -1 L36
+token v2
+jne v2 -1 L34
+invalid
+L34:
+int v5 v2
+jump L30
+L36:
+set v6 v4
+L37:
+load v7 A0 v6
+je v7 v6 L41
+load v6 A0 v6
+jump L37
+L41:
+set v8 v5
+L42:
+load v7 A0 v8
+je v7 v8 L46
+load v8 A0 v8
+jump L42
+L46:
+je v6 v8 L52
+store A0 v6 v8
+load v7 A1 v8
+load v9 A1 v6
+add v10 v7 v9
+store A1 v8 v10
+L52:
+add v3 v3 1
+jump L21
+L54:
+set v11 0
+set v12 0
+set v3 0
+L57:
+jge v3 v0 L66
+load v7 A0 v3
+jne v7 v3 L64
+add v11 v11 1
+load v7 A1 v3
+jle v7 v12 L64
+load v12 A1 v3
+L64:
+add v3 v3 1
+jump L57
+L66:
+print v11
+emit " "
+print v12
+nl
+stop
+END

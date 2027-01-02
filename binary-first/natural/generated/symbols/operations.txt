@@ -1,0 +1,27 @@
+PROGRAM
+set v0 0
+set v1 0
+L2:
+line v2
+jne v2 -1 L5
+jump L14
+L5:
+fields v3 v2 "\t"
+jge v3 3 L8
+jump L2
+L8:
+part v4 v2 "\t" 1
+int v5 v4
+jlt v5 1024 L13
+add v0 v0 1
+add v1 v1 v5
+L13:
+jump L2
+L14:
+print v0
+emit "\t"
+print v1
+nl
+stop
+stop
+END

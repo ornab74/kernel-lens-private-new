@@ -1,0 +1,52 @@
+PROGRAM
+token v0
+jne v0 -1 L3
+invalid
+L3:
+int v0 v0
+set v1 0
+L5:
+token v2
+jne v2 -1 L8
+jump L12
+L8:
+int v3 v2
+store A0 v1 v3
+add v1 v1 1
+jump L5
+L12:
+jge v1 v0 L16
+emit "NA"
+nl
+stop
+L16:
+set v4 0
+set v5 0
+set v6 0
+L19:
+jge v6 v0 L24
+load v3 A0 v6
+add v5 v5 v3
+add v6 v6 1
+jump L19
+L24:
+set v4 v5
+set v6 v0
+L26:
+jge v6 v1 L36
+sub v3 v6 v0
+load v7 A0 v3
+sub v8 v5 v7
+load v9 A0 v6
+add v5 v8 v9
+jle v5 v4 L34
+set v4 v5
+L34:
+add v6 v6 1
+jump L26
+L36:
+print v4
+nl
+stop
+stop
+END

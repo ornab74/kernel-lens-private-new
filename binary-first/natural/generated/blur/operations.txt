@@ -1,0 +1,54 @@
+PROGRAM
+byte v0 0
+byte v1 1
+mul v2 v0 v1
+set v3 0
+L4:
+jge v3 v2 L10
+add v4 2 v3
+byte v5 v4
+store A0 v3 v5
+add v3 v3 1
+jump L4
+L10:
+put v0
+put v1
+set v3 0
+L13:
+jge v3 v2 L41
+div v6 v3 v0
+mod v7 v3 v0
+set v8 0
+set v9 0
+set v10 -1
+L19:
+jgt v10 1 L37
+set v11 -1
+L21:
+jgt v11 1 L35
+add v12 v6 v10
+add v13 v7 v11
+jlt v12 0 L33
+jge v12 v1 L33
+jlt v13 0 L33
+jge v13 v0 L33
+mul v4 v12 v0
+add v5 v4 v13
+load v14 A0 v5
+add v8 v8 v14
+add v9 v9 1
+L33:
+add v11 v11 1
+jump L21
+L35:
+add v10 v10 1
+jump L19
+L37:
+div v15 v8 v9
+put v15
+add v3 v3 1
+jump L13
+L41:
+stop
+stop
+END

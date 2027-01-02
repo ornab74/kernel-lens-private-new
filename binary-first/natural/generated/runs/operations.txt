@@ -1,0 +1,37 @@
+PROGRAM
+set v0 0
+size v1
+jne v1 0 L4
+stop
+L4:
+byte v2 v0
+set v3 1
+L6:
+jge v0 v1 L26
+add v0 v0 1
+jge v0 v1 L20
+byte v4 v0
+jne v4 v2 L13
+add v3 v3 1
+jump L19
+L13:
+print v2
+emit " "
+print v3
+nl
+set v2 v4
+set v3 1
+L19:
+jump L25
+L20:
+print v2
+emit " "
+print v3
+nl
+stop
+L25:
+jump L6
+L26:
+stop
+stop
+END
