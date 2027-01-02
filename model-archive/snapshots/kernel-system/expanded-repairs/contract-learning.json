@@ -1,0 +1,132 @@
+{
+  "observations": [
+    {
+      "repair": "devlink",
+      "cve": "CVE-2026-161648",
+      "corrected_contract_checks": {
+        "devlink": 2,
+        "fou": 0,
+        "mpt": 0,
+        "rpl": 0,
+        "segment": 0,
+        "tipc": 0
+      },
+      "remaining_failures": {
+        "devlink": 0,
+        "fou": 699830,
+        "mpt": 2047,
+        "rpl": 60154,
+        "segment": 1142,
+        "tipc": 15
+      },
+      "evidence_sha256": "b8f397979ae7625b57a094d80fa70c0650aa0ce1a7c253c723dbe4dd17aed1f4"
+    },
+    {
+      "repair": "segment",
+      "cve": "CVE-2026-161656",
+      "corrected_contract_checks": {
+        "devlink": 0,
+        "fou": 0,
+        "mpt": 0,
+        "rpl": 0,
+        "segment": 6,
+        "tipc": 0
+      },
+      "remaining_failures": {
+        "devlink": 0,
+        "fou": 699830,
+        "mpt": 2047,
+        "rpl": 60154,
+        "segment": 0,
+        "tipc": 15
+      },
+      "evidence_sha256": "1970b478203a8a1a4033930d5291b9bad358ca71b2e1e41052000527d594e9af"
+    },
+    {
+      "repair": "fou",
+      "cve": "CVE-2026-161747",
+      "corrected_contract_checks": {
+        "devlink": 0,
+        "fou": 12,
+        "mpt": 0,
+        "rpl": 0,
+        "segment": 0,
+        "tipc": 0
+      },
+      "remaining_failures": {
+        "devlink": 0,
+        "fou": 0,
+        "mpt": 2047,
+        "rpl": 60154,
+        "segment": 0,
+        "tipc": 15
+      },
+      "evidence_sha256": "d9a49da894ed71b317c447d9d86a5cf7a03e2d803cb855bf1dcf288c0f896108"
+    },
+    {
+      "repair": "tipc",
+      "cve": "CVE-2026-161663",
+      "corrected_contract_checks": {
+        "devlink": 0,
+        "fou": 0,
+        "mpt": 0,
+        "rpl": 0,
+        "segment": 0,
+        "tipc": 4
+      },
+      "remaining_failures": {
+        "devlink": 0,
+        "fou": 0,
+        "mpt": 2047,
+        "rpl": 60154,
+        "segment": 0,
+        "tipc": 0
+      },
+      "evidence_sha256": "39231c4ecc77ffc6d4a5d08e01310ca7d1bc95145bad680aac47efaa503b8bf2"
+    },
+    {
+      "repair": "rpl",
+      "cve": "CVE-2026-161745",
+      "corrected_contract_checks": {
+        "devlink": 0,
+        "fou": 0,
+        "mpt": 0,
+        "rpl": 11,
+        "segment": 0,
+        "tipc": 0
+      },
+      "remaining_failures": {
+        "devlink": 0,
+        "fou": 0,
+        "mpt": 2047,
+        "rpl": 0,
+        "segment": 0,
+        "tipc": 0
+      },
+      "evidence_sha256": "9f6c725d21c37758230e01b45983a7a62087be484cdbbad306849d7d9f0f8271"
+    },
+    {
+      "repair": "mpt",
+      "cve": "CVE-2026-161654",
+      "corrected_contract_checks": {
+        "devlink": 0,
+        "fou": 0,
+        "mpt": 11,
+        "rpl": 0,
+        "segment": 0,
+        "tipc": 0
+      },
+      "remaining_failures": {
+        "devlink": 0,
+        "fou": 0,
+        "mpt": 0,
+        "rpl": 0,
+        "segment": 0,
+        "tipc": 0
+      },
+      "evidence_sha256": "a19d5d96bac9af386533e5a323afed8e2f32bf3f98a17367454023ad3705df2f"
+    }
+  ],
+  "scope": "Compiled exact source excerpts with simulated state",
+  "generalization": "Each family retains its own evidence. No other CVE inherits a security verdict."
+}

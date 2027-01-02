@@ -1,0 +1,48 @@
+{
+  "build": "optimized",
+  "build_id": "7891cfcf2cf0a9909f43b20318a642b126b6cf98",
+  "config": "7d67567e6a6ce3b7281956a318fad9700e22413700ca3e02c49426164e2c8780",
+  "context": [
+    {
+      "line": 691,
+      "text": "void seq_put_decimal_ull_width(struct seq_file *m, const char *delimiter,"
+    },
+    {
+      "line": 692,
+      "text": "\t\t\t unsigned long long num, unsigned int width)"
+    },
+    {
+      "line": 693,
+      "text": "{"
+    },
+    {
+      "line": 694,
+      "text": "\tint len;"
+    },
+    {
+      "line": 695,
+      "text": ""
+    }
+  ],
+  "image": "22a111e6ed14eacb767bf55a2b220460b13fcb6350743a3dcc27ae4acf5ad9c6",
+  "kernel_selection_snapshot_verified": true,
+  "line": 693,
+  "lookup_does_not_approve_optimization": true,
+  "native_screen_pass": false,
+  "patch_sha256": "f4a85c82ae5eb091c3bd32515b8e71a2ef2ed2b1488f04205317a2a3c3aaded1",
+  "path": "fs/seq_file.c",
+  "recorded_elf_sha256": "5062beacc09f23ad7d85b2ab98a25bd7384b415b0c3afacf2a6c5d70f6fd6632",
+  "scope": "Compiler-labelled lookup for these three known source files only. No decompilation or learned-memory proof; recorded ELF identity is not redecoded by this consumer.",
+  "selection_id": -1,
+  "selection_implementation": "exact_unmasked_canonical",
+  "selection_sha256": "2d8bb1d45b45b89be1f6e050c37a4bad88f5810b4900531d1027e317fc3d227c",
+  "source_sha256": "d079e1a01b4785f7d5b5adf7c01dda0518d70af65fd0d880d4b359372e0e76f3",
+  "supported_source_paths": [
+    "fs/proc/task_mmu.c",
+    "fs/seq_file.c",
+    "net/ipv4/proc.c"
+  ],
+  "symbol": "seq_put_decimal_ull_width",
+  "symbol_table_sha256": "0c8b499e64608601b6103656aaab1353e6bae7d45fe13db33a18e7a5f29427ef",
+  "verified_by": "Exact recorded image/configuration, compiler-labelled symbol table, selection and emitted source hashes"
+}

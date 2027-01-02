@@ -1,0 +1,225 @@
+{
+  "children_left": [
+    1,
+    2,
+    -1,
+    4,
+    5,
+    -1,
+    7,
+    -1,
+    -1,
+    10,
+    -1,
+    -1,
+    -1
+  ],
+  "children_right": [
+    12,
+    3,
+    -1,
+    9,
+    6,
+    -1,
+    8,
+    -1,
+    -1,
+    11,
+    -1,
+    -1,
+    -1
+  ],
+  "classes": [
+    0,
+    1
+  ],
+  "feature": [
+    6,
+    0,
+    -2,
+    39,
+    21,
+    -2,
+    35,
+    -2,
+    -2,
+    35,
+    -2,
+    -2,
+    -2
+  ],
+  "feature_names": [
+    "allocation_failure",
+    "available_bytes",
+    "available_present",
+    "bus_content_bytes",
+    "bus_present",
+    "clone_failure",
+    "cloned",
+    "compressed_hdrlen",
+    "declared_bytes",
+    "declared_present",
+    "device_content_bytes",
+    "device_present",
+    "expected_record_bytes",
+    "family_devlink",
+    "family_fou",
+    "family_mpt",
+    "family_rpl",
+    "family_segment",
+    "family_tipc",
+    "gue_mode",
+    "headroom",
+    "headroom_margin",
+    "headroom_present",
+    "inline",
+    "ipv6",
+    "largest_attribute_capacity",
+    "mac_length",
+    "member_count",
+    "modeled_rebuilt_length",
+    "network_offset",
+    "next_address_byte",
+    "offset",
+    "opcode",
+    "option_bytes",
+    "original_address_byte",
+    "original_payload_length",
+    "outer_length",
+    "packet_length",
+    "phy_operation",
+    "remaining_after_step",
+    "removed_header_bytes",
+    "required_bytes",
+    "required_headroom",
+    "required_present",
+    "shared_container",
+    "total_copy_capacity",
+    "tunnel_header"
+  ],
+  "n_node_samples": [
+    2048,
+    1016,
+    504,
+    512,
+    271,
+    111,
+    160,
+    19,
+    141,
+    241,
+    33,
+    208,
+    1032
+  ],
+  "parameters": {
+    "ccp_alpha": 0.0,
+    "class_weight": "balanced",
+    "criterion": "gini",
+    "max_depth": 6,
+    "max_features": null,
+    "max_leaf_nodes": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 4,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "random_state": 2026,
+    "splitter": "best"
+  },
+  "threshold": [
+    0.5,
+    0.5,
+    -2.0,
+    0.5,
+    -0.0009765625,
+    -2.0,
+    0.010574502404779196,
+    -2.0,
+    -2.0,
+    0.010261692106723785,
+    -2.0,
+    -2.0,
+    -2.0
+  ],
+  "value": [
+    [
+      [
+        0.5000000000000111,
+        0.5000000000000258
+      ]
+    ],
+    [
+      [
+        0.8816568047337288,
+        0.11834319526627422
+      ]
+    ],
+    [
+      [
+        1.0,
+        0.0
+      ]
+    ],
+    [
+      [
+        0.7539098436062548,
+        0.24609015639374363
+      ]
+    ],
+    [
+      [
+        0.49136932172672926,
+        0.5086306782732697
+      ]
+    ],
+    [
+      [
+        1.0,
+        0.0
+      ]
+    ],
+    [
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    [
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    [
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    [
+      [
+        1.0,
+        0.0
+      ]
+    ],
+    [
+      [
+        1.0,
+        0.0
+      ]
+    ],
+    [
+      [
+        1.0,
+        0.0
+      ]
+    ],
+    [
+      [
+        0.0,
+        1.0
+      ]
+    ]
+  ]
+}

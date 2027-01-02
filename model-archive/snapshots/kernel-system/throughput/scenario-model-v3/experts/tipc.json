@@ -1,0 +1,137 @@
+{
+  "children_left": [
+    1,
+    -1,
+    3,
+    -1,
+    -1
+  ],
+  "children_right": [
+    2,
+    -1,
+    4,
+    -1,
+    -1
+  ],
+  "classes": [
+    0,
+    1
+  ],
+  "feature": [
+    1,
+    -2,
+    8,
+    -2,
+    -2
+  ],
+  "feature_names": [
+    "allocation_failure",
+    "available_bytes",
+    "available_present",
+    "bus_content_bytes",
+    "bus_present",
+    "clone_failure",
+    "cloned",
+    "compressed_hdrlen",
+    "declared_bytes",
+    "declared_present",
+    "device_content_bytes",
+    "device_present",
+    "expected_record_bytes",
+    "family_devlink",
+    "family_fou",
+    "family_mpt",
+    "family_rpl",
+    "family_segment",
+    "family_tipc",
+    "gue_mode",
+    "headroom",
+    "headroom_margin",
+    "headroom_present",
+    "inline",
+    "ipv6",
+    "largest_attribute_capacity",
+    "mac_length",
+    "member_count",
+    "modeled_rebuilt_length",
+    "network_offset",
+    "next_address_byte",
+    "offset",
+    "opcode",
+    "option_bytes",
+    "original_address_byte",
+    "original_payload_length",
+    "outer_length",
+    "packet_length",
+    "phy_operation",
+    "remaining_after_step",
+    "removed_header_bytes",
+    "required_bytes",
+    "required_headroom",
+    "required_present",
+    "shared_container",
+    "total_copy_capacity",
+    "tunnel_header"
+  ],
+  "n_node_samples": [
+    2048,
+    1313,
+    735,
+    4,
+    731
+  ],
+  "parameters": {
+    "ccp_alpha": 0.0,
+    "class_weight": "balanced",
+    "criterion": "gini",
+    "max_depth": 6,
+    "max_features": null,
+    "max_leaf_nodes": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 4,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "random_state": 2026,
+    "splitter": "best"
+  },
+  "threshold": [
+    0.00023651483934372663,
+    -2.0,
+    0.00022125581745058298,
+    -2.0,
+    -2.0
+  ],
+  "value": [
+    [
+      [
+        0.49999999999998435,
+        0.49999999999998185
+      ]
+    ],
+    [
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    [
+      [
+        1.0,
+        0.0
+      ]
+    ],
+    [
+      [
+        1.0,
+        0.0
+      ]
+    ],
+    [
+      [
+        1.0,
+        0.0
+      ]
+    ]
+  ]
+}

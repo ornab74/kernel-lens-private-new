@@ -1,0 +1,70 @@
+{
+  "observations": [
+    {
+      "repair": "nvme",
+      "corrected_contract_checks": {
+        "nvme": 4,
+        "flush": 0,
+        "iomap": 0,
+        "migrate": 0
+      },
+      "remaining_failures": {
+        "flush": 120,
+        "iomap": 112,
+        "migrate": 240,
+        "nvme": 0
+      },
+      "evidence_sha256": "a7b47ecf717ed9ab55cf4fad74ac1ef0c76229271fab0cafe204572be2a9b170"
+    },
+    {
+      "repair": "flush",
+      "corrected_contract_checks": {
+        "nvme": 0,
+        "flush": 4,
+        "iomap": 0,
+        "migrate": 0
+      },
+      "remaining_failures": {
+        "flush": 0,
+        "iomap": 112,
+        "migrate": 240,
+        "nvme": 0
+      },
+      "evidence_sha256": "101fc4edfcd5ba3d94dff1cfc3c0c47af5cc04fe3fd13e661a941274e63dc4a0"
+    },
+    {
+      "repair": "iomap",
+      "corrected_contract_checks": {
+        "nvme": 0,
+        "flush": 0,
+        "iomap": 3,
+        "migrate": 0
+      },
+      "remaining_failures": {
+        "flush": 0,
+        "iomap": 0,
+        "migrate": 240,
+        "nvme": 0
+      },
+      "evidence_sha256": "ee761a6e64b139b2514efba340c4a103e2245ed667676bdfe2ccf8fbf35db272"
+    },
+    {
+      "repair": "migrate",
+      "corrected_contract_checks": {
+        "nvme": 0,
+        "flush": 0,
+        "iomap": 0,
+        "migrate": 4
+      },
+      "remaining_failures": {
+        "flush": 0,
+        "iomap": 0,
+        "migrate": 0,
+        "nvme": 0
+      },
+      "evidence_sha256": "94867e7b93851acc3753974b99baea3c78edb94b9a5e8382b8ccd96c48883d93"
+    }
+  ],
+  "scope": "Compiled source-contract fixtures only",
+  "generalization": "No cross-repair security conclusion is inferred"
+}
