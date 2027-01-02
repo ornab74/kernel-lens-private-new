@@ -1,0 +1,83 @@
+{
+  "index": 1,
+  "invocation": 1,
+  "model": {
+    "constraint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "elapsed_ns": 1919193732802,
+    "engine": "local",
+    "fingerprint": "b13895-af9545a50",
+    "finish": "stop",
+    "guide": "8d7e5e6b6d771b556bde457a6564dc2ebac117b3af3ed0d2ad066d6d0534a865",
+    "parameters": {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      },
+      "max_tokens": 3600,
+      "model": "local",
+      "seed": 135016,
+      "stream": false,
+      "temperature": 0.15
+    },
+    "payload": "055d59348ea37612742ca36106f96e2caeaa731620b966fb7edce761251749ba",
+    "request": "Give me a concordance of the words on stdin. Split only on ASCII whitespace. Fold ASCII uppercase to lowercase but leave punctuation alone. For each unique word, print the word, a tab and its count on one line. Sort the lines by decreasing count then increasing lexical byte order of the word. The input has at most 500 distinct words. No header.",
+    "text": "PROGRAM\nx = 0\nwhile true {\n  s = token()\n  if s == -1 {\n    break\n  }\n  s = lower(s)\n  if s == \"\" {\n    continue\n  }\n  found = 0\n  i = 0\n  while i < x {\n    if words[i] == s {\n      found = 1\n      break\n    }\n    i = i + 1\n  }\n  if found == 0 {\n    words[x] = s\n    counts[x] = 1\n    x = x + 1\n  } else {\n    counts[i] = counts[i] + 1\n  }\n}\ni = 0\nwhile i < x - 1 {\n  j = i + 1\n  while j < x {\n    if counts[j] > counts[i] {\n      tmp = counts[i]\n      counts[i] = counts[j]\n      counts[j] = tmp\n      tmp = words[i]\n      words[i] = words[j]\n      words[j] = tmp\n    } else if counts[j] == counts[i] {\n      if cmp(words[j], words[i]) < 0 {\n        tmp = counts[i]\n        counts[i] = counts[j]\n        counts[j] = tmp\n        tmp = words[i]\n        words[i] = words[j]\n        words[j] = tmp\n      }\n    }\n    j = j + 1\n  }\n  i = i + 1\n}\ni = 0\nwhile i < x {\n  emit(words[i])\n  emit(\"\\t\")\n  print(counts[i])\n  nl()\n  i = i + 1\n}\nstop\nEND",
+    "timings": {
+      "cache_n": 953,
+      "predicted_ms": 1907890.44,
+      "predicted_n": 2439,
+      "predicted_per_second": 1.2778511537591226,
+      "predicted_per_token_ms": 782.5637571780147,
+      "prompt_ms": 10240.171,
+      "prompt_n": 85,
+      "prompt_per_second": 8.30064263575286,
+      "prompt_per_token_ms": 120.4726
+    },
+    "usage": {
+      "completion_tokens": 2439,
+      "prompt_tokens": 1038,
+      "prompt_tokens_details": {
+        "cached_tokens": 953
+      },
+      "total_tokens": 3477
+    }
+  },
+  "name": "words",
+  "outcome": {
+    "check_ns": 35569916,
+    "image": {
+      "actions": 73,
+      "application_bytes": 1706,
+      "application_sha256": "499604555427b11f99a02df2a014de376953c6ae8f4474e51cf8012a6c8f3e13",
+      "branches": 21,
+      "file_bytes": 13314,
+      "library_bytes": 5122,
+      "literals": 1,
+      "sha256": "90dff725a1fb2fbf220173afa6df0de2de5bfa6fc33d15fcbe70b8708eaaa590",
+      "tables": 2
+    },
+    "status": "MATCH",
+    "visible": [
+      {
+        "expected": "b1ba5876c8a6afd91310891d976d185bec94c41dff72ca99814c2248b76f817f",
+        "expected_status": 0,
+        "index": 0,
+        "ok": true,
+        "status": 0,
+        "stdin": "869f6a068b9a2c22300d2d4e4e629c1942e410588ab578f069c628dbf7212b6a",
+        "stdout": "b1ba5876c8a6afd91310891d976d185bec94c41dff72ca99814c2248b76f817f"
+      },
+      {
+        "expected": "9fcbc59a2af9d0ebd9258f221a73cd801331fce25eff6b41ce77e2aa3c4dcbc8",
+        "expected_status": 0,
+        "index": 1,
+        "ok": true,
+        "status": 0,
+        "stdin": "bfc1112f99fd184f6497b1a81357b4ec3ce122c41d66f4d8a4a1b391bb97ba60",
+        "stdout": "9fcbc59a2af9d0ebd9258f221a73cd801331fce25eff6b41ce77e2aa3c4dcbc8"
+      }
+    ]
+  },
+  "schedule": "ebb2151d6292f2bf648ddb10a13921258c7bbe8ff41a3144abc4988abc316b7d",
+  "since_start_ns": 5795376211030,
+  "started_ns": 3876145704692
+}
