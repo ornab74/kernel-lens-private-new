@@ -1,0 +1,73 @@
+PROGRAM
+set v0 0
+set v1 0
+L2:
+line v2
+jne v2 -1 L5
+jump L54
+L5:
+part v3 v2 " " 0
+jne v3 "OPEN" L17
+part v4 v2 " " 1
+int v5 v4
+store A0 v0 v5
+part v4 v2 " " 2
+int v5 v4
+store A1 v0 v5
+add v0 v0 1
+add v1 v1 1
+print v1
+jump L52
+L17:
+set v6 -1
+set v7 -1
+jne v3 "CANCEL" L22
+part v4 v2 " " 1
+int v8 v4
+L22:
+set v9 0
+L23:
+jge v9 v0 L38
+load v4 A0 v9
+je v4 0 L36
+jne v3 "CANCEL" L32
+load v4 A0 v9
+jne v4 v8 L31
+set v6 v9
+jump L38
+L31:
+jump L36
+L32:
+load v4 A1 v9
+jle v4 v7 L36
+load v7 A1 v9
+set v6 v9
+L36:
+add v9 v9 1
+jump L23
+L38:
+jne v6 -1 L44
+jne v3 "CANCEL" L42
+emit "MISSING"
+jump L43
+L42:
+emit "NONE"
+L43:
+jump L52
+L44:
+jne v3 "CANCEL" L47
+emit "OK"
+jump L49
+L47:
+load v4 A0 v6
+print v4
+L49:
+je v3 "PEEK" L52
+store A0 v6 0
+sub v1 v1 1
+L52:
+nl
+jump L2
+L54:
+stop
+END

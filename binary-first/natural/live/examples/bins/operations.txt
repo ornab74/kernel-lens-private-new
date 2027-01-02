@@ -1,0 +1,54 @@
+PROGRAM
+L0:
+line v0
+jne v0 -1 L3
+jump L41
+L3:
+part v1 v0 " " 0
+part v2 v0 " " 1
+jne v1 "SHOW" L10
+load v3 A0 v2
+print v3
+nl
+jump L0
+L10:
+jne v1 "MOVE" L15
+part v4 v0 " " 2
+part v3 v0 " " 3
+int v5 v3
+jump L17
+L15:
+part v3 v0 " " 2
+int v5 v3
+L17:
+jne v1 "IN" L22
+load v3 A0 v2
+add v6 v3 v5
+store A0 v2 v6
+jump L30
+L22:
+load v3 A0 v2
+jge v3 v5 L27
+emit "SHORT"
+nl
+jump L0
+L27:
+load v3 A0 v2
+sub v6 v3 v5
+store A0 v2 v6
+L30:
+load v3 A0 v2
+print v3
+jne v1 "MOVE" L39
+load v3 A0 v4
+add v6 v3 v5
+store A0 v4 v6
+emit " "
+load v3 A0 v4
+print v3
+L39:
+nl
+jump L0
+L41:
+stop
+END

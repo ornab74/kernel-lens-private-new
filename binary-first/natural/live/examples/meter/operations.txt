@@ -1,0 +1,32 @@
+PROGRAM
+L0:
+line v0
+jne v0 -1 L3
+jump L24
+L3:
+part v1 v0 " " 0
+int v2 v1
+part v3 v0 " " 1
+load v1 A0 v3
+jlt v1 3 L13
+load v4 A1 v3
+sub v5 v2 10
+jle v4 v5 L13
+emit "ESPERA"
+jump L22
+L13:
+load v1 A2 v3
+store A1 v3 v1
+load v1 A3 v3
+store A2 v3 v1
+store A3 v3 v2
+load v1 A0 v3
+add v4 v1 1
+store A0 v3 v4
+emit "SI"
+L22:
+nl
+jump L0
+L24:
+stop
+END

@@ -1,0 +1,79 @@
+PROGRAM
+set v0 0
+set v1 0
+L2:
+line v2
+jne v2 -1 L5
+jump L61
+L5:
+part v3 v2 " " 0
+jne v3 "COUNT" L10
+print v1
+nl
+jump L2
+L10:
+jne v3 "CANCEL" L25
+part v4 v2 " " 1
+int v5 v4
+set v6 0
+set v7 0
+L15:
+jge v6 v0 L24
+load v4 A0 v6
+jne v4 v5 L22
+store A0 v6 0
+sub v1 v1 1
+set v7 1
+jump L24
+L22:
+add v6 v6 1
+jump L15
+L24:
+jump L55
+L25:
+set v8 1
+jne v3 "BOOK" L28
+set v8 2
+L28:
+part v4 v2 " " v8
+int v9 v4
+add v4 v8 1
+part v10 v2 " " v4
+int v11 v10
+set v6 0
+set v7 1
+L35:
+jge v6 v0 L46
+load v4 A0 v6
+je v4 0 L44
+load v10 A1 v6
+jge v9 v10 L44
+load v12 A2 v6
+jle v11 v12 L44
+set v7 0
+jump L46
+L44:
+add v6 v6 1
+jump L35
+L46:
+jne v7 1 L55
+jne v3 "BOOK" L55
+part v4 v2 " " 1
+int v10 v4
+store A0 v0 v10
+store A2 v0 v9
+store A1 v0 v11
+add v1 v1 1
+add v0 v0 1
+L55:
+jne v7 1 L58
+emit "YES"
+jump L59
+L58:
+emit "NO"
+L59:
+nl
+jump L2
+L61:
+stop
+END

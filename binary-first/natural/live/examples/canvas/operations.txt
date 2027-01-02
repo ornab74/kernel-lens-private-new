@@ -1,0 +1,84 @@
+PROGRAM
+set v0 0
+L1:
+line v1
+jne v1 -1 L4
+jump L64
+L4:
+part v2 v1 " " 0
+jne v2 "SHOW" L19
+set v3 0
+L7:
+jge v3 64 L18
+load v4 A0 v3
+je v4 0 L12
+put 35
+jump L13
+L12:
+put 46
+L13:
+add v3 v3 1
+mod v4 v3 8
+jne v4 0 L17
+nl
+L17:
+jump L7
+L18:
+jump L1
+L19:
+jne v2 "CLEAR" L27
+set v3 0
+L21:
+jge v3 64 L25
+store A0 v3 0
+add v3 v3 1
+jump L21
+L25:
+set v0 0
+jump L61
+L27:
+part v4 v1 " " 1
+int v5 v4
+part v4 v1 " " 2
+int v6 v4
+jne v2 "FLIP" L42
+mul v4 v6 8
+add v7 v4 v5
+load v4 A0 v7
+sub v8 1 v4
+store A0 v7 v8
+load v4 A0 v7
+mul v8 2 v4
+add v9 v0 v8
+sub v0 v9 1
+jump L61
+L42:
+part v4 v1 " " 3
+int v8 v4
+add v10 v5 v8
+part v4 v1 " " 4
+int v8 v4
+add v11 v6 v8
+L48:
+jge v6 v11 L61
+set v12 v5
+L50:
+jge v12 v10 L59
+mul v4 v6 8
+add v7 v4 v12
+add v4 v0 1
+load v8 A0 v7
+sub v0 v4 v8
+store A0 v7 1
+add v12 v12 1
+jump L50
+L59:
+add v6 v6 1
+jump L48
+L61:
+print v0
+nl
+jump L1
+L64:
+stop
+END

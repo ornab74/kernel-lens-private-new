@@ -1,0 +1,60 @@
+PROGRAM
+set v0 0
+L1:
+line v1
+jne v1 -1 L4
+jump L45
+L4:
+part v2 v1 " " 0
+jne v2 "RESET" L13
+set v3 0
+L7:
+jgt v3 200 L11
+store A0 v3 0
+add v3 v3 1
+jump L7
+L11:
+set v0 0
+jump L29
+L13:
+je v2 "GET" L29
+part v4 v1 " " 1
+int v5 v4
+add v3 v5 100
+jne v2 "ADD" L23
+load v4 A0 v3
+add v5 v4 1
+store A0 v3 v5
+add v0 v0 1
+jump L29
+L23:
+load v4 A0 v3
+jle v4 0 L29
+load v4 A0 v3
+sub v5 v4 1
+store A0 v3 v5
+sub v0 v0 1
+L29:
+jne v0 0 L32
+emit "EMPTY"
+jump L43
+L32:
+sub v4 v0 1
+div v6 v4 2
+set v3 0
+L35:
+load v4 A0 v3
+jlt v6 v4 L41
+load v4 A0 v3
+sub v6 v6 v4
+add v3 v3 1
+jump L35
+L41:
+sub v4 v3 100
+print v4
+L43:
+nl
+jump L1
+L45:
+stop
+END
