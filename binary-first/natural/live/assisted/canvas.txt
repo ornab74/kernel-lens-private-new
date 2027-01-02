@@ -1,0 +1,48 @@
+PROGRAM
+count = 0
+while true {
+    row = line()
+    if row == -1 { break }
+    op = part(row," ",0)
+    if op == "SHOW" {
+        i = 0
+        while i < 64 {
+            if pixel[i] != 0 { put(35) } else { put(46) }
+            i = i + 1
+            if i % 8 == 0 { nl() }
+        }
+        continue
+    }
+    if op == "CLEAR" {
+        i = 0
+        while i < 64 {
+            pixel[i] = 0
+            i = i + 1
+        }
+        count = 0
+    } else {
+        x = int(part(row," ",1))
+        y = int(part(row," ",2))
+        if op == "FLIP" {
+            k = y*8+x
+            pixel[k] = 1-pixel[k]
+            count = count + 2*pixel[k]-1
+        } else {
+            xmax = x+int(part(row," ",3))
+            ymax = y+int(part(row," ",4))
+            while y < ymax {
+                p = x
+                while p < xmax {
+                    k = y*8+p
+                    count = count + 1-pixel[k]
+                    pixel[k] = 1
+                    p = p+1
+                }
+                y = y+1
+            }
+        }
+    }
+    print(count)
+    nl()
+}
+END

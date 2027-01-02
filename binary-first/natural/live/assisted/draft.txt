@@ -1,0 +1,28 @@
+PROGRAM
+position = 0
+end = 0
+while true {
+    row = line()
+    if row == -1 { break }
+    op = part(row," ",0)
+    if op == "UNDO" {
+        position = max(0,position-1)
+    } else if op == "REDO" {
+        position = min(end,position+1)
+    } else if op != "SHOW" {
+        text = version[position]
+        if op == "CUT" {
+            n = int(part(row," ",1))
+            text = slice(text,0,max(0,len(text)-n))
+        } else {
+            addition = slice(row,7,len(row))
+            text = cat(text,addition)
+        }
+        position = position + 1
+        version[position] = text
+        end = position
+    }
+    emit(version[position])
+    nl()
+}
+END

@@ -1,0 +1,51 @@
+PROGRAM
+next = 0
+count = 0
+while true {
+    row = line()
+    if row == -1 { break }
+    op = part(row," ",0)
+    if op == "COUNT" {
+        print(count)
+        nl()
+        continue
+    }
+    if op == "CANCEL" {
+        id = int(part(row," ",1))
+        i = 0
+        ok = 0
+        while i < next {
+            if key[i] == id {
+                key[i] = 0
+                count = count-1
+                ok = 1
+                break
+            }
+            i = i+1
+        }
+    } else {
+        offset = 1
+        if op == "BOOK" { offset = 2 }
+        a = int(part(row," ",offset))
+        b = int(part(row," ",offset+1))
+        i = 0
+        ok = 1
+        while i < next {
+            if key[i] != 0 && a < high[i] && b > low[i] {
+                ok = 0
+                break
+            }
+            i = i+1
+        }
+        if ok == 1 && op == "BOOK" {
+            key[next] = int(part(row," ",1))
+            low[next] = a
+            high[next] = b
+            count = count+1
+            next = next+1
+        }
+    }
+    if ok == 1 { emit("YES") } else { emit("NO") }
+    nl()
+}
+END

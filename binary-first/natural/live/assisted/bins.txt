@@ -1,0 +1,36 @@
+PROGRAM
+while true {
+    row = line()
+    if row == -1 { break }
+    op = part(row," ",0)
+    a = part(row," ",1)
+    if op == "SHOW" {
+        print(stock[a])
+        nl()
+        continue
+    }
+    if op == "MOVE" {
+        b = part(row," ",2)
+        n = int(part(row," ",3))
+    } else {
+        n = int(part(row," ",2))
+    }
+    if op == "IN" {
+        stock[a] = stock[a] + n
+    } else {
+        if stock[a] < n {
+            emit("SHORT")
+            nl()
+            continue
+        }
+        stock[a] = stock[a] - n
+    }
+    print(stock[a])
+    if op == "MOVE" {
+        stock[b] = stock[b] + n
+        emit(" ")
+        print(stock[b])
+    }
+    nl()
+}
+END

@@ -1,0 +1,37 @@
+PROGRAM
+total = 0
+while true {
+    row = line()
+    if row == -1 { break }
+    op = part(row," ",0)
+    if op == "RESET" {
+        i = 0
+        while i <= 200 {
+            frequency[i] = 0
+            i = i + 1
+        }
+        total = 0
+    } else if op != "GET" {
+        i = int(part(row," ",1))+100
+        if op == "ADD" {
+            frequency[i] = frequency[i]+1
+            total = total+1
+        } else if frequency[i] > 0 {
+            frequency[i] = frequency[i]-1
+            total = total-1
+        }
+    }
+    if total == 0 {
+        emit("EMPTY")
+    } else {
+        rank = (total-1)/2
+        i = 0
+        while rank >= frequency[i] {
+            rank = rank-frequency[i]
+            i = i+1
+        }
+        print(i-100)
+    }
+    nl()
+}
+END

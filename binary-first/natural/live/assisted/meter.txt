@@ -1,0 +1,18 @@
+PROGRAM
+while true {
+    row = line()
+    if row == -1 { break }
+    second = int(part(row," ",0))
+    who = part(row," ",1)
+    if count[who] >= 3 && oldest[who] > second-10 {
+        emit("ESPERA")
+    } else {
+        oldest[who] = previous[who]
+        previous[who] = recent[who]
+        recent[who] = second
+        count[who] = count[who] + 1
+        emit("SI")
+    }
+    nl()
+}
+END

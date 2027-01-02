@@ -1,0 +1,51 @@
+PROGRAM
+opened = 0
+waiting = 0
+while true {
+    row = line()
+    if row == -1 { break }
+    op = part(row," ",0)
+    if op == "OPEN" {
+        ticket[opened] = int(part(row," ",1))
+        priority[opened] = int(part(row," ",2))
+        opened = opened + 1
+        waiting = waiting + 1
+        print(waiting)
+    } else {
+        pos = -1
+        best = -1
+        if op == "CANCEL" {
+            requested = int(part(row," ",1))
+        }
+        i = 0
+        while i < opened {
+            if ticket[i] != 0 {
+                if op == "CANCEL" {
+                    if ticket[i] == requested {
+                        pos = i
+                        break
+                    }
+                } else if priority[i] > best {
+                    best = priority[i]
+                    pos = i
+                }
+            }
+            i = i + 1
+        }
+        if pos == -1 {
+            if op == "CANCEL" {
+                emit("MISSING")
+            } else {
+                emit("NONE")
+            }
+        } else {
+            if op == "CANCEL" { emit("OK") } else { print(ticket[pos]) }
+            if op != "PEEK" {
+                ticket[pos] = 0
+                waiting = waiting - 1
+            }
+        }
+    }
+    nl()
+}
+END
