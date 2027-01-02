@@ -1,0 +1,204 @@
+{
+  "files": {
+    "blocks.py": "911e91dc65ac9f0bb3a2545acb7c4fdf20ef33cd6265bad8707103c311c478fc",
+    "check.py": "8e2de90fa0dd5b3a762eb1a0af33aed3899290255c8f486eba6cfcdc1a376b56",
+    "cohort.py": "0bad3c8dc8fee24a2ea42a6ca3aa9bb3aa30016a54c1d21f5f9c1a770d958a28",
+    "dialect/translate.py": "7e5af24d0d481d036107186fc34c05b96ffede6de1de3768b2a47d86d1efdaf8",
+    "direct.py": "c3bbd3bede62ee93234f669962c1ae1f90ffb380b77d307cf43628ae8c296ed5",
+    "extra/schedule.json": "cede979502a883a10492333ee08bf9f5970e4d453ec18f109a7ebb1ed27009f7",
+    "paired/collect.py": "0c88f702938eef7f22b3e7e382cd18a98548e59f7000fb1fccf156257487ede2",
+    "paired/schedule.json": "0ec947da17f11668e6b071c6f9b53b9b2626d456c92e27ba118723ec28c41972",
+    "paired/score.py": "c356a141435fc19f1357b3de086355c2254da395fbc05bd5bfde29be9ea6f0fa",
+    "program.py": "e0e6a7d9e13eb05064797f8d60b1d6792dddb07e4d9d9ad36d523ae243e49bfa",
+    "reader.py": "0a4a48ae66b0e2541198a1ce44c3b986e15b2d52c0ab004b24be336dc9c33a4f",
+    "repair/notation.py": "77e07fca26321babb797e01e086f4bd2fcbae50c00e697884aa30880dfef0016",
+    "replication/examine.py": "b9a7a25cadd2a1b19417b66aa21a4fdac0b2573bd7870d6eec6c8925bd450284",
+    "replication/registry.json": "f475a16865d643eeb9b47f984cfe2e4c46ebc0f57690dc5684ba89b1d04c4bdc",
+    "roundtrip.py": "88172ce9428f5e277088b524be5e5a3b2e2f3ab742f391cdcce59ef4a31fc0bb",
+    "shared.py": "e1689ce9720184fdaee9fb88a6770aa03e7ff477233f0021d4f68d2392073585",
+    "study/schedule.json": "ebb2151d6292f2bf648ddb10a13921258c7bbe8ff41a3144abc4988abc316b7d",
+    "study/timing-plan.json": "023c46f37a130fb47c21b82415378daa359e8b0d005fecdf1d11261c96d0a811",
+    "syntax/PLAN.md": "2872247946a6b0cf8e5e9301a722854e874a077a4de243fb1f60ba3521677e89",
+    "syntax/__main__.py": "f5e8e50eeabacb09f251da922cc6995df55be03f94d83e3ce38ac5c603a35c80",
+    "syntax/accept.py": "62fddc833ceeffccf533ed4b1745127047529b05ba8b0ab797a9fae297db4baf",
+    "syntax/evidence.py": "de3a298453ca91e63bb025f78ec6355fe569f78010cdb2eabff14fd7b2916742",
+    "syntax/measure.py": "b18cd1e29622806aac54059c9c279637758f0a8755c1e9eb17b070bea7ccd66f",
+    "syntax/report.py": "befb064664faaa31a17d8338b1f5a089447f7fcb15d3b2f538e2c7e2fb2ca9ed",
+    "syntax/select.py": "a7962ded9c21d355d621a5de48a2c7578372051549c8c56d4d1c16a6f72656b0"
+  },
+  "groups": [
+    "9b-study",
+    "9b-extra",
+    "4b"
+  ],
+  "requests": [
+    [
+      "runs",
+      "study",
+      "original",
+      "runs"
+    ],
+    [
+      "symbols",
+      "study",
+      "original",
+      "symbols"
+    ],
+    [
+      "requests",
+      "study",
+      "original",
+      "requests"
+    ],
+    [
+      "window",
+      "study",
+      "original",
+      "window"
+    ],
+    [
+      "ranges",
+      "study",
+      "original",
+      "ranges"
+    ],
+    [
+      "queue",
+      "study",
+      "original",
+      "queue"
+    ],
+    [
+      "pages",
+      "study",
+      "original",
+      "pages"
+    ],
+    [
+      "words",
+      "study",
+      "original",
+      "words"
+    ],
+    [
+      "regions",
+      "study",
+      "original",
+      "regions"
+    ],
+    [
+      "routes",
+      "study",
+      "original",
+      "routes"
+    ],
+    [
+      "build",
+      "study",
+      "original",
+      "build"
+    ],
+    [
+      "distance",
+      "study",
+      "original",
+      "distance"
+    ],
+    [
+      "life",
+      "study",
+      "original",
+      "life"
+    ],
+    [
+      "blur",
+      "study",
+      "original",
+      "blur"
+    ],
+    [
+      "ledger",
+      "study",
+      "original",
+      "ledger"
+    ],
+    [
+      "stack",
+      "study",
+      "original",
+      "stack"
+    ],
+    [
+      "runs-again",
+      "study",
+      "paraphrase",
+      "runs"
+    ],
+    [
+      "requests-again",
+      "study",
+      "paraphrase",
+      "requests"
+    ],
+    [
+      "window-again",
+      "study",
+      "paraphrase",
+      "window"
+    ],
+    [
+      "distance-again",
+      "study",
+      "paraphrase",
+      "distance"
+    ],
+    [
+      "grayturn",
+      "extra",
+      "supplement",
+      "grayturn"
+    ],
+    [
+      "routesum",
+      "extra",
+      "supplement",
+      "routesum"
+    ],
+    [
+      "footprint",
+      "extra",
+      "supplement",
+      "footprint"
+    ],
+    [
+      "bootgap",
+      "extra",
+      "supplement",
+      "bootgap"
+    ],
+    [
+      "csvjson",
+      "extra",
+      "supplement",
+      "csvjson"
+    ],
+    [
+      "transact",
+      "extra",
+      "supplement",
+      "transact"
+    ],
+    [
+      "linediff",
+      "extra",
+      "supplement",
+      "linediff"
+    ],
+    [
+      "subtitles",
+      "extra",
+      "supplement",
+      "subtitles"
+    ]
+  ]
+}
