@@ -1,0 +1,83 @@
+{
+  "index": 3,
+  "invocation": 1,
+  "model": {
+    "constraint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "elapsed_ns": 2087801719211,
+    "engine": "local",
+    "fingerprint": "b13895-af9545a50",
+    "finish": "stop",
+    "guide": "8d7e5e6b6d771b556bde457a6564dc2ebac117b3af3ed0d2ad066d6d0534a865",
+    "parameters": {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      },
+      "max_tokens": 3600,
+      "model": "local",
+      "seed": 135018,
+      "stream": false,
+      "temperature": 0.35
+    },
+    "payload": "4ea64f43fdb593321e440df77102a8cd3a2b0ead50fe2f0a9db49be76f997b74",
+    "request": "Advance Conway's Game of Life by exactly one generation. The first line is the number of rows and columns separated by one space, each from 1 to 80. Then come that many rows of dots and # signs. Count the eight neighboring cells, with everything outside dead, no wrapping. A live # survives with 2 or 3 live neighbors. A dead dot becomes live with exactly 3. Output only the new grid, newline per row.",
+    "text": "PROGRAM\nrows = 0\ncols = 0\nline = line()\nif line == -1 {\n  stop\n}\nrows = int(part(line, \" \", 0))\ncols = int(part(line, \" \", 1))\n\ngrid = array[rows * cols]\nnew_grid = array[rows * cols]\ni = 0\nwhile i < rows {\n  line = line()\n  if line == -1 {\n    invalid\n  }\n  j = 0\n  while j < cols {\n    if char(line, j) == 35 {\n      grid[i * cols + j] = 1\n    } else {\n      grid[i * cols + j] = 0\n    }\n    j = j + 1\n  }\n  i = i + 1\n}\n\ni = 0\nwhile i < rows {\n  j = 0\n  while j < cols {\n    idx = i * cols + j\n    count = 0\n    di = -1\n    while di <= 1 {\n      dj = -1\n      while dj <= 1 {\n        if di == 0 && dj == 0 {\n          dj = dj + 1\n          continue\n        }\n        ni = i + di\n        nj = j + dj\n        if ni >= 0 && ni < rows && nj >= 0 && nj < cols {\n          count = count + grid[ni * cols + nj]\n        }\n        dj = dj + 1\n      }\n      di = di + 1\n    }\n    if grid[idx] == 1 {\n      if count == 2 || count == 3 {\n        new_grid[idx] = 1\n      } else {\n        new_grid[idx] = 0\n      }\n    } else {\n      if count == 3 {\n        new_grid[idx] = 1\n      } else {\n        new_grid[idx] = 0\n      }\n    }\n    j = j + 1\n  }\n  i = i + 1\n}\n\ni = 0\nwhile i < rows {\n  j = 0\n  while j < cols {\n    idx = i * cols + j\n    if new_grid[idx] == 1 {\n      emit(\"#\")\n    } else {\n      emit(\".\")\n    }\n    j = j + 1\n  }\n  nl()\n  i = i + 1\n}\nstop\nEND",
+    "timings": {
+      "cache_n": 1172,
+      "predicted_ms": 2046568.057,
+      "predicted_n": 2602,
+      "predicted_per_second": 1.2709081386781365,
+      "predicted_per_token_ms": 786.8389300269127,
+      "prompt_ms": 40501.498,
+      "prompt_n": 559,
+      "prompt_per_second": 13.801958633727573,
+      "prompt_per_token_ms": 72.4534847942755
+    },
+    "usage": {
+      "completion_tokens": 2602,
+      "prompt_tokens": 1731,
+      "prompt_tokens_details": {
+        "cached_tokens": 1172
+      },
+      "total_tokens": 4333
+    }
+  },
+  "name": "life",
+  "outcome": {
+    "check_ns": 50013231,
+    "image": {
+      "actions": 96,
+      "application_bytes": 2384,
+      "application_sha256": "4117dc0f9723e2c561d9afe101f043f507ca88ad47eb02a221e450d6ef60b8c8",
+      "branches": 36,
+      "file_bytes": 13314,
+      "library_bytes": 5122,
+      "literals": 3,
+      "sha256": "8db6d4eb16bedac5c0435828a388e862b316ec8c29a1110403368fb5cd8958a8",
+      "tables": 3
+    },
+    "status": "MATCH",
+    "visible": [
+      {
+        "expected": "8c729ef4e667e9a6d86de27f8db787b1d97835ef5752b3ed5cafbb8684eb8a31",
+        "expected_status": 0,
+        "index": 0,
+        "ok": true,
+        "status": 0,
+        "stdin": "5f403c4aa3a79608ade426ce6e39ebba65c0db650077f3b28757c53cd8dcff39",
+        "stdout": "8c729ef4e667e9a6d86de27f8db787b1d97835ef5752b3ed5cafbb8684eb8a31"
+      },
+      {
+        "expected": "37f01bf8553d1d0f396c76540313c3402585b8983f2246c4981e769e97e7f193",
+        "expected_status": 0,
+        "index": 1,
+        "ok": true,
+        "status": 0,
+        "stdin": "908a746a8330cfcdd53203b5500479e365c770d813101b546a9d9e8bafad30ab",
+        "stdout": "37f01bf8553d1d0f396c76540313c3402585b8983f2246c4981e769e97e7f193"
+      }
+    ]
+  },
+  "schedule": "ebb2151d6292f2bf648ddb10a13921258c7bbe8ff41a3144abc4988abc316b7d",
+  "since_start_ns": 13060122540446,
+  "started_ns": 7817257147506
+}

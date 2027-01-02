@@ -1,0 +1,88 @@
+{
+  "index": 2,
+  "invocation": 1,
+  "model": {
+    "constraint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "elapsed_ns": 1851838389567,
+    "engine": "local",
+    "fingerprint": "b13895-af9545a50",
+    "finish": "stop",
+    "guide": "8d7e5e6b6d771b556bde457a6564dc2ebac117b3af3ed0d2ad066d6d0534a865",
+    "parameters": {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      },
+      "max_tokens": 3600,
+      "model": "local",
+      "seed": 135017,
+      "stream": false,
+      "temperature": 0.25
+    },
+    "payload": "607637c39f8def138423e752b8c791c9afcc160286b0f9a5420e5f38bfa17a24",
+    "request": "Implement a small reverse Polish calculator. Input is a single valid expression of whitespace-separated tokens to EOF, either signed integers or the operators +, - and *. Each operator pops right then left and pushes left operator right. All values fit signed 64 bits, stack depth at most 4096. Print the single final integer followed by newline.",
+    "text": "PROGRAM\nstack = 0\nsp = 0\nwhile token() != -1 {\n  s = token()\n  if s == \"+\" {\n    right = stack[sp - 1]\n    sp = sp - 1\n    left = stack[sp - 1]\n    sp = sp - 1\n    stack[sp] = left + right\n    sp = sp + 1\n  } else if s == \"-\" {\n    right = stack[sp - 1]\n    sp = sp - 1\n    left = stack[sp - 1]\n    sp = sp - 1\n    stack[sp] = left - right\n    sp = sp + 1\n  } else if s == \"*\" {\n    right = stack[sp - 1]\n    sp = sp - 1\n    left = stack[sp - 1]\n    sp = sp - 1\n    stack[sp] = left * right\n    sp = sp + 1\n  } else {\n    stack[sp] = int(s)\n    sp = sp + 1\n  }\n}\nprint(stack[0])\nnl()\nstop\nEND",
+    "timings": {
+      "cache_n": 1030,
+      "predicted_ms": 1828134.593,
+      "predicted_n": 2310,
+      "predicted_per_second": 1.2630361073201353,
+      "predicted_per_token_ms": 791.7430025985276,
+      "prompt_ms": 22714.595,
+      "prompt_n": 340,
+      "prompt_per_second": 14.968349644798861,
+      "prompt_per_token_ms": 66.80763235294118
+    },
+    "usage": {
+      "completion_tokens": 2310,
+      "prompt_tokens": 1370,
+      "prompt_tokens_details": {
+        "cached_tokens": 1030
+      },
+      "total_tokens": 3680
+    }
+  },
+  "name": "stack",
+  "outcome": {
+    "check_ns": 24765509,
+    "diagnostics": [
+      "Exit 2 indicates invalid data, conversion, index, division, byte or explicit invalid."
+    ],
+    "image": {
+      "actions": 47,
+      "application_bytes": 1149,
+      "application_sha256": "78da12d5a16ec08fe7846d810c14bd17200ae6bb47d7b1b3d6079991a96df24a",
+      "branches": 8,
+      "file_bytes": 13314,
+      "library_bytes": 5122,
+      "literals": 3,
+      "sha256": "6a8c9104978cd4e69d9f3626c11805dad47183777d550d774816ac5b32b6781c",
+      "tables": 1
+    },
+    "status": "MISMATCH",
+    "visible": [
+      {
+        "expected": "5378796307535df3ec8d8b15a2e2dc5641419c3d3060cfe32238c0fa973f7aa3",
+        "expected_status": 0,
+        "index": 0,
+        "observed": "\"\"",
+        "ok": false,
+        "status": 2,
+        "stdin": "7094cdde264db672ecf24ee297c395cadae31ac0dae0403da51e27e708be5bb1",
+        "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "expected": "25d4f2a86deb5e2574bb3210b67bb24fcc4afb19f93a7b65a057daa874a9d18e",
+        "expected_status": 0,
+        "index": 1,
+        "observed": "\"\"",
+        "ok": false,
+        "status": 2,
+        "stdin": "238af30d35bc6b747524550e70ec64ee4bca7771daa97c1cf183c8fdb7c7a3b5",
+        "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "schedule": "ebb2151d6292f2bf648ddb10a13921258c7bbe8ff41a3144abc4988abc316b7d",
+  "since_start_ns": 13445664043754,
+  "started_ns": 10464651953196
+}

@@ -1,0 +1,83 @@
+{
+  "index": 2,
+  "invocation": 1,
+  "model": {
+    "constraint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "elapsed_ns": 1822313995889,
+    "engine": "local",
+    "fingerprint": "b13895-af9545a50",
+    "finish": "stop",
+    "guide": "8d7e5e6b6d771b556bde457a6564dc2ebac117b3af3ed0d2ad066d6d0534a865",
+    "parameters": {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      },
+      "max_tokens": 3600,
+      "model": "local",
+      "seed": 135017,
+      "stream": false,
+      "temperature": 0.25
+    },
+    "payload": "74e6e42dc0e238171d6ed8a4e6e397afd830e5142fdb3ea7fa500e8d8c21114a",
+    "request": "Create a grayscale image smoothing filter. The first two bytes of stdin are the unsigned width and height (1 to 100), followed by exactly width times height unsigned grayscale bytes, row major. Write the same two header bytes. For each pixel in row-major order emit a raw byte equal to the floor of the mean of the original pixels inside its centered 3 by 3 neighborhood, including itself. At boundaries count only pixels inside the image. No text, padding or extra newline.",
+    "text": "PROGRAM\nw = byte(0)\nh = byte(1)\nn = w * h\ni = 0\nwhile i < n {\n  pixels[i] = byte(2 + i)\n  i = i + 1\n}\nput(w)\nput(h)\ni = 0\nwhile i < n {\n  r = i / w\n  c = i % w\n  sum = 0\n  count = 0\n  dr = -1\n  while dr <= 1 {\n    dc = -1\n    while dc <= 1 {\n      nr = r + dr\n      nc = c + dc\n      if nr >= 0 && nr < h && nc >= 0 && nc < w {\n        sum = sum + pixels[nr * w + nc]\n        count = count + 1\n      }\n      dc = dc + 1\n    }\n    dr = dr + 1\n  }\n  result = sum / count\n  put(result)\n  i = i + 1\n}\nstop\nEND",
+    "timings": {
+      "cache_n": 1058,
+      "predicted_ms": 1798596.952,
+      "predicted_n": 2286,
+      "predicted_per_second": 1.27043471160069,
+      "predicted_per_token_ms": 787.1321452954048,
+      "prompt_ms": 22905.121,
+      "prompt_n": 319,
+      "prompt_per_second": 13.927016582885548,
+      "prompt_per_token_ms": 71.80288714733543
+    },
+    "usage": {
+      "completion_tokens": 2286,
+      "prompt_tokens": 1377,
+      "prompt_tokens_details": {
+        "cached_tokens": 1058
+      },
+      "total_tokens": 3663
+    }
+  },
+  "name": "blur",
+  "outcome": {
+    "check_ns": 17895611,
+    "image": {
+      "actions": 43,
+      "application_bytes": 1056,
+      "application_sha256": "84398b5e907aa06e8cc1cdcb9d1a28a9b255e46429a7639810461bf4f2130c7f",
+      "branches": 12,
+      "file_bytes": 13314,
+      "library_bytes": 5122,
+      "literals": 0,
+      "sha256": "b526a0a71d5182b02d96f159f29f9fe1e383c15ecba2049fad0bfb2df048f0cb",
+      "tables": 1
+    },
+    "status": "MATCH",
+    "visible": [
+      {
+        "expected": "c55dafd5faff4ebd588814b088bdcfadfef02d306c79da8e8a3ba0bb8df4275b",
+        "expected_status": 0,
+        "index": 0,
+        "ok": true,
+        "status": 0,
+        "stdin": "124b975c822efb5245807f57b5ce16835ab8d5e6c6456cda90f15c15351433c3",
+        "stdout": "c55dafd5faff4ebd588814b088bdcfadfef02d306c79da8e8a3ba0bb8df4275b"
+      },
+      {
+        "expected": "6aca87d4f924519f33aa727d85584c39ffb583293fa40fb531857c9d2edddd3a",
+        "expected_status": 0,
+        "index": 1,
+        "ok": true,
+        "status": 0,
+        "stdin": "4c32214ec567023035c0af63dc71c963ae90ed6eb35b37a5916e0cf4694f73d0",
+        "stdout": "6aca87d4f924519f33aa727d85584c39ffb583293fa40fb531857c9d2edddd3a"
+      }
+    ]
+  },
+  "schedule": "ebb2151d6292f2bf648ddb10a13921258c7bbe8ff41a3144abc4988abc316b7d",
+  "since_start_ns": 13535663186561,
+  "started_ns": 10359855256188
+}
