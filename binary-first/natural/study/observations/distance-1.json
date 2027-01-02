@@ -1,0 +1,54 @@
+{
+  "index": 1,
+  "invocation": 1,
+  "model": {
+    "constraint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "elapsed_ns": 2150490857228,
+    "engine": "local",
+    "fingerprint": "b13895-af9545a50",
+    "finish": "stop",
+    "guide": "8d7e5e6b6d771b556bde457a6564dc2ebac117b3af3ed0d2ad066d6d0534a865",
+    "parameters": {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      },
+      "max_tokens": 3600,
+      "model": "local",
+      "seed": 135016,
+      "stream": false,
+      "temperature": 0.15
+    },
+    "payload": "8a263c1d52f6baf9df391fc30171f568716b7b56e4bb57b992134c9c12c32df5",
+    "request": "Read exactly two ASCII lines, possibly empty, preserving spaces. Write their Levenshtein distance as one decimal number and a newline. Inserting, removing or replacing one character each costs one. No transpositions. Ignore the line endings. Each string has at most 256 characters.",
+    "text": "PROGRAM\ns1 = line()\ns2 = line()\nif s1 == -1 {\n  invalid\n}\nif s2 == -1 {\n  invalid\n}\nn = len(s1)\nm = len(s2)\nif n == 0 {\n  print(m)\n  nl()\n  stop\n}\nif m == 0 {\n  print(n)\n  nl()\n  stop\n}\nfor j = 0 to m {\n  array1[j] = j\n}\nfor i = 1 to n {\n  array2[0] = i\n  for j = 1 to m {\n    c1 = char(s1, i-1)\n    c2 = char(s2, j-1)\n    if c1 == c2 {\n      cost = 0\n    } else {\n      cost = 1\n    }\n    delete = array1[j] + 1\n    insert = array2[j-1] + 1\n    match = array1[j-1] + cost\n    min1 = min(delete, insert)\n    array2[j] = min(min1, match)\n  }\n  for j = 0 to m {\n    array1[j] = array2[j]\n  }\n}\nprint(array1[m])\nnl()\nstop\nEND",
+    "timings": {
+      "cache_n": 953,
+      "predicted_ms": 2138007.151,
+      "predicted_n": 2349,
+      "predicted_per_second": 1.0982189647503195,
+      "predicted_per_token_ms": 910.5652261499149,
+      "prompt_ms": 10777.792,
+      "prompt_n": 69,
+      "prompt_per_second": 6.402053407599627,
+      "prompt_per_token_ms": 156.19988405797102
+    },
+    "usage": {
+      "completion_tokens": 2349,
+      "prompt_tokens": 1022,
+      "prompt_tokens_details": {
+        "cached_tokens": 953
+      },
+      "total_tokens": 3371
+    }
+  },
+  "name": "distance",
+  "outcome": {
+    "check_ns": 1418831,
+    "message": "line 22: expected =",
+    "status": "FORMAT",
+    "visible": []
+  },
+  "schedule": "ebb2151d6292f2bf648ddb10a13921258c7bbe8ff41a3144abc4988abc316b7d",
+  "since_start_ns": 8764499845093,
+  "started_ns": 6614005485530
+}
