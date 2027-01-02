@@ -1,0 +1,54 @@
+{
+  "index": 1,
+  "invocation": 1,
+  "model": {
+    "constraint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "elapsed_ns": 2363810578289,
+    "engine": "local",
+    "fingerprint": "b13895-af9545a50",
+    "finish": "stop",
+    "guide": "8d7e5e6b6d771b556bde457a6564dc2ebac117b3af3ed0d2ad066d6d0534a865",
+    "parameters": {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      },
+      "max_tokens": 3600,
+      "model": "local",
+      "seed": 135016,
+      "stream": false,
+      "temperature": 0.15
+    },
+    "payload": "e2ad35217170ee36dcaf9abe90825ad46eb8a092a5782b46074ff1a11ca169f2",
+    "request": "Make a shortest-path distance table for a directed weighted graph. First read n m, then m triples u v w, separated by whitespace. Vertices are 0 to n-1, n is 1 to 32 and weights are 0 to 999. Parallel edges and self-loops are allowed. For source vertex 0, print its minimum distance to each vertex in vertex order, ONE NUMBER PER LINE. The source has distance 0. Print -1 for unreachable vertices.",
+    "text": "PROGRAM\nn = 0\nm = 0\ns = token()\nif s == -1 {\n  invalid\n}\nn = int(s)\ns = token()\nif s == -1 {\n  invalid\n}\nm = int(s)\ndist[0] = 0\nfor i = 1 to n - 1 {\n  dist[i] = -1\n}\nwhile m > 0 {\n  s = token()\n  if s == -1 {\n    invalid\n  }\n  u = int(s)\n  s = token()\n  if s == -1 {\n    invalid\n  }\n  v = int(s)\n  s = token()\n  if s == -1 {\n    invalid\n  }\n  w = int(s)\n  edge_u[m] = u\n  edge_v[m] = v\n  edge_w[m] = w\n  m = m - 1\n}\nfor i = 0 to n - 1 {\n  visited[i] = 0\n}\nfor iter = 0 to n - 1 {\n  min_dist = -1\n  min_idx = -1\n  for i = 0 to n - 1 {\n    if visited[i] == 0 {\n      if min_dist == -1 or dist[i] < min_dist {\n        min_dist = dist[i]\n        min_idx = i\n      }\n    }\n  }\n  if min_idx == -1 {\n    break\n  }\n  visited[min_idx] = 1\n  for e = 0 to m - 1 {\n    if edge_u[e] == min_idx {\n      if dist[edge_v[e]] == -1 or dist[min_idx] + edge_w[e] < dist[edge_v[e]] {\n        dist[edge_v[e]] = dist[min_idx] + edge_w[e]\n      }\n    }\n  }\n}\nfor i = 0 to n - 1 {\n  print(dist[i])\n  nl()\n}\nstop\nEND",
+    "timings": {
+      "cache_n": 953,
+      "predicted_ms": 2353543.1,
+      "predicted_n": 2502,
+      "predicted_per_second": 1.0626531547265907,
+      "predicted_per_token_ms": 941.0408236705318,
+      "prompt_ms": 9419.664,
+      "prompt_n": 112,
+      "prompt_per_second": 11.89002070562177,
+      "prompt_per_token_ms": 84.10414285714286
+    },
+    "usage": {
+      "completion_tokens": 2502,
+      "prompt_tokens": 1065,
+      "prompt_tokens_details": {
+        "cached_tokens": 953
+      },
+      "total_tokens": 3567
+    }
+  },
+  "name": "routes",
+  "outcome": {
+    "check_ns": 1641157,
+    "message": "line 15: expected =",
+    "status": "FORMAT",
+    "visible": []
+  },
+  "schedule": "ebb2151d6292f2bf648ddb10a13921258c7bbe8ff41a3144abc4988abc316b7d",
+  "since_start_ns": 8159192235270,
+  "started_ns": 5795378926954
+}
