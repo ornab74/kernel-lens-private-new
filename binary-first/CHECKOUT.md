@@ -1,5 +1,10 @@
 # Download only the executable lab
 
+For the new Linux applications and kernel filters, use the
+[application-only checkout](apps/REPRODUCE.md#small-checkout) or
+download its [standalone studio](apps/Studio.html). The commands
+below cover the earlier experiments as well.
+
 If you want to try a prompt in your browser, you need just the
 [Word Writer HTML file](studio/Word-Writer.html). Choose **Download
 raw file** on GitHub and open the saved file locally. The page

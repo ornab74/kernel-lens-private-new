@@ -1,8 +1,8 @@
 # Kernel Lens
 
 Kernel Lens measures how Linux changes affect real workloads in isolated
-QEMU guests and traces known binaries to matching source files. A second
-experiment writes small Linux programs directly as executable bytes.
+QEMU guests and traces known binaries to matching source files. The
+binary-first experiments write Linux programs directly as executable bytes.
 Both projects ask how much we can learn from one working binary before
 we build or run the next one.
 
@@ -10,12 +10,26 @@ we build or run the next one.
 
 ## Start here
 
-For a short overview, download the [interactive progress report](docs/Progress.html)
+**[Generate a Linux application from a prompt](binary-first/apps/README.md)**
+· [Offline studio](binary-first/apps/Studio.html)
+· [Results](binary-first/apps/RESULTS.md)
+· [Small checkout and replay](binary-first/apps/REPRODUCE.md)
+
+The latest experiment learns byte encodings for search, sorting, HTTP
+reports, PNG encoding, table queries and a Linux socket filter. The
+native writers turn structured prompts into files without calling a
+compiler. The reader recovers equivalent C for those families. All 4,096
+held-out table programs matched their reference outputs. The revised
+workers ran a six-workload bundle 1.55× as fast as the originals. A local
+filter reduced time by 16.15% on an error-log replay and added 15.21%
+when every message was valid. The 168 guest boots used stock kernels.
+
+For an overview of the earlier work, download the [interactive progress report](docs/Progress.html)
 and open the saved file in a browser. Compare single and batch generation
 times and see what changes when applications also collect system metrics.
 
 **[Six Linux releases, 147 images and 902 comparisons](hyperscale/WORKLOAD_RESULTS.md)**.
-The latest kernel experiments tested whether a reference profile and
+These kernel experiments tested whether a reference profile and
 earlier measurements could predict the cost of a changed image. On
 Linux 6.14.11 measuring one build reduced average forecast error by
 17.2% on twelve others. On Linux 6.13.12 the model missed all 28

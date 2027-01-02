@@ -1,6 +1,11 @@
 # Research notes
 
-Start with the [interactive progress report](Progress.html). Download
+For the new Linux applications and socket filters, open the
+[offline prompt studio](../binary-first/apps/Studio.html), read
+[the measurements](../binary-first/apps/RESULTS.md) or
+[replay the experiments](../binary-first/apps/REPRODUCE.md).
+
+The [interactive progress report](Progress.html) covers earlier work. Download
 the raw HTML file and open it locally to compare the [binary writer](../binary-first/INNOVATIONS.md)
 and [Linux experiments](../hyperscale/WORKLOAD_RESULTS.md). The page
 includes its own charts and the desktop screenshot.

@@ -1,5 +1,13 @@
 # Proof
 
+**[Try the Linux application writer](apps/README.md)** · **[Offline studio](apps/Studio.html)** · **[Benchmarks](apps/RESULTS.md)** · **[Reproduce](apps/REPRODUCE.md)**
+
+The latest writers generate standalone Linux x86-64 search, sort,
+HTTP, PNG and table programs plus a classic BPF filter for one local
+socket. A separate reader checks the files and produces equivalent C.
+Start with `cd binary-first/apps` from the repository root and run
+`sh demo.sh`. The original desktop and neural experiments follow.
+
 **[Twenty ways to write a program before its source exists](INNOVATIONS.md)**
 · **[Get the small checkout](CHECKOUT.md)**
 · **[Compare creation and execution times](lab/SPEED.md)**

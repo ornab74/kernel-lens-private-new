@@ -1,6 +1,25 @@
 # Project handoff
 
-The [interactive progress report](docs/Progress.html) puts the main
+## Linux applications and local kernel filters
+
+Open the [new prompt studio](binary-first/apps/Studio.html) offline or
+follow the [Linux quick start](binary-first/apps/README.md). From
+`binary-first/apps`, run `sh demo.sh` for a compiler-free check. Use
+`python3 -B replay.py --history` to retrain the writers, verify publication
+order and regenerate the measurements from the raw records. The
+[reproduction guide](binary-first/apps/REPRODUCE.md) explains the full
+native and C replay and how to repeat all 168 guest boots.
+
+Use `app.py write` for the revised release and `app.py recover` to
+obtain a C equivalent. Preserve the first and revised observations.
+Use a new directory and schedule for follow-up trials. The
+[results](binary-first/apps/RESULTS.md) identify two useful targets
+for further work. GCC won 15 of 16 primary table comparisons, and
+kernel admission added time when most packets were delivered.
+
+## Earlier overview
+
+The [interactive progress report](docs/Progress.html) puts the earlier
 binary and Linux results on one offline page. From the checkout root,
 run `python3 -B docs/progress.py --verify` to regenerate it in memory
 from the recorded measurements and check the published bytes.
