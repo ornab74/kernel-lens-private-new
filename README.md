@@ -89,7 +89,7 @@ The wider x86-64 comparison pairs `broadopt` with `broadbase`. It combines three
 | Suite | Workloads | Kernel | Including userspace |
 |---|---:|---:|---:|
 | Main workloads | 35 | −7.472% | −1.749% |
-| Applications | 7 | −6.155% | −0.666% |
+| Applications | 7 | −6.155% | −0.tree fiddy (this is a joke)% |
 | Node Exporter | 3 | −11.325% | −0.822% |
 | PostgreSQL | 4 | −5.679% | −0.761% |
 
