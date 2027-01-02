@@ -1,0 +1,85 @@
+{
+  "index": 3,
+  "invocation": 1,
+  "model": {
+    "constraint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "elapsed_ns": 846758296178,
+    "engine": "local",
+    "fingerprint": "b13895-af9545a50",
+    "finish": "stop",
+    "guide": "8d7e5e6b6d771b556bde457a6564dc2ebac117b3af3ed0d2ad066d6d0534a865",
+    "parameters": {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      },
+      "max_tokens": 3600,
+      "model": "local",
+      "seed": 135018,
+      "stream": false,
+      "temperature": 0.35
+    },
+    "payload": "e1290336f7c70dc873f1654e27b03fcd26726317cc946620295f37e1f6b01696",
+    "request": "Read exactly two ASCII lines, possibly empty, preserving spaces. Write their Levenshtein distance as one decimal number and a newline. Inserting, removing or replacing one character each costs one. No transpositions. Ignore the line endings. Each string has at most 256 characters.",
+    "text": "PROGRAM\ns1 = line()\ns2 = line()\nif s1 == -1 {\n  invalid\n}\nif s2 == -1 {\n  invalid\n}\nn = len(s1)\nm = len(s2)\nif n == 0 {\n  print(m)\n  nl()\n  stop\n}\nif m == 0 {\n  print(n)\n  nl()\n  stop\n}\nrow1[0] = 0\ni = 0\nwhile i < m {\n  row1[i+1] = i+1\n  i = i + 1\n}\ni = 0\nwhile i < n {\n  row1[0] = i+1\n  j = 0\n  while j < m {\n    c1 = char(s1, i)\n    c2 = char(s2, j)\n    if c1 == c2 {\n      cost = 0\n    } else {\n      cost = 1\n    }\n    delete = row1[j+1] + 1\n    insert = row1[j] + 1\n    match = row1[j] + cost\n    row1[j+1] = min(delete, min(insert, match))\n    j = j + 1\n  }\n  i = i + 1\n}\nprint(row1[m])\nnl()\nstop\nEND",
+    "timings": {
+      "cache_n": 1018,
+      "predicted_ms": 819977.971,
+      "predicted_n": 1169,
+      "predicted_per_second": 1.4244285106532453,
+      "predicted_per_token_ms": 702.0359340753425,
+      "prompt_ms": 25824.451,
+      "prompt_n": 444,
+      "prompt_per_second": 17.19300828505512,
+      "prompt_per_token_ms": 58.16317792792793
+    },
+    "usage": {
+      "completion_tokens": 1169,
+      "prompt_tokens": 1462,
+      "prompt_tokens_details": {
+        "cached_tokens": 1018
+      },
+      "total_tokens": 2631
+    }
+  },
+  "name": "distance",
+  "outcome": {
+    "check_ns": 22091189,
+    "diagnostics": [],
+    "image": {
+      "actions": 56,
+      "application_bytes": 1242,
+      "application_sha256": "b473d47768d08c6d77f7df08fb4a3443b03a36995cae26ed37c9e35e191d29ed",
+      "branches": 12,
+      "file_bytes": 13314,
+      "library_bytes": 5122,
+      "literals": 0,
+      "sha256": "1456d977227699e3fc76abf8ec80dce7eed73bdf34d1b3ae24a6b00e0d1d0d2e",
+      "tables": 1
+    },
+    "status": "MISMATCH",
+    "visible": [
+      {
+        "expected": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
+        "expected_status": 0,
+        "index": 0,
+        "observed": "\"9\\n\"",
+        "ok": false,
+        "status": 0,
+        "stdin": "678fba07bc650d3a233f4b7c9a74f5cc1e4a1845b0c88a981d1c6a791900b9c3",
+        "stdout": "2e6d31a5983a91251bfae5aefa1c0a19d8ba3cf601d0e8a706b4cfa9661a6b8a"
+      },
+      {
+        "expected": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
+        "expected_status": 0,
+        "index": 1,
+        "ok": true,
+        "status": 0,
+        "stdin": "426e0799711d0ae24f9cf63761e97f8e2d0a5cf4695d6c95721645a352fd8d98",
+        "stdout": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2"
+      }
+    ]
+  },
+  "schedule": "ebb2151d6292f2bf648ddb10a13921258c7bbe8ff41a3144abc4988abc316b7d",
+  "since_start_ns": 10452673124574,
+  "started_ns": 6614005485530
+}

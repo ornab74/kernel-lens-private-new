@@ -1,0 +1,54 @@
+{
+  "index": 3,
+  "invocation": 1,
+  "model": {
+    "constraint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "elapsed_ns": 2001441826423,
+    "engine": "local",
+    "fingerprint": "b13895-af9545a50",
+    "finish": "stop",
+    "guide": "8d7e5e6b6d771b556bde457a6564dc2ebac117b3af3ed0d2ad066d6d0534a865",
+    "parameters": {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      },
+      "max_tokens": 3600,
+      "model": "local",
+      "seed": 135018,
+      "stream": false,
+      "temperature": 0.35
+    },
+    "payload": "c3e87ac91b2f0b17f7ce7ef09b105a8231910fcdb485ce16f952cc851aac082a",
+    "request": "Print a deterministic build order. Input consists of integers separated by whitespace. First n m then m distinct dependency pairs a b meaning task a must finish before b can start. IDs are 0 through n-1 and 1 <= n <= 100. Always select the smallest ready ID. Print each task on its own line. If there is any cycle, print only CYCLE with a newline, no partial list.",
+    "text": "PROGRAM\nn = 0\nm = 0\ntoken()\nif token() == -1:\n  stop\nn = int(token())\ntoken()\nif token() == -1:\n  invalid\nm = int(token())\n\nin_degree = array of size 2097151\nadj = array of size 2097151\nadj_count = array of size 2097151\nready = array of size 2097151\nadj_idx = 0\ncount = 0\nprocessed = 0\n\ni = 0\nwhile i < n:\n  in_degree[i] = 0\n  adj_count[i] = 0\n  i = i + 1\n\ni = 0\nwhile i < m:\n  token()\n  a = int(token())\n  token()\n  b = int(token())\n  in_degree[b] = in_degree[b] + 1\n  adj[adj_idx] = b\n  adj_count[a] = adj_count[a] + 1\n  adj_idx = adj_idx + 1\n  i = i + 1\n\ni = 0\nwhile i < n:\n  if in_degree[i] == 0:\n    ready[count] = i\n    count = count + 1\n  i = i + 1\n\nwhile processed < n:\n  if count == 0:\n    emit(\"CYCLE\")\n    nl()\n    stop\n  min_idx = 0\n  i = 1\n  while i < count:\n    if ready[i] < ready[min_idx]:\n      min_idx = i\n    i = i + 1\n  task = ready[min_idx]\n  ready[min_idx] = ready[count-1]\n  count = count - 1\n  emit(str(task))\n  nl()\n  processed = processed + 1\n  \n  j = 0\n  while j < adj_count[task]:\n    dep = adj[j]\n    in_degree[dep] = in_degree[dep] - 1\n    if in_degree[dep] == 0:\n      ready[count] = dep\n      count = count + 1\n    j = j + 1\n\nstop\nEND",
+    "timings": {
+      "cache_n": 1045,
+      "predicted_ms": 1967249.143,
+      "predicted_n": 2543,
+      "predicted_per_second": 1.2921596682581449,
+      "predicted_per_token_ms": 773.89816797797,
+      "prompt_ms": 33160.545,
+      "prompt_n": 468,
+      "prompt_per_second": 14.113157669754825,
+      "prompt_per_token_ms": 70.85586538461538
+    },
+    "usage": {
+      "completion_tokens": 2543,
+      "prompt_tokens": 1513,
+      "prompt_tokens_details": {
+        "cached_tokens": 1045
+      },
+      "total_tokens": 4056
+    }
+  },
+  "name": "build",
+  "outcome": {
+    "check_ns": 925994,
+    "message": "line 4: expected =",
+    "status": "FORMAT",
+    "visible": []
+  },
+  "schedule": "ebb2151d6292f2bf648ddb10a13921258c7bbe8ff41a3144abc4988abc316b7d",
+  "since_start_ns": 10464647435943,
+  "started_ns": 6449012832517
+}

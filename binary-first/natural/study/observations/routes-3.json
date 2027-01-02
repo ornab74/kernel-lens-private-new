@@ -1,0 +1,85 @@
+{
+  "index": 3,
+  "invocation": 1,
+  "model": {
+    "constraint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "elapsed_ns": 1141957504406,
+    "engine": "local",
+    "fingerprint": "b13895-af9545a50",
+    "finish": "stop",
+    "guide": "8d7e5e6b6d771b556bde457a6564dc2ebac117b3af3ed0d2ad066d6d0534a865",
+    "parameters": {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      },
+      "max_tokens": 3600,
+      "model": "local",
+      "seed": 135018,
+      "stream": false,
+      "temperature": 0.35
+    },
+    "payload": "2887298e98e990cb9902681e95f85995b9489f92b8f27ba86841c05e4c8b7ad4",
+    "request": "Make a shortest-path distance table for a directed weighted graph. First read n m, then m triples u v w, separated by whitespace. Vertices are 0 to n-1, n is 1 to 32 and weights are 0 to 999. Parallel edges and self-loops are allowed. For source vertex 0, print its minimum distance to each vertex in vertex order, ONE NUMBER PER LINE. The source has distance 0. Print -1 for unreachable vertices.",
+    "text": "PROGRAM\nn = 0\nm = 0\ns = token()\nif s == -1 {\n  invalid\n}\nn = int(s)\ns = token()\nif s == -1 {\n  invalid\n}\nm = int(s)\ndist[0] = 0\ni = 1\nwhile i < n {\n  dist[i] = -1\n  i = i + 1\n}\nj = 0\nwhile j < m {\n  s = token()\n  if s == -1 {\n    invalid\n  }\n  u = int(s)\n  s = token()\n  if s == -1 {\n    invalid\n  }\n  v = int(s)\n  s = token()\n  if s == -1 {\n    invalid\n  }\n  w = int(s)\n  edge_u[j] = u\n  edge_v[j] = v\n  edge_w[j] = w\n  j = j + 1\n}\nk = 0\nwhile k < n {\n  visited[k] = 0\n  k = k + 1\n}\niter = 0\nwhile iter < n {\n  min_dist = -1\n  min_idx = -1\n  i = 0\n  while i < n {\n    if visited[i] == 0 {\n      if min_dist == -1 || dist[i] < min_dist {\n        min_dist = dist[i]\n        min_idx = i\n      }\n    }\n    i = i + 1\n  }\n  if min_idx == -1 {\n    break\n  }\n  visited[min_idx] = 1\n  e = 0\n  while e < m {\n    if edge_u[e] == min_idx {\n      if dist[edge_v[e]] == -1 || dist[min_idx] + edge_w[e] < dist[edge_v[e]] {\n        dist[edge_v[e]] = dist[min_idx] + edge_w[e]\n      }\n    }\n    e = e + 1\n  }\n  iter = iter + 1\n}\ni = 0\nwhile i < n {\n  print(dist[i])\n  nl()\n  i = i + 1\n}\nstop\nEND",
+    "timings": {
+      "cache_n": 1071,
+      "predicted_ms": 1101995.408,
+      "predicted_n": 1477,
+      "predicted_per_second": 1.3393885212995371,
+      "predicted_per_token_ms": 746.6093550135502,
+      "prompt_ms": 38738.8,
+      "prompt_n": 566,
+      "prompt_per_second": 14.610674569165797,
+      "prompt_per_token_ms": 68.44310954063604
+    },
+    "usage": {
+      "completion_tokens": 1477,
+      "prompt_tokens": 1637,
+      "prompt_tokens_details": {
+        "cached_tokens": 1071
+      },
+      "total_tokens": 3114
+    }
+  },
+  "name": "routes",
+  "outcome": {
+    "check_ns": 33450239,
+    "diagnostics": [],
+    "image": {
+      "actions": 89,
+      "application_bytes": 2046,
+      "application_sha256": "4cf6d7036e2bcb47a23f5034af148bb5c2308a3504142e6ceeec9bd731ef1d71",
+      "branches": 27,
+      "file_bytes": 13314,
+      "library_bytes": 5122,
+      "literals": 0,
+      "sha256": "bdc47d687d5376dea3e180703ea288352b7b8a75f58d224d7a6afa50a463a7e8",
+      "tables": 5
+    },
+    "status": "MISMATCH",
+    "visible": [
+      {
+        "expected": "e677e17684df9d6aa05ecb4fcca2f171b356d2fa32f70150d2936b59e9591a39",
+        "expected_status": 0,
+        "index": 0,
+        "observed": "\"0\\n0\\n2\\n-1\\n\"",
+        "ok": false,
+        "status": 0,
+        "stdin": "148ac1b15bcf3c1abe9a443eb4e27844743b4f483ef41df93c7fbf207335a651",
+        "stdout": "74105bff059ca6e790af5e212b588ae1dba64251ad6fb245b246ee242c054d14"
+      },
+      {
+        "expected": "506e2bfd11650b547deac071a486fee5d72b3e22f6dd87724cca748094941334",
+        "expected_status": 0,
+        "index": 1,
+        "ok": true,
+        "status": 0,
+        "stdin": "f69277afdeaab9f40f1763a57f73b84b3f36c584d12728bd0f1cf50f3ef9f016",
+        "stdout": "506e2bfd11650b547deac071a486fee5d72b3e22f6dd87724cca748094941334"
+      }
+    ]
+  },
+  "schedule": "ebb2151d6292f2bf648ddb10a13921258c7bbe8ff41a3144abc4988abc316b7d",
+  "since_start_ns": 10359848573098,
+  "started_ns": 5795378926954
+}
