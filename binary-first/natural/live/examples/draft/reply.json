@@ -1,0 +1,3 @@
+{
+  "text": "PROGRAM\nposition = 0\nend = 0\nwhile true {\n    row = line()\n    if row == -1 { break }\n    op = part(row,\" \",0)\n    if op == \"UNDO\" {\n        position = max(0,position-1)\n    } else if op == \"REDO\" {\n        position = min(end,position+1)\n    } else if op != \"SHOW\" {\n        text = version[position]\n        if op == \"CUT\" {\n            n = int(part(row,\" \",1))\n            text = slice(text,0,max(0,len(text)-n))\n        } else {\n            addition = slice(row,7,len(row))\n            text = cat(text,addition)\n        }\n        position = position + 1\n        version[position] = text\n        end = position\n    }\n    emit(version[position])\n    nl()\n}\nEND\n"
+}

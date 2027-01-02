@@ -1,0 +1,26 @@
+[
+  [
+    "APPEND one",
+    "one"
+  ],
+  [
+    "APPEND  two",
+    "one two"
+  ],
+  [
+    "CUT 3",
+    "one "
+  ],
+  [
+    "UNDO",
+    "one two"
+  ],
+  [
+    "REDO",
+    "one "
+  ],
+  [
+    "SHOW",
+    "one "
+  ]
+]
