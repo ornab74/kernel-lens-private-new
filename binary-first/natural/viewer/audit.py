@@ -6,6 +6,8 @@ import subprocess
 from shared import check, encode, filehash, record
 from extra.data import contracts as more
 from study.validate import contracts
+from live.fixtures import contracts as sessions
+from live.protocol import flatten
 from .bundle import HERE, b64, data
 
 
@@ -14,7 +16,14 @@ def audit(demo=False):
     cases = {}
     for app in payload["apps"]:
         name = app["target"]
-        if name not in cases:
+        if name not in cases and app.get("live"):
+            cases[name] = []
+            for k,rows in sessions(name):
+                if k=="workload":
+                    continue
+                x,y = flatten(rows)
+                cases[name].append([k,b64(x),b64(y),[len(reply) for _,reply in rows]])
+        elif name not in cases:
             generator = more if app["extra"] else contracts
             cases[name] = [[k,b64(x),b64(y)] for k,x,(status,y) in generator(name) if k!="workload" and status==0]
         check(len(cases[name])+1 == app["cases"],"preview coverage")

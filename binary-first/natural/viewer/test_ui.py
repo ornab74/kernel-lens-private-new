@@ -1,5 +1,6 @@
 """Optional offline end-to-end check using headless Chromium and an intercepted origin."""
 from argparse import ArgumentParser
+from base64 import b64decode
 import shutil
 from pathlib import Path
 
@@ -73,8 +74,19 @@ def exercise(payload, html, chromium=None):
             for i in range(2):
                 el("#example").select_option(str(i))
                 check("Matches reference" in el("#preview-result").inner_text(),a["key"]+" sample "+str(i))
+            if a.get("live"):
+                el("#empty").click()
+                check(el("#stdin").input_value()==el("#stdout").text_content()=="","session reset")
+                commands,replies = map(b64decode,a["sample"][0])
+                for command in commands.decode().splitlines():
+                    el("#command").fill(command)
+                    el("#command").press("Enter")
+                    check("Waiting for input" in el("#preview-result").inner_text(),"session ended early")
+                check(el("#stdout").text_content()==replies.decode(),"interactive replies")
             download("#download",a["sha"])
             direct += 1
+            tab("model")
+            download("#plan-file",a["plan_sha"])
             tab("source")
             for kind in ("readable","recovered"):
                 el("#source-mode").select_option(kind)

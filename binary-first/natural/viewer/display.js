@@ -9,8 +9,10 @@ const toText=bytes=>new TextDecoder('utf-8',{ignoreBOM:true}).decode(bytes);
 const encode=str=>new TextEncoder().encode(str);
 const ms=ns=>ns<1e6?(ns/1e3).toFixed(1)+' μs':ns<1e9?(ns/1e6).toFixed(2)+' ms':ns<60e9?(ns/1e9).toFixed(2)+' s':(ns/60e9).toFixed(1)+' min';
 const bytes=x=>num(x)+' B';
-const mode={assistant:'Coding assistant',original:'Local model',autonomous:'Local model',paraphrase:'Rephrased prompt'};
-const groups={original:'Original requests',paraphrase:'Rephrasings',negative:'Clarify or decline',autonomous:'Additional requests'};
+const mode={assistant:'Coding assistant',original:'Local model',autonomous:'Local model',paraphrase:'Rephrased prompt',interactive:'Interactive model',search:'Edited model'};
+const author=a=>a.source==='search'?'Edited · '+a.policies.join(' + ')+(a.original.endsWith('-again')?' · rephrased':''):
+  a.source==='interactive'?(a.method==='model'?'Local model':'Local model · '+a.method):mode[a.source];
+const groups={original:'Original requests',paraphrase:'Rephrasings',negative:'Clarify or decline',autonomous:'Additional requests',interactive:'Interactive requests'};
 const tabs={try:'Try input',model:'Model answer',bytes:'Machine code',source:'Recovered C',measure:'Measurements'};
 const state={app:null,screen:'try',source:'readable',ticket:0,ready:false,program:null};
 let toast;
@@ -66,7 +68,7 @@ function setView(report){
 }
 function library(){
   const q=byId('search').value.trim().toLowerCase();
-  const all=Object.keys(DB.titles), sections=['Data tools','Linux & logs','Media','Text','Algorithms'];
+  const all=Object.keys(DB.titles), sections=['Interactive','Data tools','Linux & logs','Media','Text','Algorithms'];
   byId('app-count').textContent=all.length;
   let html='',i=0;
   for(const c of sections){
@@ -83,8 +85,8 @@ function library(){
 }
 function showsources(a){
   const alternatives=DB.apps.filter(x=>x.target===a.target);
-  return alternatives.length===1?`<span class="badge">${mode[a.source]}</span>`:
-    `<label class="variant">Program by <select aria-label="Program version" id="variant">${alternatives.map(x=>`<option value="${x.key}" ${x===a?'selected':''}>${mode[x.source]}</option>`).join('')}</select></label>`;
+  return alternatives.length===1?`<span class="badge">${safe(author(a))}</span>`:
+    `<label class="variant">Program by <select aria-label="Program version" id="variant">${alternatives.map(x=>`<option value="${x.key}" ${x===a?'selected':''}>${safe(author(x))}</option>`).join('')}</select></label>`;
 }
 function banner(a,p){
   const slices=[
@@ -114,7 +116,7 @@ async function choose(a){
   try{
     const packed=ProofBytes.from64(a.plan), p=ProofBytes.assemble(DB.spec,packed);
     state.program=p;
-    const wording=a.extra?({routesum:'Spanish',footprint:'French',linediff:'German',bootgap:'Chinese'}[a.target]||'English'):'English';
+    const wording=({routesum:'Spanish',footprint:'French',linediff:'German',bootgap:'Chinese',meter:'Spanish',median:'French'}[a.target]||'English');
     main.innerHTML=`<div class="eyebrow">${category(a.target)} &nbsp; / &nbsp; ${wording} request</div>
       <div class="between title"><h1>${safe(title(a.target))}</h1><div class="tagbar">${showsources(a)}</div></div>
       <div class="request"><p id="request" class="fold">${safe(a.prompt)}</p><button id="expand" aria-expanded="false" class="link">Full request</button></div>
@@ -131,9 +133,9 @@ async function choose(a){
     byId('sha').onclick=()=>copy(a.sha);
     for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>changeTab(b.dataset.tab);
     changeTab(state.screen);
-    const [native,readable,plain]=await Promise.all([ProofBytes.hash(p.image),ProofBytes.hash(encode(source(a,'readable'))),ProofBytes.hash(encode(source(a,'recovered')))]);
+    const [native,readable,plain,plan]=await Promise.all([ProofBytes.hash(p.image),ProofBytes.hash(encode(source(a,'readable'))),ProofBytes.hash(encode(source(a,'recovered'))),ProofBytes.hash(packed)]);
     if(current!==state.ticket)return;
-    if(native!==a.sha||readable!==a.files.readable.sha||plain!==a.files.recovered.sha)throw Error('A file differs from the archived evidence.');
+    if(native!==a.sha||readable!==a.files.readable.sha||plain!==a.files.recovered.sha||plan!==a.plan_sha||p.live!==!!a.live)throw Error('A file differs from the archived evidence.');
     state.ready=true;
     byId('verify').textContent='ELF rebuilt locally · SHA-256 matched';
     byId('download').disabled=false;byId('c-download').disabled=false;
@@ -146,7 +148,7 @@ async function choose(a){
     main.innerHTML=`<h1>Verification stopped</h1><p class="hint">${safe(e.message)} Use a recent browser with Web Crypto enabled. No files are available for download.</p>`;
   }
 }
-function source(a,kind){return DB.cPrefix+a.files[kind].text;}
+function source(a,kind){return DB.cPrefix[a.live?'live':'batch']+a.files[kind].text;}
 function changeTab(which){
   state.screen=which;
   for(const b of document.querySelectorAll('[data-tab]')){b.classList.toggle('active',b.dataset.tab===which);b.setAttribute('aria-pressed',String(b.dataset.tab===which));}
@@ -156,7 +158,7 @@ function changeTab(which){
 function inputPane(pane,a,p){
   const binary=a.target==='grayturn'||a.target==='blur'||a.target==='runs';
   pane.innerHTML=`<div class="pane">
-    <div class="panel-head between"><h3>Input simulator</h3><div class="actions">
+    <div class="panel-head between"><h3>${a.live?'Command session':'Input simulator'}</h3><div class="actions">
       <select id="example" aria-label="Input example"><option value="0">Example 1</option><option value="1">Example 2</option></select>
       <button id="simulate" class="solid">${svg('play')}Run preview</button>
     </div></div>
@@ -166,9 +168,12 @@ function inputPane(pane,a,p){
     <div class="stream"><div class="between"><span class="code-head">Output${a.target==='blur'||a.target==='grayturn'?' · Hex':''}</span>
       <button class="plain" id="copy-output" aria-label="Copy output">${svg('copy')}</button></div>
       <pre id="stdout" aria-live="polite"></pre></div></div>
-    <div id="preview-result" class="test-result"></div>
+    ${a.live?`<form id="send-command" class="command"><button type="button" class="plain" id="empty">Clear session</button>
+      <input id="command" aria-label="Next command" maxlength="4096" type="text" autocomplete="off" spellcheck="false" required>
+      <button type="submit" class="solid">Send</button></form>`:''}
+    <div id="preview-result" class="test-result" role="status"></div>
     </div>
-    <p class="hint">The preview interprets the saved actions in this browser. It never executes the ELF. Linux checks used <b>${num(a.cases)} inputs</b> and both C versions with GCC and TinyCC.</p>
+    <p class="hint">${a.live?'Send a command to extend the session, or clear it to start over. The browser replays the commands from the beginning and stops at the next read.':'The preview interprets the saved actions in this browser.'} It never executes the ELF. Linux checks used <b>${num(a.cases)} ${a.live?'sessions':'inputs'}</b> and both C versions with GCC and TinyCC.</p>
     <button id="linux" class="link">How to run on Linux ${svg('arrow')}</button>`;
   const input=byId('stdin'), out=byId('stdout'), picker=byId('example'), note=byId('preview-result');
   const format=(buf,hex)=>hex?Array.from(buf,ProofBytes.hex).join(' '):toText(buf);
@@ -183,20 +188,35 @@ function inputPane(pane,a,p){
         if(!/^(?:[a-fA-F0-9]{2})*$/.test(cleaned))throw Error('Enter pairs of hexadecimal digits for each byte.');
         data=Uint8Array.from(cleaned.match(/../g)||[],s=>parseInt(s,16));
       }else data=encode(input.value);
-      const result=ProofPreview.run(p,data);
+      if(a.live && edited && data.length && data.at(-1)!==10)data=encode(input.value+'\n');
+      const result=ProofPreview.run(p,data,!!a.live);
       out.textContent=format(result.data,a.target==='grayturn'||a.target==='blur');out.classList.remove('err');
       const check=ProofBytes.from64(a.sample[Number(picker.value)][1]);
       const same=check.length===result.data.length&&check.every((x,i)=>result.data[i]===x);
       const status=!edited?(same?`<b>${svg('check')}Matches reference</b>`:'<span class="fail-text">Reference mismatch</span>'):'Custom input · no reference';
       note.innerHTML=`${status} <span>·</span> ${num(result.steps)} actions <span>·</span> ${num(result.data.length)} output bytes`;
       if(!edited&&!binary&&data.includes(13))note.append(' · Saved CR bytes preserved');
+      if(a.live)note.append(result.waiting?' · Waiting for input':' · Program exited');
     }catch(e){out.classList.add('err');out.textContent=e.message;note.textContent='Preview stopped';}
   }
   const load=()=>{edited=false;input.value=format(original(),binary);run();};
   input.oninput=()=>{edited=true;note.textContent='Input changed. Run the preview to refresh the output.';out.textContent='';};
   picker.onchange=load;byId('reset').onclick=load;byId('simulate').onclick=run;
+  if(a.live){
+    const field=byId('command');
+    field.placeholder='Try '+toText(original()).split(/\r?\n/)[0];
+    byId('empty').onclick=()=>{edited=true;field.value='';input.value='';run();field.focus();};
+    byId('send-command').onsubmit=e=>{
+      e.preventDefault();
+      const prefix=input.value&& !input.value.endsWith('\n')?input.value+'\n':input.value;
+      const next=prefix+field.value+'\n';
+      if(encode(next).length>16384){notify('Clear the session to start again.');return;}
+      edited=true;input.value=next;field.value='';run();field.focus();
+      input.scrollTop=input.scrollHeight;out.scrollTop=out.scrollHeight;
+    };
+  }
   byId('copy-output').onclick=()=>copy(out.textContent);
-  byId('linux').onclick=()=>dialog('Run the verified file on Linux',`<p>Save the ELF and verify its SHA-256 against the trusted repository copy. Use x86-64 Linux, an unprivileged account, and a new directory. The file reads stdin through EOF.</p>
+  byId('linux').onclick=()=>dialog('Run the verified file on Linux',`<p>Save the ELF and verify its SHA-256 against the trusted repository copy. Use x86-64 Linux, an unprivileged account, and a new directory. ${a.live?'Run ./'+a.name+' in a terminal to type commands one at a time. Use Ctrl+D on an empty line to exit.':'The file reads stdin through EOF.'}</p>
    <pre class="shell">sha256sum ${a.name}
 # ${a.sha}
 chmod 700 ${a.name}
@@ -220,12 +240,12 @@ function codeBox(text, language){
 }
 function answerPane(pane,a,p){
   pane.innerHTML=`<div class="pane"><div class="panel-head between">
-    <div><h3>${mode[a.source]} answer</h3><p class="caption">${num(p.actions.length)} normalized actions · ${num(ProofBytes.from64(a.plan).length)} B typed plan</p></div>
+    <div><h3>${safe(author(a))}</h3><p class="caption">${num(p.actions.length)} normalized actions · ${num(ProofBytes.from64(a.plan).length)} B typed plan</p></div>
     <div class="actions"><button class="outline" id="copy-answer">${svg('copy')}Copy</button><button class="outline" id="plan-file" ${state.ready?'':'disabled'}>${svg('download')}Plan</button></div>
     </div>${codeBox(a.answer,'Program answer')}</div>
-    <p class="hint">${a.source==='assistant'?'The coding assistant chose these operations in a separate track. This does not count as an autonomous success.':'This is the unedited answer that passed the full Linux suite. All earlier attempts remain in Model results.'} The binary model predicts byte intervals from the typed actions. The portable writer accepts the compact plan.</p>`;
+    <p class="hint">${a.source==='assistant'?'The coding assistant chose these operations in a separate track. This does not count as an autonomous success.':a.source==='search'||(a.live&&a.method!=='model')?'Local search modified a response using only the two visible examples. See Model results for the original answers.':'This is the unedited answer that passed the full Linux suite. All earlier attempts remain in Model results.'} The binary model predicts byte intervals from the typed actions. Use ${a.live?'live/emit':'portable/emit'} with this plan.</p>`;
   byId('copy-answer').onclick=()=>copy(a.answer);
-  byId('plan-file').onclick=()=>download(a.name+'.act',ProofBytes.from64(a.plan));
+  byId('plan-file').onclick=()=>download(a.name+(a.live?'.liv':'.act'),ProofBytes.from64(a.plan));
 }
 function bytePane(pane,a,p){
   const word=x=>x.toString(16).padStart(6,'0');
@@ -265,9 +285,9 @@ const stat=(label,value,caption='')=>`<div class="surface"><div class="sub">${la
 function timingPane(pane,a){
   const n=a.time?.median_ns;
   const metrics=DB.results.find(q=>q.name===a.name&&q.track===a.source);
-  const cost=metrics?.attempts.reduce((s,r)=>s+r.ns,0);
+  const cost=a.model_ns??metrics?.attempts.reduce((s,r)=>s+r.ns,0);
   let html=`<div class="paired">
-    ${stat('Native checks',a.cases+' / '+a.cases,'Exact bytes and successful exit')}
+    ${stat(a.live?'Command sessions':'Native checks',a.cases+' / '+a.cases,'Exact bytes and successful exit')}
     ${stat('C comparisons',num(a.cases*4),'Two C forms × two compilers')}
     ${stat('Workload',bytes(a.workload.size),'Input to each execution')}
     </div>`;
@@ -278,11 +298,20 @@ function timingPane(pane,a){
       <div class="scroll"><table><tbody>${phase.map(([s,v])=>`<tr><td>${s}</td><td style="width:50%"><div class="progress"><div style="width:${100*v/max}%"></div></div></td><td class="num mono">${ms(v)}</td></tr>`).join('')}</tbody></table></div></div>`;
     const ratio=a.time.ratios.native_over_gcc;
     html+=`<p class="hint">The median paired native/GCC elapsed-time ratio was <b>${ratio.estimate.toFixed(3)}×</b> (95% bootstrap interval ${ratio.low.toFixed(3)} to ${ratio.high.toFixed(3)}). Values below one favor the direct image. Both process launch and I/O are included.</p>`;
-    const timings=[['Local language model, all attempts',cost],['Parse answer',n.parse],['Predict code bytes',n.predict],['Write and check ELF from answer',n.write_direct],
+    if(a.live){
+      const stats=[['First reply','first'],['Typical reply · p50','p50'],['p95','p95'],['p99','p99']];
+      html+=`<div class="pane"><div class="panel-head"><h3>Response latency with stdin open</h3></div>
+        <div class="scroll"><table><thead><tr><th>Reply</th><th>Direct</th><th>GCC</th><th>TinyCC</th></tr></thead><tbody>
+        ${stats.map(([s,k])=>`<tr><td>${s}</td>${['direct','gcc','tcc'].map(t=>`<td class="mono">${ms(n[k+'_'+t])}</td>`).join('')}</tr>`).join('')}
+        </tbody></table></div></div>
+        <p class="hint">Medians across 24 sessions of ${num(a.workload.commands)} commands each. The percentiles exclude the first reply. These times include both ends of the pipe and scheduler delays.</p>`;
+    }
+    const timings=[[a.calls?'Local language model · '+a.calls+' call(s)':'Local language model, all attempts',cost],['Parse answer',n.parse],['Predict code bytes',n.predict],['Write and check ELF from answer',n.write_direct],
       ['Decode ELF',n.decode],['Recover C from ELF',n.recover],['Rebuild C with GCC',n.build_gcc],['Rebuild C with TinyCC',n.build_tcc]];
+    if(a.search_ns) timings.splice(1,0,['Time searching edits · '+a.policies[0]+' policy',a.search_ns]);
     html+=`<div class="pane"><div class="panel-head"><h3>Program creation and recovery</h3></div>
       <div class="scroll"><table><tbody>${timings.map(([s,v])=>`<tr><td>${s}</td><td class="num mono">${v?ms(v):'Assistant track'}</td></tr>`).join('')}</tbody></table></div></div>
-      <p class="hint">Model time is the recorded latency of this request. Other durations are medians on one pinned CPU. Several measurements overlap. The writer reuses a prebuilt support library while C rebuilds include the library.</p>`;
+      <p class="hint">Model and search costs use the recorded attempts. ${a.source==='search'?'The model call time is the sum for the '+a.policies[0]+' policy. ':''}Other durations are medians on one pinned CPU. Several measurements overlap. The writer reuses a prebuilt support library while C rebuilds include the library.</p>`;
   }else html+='<p class="hint">Development preview. The timing panel appears after measurement.</p>';
   pane.innerHTML=html;
 }
@@ -292,15 +321,24 @@ function detail(row){
     const count=r.assigned?` · ${r.passed}/${r.assigned} tests`:'';
     return `<h3>Attempt ${i+1} · ${r.solved?'Passed':r.decision}${count} · ${ms(r.ns)}</h3>${observed}<pre class="shell">${safe(r.answer||'(empty answer)')}</pre>`;
   }).join('');
-  const program=DB.apps.find(x=>x.name===row.name&&x.source===row.track);
+  const programs=DB.apps.filter(x=>(x.name===row.name&&x.source===row.track)||(x.source==='search'&&x.original===row.name));
+  let policies='';
+  if(row.edits) policies='<h3>Automatic edits</h3>'+['early','late'].map(k=>{
+    const p=row.edits[k];
+    const verdict=p.solved?'passed':p.overfit?'failed withheld tests':'no match';
+    return `<p>${k==='early'?'Before retrying':'After retries'} · ${p.calls} model call(s) · ${safe(p.method)} · ${verdict}</p>`;
+  }).join('');
+  if(row.selected) policies=`<h3>Selected program</h3><p>${safe(row.selected.method)} · ${row.selected.passed}/${row.selected.assigned} sessions</p>`;
   dialog(row.track==='negative'?row.target:title(row.target),`<p>${safe(row.request)}</p>
-    ${program?'<button id="open-result" class="solid">Open verified program</button>':''}${attempts}`);
-  if(program)byId('open-result').onclick=()=>{byId('modal').close();state.screen='try';choose(program);};
+    <div class="actions">${programs.map((p,i)=>`<button data-program="${i}" class="solid">Open · ${safe(author(p))}</button>`).join('')}</div>${policies}${attempts}`);
+  for(const link of byId('modal').querySelectorAll('[data-program]')) link.onclick=()=>{
+    byId('modal').close();state.screen='try';choose(programs[Number(link.dataset.program)]);
+  };
 }
 function checks(){
   ++state.ticket;setView(true);
   let text=`<div class="eyebrow">Autonomous study</div><h1>Model results</h1>
-     <p class="hint">Every original answer and revision from the local 9B model. Only two examples could trigger feedback. Success required all assigned cases, including withheld inputs. The coding assistant's programs are excluded.</p>`;
+     <p class="hint">The tables score the local 9B model's unedited replies. Only two examples could trigger feedback. Success required all assigned cases, including withheld inputs. Open a request to see its answers and any automatic edits. Programs written by the coding assistant are excluded.</p>`;
   if(DB.demo)text+='<div class="surface">Development preview. The autonomous study is still running.</div>';
   for(const [key,label] of Object.entries(groups)){
     const rows=DB.results.filter(q=>q.track===key);
@@ -308,9 +346,11 @@ function checks(){
     const first=rows.filter(r=>r.attempts[0].solved).length;
     const final=rows.filter(r=>r.attempts.at(-1).solved).length;
     const valid=rows.filter(r=>r.attempts.at(-1).assigned&&r.attempts.at(-1).decision==='MATCH'&&!r.attempts.at(-1).solved).length;
-    text+=`<div class="between subheading"><h2>${label}</h2><span class="badge">${final} of ${rows.length} passed</span></div>
-       <p class="caption">${first} passed on the first response.${key==='negative'?' Exact decision required. No execution.':` ${valid} passed the examples but failed another test.`}</p>
-       <div class="pane summary"><div class="scroll"><table><thead><tr><th>Request</th><th>First</th><th>Final</th><th class="num">Answers</th><th class="num">Model time</th></tr></thead><tbody>`;
+    const edit=key==='negative'?'':key==='interactive'?` ${rows.filter(r=>r.selected.solved).length} passed with edit selection.`:
+      ` Passed with automatic edits · ${rows.filter(r=>r.edits.early.solved).length} before retrying, ${rows.filter(r=>r.edits.late.solved).length} after retries.`;
+    text+=`<div class="between subheading"><h2>${label}</h2><span class="badge">${final} of ${rows.length} passed unedited</span></div>
+       <p class="caption">${first} passed on the first response.${key==='negative'?' Exact decision required. No execution.':` ${valid} passed the examples but failed another test.`}${edit}</p>
+       <div class="pane summary"><div class="scroll"><table><thead><tr><th>Request</th><th>First</th><th>Last raw</th><th class="num">Answers</th><th class="num">Model time</th></tr></thead><tbody>`;
     const cell=q=>`<span class="badge ${q.solved?'':'warn'}">${q.solved?'Passed':q.decision==='MATCH'?'Hidden failure':q.decision.toLowerCase()}</span>`;
     for(const r of rows){
       text+=`<tr><td><button class="link" data-observation="${DB.results.indexOf(r)}">${safe(r.track==='negative'?r.name:title(r.target))} ${svg('arrow')}</button></td>

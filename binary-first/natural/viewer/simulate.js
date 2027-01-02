@@ -5,7 +5,7 @@ const ProofPreview = (() => {
   const bytes = s => Uint8Array.from(s,c=>c.charCodeAt(0));
   const space = c => c===32 || (c>=9 && c<=13);
   function fail(reason) {throw new Error(reason);}
-  function run(program, raw) {
+  function run(program, raw, pending=false) {
     if(raw.length>16384) fail('The offline preview accepts at most 16 KiB.');
     const input = latin(raw), plan=program.actions, slots=Array(256).fill(0n);
     const tables=Array.from({length:16},()=>new Map());
@@ -14,6 +14,7 @@ const ProofPreview = (() => {
     const cmp={je:(a,b)=>a===b, jne:(a,b)=>a!==b, jlt:(a,b)=>a<b, jle:(a,b)=>a<=b,
                jgt:(a,b)=>a>b, jge:(a,b)=>a>=b};
     let cur=0, pc=0, output='', cells=0, units=12000000;
+    const flush=[];
     function spend(n){
       units -= n;
       if(units<0) fail('This example exceeds the preview work limit. Use the Linux program for larger data.');
@@ -47,7 +48,7 @@ const ProofPreview = (() => {
       if((n&2047)===0 && Date.now()>deadline) fail('Preview time limit. Run the Linux file on larger inputs.');
       const a=plan[pc++], op=a.op, [x=0n,y=0n,z=0n]=a.inputs.map(value);
       let result;
-      if(op==='stop') return {data:bytes(output),steps:n+1};
+      if(op==='stop') return {data:bytes(output),steps:n+1,waiting:false,flush};
       if(op==='invalid') fail('Input rejected by the program.');
       if(op==='jump' || Object.hasOwn(cmp,op)){
         if(op==='jump' || cmp[op](x,y)) pc=a.label;
@@ -85,6 +86,10 @@ const ProofPreview = (() => {
           break;
         }
         case 'line': {
+          if(program.live){
+            flush.push(output.length);
+            if(pending && cur>=input.length) return {data:bytes(output),steps:n+1,waiting:true,flush};
+          }
           if(cur>=input.length) {result=-1n;break;}
           let end=input.indexOf('\n',cur);
           if(end<0) end=input.length;

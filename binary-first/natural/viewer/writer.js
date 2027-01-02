@@ -33,7 +33,9 @@ const ProofBytes = (() => {
       p+=8;
       return n;
     }
-    check(unsigned(2) === 0x4341 && unsigned(2) === 0x3154);
+    const prefix=unsigned(2), suffix=unsigned(2);
+    const live=prefix===0x494c && suffix===0x3156;
+    check(live || (prefix===0x4341 && suffix===0x3154));
     const count=unsigned(2), strings=unsigned(2), pool=[strings&255, strings>>8,0,0];
     check(count>0 && count<=2048 && strings<=6144);
     const texts=[''];
@@ -87,12 +89,14 @@ const ProofBytes = (() => {
       actions.push({op,dest,label,inputs,args});
     }
     check(p===buf.length && pool.length<=60000);
-    return {actions,pool,texts};
+    if(live) check(actions.some(a=>a.op==='line') && actions.every(a=>!['byte','size','token'].includes(a.op)));
+    return {actions,pool,texts,live};
   }
   function assemble(spec, act) {
-    const {model,abi,ops} = spec;
-    const service = from64(spec.service);
-    const {actions,pool,texts}=parse(act,ops);
+    const {model,ops} = spec;
+    const {actions,pool,texts,live}=parse(act,ops);
+    const target = live ? spec.live : spec;
+    const service = from64(target.service), abi=target.abi;
     const entry=65536, base=1048576;
     let pc = entry+model.entry.length;
     for (const a of actions) {
@@ -137,7 +141,7 @@ const ProofBytes = (() => {
     image.set(pool,512);
     image.set(text,start);
     image.set(service,lib);
-    return {image,actions,texts,header:start,text:text.length,stub:model.entry.length,
+    return {image,actions,texts,live,header:start,text:text.length,stub:model.entry.length,
             service:service.length, literals:pool.length, padding:lib-start-text.length};
   }
   return {assemble,from64,hex,hash};
