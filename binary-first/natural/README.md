@@ -1,8 +1,8 @@
 # Proof · Free-form prompts to Linux executables
 
-[Model archive](backup) · [How the writer works](METHOD.md) ·
-[C recovery](RECOVERY.md) · [Portable writer](portable) ·
-[Evaluation plan](study/PROTOCOL.md) · [Interactive target](live/PLAN.md)
+[Small checkout](REPRODUCE.md#small-checkout) · [Model archive](backup) ·
+[How the writer works](METHOD.md) · [C recovery](RECOVERY.md) ·
+[Portable writer](portable) · [Evaluation plan](study/PROTOCOL.md)
 
 This experiment accepts an ordinary description of a program. A
 language model chooses its operations, memory and branches. A smaller
@@ -17,6 +17,19 @@ output. The batch target reads to EOF. The interactive target can
 respond between commands. A request can fail parsing, give the wrong
 behavior or be unsupported. Please check new programs on inputs that
 did not help select the answer.
+
+## Choose a starting point
+
+| Goal | Starting point |
+|---|---|
+| Check the 32 coding-assistant examples locally | `python3 -B verify.py examples` |
+| Run a terminal program that replies as you type | [Text editor, booking calendar and six other examples](live) |
+| Try a fresh English or multilingual request | [Prompt setup](#ask-the-model) |
+| Search for small changes to a failed model answer | [Automatic edits with example checks](repair) |
+| Read an answer that uses an inclusive counted loop | [Optional notation translator](dialect) |
+| Start with only the executable and reconstruct readable C | [Image-only round trip and local timings](ROUNDTRIP.md) |
+| Inspect unfamiliar data before trusting a working example | [Regenerate any individual replication test](replication) |
+| Repeat the benchmarks or recheck a release | [Reproduction guide](REPRODUCE.md) |
 
 ## Run a stored answer
 
