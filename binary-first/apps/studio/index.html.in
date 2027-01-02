@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>Proof · Kernel Lens</title>
+<style>/*STYLE*/</style>
+</head><body>
+<header><div class="wrap top">
+  <a href="#start" class="brand" aria-label="Kernel Lens home"><span class="brand-icon"><i></i><i></i><i></i><i></i><i></i></span>Kernel Lens <span class="slash">/</span> <span class="subbrand">Proof</span></a>
+  <nav><a href="#writer">Writer</a><a href="#evidence">Performance</a><a href="#kernel">Linux</a><a href="https://github.com/ornab74/kernel-lens-private-new/tree/main/binary-first/apps" target="_blank" rel="noreferrer">GitHub <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M3 2H10V9" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></a></nav>
+</div></header>
+<main id="start" class="wrap">
+<section class="intro">
+  <div><span class="tag"><span class="dot"></span> Offline studio &nbsp;/&nbsp; Linux x86-64</span>
+  <h1>From prompt to executable</h1>
+  <p>Edit a request to predict native bytes, inspect the instructions and recover equivalent C. The model runs locally. The generated program runs only when you launch it on Linux.</p></div>
+  <div class="seal" aria-hidden="true"><svg viewBox="0 0 210 130"><g id="grid"></g></svg></div>
+</section>
+<section id="writer" aria-label="Create an application">
+  <div class="choices" id="toolList" role="group" aria-label="Program family"></div>
+  <div class="workbench">
+    <div class="paper">
+      <div class="between"><label for="prompt" class="tag">01 &nbsp; Request</label><div class="between"><button type="button" class="small" id="open">Open saved file</button><input type="file" id="image" hidden><button type="button" class="small" id="reset">Reset example ↺</button></div></div>
+      <textarea spellcheck="false" rows="3" autocapitalize="off" autocomplete="off" id="prompt" aria-describedby="status"></textarea>
+      <div id="status" role="status" aria-live="polite"></div>
+      <p id="summary"></p>
+      <div id="quick" class="quick" aria-label="Example requests"></div>
+      <details id="grammar"><summary>Supported phrases</summary><div id="phrases"></div></details>
+      <div class="outputs">
+        <div class="buttons">
+          <button id="native" class="primary" disabled>Download ELF ↓</button>
+          <button id="source" class="outline" disabled>Recovered C ↓</button>
+        </div>
+        <div id="size" class="caption"></div>
+      </div>
+    </div>
+    <div class="terminal">
+      <div class="between"><span class="tag">02 &nbsp; Readback</span><span id="kind"></span></div>
+      <div class="modes" role="group" aria-label="Inspection mode">
+        <button data-mode="bytes">Bytes</button><button data-mode="c">Source</button><button data-mode="run">Try it</button>
+      </div>
+      <div id="inspector" tabindex="0" aria-label="Static readback for the current file"></div>
+      <div class="hash"><span>SHA-256</span><code id="digest"></code></div>
+    </div>
+  </div>
+  <div class="caution"><b>How it works</b><span>Numerical models learn the byte changes from native examples. A fixed runtime handles Linux I/O. An independent reader checks the entire image and rebuilds the request. Only the supported grammar is recognized.</span></div>
+</section>
+<section id="evidence" class="study">
+ <div class="sectionhead"><div><span class="tag">03 &nbsp; Application performance</span><h2>Where the time goes</h2></div>
+ <label>First study <select id="group" aria-label="Application group"></select></label></div>
+ <div class="pair">
+  <div class="chart">
+   <div class="between"><h3 id="costTitle">File creation</h3><span id="nobs" class="caption"></span></div>
+   <div class="segments" role="group" aria-label="Measurement phase">
+    <button data-time="create">Create</button><button data-time="first">First result</button><button data-time="run">Execute</button>
+   </div>
+   <div id="durations"></div>
+   <p id="costNote" class="caption"></p>
+  </div>
+  <div class="findings">
+    <h3>Longer programs</h3>
+    <p>Trained on single operations, the second writer generated <b>4,096</b> unseen queries of 2 to 128 steps. All matched the target files. Both GCC and TinyCC rebuilds matched the expected outputs.</p>
+    <div class="numbers"><div><strong id="genRate"></strong><span>images/s in memory</span></div><div><strong id="saveRate"></strong><span>checked files/s</span></div></div>
+    <p class="caption">Separate batches of 256 queries on a pinned host CPU. Rates describe creation and checked export to memory-backed storage. They exclude program execution.</p>
+  </div>
+ </div>
+ <div class="update"><div><h3>What changed in the revised writer</h3><p>It scans up to 16 bytes for a delimiter, skips constant sort digits and processes PNG checksums in larger groups. Try these revised binaries in the writer above.</p></div>
+ <div><strong id="hostBundle"></strong><span>host execution speed ratio</span></div>
+ <div><strong id="vmBundle"></strong><span>total guest instructions</span></div></div>
+ <p class="caption" id="versionNote"></p>
+</section>
+<section id="kernel" class="study">
+ <div class="sectionhead"><div><span class="tag">04 &nbsp; Linux socket filter</span><h2>What reaches the receiver</h2></div>
+ <label>Message mix <select id="rate" aria-label="Telemetry mix"></select></label></div>
+ <div class="pair">
+  <div class="chart">
+    <div class="between"><h3>Private socket delivery</h3><span id="received" class="caption"></span></div>
+    <div id="track" aria-hidden="true"><i></i></div>
+    <div class="between legend"><span id="admitted"></span><span id="rejected"></span></div>
+    <div id="impact" class="numbers"></div>
+    <p id="kernelNote" class="caption"></p>
+  </div>
+  <div class="findings">
+    <h3>What this measures</h3>
+    <p>A ten-instruction classic BPF program filters local datagrams in Linux. All delivered records still pass a userspace check. The baseline performs that same check after receiving every record.</p>
+    <p>Guest counts come from six Linux releases. Host time comes from separate native trials. The test covers a single-message socket loop, including setup and locking.</p>
+    <p class="caption">The Nginx case wraps local access logs as telemetry. Other mixes are synthetic. This experiment changes the socket policy only. It does not install a kernel or establish a system-wide speedup.</p>
+  </div>
+ </div>
+</section>
+<footer><p><b>Kernel Lens</b> &nbsp; / &nbsp; Proof apps</p>
+ <a data-doc="README.md">Reproduction guide <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M3 2H10V9" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></a><a data-doc="RESULTS.md">Full results <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M3 2H10V9" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></a><a href="#start">Back to top ↑</a></footer>
+</main>
+<script>/*ENGINE*/</script>
+<script>/*RESULTS*/
+/*UI*/</script>
+</body></html>
