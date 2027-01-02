@@ -1,0 +1,54 @@
+{
+  "index": 1,
+  "invocation": 1,
+  "model": {
+    "constraint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "elapsed_ns": 1152408414960,
+    "engine": "local",
+    "fingerprint": "b13895-af9545a50",
+    "finish": "stop",
+    "guide": "8d7e5e6b6d771b556bde457a6564dc2ebac117b3af3ed0d2ad066d6d0534a865",
+    "parameters": {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      },
+      "max_tokens": 3600,
+      "model": "local",
+      "seed": 135016,
+      "stream": false,
+      "temperature": 0.15
+    },
+    "payload": "5586673a8d5271bc48877bc4449bf079d54d1846fbef6a1fc6782cc1a5f3728e",
+    "request": "Print a deterministic build order. Input consists of integers separated by whitespace. First n m then m distinct dependency pairs a b meaning task a must finish before b can start. IDs are 0 through n-1 and 1 <= n <= 100. Always select the smallest ready ID. Print each task on its own line. If there is any cycle, print only CYCLE with a newline, no partial list.",
+    "text": "PROGRAM\nn = 0\nm = 0\ntoken()\nn = int(token())\ntoken()\nm = int(token())\n\nin_degree = array of size n\nadj = array of size n\nfor i in 0..n-1:\n  in_degree[i] = 0\n  adj[i] = \"\"\n\nfor i in 0..m-1:\n  token()\n  a = int(token())\n  token()\n  b = int(token())\n  in_degree[b] = in_degree[b] + 1\n  adj[a] = cat(adj[a], str(b))\n\nready = array of size n\ncount = 0\nfor i in 0..n-1:\n  if in_degree[i] == 0:\n    ready[count] = i\n    count = count + 1\n\nresult_count = 0\nprocessed = 0\n\nwhile processed < n:\n  if count == 0:\n    emit(\"CYCLE\")\n    nl()\n    stop\n  min_idx = 0\n  for i in 1..count-1:\n    if ready[i] < ready[min_idx]:\n      min_idx = i\n  task = ready[min_idx]\n  ready[min_idx] = ready[count-1]\n  count = count - 1\n  emit(str(task))\n  nl()\n  processed = processed + 1\n  \n  for dep in adj[task]:\n    in_degree[dep] = in_degree[dep] - 1\n    if in_degree[dep] == 0:\n      ready[count] = dep\n      count = count + 1\n\nstop\nEND",
+    "timings": {
+      "cache_n": 953,
+      "predicted_ms": 1139842.329,
+      "predicted_n": 1170,
+      "predicted_per_second": 1.0255804423630945,
+      "predicted_per_token_ms": 975.0575953806672,
+      "prompt_ms": 11360.729,
+      "prompt_n": 96,
+      "prompt_per_second": 8.450161957036384,
+      "prompt_per_token_ms": 118.34092708333333
+    },
+    "usage": {
+      "completion_tokens": 1170,
+      "prompt_tokens": 1049,
+      "prompt_tokens_details": {
+        "cached_tokens": 953
+      },
+      "total_tokens": 2219
+    }
+  },
+  "name": "build",
+  "outcome": {
+    "check_ns": 1603791,
+    "message": "line 4: expected =",
+    "status": "FORMAT",
+    "visible": []
+  },
+  "schedule": "ebb2151d6292f2bf648ddb10a13921258c7bbe8ff41a3144abc4988abc316b7d",
+  "since_start_ns": 7601427309490,
+  "started_ns": 6449012832517
+}
