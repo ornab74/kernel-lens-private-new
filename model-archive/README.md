@@ -1,5 +1,7 @@
 # Model checkpoint
 
+**[Verified GitHub snapshot and storage checks](STORAGE.md)** · **[Restore the original weights](../binary-first/natural/backup)**
+
 The [inventory](index.json) covers **560 files totaling 94,047,247 bytes**
 in the main branch. The count includes fitted parameters, model
 histories, forecasts and training records. Multiple files can describe
