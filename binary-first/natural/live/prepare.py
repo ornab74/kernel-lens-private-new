@@ -31,6 +31,7 @@ def entry(address):
 
 
 def build(create):
+    record(HERE/"weights.json",(ROOT/"weights.json").read_bytes(),create)
     record(HERE/"lib/runtime.c",source(),create)
     record(HERE/"lib/library.ld",(ROOT/"lib/library.ld").read_bytes(),create)
     with TemporaryDirectory() as tmp:

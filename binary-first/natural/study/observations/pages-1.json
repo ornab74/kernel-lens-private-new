@@ -1,0 +1,86 @@
+{
+  "index": 1,
+  "invocation": 1,
+  "model": {
+    "constraint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "elapsed_ns": 776433979123,
+    "engine": "local",
+    "fingerprint": "b13895-af9545a50",
+    "finish": "stop",
+    "guide": "8d7e5e6b6d771b556bde457a6564dc2ebac117b3af3ed0d2ad066d6d0534a865",
+    "parameters": {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      },
+      "max_tokens": 3600,
+      "model": "local",
+      "seed": 135016,
+      "stream": false,
+      "temperature": 0.15
+    },
+    "payload": "77e9c24edbc4c97c4aa9f856e0f3507fe74142f5ad4a4418f659f597029ac72a",
+    "request": "Estimate page cache performance. Read the capacity C (1 to 64), followed by nonnegative page IDs below 100000 until EOF, using whitespace separators. Simulate an initially empty least-recently-used cache of exactly that capacity. Refresh recency on hits, evict only when full, and print total hits and total misses on one line, in that order, separated by one space.",
+    "text": "PROGRAM\nx = 0\nC = 0\nhits = 0\nmisses = 0\ni = 0\nwhile i < 2097151 {\n  s = token()\n  if s == -1 {\n    break\n  }\n  pid = int(s)\n  if pid < 0 {\n    invalid\n  }\n  in_cache = 0\n  j = 0\n  while j < C {\n    if cache[j] == pid {\n      in_cache = 1\n      break\n    }\n    j = j + 1\n  }\n  if in_cache == 1 {\n    hits = hits + 1\n    k = 0\n    while k < C {\n      if cache[k] == pid {\n        cache[k] = cache[C - 1]\n        cache[C - 1] = pid\n        break\n      }\n      k = k + 1\n    }\n  } else {\n    misses = misses + 1\n    if C > 0 {\n      k = 0\n      while k < C {\n        if cache[k] == pid {\n          break\n        }\n        k = k + 1\n      }\n      if k < C {\n        cache[k] = pid\n      } else {\n        cache[0] = pid\n      }\n    } else {\n      cache[0] = pid\n    }\n  }\n  i = i + 1\n}\nprint(hits)\nemit(\" \")\nprint(misses)\nstop\nEND",
+    "timings": {
+      "cache_n": 953,
+      "predicted_ms": 768374.331,
+      "predicted_n": 1059,
+      "predicted_per_second": 1.376933035520678,
+      "predicted_per_token_ms": 726.2517306238185,
+      "prompt_ms": 7269.154,
+      "prompt_n": 96,
+      "prompt_per_second": 13.206488678049741,
+      "prompt_per_token_ms": 75.72035416666667
+    },
+    "usage": {
+      "completion_tokens": 1059,
+      "prompt_tokens": 1049,
+      "prompt_tokens_details": {
+        "cached_tokens": 953
+      },
+      "total_tokens": 2108
+    }
+  },
+  "name": "pages",
+  "outcome": {
+    "check_ns": 41477020,
+    "diagnostics": [],
+    "image": {
+      "actions": 58,
+      "application_bytes": 1339,
+      "application_sha256": "2b766279d5bb63d1e9e723f4b1306aae1fb0566424c31a0b3b3c028efe55f30c",
+      "branches": 23,
+      "file_bytes": 13314,
+      "library_bytes": 5122,
+      "literals": 1,
+      "sha256": "4d670b401cda617b0af5dd554ae85b261c0ad8e30d651ab612cacbfb16835f00",
+      "tables": 1
+    },
+    "status": "MISMATCH",
+    "visible": [
+      {
+        "expected": "0b6693b0fa788f42f92edb0721ac4da7e1b22ea0c796913a2c5e83b6271cfaf5",
+        "expected_status": 0,
+        "index": 0,
+        "observed": "\"0 7\"",
+        "ok": false,
+        "status": 0,
+        "stdin": "ce89ac4ae4a97dbb02d5ab7c0d761901832a4db3b2c192aca2fefb0bdcaf066a",
+        "stdout": "60fc7a890e55b4711f3e38a9ee978767d4416887ccbbfd3979735ec95fff37a3"
+      },
+      {
+        "expected": "f65ceaae246de02135c1326ff5188bdd166c9749c021c91e49c0b9a79f9c7262",
+        "expected_status": 0,
+        "index": 1,
+        "observed": "\"0 5\"",
+        "ok": false,
+        "status": 0,
+        "stdin": "1a0df37642df82c78aa54357d2d642d096a71995efe0193a042f4411cf9ee564",
+        "stdout": "782f44d2087f7122ee71274d743700e7dd3f3949d5f40df6d24535d5ef81c5d8"
+      }
+    ]
+  },
+  "schedule": "ebb2151d6292f2bf648ddb10a13921258c7bbe8ff41a3144abc4988abc316b7d",
+  "since_start_ns": 4463803207972,
+  "started_ns": 3687325809065
+}
