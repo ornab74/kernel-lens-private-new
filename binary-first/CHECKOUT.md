@@ -1,5 +1,10 @@
 # Download only the executable lab
 
+For the free-form prompt experiments and the interactive programs, use
+the [small Proof checkout](natural/REPRODUCE.md#small-checkout).
+The [model backup](natural/backup) has its own Git LFS branch. Restoring
+weights is optional when replaying the archived answers.
+
 For the new Linux applications and kernel filters, use the
 [application-only checkout](apps/REPRODUCE.md#small-checkout) or
 download its [standalone studio](apps/Studio.html). The commands
