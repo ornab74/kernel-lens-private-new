@@ -1,0 +1,1250 @@
+{
+  "bins": {
+    "edge-0": {
+      "commands": 5,
+      "expected": "e5f7beaf3f715560a79dc956d1d14b13253a2c63858c71f11ed3d5a895dabe66",
+      "input": "2e344f8e735b49a69cecb9c651c9e00631051bf3d2bbeaa5b7155a511f4bfea7",
+      "length": 36,
+      "size": 76
+    },
+    "edge-1": {
+      "commands": 7,
+      "expected": "bf07095ea917b602f0affd284d90f1ee48c2820036ef2b64a26b8bed8ba2f03a",
+      "input": "2c1861dd61668ca113266e41c77141d667a9bff25b5ad9765c7b2db6ac6f6a8e",
+      "length": 26,
+      "size": 68
+    },
+    "empty": {
+      "commands": 0,
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "length": 0,
+      "size": 0
+    },
+    "random-0": {
+      "commands": 16,
+      "expected": "15b70d982ba0e6c663c0f35e1a3c7c308a3a5d580c8add1390646e6f84ba086d",
+      "input": "42a98d34265b71353fcc72c219ec748afd055146ab42625e4f467bae696be2d2",
+      "length": 76,
+      "size": 232
+    },
+    "random-1": {
+      "commands": 17,
+      "expected": "eb80bed496d7193aeb92f2517b5571d9a3ee289263998a810e4588f4cc63f8b2",
+      "input": "79e8950c1ed3db74e5cf2d1e523eb193ceed7064e9264af6d86c69be5d00bec4",
+      "length": 79,
+      "size": 252
+    },
+    "random-10": {
+      "commands": 26,
+      "expected": "7f74c5825565816098ec75e88b829ba82d21d56115995b14997cd22d4d638969",
+      "input": "b5986473bc63f8496bf6016145e5aa005aefa02be0f76d667c285c9c1c9f75e5",
+      "length": 115,
+      "size": 394
+    },
+    "random-11": {
+      "commands": 27,
+      "expected": "52c5b0c93c4f196e962d83d7ca87d94c376013fbb1aeb5bb66787176574dd969",
+      "input": "646c0cd9e4b727c418c29c5d57488585ac883ee8ea516414260c8394f7660c00",
+      "length": 127,
+      "size": 421
+    },
+    "random-12": {
+      "commands": 28,
+      "expected": "4f29d85089ba7cd3e0047a804c7e30a514d4f49cf7b233a9b2e34d7585c3909e",
+      "input": "2d5b7769a704cc0cac6efd4481f83be97e50cf4b5ca2d2de3e68f9694ccb40aa",
+      "length": 138,
+      "size": 432
+    },
+    "random-13": {
+      "commands": 29,
+      "expected": "a216763b45e719f63b7d5dae3c31c8cb557eeee5fe3d4a497d3ce1eb161ec962",
+      "input": "181da8bec743abb77f93ba41d8275f502c944fdbecba50c186b26da0404c1f50",
+      "length": 132,
+      "size": 420
+    },
+    "random-14": {
+      "commands": 30,
+      "expected": "c73f708dec0450c0665a21301a0081d63e15690726977f9f577b181863421dae",
+      "input": "18baa1230c71a00cc21a88c42ea85e7da8f4fc309d7e637bccc0ed6a674d3a90",
+      "length": 141,
+      "size": 449
+    },
+    "random-15": {
+      "commands": 31,
+      "expected": "bfcced858f91e6b736b8a971616b46eee70d0cc8119138c6d4e44a3659a6754f",
+      "input": "18b0cb5ae15020f962b1b074743bc9bacb711d3f1182ba07bcd0249977c090b5",
+      "length": 152,
+      "size": 479
+    },
+    "random-2": {
+      "commands": 18,
+      "expected": "24c8007d74477fa03603c2e1ba4961a36f654bb9b89d501769a068b5118f875c",
+      "input": "8b31b4608eeaaa785151becc333ac7526049c5fbf3f8ef10012a6c9149d718de",
+      "length": 95,
+      "size": 296
+    },
+    "random-3": {
+      "commands": 19,
+      "expected": "769bfdbee1487c640a67b3053da3351b701b8213d5ff0e1c8a7f6d2dd936528e",
+      "input": "3a5f640711ad39a37bca2497895d16566e52507d2c3e10a6f851645e56a01492",
+      "length": 82,
+      "size": 259
+    },
+    "random-4": {
+      "commands": 20,
+      "expected": "8506cfe01a41716daaf9bceb722c9303cf634d28242564e05c91a120d2f90730",
+      "input": "b5ceccffb1dcd0e06e32cd0e8ef3b8f3c002b0927566cc68d2d939bff9ce65ac",
+      "length": 86,
+      "size": 305
+    },
+    "random-5": {
+      "commands": 21,
+      "expected": "434a0720a0bf7a9f3cdeb7dd5fb77b16bf9ec9a01dbf05dc5907550bc8b6c411",
+      "input": "fdaabe1d8f6d228e2d07cbfd6b083d087979a6f8014d40b37c66992cb3ff09ca",
+      "length": 85,
+      "size": 308
+    },
+    "random-6": {
+      "commands": 22,
+      "expected": "d7cf61035b66a2763efb01f38ef7b03b4ee752b9b6c58f1fe4f50e57ec10312e",
+      "input": "1a20eeab537569527351e6c1ca372b601c31b2e47cf9ac064f14a0e473c97330",
+      "length": 101,
+      "size": 313
+    },
+    "random-7": {
+      "commands": 23,
+      "expected": "f3db836f3aefbebd8d9889a9c40ead75505ed15af1057f490780ffd5c819dc24",
+      "input": "4a1b87f32fa5a400f7db054b5ecad7630225df36c76c86e7e9c496ad340b79a4",
+      "length": 101,
+      "size": 328
+    },
+    "random-8": {
+      "commands": 24,
+      "expected": "7338b18566a79c6b0b97055c87d566ec839526c1ab847585b718b59d9fc0ba13",
+      "input": "0b80f58ef191bb2df9378b8fd050cdfde99c6b59d0e7c01900e4b7188a81076e",
+      "length": 117,
+      "size": 372
+    },
+    "random-9": {
+      "commands": 25,
+      "expected": "f9f90d0762336a6b31b584410279ac73b0d4a1ef9ca767969862b729e29bd679",
+      "input": "15a3f04687ca08473523b6caf8592034c4ad6830560cfc9fd788e23512bb12af",
+      "length": 133,
+      "size": 422
+    },
+    "visible-0": {
+      "commands": 5,
+      "expected": "509d855c75f1b61e4b61423e15b6aa0f20eca676692dabba0694840aff46d2de",
+      "input": "9430d51b8aadc84f1f351de8b506bbae428bbe622fa08f6df32b2a4c25898851",
+      "length": 12,
+      "size": 62
+    },
+    "visible-1": {
+      "commands": 5,
+      "expected": "3eb04a1685df477911d5fc9a164bee5e9052279aa487c842b7edeb271b62009f",
+      "input": "d9295632c21657a5a1d2e0c1092b52fa444a07fe7a556a319e75b5ba1db0ae95",
+      "length": 18,
+      "size": 40
+    },
+    "workload": {
+      "commands": 12000,
+      "expected": "00d945e24ce1ed7454f05e3a461dc4af1629772b0cd7cf6070a84c59edd0cefc",
+      "input": "1adf39f9bd7a552f890efbc4a6109bd6c1a6d5b0c4c6c24cb4d52b5e2d4fb8a4",
+      "length": 76525,
+      "size": 191595
+    }
+  },
+  "calendar": {
+    "edge-0": {
+      "commands": 6,
+      "expected": "66ebdc3959c6c01c0f9fb0004cae22cb2b3afad187b94ffe65e8022f52bfff6c",
+      "input": "10b70fe08efea018f1071f232737b2e7edd4ef7232ba8eb660bcfedaa4da8f64",
+      "length": 20,
+      "size": 76
+    },
+    "edge-1": {
+      "commands": 8,
+      "expected": "cb0db64d3fb271d7c0cd7f6bc9c010a727beba05fb552d037196ea22de40e4c3",
+      "input": "37d5820e859d0a1cc8bc1803d882a23b4d19225eed1f4ab1577066475c6fea85",
+      "length": 27,
+      "size": 82
+    },
+    "empty": {
+      "commands": 0,
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "length": 0,
+      "size": 0
+    },
+    "random-0": {
+      "commands": 16,
+      "expected": "0f1f4dad43ec11a5894f1eb712f09bab89e6086e9c7856ff67de911906188e70",
+      "input": "35786ccb3e1a1bed363cd4ac480f6c29a428712c22a6569492d3dafb0e856d32",
+      "length": 53,
+      "size": 174
+    },
+    "random-1": {
+      "commands": 17,
+      "expected": "495936724cb62d6e2616d0acfbbba8b16f66a327811e4dfe3be1509ef6549d53",
+      "input": "b2cd86d5a902fc76e284f8ea60ea18eaeda7c26ff08bcebbeedc9f258ff07436",
+      "length": 56,
+      "size": 196
+    },
+    "random-10": {
+      "commands": 26,
+      "expected": "06616456c4620a9b4bc44f42a0f44fbc0496865885ee313e979d15dbf21996f5",
+      "input": "4a1f9b3ea7526afc197d5be3f5374863da7491aef6852a0fb43d5b6fb520252e",
+      "length": 92,
+      "size": 325
+    },
+    "random-11": {
+      "commands": 27,
+      "expected": "12a81fe63c96ff4cce95eb553cdc9f189786662e81de2fd868ab27ff8c8d2e00",
+      "input": "e9c8efffc6f4c7cd50f9b6f9e7c2c718c85761de8d6e7883d969c9f14eb2bc7a",
+      "length": 85,
+      "size": 363
+    },
+    "random-12": {
+      "commands": 28,
+      "expected": "2a01aa623d72309549865bd459354bba3242f0285911a18b2acd8b6291ecd519",
+      "input": "75b30f78dcaa82bd8d89ccd391fee51fb5c3b06f28ba85d4282320bcb0494c54",
+      "length": 96,
+      "size": 389
+    },
+    "random-13": {
+      "commands": 29,
+      "expected": "36dcb6b69da48f16ed100fc5f3e53ac7f2d48292ac2d30429a931939165e5cb0",
+      "input": "130f2a948ebddcd9c9ddc203543d152ffa8a342d5115ce7155eb71ae0dafeb01",
+      "length": 98,
+      "size": 378
+    },
+    "random-14": {
+      "commands": 30,
+      "expected": "9b148429943a59dfce6474ab9457880aa7bec129d25a12226152e61ae8ff9802",
+      "input": "e2456f1cfe9af074a4588183f19e20925463fe4fd946c47a93437a4715f1f65d",
+      "length": 102,
+      "size": 392
+    },
+    "random-15": {
+      "commands": 31,
+      "expected": "c3b680da0e2f781d7a57bfe33e41caf3c0cdd42c0e02700be579fa63d1fa9e4c",
+      "input": "b0130d3b25e56ef81f38c8547bac635ddb3b308403ac0c024b7983bdc34a7e93",
+      "length": 105,
+      "size": 391
+    },
+    "random-2": {
+      "commands": 18,
+      "expected": "f6a2fe5eb5a437fbeb41ac3fb06311d2c56764b390aa637eda875e3ee11fdc58",
+      "input": "1e05ebdd3ab68ad5852a63ef089467493b9b4b15c75279355c0dfe60955374bf",
+      "length": 57,
+      "size": 221
+    },
+    "random-3": {
+      "commands": 19,
+      "expected": "a88f6d490844066e2f8c279cdcb7e637ab873b6429b210d9ff18550bca287e53",
+      "input": "62d321064879020d730cb6e3c559e0f6f8058c61901c540c357dc7b7cf47bdbf",
+      "length": 62,
+      "size": 235
+    },
+    "random-4": {
+      "commands": 20,
+      "expected": "b8d544d702d6682f0cfb42629e34b711c104f544cdcfb266e0bbab52b72a19a2",
+      "input": "d0ba960b0e4913541601c1658e3498d5a057f4ce0cdc5f39d8498866f30d8626",
+      "length": 65,
+      "size": 241
+    },
+    "random-5": {
+      "commands": 21,
+      "expected": "921e7e58db96badef45885f611aad6fe1179181da3b5a03d4dcffc7b899156a1",
+      "input": "bddc9028b121aa6329d023ef6c5009e7beac8bda79fa777fa1835bc4426cd6b6",
+      "length": 71,
+      "size": 266
+    },
+    "random-6": {
+      "commands": 22,
+      "expected": "05395e69259f8682ace3138c60d748266ec4ec317fb9e736a96ce1c4377f3cec",
+      "input": "bdff38647af805a832ad71a0b1aa84db8f982f7e8159a712a2dbe0830c7dc2d7",
+      "length": 77,
+      "size": 262
+    },
+    "random-7": {
+      "commands": 23,
+      "expected": "823f663523a86815d46c3ee9c8d623151447b3a728ff2d7dd04ac688686cfa93",
+      "input": "62f8f3c62534a1c9103b0505b03afe02d3ac4c1d42f492d89535ed9a34122bd8",
+      "length": 76,
+      "size": 264
+    },
+    "random-8": {
+      "commands": 24,
+      "expected": "674a95a9203e5c2f5626d1853c25f8b90f12a166d98f768e4fb3b3eab8b10cbd",
+      "input": "43b0849138bb448af2a11da337600b1909e87adb2c22ba8c40829b93f9d64bf8",
+      "length": 79,
+      "size": 273
+    },
+    "random-9": {
+      "commands": 25,
+      "expected": "b193ed2a5cc56506d6b1805db84979f01de27760bca4b56664e90ce2e49eb363",
+      "input": "c5fad576cae9435e3a7fbe69ccab1c36173a52fcd29f1ad04170aa3eb79fdd05",
+      "length": 84,
+      "size": 290
+    },
+    "visible-0": {
+      "commands": 6,
+      "expected": "d14003dddd1990a2722e96b543ae40d9c38eb9527c3774e5988b1184b486015b",
+      "input": "b43ae1d02ba1c9240f2189885ef533ff99bb1e58bd3f6f695dd76a74499d6c1b",
+      "length": 21,
+      "size": 60
+    },
+    "visible-1": {
+      "commands": 5,
+      "expected": "f2649452a2f897e2dbdb83ecd7aad5d43dc812d02cbfac107e8a7a56c29eeab8",
+      "input": "0358228e69af8e036b162b06ea7e1a5e173e9ba1e9d2d4a181bc235ab273388a",
+      "length": 16,
+      "size": 48
+    },
+    "workload": {
+      "commands": 2000,
+      "expected": "2da7e4f3516ea293a52ac6c1a133f8af932bb99b05ccbf390a58a2415a045d6f",
+      "input": "30efcac9aff94e091f3939ba0744fffc2f7dc1e28359bb1f348a211efb541e93",
+      "length": 7704,
+      "size": 36014
+    }
+  },
+  "canvas": {
+    "edge-0": {
+      "commands": 7,
+      "expected": "7733b43ef98005d829ee8ed59b7b536ac3b52766e2afb99108bce1b83253b5b3",
+      "input": "47da106db7b8b77072aa9fc5d6b9b77c68b85cf7869751cf30434158167da645",
+      "length": 227,
+      "size": 52
+    },
+    "edge-1": {
+      "commands": 7,
+      "expected": "2f58eda546b975f556e57c40fe20c70c43a4f26f51110c80b8ae908c44786f36",
+      "input": "4a2acd47affb7249d1a0c4a186c828f9b3e6e7e9d83ad5827807a02a5ab6f7b8",
+      "length": 159,
+      "size": 67
+    },
+    "empty": {
+      "commands": 0,
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "length": 0,
+      "size": 0
+    },
+    "random-0": {
+      "commands": 16,
+      "expected": "b2e03347a13a27b3e22051e5b3a45582f26f95e175671434eff037afd12bda80",
+      "input": "a5fac5d4798441f92f6573396167466def0f1da4cd1a8c96d41b7676bd111b5b",
+      "length": 255,
+      "size": 156
+    },
+    "random-1": {
+      "commands": 17,
+      "expected": "923372af00ff8a83bc366c2faa64515234759e62d9cd0447e97cf8b246bbcec9",
+      "input": "e38f27d86e40ecea21f7c22dcaf146192364d5715d2031349c70f8c9b0e0d949",
+      "length": 246,
+      "size": 152
+    },
+    "random-10": {
+      "commands": 26,
+      "expected": "93d91b284c1b94565144631fde1e74be9abb5a32c9e267e5c870f5020e3846c9",
+      "input": "65bc56d16bee0cae321c1da99ffe70c0c0a8583ab2c269c854f832976c2263cc",
+      "length": 341,
+      "size": 235
+    },
+    "random-11": {
+      "commands": 27,
+      "expected": "eff1449a82dc18f29871747e6673d753096417e5d20d84ca54a931930bb79748",
+      "input": "925fda86b005670d4d7043f8642aa24076cca227177f1e7ec604668d08720ef1",
+      "length": 209,
+      "size": 252
+    },
+    "random-12": {
+      "commands": 28,
+      "expected": "cf5ff04d5ba3a1066ca5314a9d06aa6e84b31e9b99d64d3778788a8932889712",
+      "input": "46c22fc17070f08abb24db7696d8f7bb55af9896eab6e8da841b59d4f464e423",
+      "length": 211,
+      "size": 283
+    },
+    "random-13": {
+      "commands": 29,
+      "expected": "7f94f6ba370459f175027fa9fd488eef985ddedc0dee9863edb74c948401af55",
+      "input": "027fb95b6e3119654d407c4ba15b14b1603516cb1520fc49faa09a9ae26bb974",
+      "length": 417,
+      "size": 257
+    },
+    "random-14": {
+      "commands": 30,
+      "expected": "46f91129895b8f9d3397ef35fdd8f39a1e9293552f64004ee2c29a7b46a2f726",
+      "input": "6a52553c9bba616506b1ea4f05d7cb00ad945cea3de22e1b4848bcf002225e39",
+      "length": 486,
+      "size": 266
+    },
+    "random-15": {
+      "commands": 31,
+      "expected": "03d3d85a1d41ffae68781e7e894967f5a0124673fde077dcd1af3828798bd708",
+      "input": "4ae1acefcff080e5428ee40b121a3b1cb59cc1f126e645d9f6e8826887f5b215",
+      "length": 228,
+      "size": 348
+    },
+    "random-2": {
+      "commands": 18,
+      "expected": "c6fd05c75a47a460277a94c43b18764c167b84f728a93260a707be77746ef997",
+      "input": "99e33362573459ed37aa4b579e95ce317cf87f4fd4840a419f8ac8a5caf2b749",
+      "length": 391,
+      "size": 148
+    },
+    "random-3": {
+      "commands": 19,
+      "expected": "c425ebb6e9f3cadaa22cfefac20c89d8a07ff9ecdf897233877271515b44ae18",
+      "input": "dbd7b7ec72cdb49ac499a27654d51b8ea759c266344dfa747671c4eb7dae8990",
+      "length": 249,
+      "size": 169
+    },
+    "random-4": {
+      "commands": 20,
+      "expected": "764c0e776523e245ffd66a30c892fc04ad80274271543a05edbf87bbdeca910f",
+      "input": "43ad5a993f3dfcb6bcd1f610dc94eec62d204a9cc40ef729bac0c27fec5853d1",
+      "length": 397,
+      "size": 180
+    },
+    "random-5": {
+      "commands": 21,
+      "expected": "faf6fa0077bbe0a80a1a3d61330ba1472afa08e07ae4359c6460c060896ea669",
+      "input": "6e41290bf9dad6c11a6498622f9fdb2f4e2dc90676e2d47d4c866f4428e09ef4",
+      "length": 190,
+      "size": 202
+    },
+    "random-6": {
+      "commands": 22,
+      "expected": "3e5c5898ac1ca76b8d5a64c1c805f1cc17cc51c695ce29e064d848249450b75e",
+      "input": "1be03564d0d8c223b8177893ed64f99243fd98315c9eed9ced495880608369f6",
+      "length": 51,
+      "size": 223
+    },
+    "random-7": {
+      "commands": 23,
+      "expected": "a3758870862f2b4965b61edfbdabb84e529f517de0bd17fde9cd4c8909e8fe29",
+      "input": "0934e30714aac1949a8447125e7ceb8c0cfc7258c43e5203f30ca57414d74450",
+      "length": 545,
+      "size": 193
+    },
+    "random-8": {
+      "commands": 24,
+      "expected": "b81c5865c2171ed0223117ddefa71cb3bd6889eb160cc04103a173ba3eb00b3c",
+      "input": "a387c99be786d00e352c7e76fda57ddf78843d56fd490745b65e6a9838a43fd6",
+      "length": 201,
+      "size": 247
+    },
+    "random-9": {
+      "commands": 25,
+      "expected": "b26bd95d92c5cd1fdd81500e5b4b75a25fe937cea6d24a10f270997fe0664049",
+      "input": "4389c06c916b067db5f4d663c690c38e6370fa3ea370e929988bdff40c8c7524",
+      "length": 545,
+      "size": 213
+    },
+    "visible-0": {
+      "commands": 5,
+      "expected": "b1af55a5ab698582d621fa8241161404477a229ae13c3edae8d1368fc1d8ee3d",
+      "input": "e2a1b6629ff259711fa9c7382d36f2f78c33c0a0b946885f06e6bc808ac936d0",
+      "length": 80,
+      "size": 38
+    },
+    "visible-1": {
+      "commands": 4,
+      "expected": "906283c7e57f9a7e6201414c7f36edad310b5ab234d9102fd8470fd1fd7cd58b",
+      "input": "0f28b6e1fd33d0944cb8370a5e4a065a276da91a8884fb7b6de29cf5ce314396",
+      "length": 8,
+      "size": 41
+    },
+    "workload": {
+      "commands": 5000,
+      "expected": "2f48c81ae70dba188a5ff33858fd4b622fb9c1ed38251ec444e771181940c142",
+      "input": "511529989a1c9590d6c8a1a0938b776c2388a88ad9a0c65131f8bb656793ea64",
+      "length": 69206,
+      "size": 45957
+    }
+  },
+  "draft": {
+    "edge-0": {
+      "commands": 8,
+      "expected": "6fde41d00e7f62ccb109bf80b99ca9c8e0f25ace938bec092e097e2e1d5ae89a",
+      "input": "8ed0471eb35590ce5835ddde2522ad685729baef01d478f75f332cf25445d1ae",
+      "length": 1508,
+      "size": 347
+    },
+    "edge-1": {
+      "commands": 10,
+      "expected": "66baeaac7bfed37825250727ca0b26b1116b31b68783bd5162a1b9bd7bcfe6df",
+      "input": "92f3ca74e63d1a689d6eddc1182e421a0aff31e529ecb44dbabfe3bbb03127b5",
+      "length": 58,
+      "size": 68
+    },
+    "empty": {
+      "commands": 0,
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "length": 0,
+      "size": 0
+    },
+    "random-0": {
+      "commands": 16,
+      "expected": "d003d12adc9def8171adcc80b6e105fdd67a37d42794aa3676c4d0b1d4694204",
+      "input": "a3d13415e1415712d0dd9ea0e93a0e0fd0911bd480b79abfab9076574e45f342",
+      "length": 218,
+      "size": 128
+    },
+    "random-1": {
+      "commands": 17,
+      "expected": "8d20f9fe52e5207a1ab734bbfa5188da85e0916f88f6606701f8e84563fbb418",
+      "input": "99f0be6da8b665fc715934e7b523a127fcef22db407a4571f08d80bfefb72c93",
+      "length": 453,
+      "size": 189
+    },
+    "random-10": {
+      "commands": 26,
+      "expected": "19433e48988f30e0e8253d533058d1aafbd3fe2022a118f55b3f6e9741fa1be3",
+      "input": "cfda299d931a793dd1c4206a1a433e7482d8e21397b756d57e8c95f7a537206e",
+      "length": 597,
+      "size": 232
+    },
+    "random-11": {
+      "commands": 27,
+      "expected": "89fc8ec562da753af0ec4897f2edb7305c9b4ae9c9d2d683dc3c963e63963565",
+      "input": "13e9ed1b5859c8467486aff871d98582d8585aa5e1f1184598da1f63b8a74695",
+      "length": 742,
+      "size": 266
+    },
+    "random-12": {
+      "commands": 28,
+      "expected": "db5e0912977e33d0f5edad9473ee486046a8e80ceea55ad67daf6125cb2a0abf",
+      "input": "b1e27b6e1aaecf90a24d42208a40294546b111f91036901c07f574b2b51a2ce2",
+      "length": 414,
+      "size": 240
+    },
+    "random-13": {
+      "commands": 29,
+      "expected": "e66cc2785aab9cc6355eeaea33efa6941163b6856e9ae7de820d5441c977a410",
+      "input": "de6e345d1b4dde8764776acddb831028b02be86cfd49492c4300397ba223de6a",
+      "length": 282,
+      "size": 236
+    },
+    "random-14": {
+      "commands": 30,
+      "expected": "c545376a27d40f14ffb830b86b7c0b6181764fcaf261c25f737ee052261619a2",
+      "input": "859c5ba3e89ab296cccebe7dd8ca2e0095dfe63a6af003756db1f5b4fac52126",
+      "length": 298,
+      "size": 245
+    },
+    "random-15": {
+      "commands": 31,
+      "expected": "c35826479b0bfad3cbe9a30074b63393abfd6e650d761036358b3ff8c9399540",
+      "input": "dad9ff6114aa8edc411aa53ba241513fc4e2f772bb4aee30872eea7bce95675a",
+      "length": 827,
+      "size": 280
+    },
+    "random-2": {
+      "commands": 18,
+      "expected": "7186bad323c17e1e78c268260f32a10f76ecfe095a804fc390561c5ac8a76c62",
+      "input": "17398997b5a07db1ca13902e8c02d19172ef1d758d0e66d394c7ce4584c4518f",
+      "length": 220,
+      "size": 166
+    },
+    "random-3": {
+      "commands": 19,
+      "expected": "098ce4e3ef80d2b678c60b70fffae86d4afdafca1747f0bc0961995a67fbecc2",
+      "input": "4e843dd0cb31e38f9bc3fedad8403ee3f425e2786186645d830dd5773132d46d",
+      "length": 105,
+      "size": 120
+    },
+    "random-4": {
+      "commands": 20,
+      "expected": "fd3673a037a856cb72d6ef7f26536b48bdcd9ee3262069b2b36bf65a09c97f56",
+      "input": "1fee0f132d75a5f3bf206efedc0bc03c9461036aa6336e9d1a65f07b50606c68",
+      "length": 234,
+      "size": 166
+    },
+    "random-5": {
+      "commands": 21,
+      "expected": "c0632aefc55b607f14abb58a6e120073f0d982b94bb26af289edb964e7ecb0a1",
+      "input": "f0beb9d3fadc749a585555a5975101b7d5509b01c167155dfa08a569ea9c5ca3",
+      "length": 517,
+      "size": 184
+    },
+    "random-6": {
+      "commands": 22,
+      "expected": "45ebe2cfad41ab54332a87b10c677fcd294fa48ca43049dd059e3f3acafdaf18",
+      "input": "255fc89ea4e87c0c5df52b9fa18e3738fcd76aba5fd8768d109c9f5cb68632f1",
+      "length": 703,
+      "size": 222
+    },
+    "random-7": {
+      "commands": 23,
+      "expected": "a649fe2954fe8d2b0fbdd59d2a913d881418b003b4bea42ea5acc2d3c6d3db01",
+      "input": "bb24f15fd372b2fea6234fd8a0092286c40f25f81f436174fb0e6a7914eea2e5",
+      "length": 521,
+      "size": 241
+    },
+    "random-8": {
+      "commands": 24,
+      "expected": "8d677378a6fdc165e4e92f73b27b6c5fdcdd2886544bb463907d29549352d9ac",
+      "input": "351276529ab965650917e0ee9486cbd10dc061d16dc30c245eee6564a213da3b",
+      "length": 283,
+      "size": 188
+    },
+    "random-9": {
+      "commands": 25,
+      "expected": "d38f77830550456aa6e08a891aafd156aff98f2c464e0fb5736dff97eccc7fc2",
+      "input": "0b00a7fba1bfb5bb1ebfc6d0ce293c6b5e1d780e63f7a398d5201d6ed22de43a",
+      "length": 1471,
+      "size": 327
+    },
+    "visible-0": {
+      "commands": 6,
+      "expected": "d15b832969148c03ba7a673b9af706e56180b95028269c5a4e8752342acfb00e",
+      "input": "137e37424792ad44fcd44ae51bbf1a507ba7bece3fdce41eb9ff001607039e07",
+      "length": 35,
+      "size": 44
+    },
+    "visible-1": {
+      "commands": 6,
+      "expected": "073fda0773f64a7fffd051f65d84fbe69079c1d2cd0024cb30fd1adac4dd667c",
+      "input": "64e89fabc21a447052a642b671d9663181365ac65225926669a1d170439a389c",
+      "length": 16,
+      "size": 40
+    },
+    "workload": {
+      "commands": 5000,
+      "expected": "3eda10bf43e8d7a534770e2200b95c8a7b9f6fc6b40c68a19c4d4a9f6040744d",
+      "input": "05055dde5be557f8c0aa968ccd84660898fd12d4accc0d2562022ee7979575c7",
+      "length": 1340992,
+      "size": 41424
+    }
+  },
+  "lexicon": {
+    "edge-0": {
+      "commands": 9,
+      "expected": "c3e28ebd6364bc66146615e05ca02e9b4b9871f3e248c6c133dbb0f2be238ef1",
+      "input": "4a41693494f733e90d5ddb8890b7a7468194c68f5ca38099a6df3a43dbd546d4",
+      "length": 22,
+      "size": 73
+    },
+    "edge-1": {
+      "commands": 7,
+      "expected": "c557d5680a978b04f8155f5d29ad3f1dfae659272e8bd649462ecb34093726d9",
+      "input": "baa11c3891243f3d7330d9fa241e1cf9416735c7820350598315230c36d47309",
+      "length": 71,
+      "size": 190
+    },
+    "empty": {
+      "commands": 0,
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "length": 0,
+      "size": 0
+    },
+    "random-0": {
+      "commands": 16,
+      "expected": "7dbe1029783804d9ddffb827b6d1d585a50aa4399c8be505586ba7e7ae018736",
+      "input": "68a250dd345e8f4455d7bc8c19b5a1d16d2dc8d577b7441a325b3df8966d36f3",
+      "length": 39,
+      "size": 181
+    },
+    "random-1": {
+      "commands": 17,
+      "expected": "26b48bcf476f59d6d41b7f8a3f285c916bdad3ff7cfd5e79a64add3964ee8590",
+      "input": "e5c85f4bd10572d379ee0d727fda40d6c4cc8d7b42641baf235b2d4ff853ee17",
+      "length": 43,
+      "size": 175
+    },
+    "random-10": {
+      "commands": 26,
+      "expected": "5bab452882481d46d1d48bbc65e87e4b5073b7813b88122ef1faf5e3c3d5ac1e",
+      "input": "371a835eaedb7d7b670044ecdc2b732a7b656333dc0aad5aecfec0edf66d4ca2",
+      "length": 57,
+      "size": 254
+    },
+    "random-11": {
+      "commands": 27,
+      "expected": "86c9fcc422864e630d5a0d3fbd555daf684ba85aa390707101a805b73d5a5441",
+      "input": "da68df40e2c709fc56798e2ebdb91a9563da7ac5edd14d6a018295358a7b9874",
+      "length": 54,
+      "size": 253
+    },
+    "random-12": {
+      "commands": 28,
+      "expected": "d2c7cdd70a45749b40862231ee25b2e6cca39c912177052c4df38258f1654176",
+      "input": "0b1f622b8ee76a9ae8e87512e85d9ffbe4f716e5245090b2faa0001462c2fc66",
+      "length": 63,
+      "size": 285
+    },
+    "random-13": {
+      "commands": 29,
+      "expected": "be1228da110143bdf99500ee73d7e921df465cd71e809c7124dd59d3a6da380f",
+      "input": "f4c0f0af7cace2d24052428c976ba3f5c34525d1c2e90a8e75d98a45da453ec8",
+      "length": 76,
+      "size": 287
+    },
+    "random-14": {
+      "commands": 30,
+      "expected": "5858a0c1f245e62e7abe25bd4124e8a26616884779f53f057be51313181662d3",
+      "input": "cff738ffa4deee8341f5ef395db49eaff00d4f1babea7dd1bb2408a590971e8f",
+      "length": 66,
+      "size": 261
+    },
+    "random-15": {
+      "commands": 31,
+      "expected": "0e07eb3270965431434f57c1060092b07dcbb47a8dc07267f57a87ce91d8eb07",
+      "input": "a30174a7296435ae3fd7fb777c951080392005f61cd621ff1f35c20e5edbfe7d",
+      "length": 93,
+      "size": 286
+    },
+    "random-2": {
+      "commands": 18,
+      "expected": "5811604a486f9485d5682eaee6cb5fdfb99550d580c97f70d875fc05972ff022",
+      "input": "c92be187970317a4d33023bd9dcea0b0d019bf87c87418d89a93b6e567299c55",
+      "length": 50,
+      "size": 189
+    },
+    "random-3": {
+      "commands": 19,
+      "expected": "9d8ac31c5956db473f28e6ef2ec48c050e0a12ce100368858ed62e71bedab8a4",
+      "input": "4da98797a8f03964a971ef7f86d2615b79a9714fa11553451663aa9f43242e90",
+      "length": 38,
+      "size": 203
+    },
+    "random-4": {
+      "commands": 20,
+      "expected": "4f2a295c5233ebe4047c17e1b330808400baed1affac85f44be9e5676264d0b6",
+      "input": "39a91c3d65d9a158c8aaef44d6a83a6a85a285c37e7b93a4d24837a6c13e3796",
+      "length": 40,
+      "size": 199
+    },
+    "random-5": {
+      "commands": 21,
+      "expected": "4fd86bd43643af5925b83fcf48e2b12f654501bf398e675b618bfc1769b4b080",
+      "input": "dfda980401e31c616ed9776f0fdc76abe82454da58fc30c1dede88f006f6e44c",
+      "length": 49,
+      "size": 191
+    },
+    "random-6": {
+      "commands": 22,
+      "expected": "9f849c1fe1b63f36ac076c8d80bc988f38d30760afee7ea693b856e810e7f60e",
+      "input": "4c2d3cde6f1b13a6356373c7ff60783bbc79da1fd567cdb70e5ee0b804d051ad",
+      "length": 56,
+      "size": 205
+    },
+    "random-7": {
+      "commands": 23,
+      "expected": "50901f80f5c17a81c36dd4a9cd5c957c77a0d5653e6c3a8e6807e7168e6c264b",
+      "input": "5c3d85226beacf7fbd7fc4c201cdbeb20f5062afdbe4f055107b38244f910b61",
+      "length": 56,
+      "size": 226
+    },
+    "random-8": {
+      "commands": 24,
+      "expected": "eaca41b58e995a9c621162763a904fe0299ccc2955c4d6a6df04762e1b4f7910",
+      "input": "adbc734ec732a030cbf824d3a511345f4b3d29bb73ba116cce6ef8a028b7dff9",
+      "length": 72,
+      "size": 238
+    },
+    "random-9": {
+      "commands": 25,
+      "expected": "94f52c99f63310d55ec220092b3d4552403175841e99f17621302700db1bb3c1",
+      "input": "de83b811ad2eed509e0673b3bced1efdbe832722271918bc254ad50a5eaf9f51",
+      "length": 65,
+      "size": 263
+    },
+    "visible-0": {
+      "commands": 5,
+      "expected": "e847313f38ccfc694a6a1f7a1049caed64b3767b13c644fc919f05a74873a1ae",
+      "input": "315ee3795fe773cc07450b1fe203361f35723959660f8f7a0110025ce0fcff82",
+      "length": 17,
+      "size": 41
+    },
+    "visible-1": {
+      "commands": 6,
+      "expected": "cc58071e92606fdbc7d4c86dd5185192a6589ad55f0040c6cb064f5a256221d5",
+      "input": "138a4f6b5ac3f4400a24c3f1f778d7de17306c4577db9767b399d2392477518f",
+      "length": 13,
+      "size": 40
+    },
+    "workload": {
+      "commands": 2000,
+      "expected": "6b5d64c8b7f7008ef7c01c02b996a2e20f8f44f994e3e46157f4b4625a355a88",
+      "input": "fbe638932460c0ef171e84d6b6c140a73a09b74b027e649af462e1cea4a57433",
+      "length": 8320,
+      "size": 21242
+    }
+  },
+  "median": {
+    "edge-0": {
+      "commands": 9,
+      "expected": "3387434ea4d677541aaefb1ff00efb7a6816a7ea9f449d9549a9405fa12a0fdc",
+      "input": "8513ae6321f54fed85a57f764d006567a51d67598ed92b8b255b20b56862b17a",
+      "length": 44,
+      "size": 69
+    },
+    "edge-1": {
+      "commands": 12,
+      "expected": "ae1535a12e63d8e6875c109ad11002d8c06a04f16d03fadc350750defdc73675",
+      "input": "d0260078fa5885ae09711fe18d6f98cb774cbeac01a1a76b6c4e388362bf78b5",
+      "length": 29,
+      "size": 71
+    },
+    "empty": {
+      "commands": 0,
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "length": 0,
+      "size": 0
+    },
+    "random-0": {
+      "commands": 16,
+      "expected": "4f7cccc2e2f7e559916d3e914c264fedd9b40f464cf39981e775e15184a050c4",
+      "input": "98b2e310cb64ad4244bdcc42ba737d66d81b4b4de0453dd75341402f3fe81a5e",
+      "length": 48,
+      "size": 112
+    },
+    "random-1": {
+      "commands": 17,
+      "expected": "28be2224c4083bacd61c5f258f39f398c906d2ce6825908055b269d6be65f902",
+      "input": "478fa78263829a5b48a612e9a438c5793ee96c814896f0c9f048179004df723d",
+      "length": 42,
+      "size": 109
+    },
+    "random-10": {
+      "commands": 26,
+      "expected": "7dd7b269d6c85c4327f18948acefea68bb3673bd9fa5dc63d0466f23afefbf89",
+      "input": "25cb802955e1223431b2b6dc18cd0221727c33c28c58e83df796b27091076cfc",
+      "length": 108,
+      "size": 165
+    },
+    "random-11": {
+      "commands": 27,
+      "expected": "91840f3e4ee612535b10a7dd1df59be6478dbd8b8d44686b2ad8d1e7a2ae8459",
+      "input": "cce402be76a7ac43c71d30a553080af491795d78c086132d057df327a11a35d5",
+      "length": 108,
+      "size": 177
+    },
+    "random-12": {
+      "commands": 28,
+      "expected": "c3ba240687f8b7df44f6ceef8ce4818ee9eefaaabcd08190d75a9a3459ef8a80",
+      "input": "e28ef36afb48deb4531980990b80a49ea3cc0c18fc96b381dd365bd4ca280588",
+      "length": 118,
+      "size": 194
+    },
+    "random-13": {
+      "commands": 29,
+      "expected": "4175ef2050712a9e8ec272abe8305e65aa8cd283d9181f1342d3e8dad8404170",
+      "input": "81462952d4dfc27bbda1c1644920df38ab3d1535506ac1d2cb91685b150d913e",
+      "length": 102,
+      "size": 204
+    },
+    "random-14": {
+      "commands": 30,
+      "expected": "26e25e2ce507b155768902fc7907b81ec187200f142c13695291d989ca2bfd46",
+      "input": "78a03c65c990e0f2ddf0afdc64e44c76fa6e6da678aab1ee2f472e5243bcd4e1",
+      "length": 95,
+      "size": 197
+    },
+    "random-15": {
+      "commands": 31,
+      "expected": "de0bfa2ce653c98140e408bec72edefc359dac9acfccc18d08840a3c9d2df61f",
+      "input": "c6ea7fcc5db53ecc18381374713453b12961ad70c497a5d68088609147bde9fa",
+      "length": 104,
+      "size": 211
+    },
+    "random-2": {
+      "commands": 18,
+      "expected": "b85c8dacdc54d3508d17b930eee83493b37308e494d7412b547a64fb150a2bc9",
+      "input": "ce63a96a2ad267b4633a04b297d903520ac44ac62d419ed53abb564cc0847651",
+      "length": 59,
+      "size": 120
+    },
+    "random-3": {
+      "commands": 19,
+      "expected": "dae8179b5cb42f77ce077e353ab3b33d861299fa9cf21cc414723fa07290d794",
+      "input": "88fe93651aaeee4200b4606c8941114fe8b2b489600af8afb357fd8f06b29440",
+      "length": 76,
+      "size": 123
+    },
+    "random-4": {
+      "commands": 20,
+      "expected": "ac4e8aec8afb1e8a8694fb077e1117247ea775ba69b1ac100d205495b677e723",
+      "input": "306a6c3a748ebee252868710c9d4c77c03f027332dad505c54a09c65b9d3e1d6",
+      "length": 67,
+      "size": 125
+    },
+    "random-5": {
+      "commands": 21,
+      "expected": "42ffb506bb66c5bcdf2c33c132ef992f2b5e3f14fbc60a68c78333decd5ca446",
+      "input": "dbf4ee2a331ce4eb6ef3dfae8896dce42b3e5c8c933af740d9a4b453a8bfb98f",
+      "length": 82,
+      "size": 151
+    },
+    "random-6": {
+      "commands": 22,
+      "expected": "e1d59c240eb4c2753509fa23a07d0c609078d72df042f847ee11176865ca712b",
+      "input": "39ec0a541482db7130033a02778282467de06812d92533cffc3fad0523dd0fe8",
+      "length": 93,
+      "size": 143
+    },
+    "random-7": {
+      "commands": 23,
+      "expected": "58a661a947d6536beac5288e5fb43c3fd9b9bf731170f52d138d124b833068ec",
+      "input": "56eb6bba63785c6bbae8c6b84619029f9be60d0b2e393e08bca5d718f92210f9",
+      "length": 99,
+      "size": 163
+    },
+    "random-8": {
+      "commands": 24,
+      "expected": "a3dc6a0d4b88b3603f7c977c1392b0b7b89623e54de9a77d6d4c77a0e7d2d1bf",
+      "input": "30e73b3811ce0a8924630d5ec16ab269dd89830e20be9cee7461138363e08995",
+      "length": 98,
+      "size": 166
+    },
+    "random-9": {
+      "commands": 25,
+      "expected": "f5e1de139c35917ab6b55ed68a3ce2cbae1ba066abe9bb4fab02d06894eae3e7",
+      "input": "944618187ade5683611c714dc296fa8e0512d45b3a3ae0ba928d7887a2057507",
+      "length": 98,
+      "size": 181
+    },
+    "visible-0": {
+      "commands": 5,
+      "expected": "1a8106ac058866b215cc03898026ffc6ff89b29e4bf553440f287545cab5dfbb",
+      "input": "1615966a0f60e82edb9be922f127feef4040ee426401e4a2c8d16c10b8cb4b2d",
+      "length": 16,
+      "size": 30
+    },
+    "visible-1": {
+      "commands": 6,
+      "expected": "da37c989a1298e644daeda08f24b6bf6ab3ea01b9017f385e68cc26dbd92c34e",
+      "input": "0afff40f8b91384b00fdf098304e370c2135e1dc062244d05b1987863ac38146",
+      "length": 20,
+      "size": 34
+    },
+    "workload": {
+      "commands": 10000,
+      "expected": "a59dfd1c5eedaa74fcdd5d15c5a43548541bfaf05a06513329c88f8a5acdaef5",
+      "input": "5c1d2698a25b71ef587cf2a6ba2094131e36188a9ea96b0cbc50ccd9a46f0700",
+      "length": 35457,
+      "size": 68095
+    }
+  },
+  "meter": {
+    "edge-0": {
+      "commands": 10,
+      "expected": "e5e1a41158d0d7963aaff97396b02a802cf550b7414a416dd4bcb236eb2013a7",
+      "input": "747bb7f1fc72f293198cd033717d99f8833e4e99b1ff088b5a1cc49e8f7a38b9",
+      "length": 42,
+      "size": 50
+    },
+    "edge-1": {
+      "commands": 15,
+      "expected": "bf618d0b7ff78052e66a7053325fb2b8d2bd635f84f3eb5282b1ccef3dc9ac27",
+      "input": "a1acf9cd212a4972774c6a9a31d0202581be50491f3fcd2fdb916d6132bed69e",
+      "length": 73,
+      "size": 122
+    },
+    "empty": {
+      "commands": 0,
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "length": 0,
+      "size": 0
+    },
+    "random-0": {
+      "commands": 16,
+      "expected": "e474f63f6137d79842102f7fcf115ab4638a1a472414da2e8a7331d72c8ed74b",
+      "input": "279908330e4a8c25a509fec05bd4502a1e620446101af9556c53395bcb211504",
+      "length": 68,
+      "size": 94
+    },
+    "random-1": {
+      "commands": 17,
+      "expected": "e48a52a0513b44d0c4860dd2946407a4cff7da4467fdd8f703583e8eeaf23329",
+      "input": "384d9e0d3ca2c60dd7684559e30da68daadbe0d146bf1ab8ad0d4949815c0d27",
+      "length": 79,
+      "size": 99
+    },
+    "random-10": {
+      "commands": 26,
+      "expected": "d0269e1ca8b16f208a3624d9c088ef561f0e1a2558f848a5b4fc47903f55ffe7",
+      "input": "d2ea63ffa0af5e7f03b23d7fbcc994fd5bf27d8a39c0f748eef111dfb01eac41",
+      "length": 142,
+      "size": 145
+    },
+    "random-11": {
+      "commands": 27,
+      "expected": "fa86387c31706811930170b06fcf82a22db10a8e8b5380fd04747a6ccc3224b2",
+      "input": "bb8d9f5096ef4fac595e9e24138b8977731c9ac9cfa869d31a49fcd0ee0bfa98",
+      "length": 141,
+      "size": 159
+    },
+    "random-12": {
+      "commands": 28,
+      "expected": "ef307bfd77c8453e0a8e71cb0db414721dc887400377aeb9503207d0896a3e67",
+      "input": "4e694c73043a85fe69bf5cee23d7b7a1d3ef71dd499a08f132cf0485b5b1baff",
+      "length": 156,
+      "size": 162
+    },
+    "random-13": {
+      "commands": 29,
+      "expected": "bcb5eb6a61266eb6690044eb223d818a16b608accbbd9c5bc24246de825131bf",
+      "input": "d4e97fd8e6dbdcc8d770e279e76c6a6b37071ca97f66838c43464065baec40b6",
+      "length": 155,
+      "size": 166
+    },
+    "random-14": {
+      "commands": 30,
+      "expected": "9daa47cd1df02bde649bdaab66dfee1c9240ff18d4c83176eefcdaf4a9edbfe1",
+      "input": "c4aa885026bbcb370a0b1a3d9522e200968ebe73f746f5dbb7d0ee31b153c3f3",
+      "length": 162,
+      "size": 169
+    },
+    "random-15": {
+      "commands": 31,
+      "expected": "90008ead95f0961b2f34aa4e5cd55bf2c7746a1ac8a353a775124ec001ce1da9",
+      "input": "92c6134579256050fded4625640421042747407cdd9b854e80104a5a67352498",
+      "length": 173,
+      "size": 175
+    },
+    "random-2": {
+      "commands": 18,
+      "expected": "1146934a589d92540246113cd11d0542fb9c371fc8ee18fb5804bede6f676131",
+      "input": "2862f851bb50a252ee5511f20c4566bab41d76892e666eb8bf9ad5ae492e0cd8",
+      "length": 94,
+      "size": 99
+    },
+    "random-3": {
+      "commands": 19,
+      "expected": "743c9655b950cbbc25106216a800de0d150cb05e9217e0484d7118d948ff91c6",
+      "input": "f633d1235bbd1034b08242372d40268e45dbefd97d2c8a0c1ba6c87415f4cb60",
+      "length": 85,
+      "size": 109
+    },
+    "random-4": {
+      "commands": 20,
+      "expected": "013e2d6989aa282543eacb44a3c93abaf4ecbc555113be329f582f030e283efe",
+      "input": "8d697d3c572718c50f2c806df67a2ea05fbf32d3b1139b36dcb333b808ca0bb5",
+      "length": 92,
+      "size": 133
+    },
+    "random-5": {
+      "commands": 21,
+      "expected": "59b2736edaf9989b6d5632903e8d8b707b2d600e04ab60c65ca4147f27d08065",
+      "input": "8badce8f7ef2728a8fe3f3c8534156fd664c487668842262f2ea2310de2e92b2",
+      "length": 99,
+      "size": 141
+    },
+    "random-6": {
+      "commands": 22,
+      "expected": "a8daffd10041c346fedea5df6f3127d4f56feb60fb4c245be890cd61ca011366",
+      "input": "2cd0b885bcd2ab45cb87ad1ad159290fe16cf3a4d3f8984c15603fb1a791723f",
+      "length": 114,
+      "size": 125
+    },
+    "random-7": {
+      "commands": 23,
+      "expected": "5aee9d18a5a1b5602b29e5de2e182964e2887cca6c860295ec4c360f8ec59184",
+      "input": "84af8a33a3b25c038f0659dfa310b0297333264f385020b0fa3c6d93fb954ed0",
+      "length": 117,
+      "size": 127
+    },
+    "random-8": {
+      "commands": 24,
+      "expected": "315aa07d0a83e6b6bbe9aef5c488f12e582469d14e16ab89cf2541ead5d8c776",
+      "input": "b5fca2247f149e7703a5f659e2d2134206c4d4906cafb71eb6c3443c34dcf4d9",
+      "length": 120,
+      "size": 138
+    },
+    "random-9": {
+      "commands": 25,
+      "expected": "9ca77d906485f9eb40fdb6508345b04d6c1126e0a0dbe7beba0c1fb7ade06ac4",
+      "input": "110ca398a9658e0ffbf70e35e25bd7b29f06796a34bc08c36d74022ef7fddda8",
+      "length": 139,
+      "size": 167
+    },
+    "visible-0": {
+      "commands": 5,
+      "expected": "4053925dbe214231d3ffc105b1883e223dfaf7ca5636b13e5fc941afd46febc1",
+      "input": "7417bf08d7c8fc149cf03da35d5668788efed6f09a6c9efb2fcfc06e9652cdcc",
+      "length": 19,
+      "size": 32
+    },
+    "visible-1": {
+      "commands": 6,
+      "expected": "7eafcd7baaf214c4905a99c2333bfa99ab71d66170eae43376be5a51f58ec827",
+      "input": "723b57061862c563c85f5ab067e4cd9ce31a43a1b7d2733ac7b7b75d8e67f315",
+      "length": 22,
+      "size": 25
+    },
+    "workload": {
+      "commands": 50000,
+      "expected": "1b65a3c1be9ec7e0de97df53ab1c0ae657824f08c75ba3907df5057148e326eb",
+      "input": "ba7e0f61b08ba972fc7f5edb798a602bda4ed4449067da09e4622d91dd2ae6a6",
+      "length": 317660,
+      "size": 425610
+    }
+  },
+  "tickets": {
+    "edge-0": {
+      "commands": 8,
+      "expected": "ec6336d4b76b17e27d447b06c57b387862e1db40bc3ffb402fc857d9a9acf44d",
+      "input": "b5ed9b5cc5a11bcb56a41fcf8339acd68d80c20f52e0b4dd32e089b044914e42",
+      "length": 40,
+      "size": 74
+    },
+    "edge-1": {
+      "commands": 9,
+      "expected": "b1d6b165cdaaea73be54019c6298ca3ac064c0e3a76ddb8da4a15c781484e262",
+      "input": "fa2403cf5715869c341e1709740f201557b4e3d9e32a4492fd418b7600030c1a",
+      "length": 26,
+      "size": 73
+    },
+    "empty": {
+      "commands": 0,
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "length": 0,
+      "size": 0
+    },
+    "random-0": {
+      "commands": 16,
+      "expected": "dccca581e19fc9bc083dd9211f7b85cb466c68c338b8d316e777f85f4318f9e4",
+      "input": "87c8813fa1a59426dd970562732b3356f9503ee05c933d4e1012a6b0bf590f7e",
+      "length": 58,
+      "size": 160
+    },
+    "random-1": {
+      "commands": 17,
+      "expected": "cc694458ed44a637ca46ee09218c9093b391938c07546dbcb62b7195cc765a06",
+      "input": "84d9cd1d065bdaec13c47967b38623d1d306ee59e82a8030aaa62a4ec79856c3",
+      "length": 68,
+      "size": 180
+    },
+    "random-10": {
+      "commands": 26,
+      "expected": "9d8f029e7b286f50c3ca926479b76c4464b8c7051e900c79d9725b87da4da378",
+      "input": "b2c61cdc78e44338dee86a912a95f90b532c28f822dea776afe242a1665be28d",
+      "length": 97,
+      "size": 245
+    },
+    "random-11": {
+      "commands": 27,
+      "expected": "550bf32ccc1c77951c17e6da5a3c5729ddad530e08ca2a43826f9d2841b9b882",
+      "input": "d83c89414d1f69905f2d5ffedc426deb1a2dce3b1eb12ac46517c8c058dabc16",
+      "length": 122,
+      "size": 271
+    },
+    "random-12": {
+      "commands": 28,
+      "expected": "002953d1733604de1cc21a1e4ddeb40863b761d1c192a6ab79abcefa95b7d76b",
+      "input": "75af037eb192d6ef8fe8a38c9e3f5fa9519d3494817c2e757c7bd15e80d766bf",
+      "length": 126,
+      "size": 271
+    },
+    "random-13": {
+      "commands": 29,
+      "expected": "722fb23e730e996c8fd1c20e97f1c15da28c0d20bad233a06d017bcb1003494e",
+      "input": "c38bf9d8ee6c4536a04385076b7eb04f0d2e1e83a8954f0967b5ebd7acaa8774",
+      "length": 112,
+      "size": 267
+    },
+    "random-14": {
+      "commands": 30,
+      "expected": "5ecb1432c47f778b66a4e8e5df63a774a3f34890835bed16a857dc33cf6034a2",
+      "input": "b95383b9c8620002d08be885f71ca8bf16624ec052dfb733236dc8f59cf7c500",
+      "length": 121,
+      "size": 288
+    },
+    "random-15": {
+      "commands": 31,
+      "expected": "ce120f0cbf1209e9aac43af0ff8e2b2f93343032beece79a66e07c5b1ba64b23",
+      "input": "c2bf8d8b25fbe0a6bde65642d90e12691451ad27327f39acf73e082db2465e21",
+      "length": 112,
+      "size": 311
+    },
+    "random-2": {
+      "commands": 18,
+      "expected": "31c2861361d20e366d3aa1815608b1e27e89b5dcc33df9264b509000a77a3fa5",
+      "input": "7734007c34eadb0078e782c80c057e5eda788cc51ce360ac24839be80579e463",
+      "length": 62,
+      "size": 178
+    },
+    "random-3": {
+      "commands": 19,
+      "expected": "0a1728e12ba485500ea549b0523f755f4f0bd32516fd7e4acf8a913d24925038",
+      "input": "b43abe5711bf1150eee64328191887089bff9c953ec462302e6d860d4a2b606a",
+      "length": 71,
+      "size": 182
+    },
+    "random-4": {
+      "commands": 20,
+      "expected": "89eb4c2795c7694218049b9417f36a9336a0eb31292a4d21cc565ff1c866c1b5",
+      "input": "ebab3e5e4fff282ddbbd5a35411f3fc30609da1b25d6d02e632a39efa18e7b01",
+      "length": 76,
+      "size": 204
+    },
+    "random-5": {
+      "commands": 21,
+      "expected": "31c580641e526050fd7ed55460f3d837ae4be005b7a6ea324ab679f6d33981d2",
+      "input": "ccf966364cdfb5ff093bf26da714772f0db9db407fa67439c480db14121346c6",
+      "length": 74,
+      "size": 184
+    },
+    "random-6": {
+      "commands": 22,
+      "expected": "ce61d664d7d18a4f450885debc1c185f3908edb2e0d4ad810216c8cb21f7bc31",
+      "input": "6e3f4b7ad27efd225856ff7eae061dbd540c08ce1333838ae7944e2efc76134f",
+      "length": 101,
+      "size": 206
+    },
+    "random-7": {
+      "commands": 23,
+      "expected": "d541f688b79c6995f4a16ed9398b13659bd8013094d779840b0934b2ce0e8e6f",
+      "input": "209e9e5c3d3e7341d77859cec05f61e6d60eec9a5eb6d0704544f01fc97ff768",
+      "length": 82,
+      "size": 216
+    },
+    "random-8": {
+      "commands": 24,
+      "expected": "6f9567c4be198b58f107ad3171536f3719fa98f8c356629683fa9e3367ff86a6",
+      "input": "5845491b54065e02c423c52a0cc84d2f3362fd05a8d8971826b8c9ec13b6d1e4",
+      "length": 75,
+      "size": 248
+    },
+    "random-9": {
+      "commands": 25,
+      "expected": "8e4eeb0bf2fc0d22d0055a77af0dfff238488ca64f76cf52622e783284458e00",
+      "input": "8d76d1c28aa889245464ab3d3773af02221485b8336327087654603c7f115da5",
+      "length": 85,
+      "size": 246
+    },
+    "visible-0": {
+      "commands": 6,
+      "expected": "93e9a3a8c494a81217cb92dbac03ed4b66e3c8e1ee44071579a7746023040581",
+      "input": "81ef1484fe307d1bbd2769e6dc2d583bc0f8541781ddb288117706e9e39f7786",
+      "length": 14,
+      "size": 44
+    },
+    "visible-1": {
+      "commands": 5,
+      "expected": "9ba7bdeb987181b076b6906663fe11330a3758b48571e3d18743cc42b5d61f5b",
+      "input": "9fcb216f5d9f1c8979377e041b3c9be24d91347c81b62f89cd20f994f0b04bc6",
+      "length": 23,
+      "size": 37
+    },
+    "workload": {
+      "commands": 2000,
+      "expected": "6847c0a966e2fabad3909a43b67506c4b91b2d70982a88063e9a52d14602f844",
+      "input": "e89d3eecf24a7ca1bc571f3133605352690e1c3038a50b3720259165e6b80d6a",
+      "length": 9954,
+      "size": 22138
+    }
+  }
+}
