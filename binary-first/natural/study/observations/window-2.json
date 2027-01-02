@@ -1,0 +1,86 @@
+{
+  "index": 2,
+  "invocation": 1,
+  "model": {
+    "constraint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "elapsed_ns": 535063602494,
+    "engine": "local",
+    "fingerprint": "b13895-af9545a50",
+    "finish": "stop",
+    "guide": "8d7e5e6b6d771b556bde457a6564dc2ebac117b3af3ed0d2ad066d6d0534a865",
+    "parameters": {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      },
+      "max_tokens": 3600,
+      "model": "local",
+      "seed": 135017,
+      "stream": false,
+      "temperature": 0.25
+    },
+    "payload": "64d7bd0456d599b191dcf1cab31443345e280367a966b7717ec68c3ff7df69e1",
+    "request": "I am monitoring a sensor stream. The first integer is a positive window width k, at most 10000, followed by signed integer readings until EOF. Whitespace separates the numbers. Output the maximum sum of any k consecutive readings as a single line. If fewer than k readings arrive, print NA and a newline. Values fit in 64 bits.",
+    "text": "PROGRAM\nk = 0\nread_count = 0\nmax_sum = 0\ncurrent_sum = 0\nvalues = 0\n\nwhile true {\n  s = token()\n  if s == -1 {\n    break\n  }\n  values[read_count] = int(s)\n  read_count = read_count + 1\n}\n\nif read_count < k {\n  emit(\"NA\")\n  nl()\n  stop\n}\n\ncurrent_sum = 0\ni = 0\nwhile i < k {\n  current_sum = current_sum + values[i]\n  i = i + 1\n}\nmax_sum = current_sum\n\ni = k\nwhile i < read_count {\n  current_sum = current_sum - values[i - k] + values[i]\n  if current_sum > max_sum {\n    max_sum = current_sum\n  }\n  i = i + 1\n}\n\nprint(max_sum)\nnl()\nstop\nEND",
+    "timings": {
+      "cache_n": 1034,
+      "predicted_ms": 514442.142,
+      "predicted_n": 710,
+      "predicted_per_second": 1.3781919133677816,
+      "predicted_per_token_ms": 725.5883526093089,
+      "prompt_ms": 19606.369,
+      "prompt_n": 313,
+      "prompt_per_second": 15.964200204535578,
+      "prompt_per_token_ms": 62.64015654952076
+    },
+    "usage": {
+      "completion_tokens": 710,
+      "prompt_tokens": 1347,
+      "prompt_tokens_details": {
+        "cached_tokens": 1034
+      },
+      "total_tokens": 2057
+    }
+  },
+  "name": "window",
+  "outcome": {
+    "check_ns": 27338763,
+    "diagnostics": [],
+    "image": {
+      "actions": 39,
+      "application_bytes": 812,
+      "application_sha256": "ed113359c12b507f228299988b72e08416006aa5b1786d189f01f1c27b5248fa",
+      "branches": 9,
+      "file_bytes": 13314,
+      "library_bytes": 5122,
+      "literals": 1,
+      "sha256": "d358c606f361aab9aad05102f55a53c0bf368dc2519594e23e9cc9383e4b9bf5",
+      "tables": 1
+    },
+    "status": "MISMATCH",
+    "visible": [
+      {
+        "expected": "238903180cc104ec2c5d8b3f20c5bc61b389ec0a967df8cc208cdc7cd454174f",
+        "expected_status": 0,
+        "index": 0,
+        "observed": "\"0\\n\"",
+        "ok": false,
+        "status": 0,
+        "stdin": "502e9d808578afab036775585da1002c436ebf1e18a54fa54bb3f115335d4b7c",
+        "stdout": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "expected": "bbfba3d5733cf18f757f2c3c15aea94076a5dd4d4f11345027fef1dcd3a39955",
+        "expected_status": 0,
+        "index": 1,
+        "observed": "\"0\\n\"",
+        "ok": false,
+        "status": 0,
+        "stdin": "ec74186eea8c097f6bc8c97ac4fd7367b231b806675f51ca4ed85afd6e73a3bf",
+        "stdout": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    ]
+  },
+  "schedule": "ebb2151d6292f2bf648ddb10a13921258c7bbe8ff41a3144abc4988abc316b7d",
+  "since_start_ns": 1537010866851,
+  "started_ns": 3180412
+}

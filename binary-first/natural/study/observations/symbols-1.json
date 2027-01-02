@@ -1,0 +1,83 @@
+{
+  "index": 1,
+  "invocation": 1,
+  "model": {
+    "constraint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "elapsed_ns": 678718660063,
+    "engine": "local",
+    "fingerprint": "b13895-af9545a50",
+    "finish": "stop",
+    "guide": "8d7e5e6b6d771b556bde457a6564dc2ebac117b3af3ed0d2ad066d6d0534a865",
+    "parameters": {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      },
+      "max_tokens": 3600,
+      "model": "local",
+      "seed": 135016,
+      "stream": false,
+      "temperature": 0.15
+    },
+    "payload": "2126140d30d96e9281349f4711719ce8f2dadac2d87fd3f327c652d06cc1f2b2",
+    "request": "I need a report on Linux symbol sizes. My input has no headings. Every row is a name, a tab, a nonnegative decimal size in bytes, a tab, and an unrelated field. Count how many symbols have size at least 1024 and sum just those sizes. Output one line with the count, a tab and the sum. Use zeros if there are none.",
+    "text": "PROGRAM\ncount = 0\nsum = 0\nwhile true {\n  line = line()\n  if line == -1 {\n    break\n  }\n  fields = fields(line, \"\\t\")\n  if fields < 3 {\n    continue\n  }\n  size = int(part(line, \"\\t\", 1))\n  if size >= 1024 {\n    count = count + 1\n    sum = sum + size\n  }\n}\nprint(count)\nemit(\"\\t\")\nprint(sum)\nnl()\nstop\nEND",
+    "timings": {
+      "cache_n": 0,
+      "predicted_ms": 483369.391,
+      "predicted_n": 772,
+      "predicted_per_second": 1.5950534195078978,
+      "predicted_per_token_ms": 626.9382503242542,
+      "prompt_ms": 195288.629,
+      "prompt_n": 1042,
+      "prompt_per_second": 5.335692125730475,
+      "prompt_per_token_ms": 187.41711036468328
+    },
+    "usage": {
+      "completion_tokens": 772,
+      "prompt_tokens": 1042,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1814
+    }
+  },
+  "name": "symbols",
+  "outcome": {
+    "check_ns": 130163301,
+    "image": {
+      "actions": 20,
+      "application_bytes": 409,
+      "application_sha256": "881c78eeaf40b09c7bc604c440e54ccab48e6af6215c84358008797bd715baa5",
+      "branches": 6,
+      "file_bytes": 13314,
+      "library_bytes": 5122,
+      "literals": 1,
+      "sha256": "31ac37a4bdb8adcdf6c2fcfa2c1a556bd7a26e0937d9c54aab5f4c96fcad797c",
+      "tables": 0
+    },
+    "status": "MATCH",
+    "visible": [
+      {
+        "expected": "82987a2408751927d8052f73c7fad3255d8a3c2fa40ecbb1c588b3042ce0e1c8",
+        "expected_status": 0,
+        "index": 0,
+        "ok": true,
+        "status": 0,
+        "stdin": "c6284faf030cd4ab23e9f25c9476c7a900587f1512bbbd033d494a3f5cfda82a",
+        "stdout": "82987a2408751927d8052f73c7fad3255d8a3c2fa40ecbb1c588b3042ce0e1c8"
+      },
+      {
+        "expected": "4b14c7b5549e560a68e9c4daaae3fdb8a28fe32d0247050325e7c5a3b2b3271c",
+        "expected_status": 0,
+        "index": 1,
+        "ok": true,
+        "status": 0,
+        "stdin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "4b14c7b5549e560a68e9c4daaae3fdb8a28fe32d0247050325e7c5a3b2b3271c"
+      }
+    ]
+  },
+  "schedule": "ebb2151d6292f2bf648ddb10a13921258c7bbe8ff41a3144abc4988abc316b7d",
+  "since_start_ns": 678851936079,
+  "started_ns": 1597602
+}
