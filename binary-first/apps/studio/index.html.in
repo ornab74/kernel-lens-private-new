@@ -66,10 +66,14 @@
     <p class="caption">Separate batches of 256 queries on a pinned host CPU. Rates describe creation and checked export to memory-backed storage. They exclude program execution.</p>
   </div>
  </div>
- <div class="update"><div><h3>What changed in the revised writer</h3><p>It scans up to 16 bytes for a delimiter, skips constant sort digits and processes PNG checksums in larger groups. Try these revised binaries in the writer above.</p></div>
+ <div class="update"><div><h3>Second release</h3><p>It scans up to 16 bytes for a delimiter, skips constant sort digits and processes PNG checksums in larger groups.</p></div>
  <div><strong id="hostBundle"></strong><span>host execution speed ratio</span></div>
  <div><strong id="vmBundle"></strong><span>total guest instructions</span></div></div>
  <p class="caption" id="versionNote"></p>
+ <div class="update"><div><h3>Current table writer</h3><p>It scans entire fields in 16-byte windows and converts numbers two digits at a time. Try Summary or Histogram under Tables above.</p></div>
+ <div><strong id="tableRatio"></strong><span>median speed ratio vs second release</span></div>
+ <div><strong id="tableWins"></strong><span>primary queries faster than GCC</span></div></div>
+ <p class="caption" id="tableNote"></p>
 </section>
 <section id="kernel" class="study">
  <div class="sectionhead"><div><span class="tag">04 &nbsp; Linux socket filter</span><h2>What reaches the receiver</h2></div>

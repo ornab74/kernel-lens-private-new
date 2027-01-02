@@ -45,7 +45,9 @@ def inventory():
                         ("many/models", "dependencies"), ("many/validation", "sources"),
                         ("limits", "sources"), ("compact/training", "source"),
                         ("compact/validation", "dependencies"), ("wide/training", "sources"),
-                        ("wide/validation", "sources")):
+                        ("wide/validation", "sources"), ("table/training", "sources"),
+                        ("table/predictions", "sources"), ("table/verification", "sources"),
+                        ("table/schedule", "sources")):
         for name, digest in load(file+".json")[field].items():
             require(files[name] == digest, file+" differs from "+name)
     print("Verified", len(files), "files and registered source hashes")
@@ -79,6 +81,11 @@ def history(files):
          "many/times.json.gz"],
         ["timing/results.json", "wide/PLAN.md", "wide/training.json", "wide/DATA.md",
          "wide/inputs/sources.json", "wide/validation.json", "wide/schedule.json", "wide/results.json"],
+        ["wide/results.json", "table/PLAN.md", "table/training.json", "table/predictions.json",
+         "table/reader.py", "table/verification.json", "table/results.json"],
+        ["table/training.json", "table/data.json", "table/schedule.json", "table/host.json.gz"],
+        ["table/stats/app", "table/stats/recovered.c"],
+        ["table/histogram/app", "table/histogram/recovered.c"],
     ]
     for directory in ("kernel", "compact", "wide"):
         names = [p for p in files if p.startswith(directory+"/observations/")]
@@ -110,6 +117,8 @@ def evidence():
     import packed_results
     import studio
     import wide_results
+    from table import data as table_data, results as table_results
+    from table.panel import queries
     from support import store
     corpus()
     for key in NAMES:
@@ -130,6 +139,17 @@ def evidence():
     store(packed_results.HOME/"results.json", packed_results.compute(packed_results.FOLDER), False)
     many_bench.analyze()
     wide_results.main()
+    table_data.data()
+    predictions = unpack(ROOT/"table/queries.json.gz")
+    sources = unpack(ROOT/"table/recovery.json.gz")
+    require(sha(encoded(predictions)) == load("table/predictions.json")["records"] and
+            sha(encoded(sources)) == load("table/verification.json")["records"] and
+            len({r[3] for r in predictions}) == len(set(sources)) == len(predictions) == 4608,
+            "third table records")
+    for (i, spec, raw, parent), row, code in zip(queries(), predictions, sources, strict=True):
+        require(row[:3] == [i, sha(prompt(*spec)), sha(raw)] and len(code) == 64 and
+                (parent is None or row[4] == parent), "table inputs")
+    table_results.main()
     require(studio.OUTPUT.read_bytes() == studio.report().encode(), "browser presentation")
     print("Verified all saved execution counts, host comparisons and the offline studio")
 
@@ -175,7 +195,8 @@ def main():
         history(files)
     for script in ("writer.py", "chain_writer.py", "packed_writer.py", "many_writer.py", "wide_train.py"):
         run(script)
-    run("-m", "unittest", "test_apps", "test_revised")
+    run("-m", "table.train")
+    run("-m", "unittest", "test_apps", "test_revised", "test_table")
     run("certify.py")
     evidence()
     if args.browser:
@@ -187,7 +208,9 @@ def main():
                     ("packed_validate.py", "--tiny"), ("chain_eval.py",),
                     ("chain_validate.py", "--tiny", "--workers", workers),
                     ("wide_validate.py", "--rebuild", "--workers", workers),
-                    ("many_validate.py",), ("benchmark.py", "fixtures")):
+                    ("many_validate.py",), ("benchmark.py", "fixtures"),
+                    ("-m", "table.panel"), ("-m", "table.verify", "--rebuild", "--workers", workers),
+                    ("-m", "table.external")):
             run(*cmd)
     print("Proof replay passed")
 

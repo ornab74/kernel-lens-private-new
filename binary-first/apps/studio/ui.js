@@ -17,7 +17,7 @@ const tips={
   gate:'Predict a classic BPF policy for a private Linux datagram socket. This is a data file. Use the checked telemetry runner to attach it to its own socket.'
 };
 const quick={
-  pipe:[['Count large','column 2 | at least 1024 | count'],['Total bytes','column 2 | below 256 | sum'],['Round up','column 2 | plus 63 | divide 64 | times 64 | values']],
+  pipe:[['Summary','column 2 | at least 64 | divide 64 | stats'],['Histogram','column 2 | at least 64 | divide 64 | histogram'],['Count large','column 2 | at least 1024 | count'],['Round up','column 2 | plus 63 | divide 64 | times 64 | values']],
   find:[['Print matches','print matching lines ignoring case in 64k blocks: error'],['Count Linux','count matching lines ignoring case in 64k blocks: linux']],
   sort:[['Ascending','sort integers ascending, unique, plain, skip blanks in 4k blocks'],['All rows','sort integers descending, keep repeats, plain, skip blanks in 64k blocks']],
   http:[['Group by class','summarize http by class as tsv with totals, strict in 64k blocks'],['Tolerant CSV','summarize http by status as csv with ranges, skip malformed in 4k blocks']],
@@ -27,7 +27,7 @@ const quick={
 let current='pipe', mode='bytes', completed=null, sequence=0;
 const promptBox=$('#prompt');
 function setText(text){promptBox.value=text;refresh();}
-function choose(k,request=null) {
+function choose(k,request=null,previous=false) {
   current=k;$('#grammar').open=false;
   $$('#toolList button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.key===k));
   $('#quick').replaceChildren();
@@ -36,7 +36,8 @@ function choose(k,request=null) {
   if(k==='pipe'){
     child(phrases,'p','Start with column 1–65535. Add 1–128 operations with unsigned values up to 4294967295. Use a space, | and a space between steps.');
     child(phrases,'code',words.filter(w=>w.kind<2).map(w=>w.token.trim()).join(' · '));
-    child(phrases,'p','Use a positive value for divide and mod. Arithmetic wraps at 32 bits. Finish with values, annotate, count or sum.');
+    child(phrases,'p','Use a positive value for divide and mod. Arithmetic wraps at 32 bits. Finish with values, annotate, count, sum, stats or histogram.');
+    child(phrases,'p','Stats prints count, sum, minimum and maximum. Histogram counts each distinct result from 0 through 65,535 in numeric order. A larger result stops the program with status 2.');
   } else {
     child(phrases,'p','Pick one phrase per row. Click a phrase to replace that choice in a valid request.');
     DATA.language[k].forEach((pair,i)=>{
@@ -51,7 +52,7 @@ function choose(k,request=null) {
       }));
     });
   }
-  if(request!==null){promptBox.value=request;return refresh(true);}
+  if(request!==null){promptBox.value=request;return refresh(true,previous);}
   setText(DATA.examples[k]);
 }
 function paint(){
@@ -101,19 +102,24 @@ function pattern(digest){
     svg.append(c);
   }
 }
-async function refresh(recovered=false){
+async function refresh(recovered=false,previous=false){
   const iteration=++sequence, status=$('#status'), text=promptBox.value;
   completed=null;$('#native').disabled=$('#source').disabled=true;
   status.textContent='Checking the request…';
   $('#digest').textContent='';$('#kind').textContent='';$('#size').textContent='';
+  const descriptions={
+    histogram:'Count each result from 0 to 65,535. Print nonempty bins in order, with one tab between the result and its count. Larger values return status 2.',
+    stats:'Print the survivor count, sum, minimum and maximum, separated by tabs. An empty result has zero count and sum and two dashes for the extrema.'
+  };
   $('#summary').textContent=current==='pipe' && text!==DATA.examples.pipe?
-      'Select a column, transform each unsigned value in order and choose what to output. Rejected rows stop at the first failed condition.':tips[current];
+      (descriptions[text.split(' | ').at(-1)] || 'Select a column, transform each unsigned value in order and choose what to output. Rejected rows stop at the first failed condition.'):tips[current];
   try {
-    const prediction=await predict(text);
+    const prediction=await predict(text,previous);
     if(iteration!==sequence)return;
     need(prediction.info.key===current,'Select '+names[prediction.info.key]+' for this request.');
     completed=prediction;
     status.dataset.error='false';status.textContent=recovered===true?'✓  Recovered the request and C from this file':'✓  Decoded request matches your prompt';
+    if(prediction.info.previous)status.textContent='✓  Recovered the earlier table program. Editing uses the current writer.';
     $('#native').disabled=$('#source').disabled=false;
     $('#digest').textContent=prediction.digest;
     $('#native').textContent=current==='gate'?'Download BPF ↓':'Download ELF ↓';
@@ -149,10 +155,10 @@ $('#image').onchange=async event=>{
     if(raw.length===4608){
       try{info=await decodePipe(raw);}catch(_){info=await decodeFixed(raw,digest);}
     }else info=await decodeFixed(raw,digest);
-    const check=await predict(info.text);
+    const check=await predict(info.text,info.previous);
     need(check.raw.length===raw.length&&check.raw.every((v,i)=>v===raw[i]));
     if(id!==sequence)return;
-    mode='c';await choose(info.key,info.text);
+    mode='c';await choose(info.key,info.text,info.previous);
   }catch(_){
     if(id!==sequence)return;
     $('#status').dataset.error='true';
@@ -194,6 +200,10 @@ $('#saveRate').textContent=fmt(STATS.batch.checked.per_second);
 $('#hostBundle').textContent=STATS.fresh.speedup.toFixed(2)+'×';
 $('#vmBundle').textContent=pct(STATS.guest.total.change);
 $('#versionNote').textContent='Revised vs original across six new workloads. Speed is the paired ratio of summed host execution times. Kernel instructions alone changed by '+pct(STATS.guest.kernel.change)+'. The ARM64 symbol report ran '+STATS.symbols.toFixed(2)+'× as fast as before. On the original 16 table queries, the revised version beat the GCC rebuild on '+STATS.pipeWins+' of 16.';
+const tableStudy=STATS.table;
+$('#tableRatio').textContent=tableStudy.primary.second.median.ratio.toFixed(2)+'×';
+$('#tableWins').textContent=tableStudy.primary.gcc.wins+' / '+tableStudy.primary.gcc.workloads;
+$('#tableNote').textContent='The current table writer beat the GCC rebuild on '+tableStudy.all.gcc.wins+' of '+tableStudy.all.gcc.workloads+' jobs. It won '+tableStudy.aggregate.gcc.wins+' of the six new aggregate cases. Across all 31 jobs the paired ratio of summed times was '+tableStudy.all.gcc.bundle.ratio.toFixed(3)+'× relative to GCC at -O2.';
 for(const key of ['nginx','0','10','25','50','75','90','100'])child($('#rate'),'option',key==='nginx'?'Nginx errors':key+'% rejected').value=key;
 function impact(){
   const item=STATS.sockets[$('#rate').value], rows=item.single.compact_vs_none;

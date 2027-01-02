@@ -1,6 +1,6 @@
 /* Offline numerical inference and static C recovery. No native code is executed here. */
 const bytes = text => Uint8Array.from(atob(text), s => s.charCodeAt(0));
-const fixedData = bytes(DATA.fixed), pipeData = bytes(DATA.pipe);
+const fixedData = bytes(DATA.fixed), pipeData = bytes(DATA.pipe), previousData = bytes(DATA.previous);
 const encoder = new TextEncoder(), decoder = new TextDecoder();
 const hex = a => Array.from(a, n => n.toString(16).padStart(2, '0')).join('');
 const sha = async a => hex(new Uint8Array(await crypto.subtle.digest('SHA-256', a)));
@@ -47,9 +47,9 @@ const words=[];
 for(let p=4624;pipeData[p];p+=192){
   words.push({p,token:decoder.decode(pipeData.slice(p+1,p+1+pipeData[p])),kind:pipeData[p+31]});
 }
-function project(target,at,row,n) {
+function project(target,at,row,n,table) {
   const features=[1,n&255,(n>>>8)&255,(n>>>16)&255,n>>>24];
-  const model=view(pipeData), block=[];
+  const model=view(table), block=[];
   for(let k=0;k<16;k++){
     let y=0;
     for(let j=0;j<5;j++) y+=features[j]*model.getInt16(row.p+32+j*32+k*2,true);
@@ -61,8 +61,9 @@ function project(target,at,row,n) {
   target.set(block.slice(0,size),at);
   return at+size;
 }
-function pipe(text) {
-  const seq=text.split(' | '), raw=pipeData.slice(0,4608);
+function pipe(text,previous) {
+  const matrix=previous?previousData:pipeData;
+  const seq=text.split(' | '), raw=matrix.slice(0,4608);
   need(seq.length>=3 && seq.length<=130,'Use one column, 1–128 steps and a final output, separated by “ | ”.');
   let pc=1536;
   seq.forEach((s,i)=>{
@@ -70,15 +71,16 @@ function pipe(text) {
     const row=words.find(w=>w.kind===2?s===w.token:s.startsWith(w.token));
     need(row && (last?row.kind===2:i===0?row.kind===3:row.kind<2),'Check step '+(i+1)+' against the available phrases.');
     if (last) {
-      raw.set(pipeData.slice(4608,4610),pc);
-      project(raw,1488,row,0);
+      need(row.p < matrix.length && matrix[row.p]!==0,'This output requires the current table writer.');
+      raw.set(matrix.slice(4608,4610),pc);
+      project(raw,1488,row,0,matrix);
       return;
     }
     const value=s.slice(row.token.length), n=Number(value);
     need(/^(0|[1-9][0-9]{0,9})$/.test(value) && n<=(i?4294967295:65535) && (row.kind===0||n>0),
          'Check the unsigned decimal value at step '+(i+1)+'. Columns and divisors must be positive.');
-    if(i===0) project(raw,1472,row,n);
-    else pc=project(raw,pc,row,n);
+    if(i===0) project(raw,1472,row,n,matrix);
+    else pc=project(raw,pc,row,n,matrix);
   });
   return raw;
 }
@@ -101,7 +103,7 @@ function takeOperation(a,p) {
 }
 
 async function decodePipe(raw) {
-  const col=u32(raw,1474), out=['values','annotate','count','sum'][u32(raw,1490)];
+  const col=u32(raw,1474), out=['values','annotate','count','sum','stats','histogram'][u32(raw,1490)];
   need(col>0&&col<65536&&out&&raw[1472]===65&&raw[1473]===185&&raw[1478]===195);
   need(raw[1488]===65&&raw[1489]===186&&raw[1494]===195);
   const clean=raw.slice(), steps=[], spans=[[1472,7,'column '+col],[1488,7,'output '+out]];
@@ -115,8 +117,9 @@ async function decodePipe(raw) {
     p+=n;
   }
   clean.fill(0,1536,p+2);
-  need(steps.length && await sha(clean)===DATA.base.pipe,'Unrecognized TSV runtime.');
-  return {key:'pipe',col,out,steps,spans,
+  const base=await sha(clean),previous=base===DATA.base.pipe && u32(raw,1490)<4;
+  need(steps.length && (previous||base===DATA.tableBase),'Unrecognized TSV runtime.');
+  return {key:'pipe',col,out,steps,spans,previous,
           text:['column '+col,...steps.map(x=>x.join(' ')),out].join(' | ')};
 }
 
@@ -180,7 +183,8 @@ function cSource(raw,info,digest) {
   }
   if(k!=='gate')lines.push(DATA.source.runtime);
   if(k!=='gate'&&k!=='png')lines.push(DATA.source.lines);
-  lines.push(DATA.source[k]);
+  const aggregate=k==='pipe' && ['stats','histogram'].includes(info.out);
+  lines.push(aggregate?DATA.source.aggregate:DATA.source[k]);
   let result=lines.join('\n')+'\n';
   if(k==='pipe')result=result.replace('/* RECOVERED OPERATIONS */',info.steps.map(statement).join('\n    '));
   if(k==='gate'){
@@ -194,11 +198,11 @@ function cSource(raw,info,digest) {
   return result;
 }
 
-async function predict(text) {
+async function predict(text,previous=false) {
   need(text && /^[ -~]+$/.test(text) && text.length<4095,'Use a single line of printable ASCII text.');
   need(window.crypto && crypto.subtle,'Open this saved page locally in Chromium or Firefox to enable checksum verification.');
   const chain=text.startsWith('column ');
-  const raw=chain?pipe(text):fixed(text), digest=await sha(raw);
+  const raw=chain?pipe(text,previous):fixed(text), digest=await sha(raw);
   const info=chain?await decodePipe(raw):await decodeFixed(raw,digest);
   need(info.text===text,'Readback did not match your request.');
   return {raw,digest,info,source:cSource(raw,info,digest)};

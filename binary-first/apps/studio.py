@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 
 from language import DEFAULTS, LANGUAGE, ROOT, choices, command, name, require
 from packed_reader import COLUMNS
+from table.reader import BASE as TABLE_BASE
 from wide_reader import BASE, RULES
 
 STUDIO = ROOT/"studio"
@@ -25,8 +26,11 @@ def data():
     # Directory enumeration differs across Git, ZIP extraction and filesystems.
     examples = {p.name: (p/"prompt.txt").read_text().strip() for p in sorted((ROOT/"examples").iterdir())}
     templates = {p.stem: p.read_text().strip() for p in sorted((ROOT/"source").glob("*.inc"))}
+    templates["aggregate"] = (ROOT/"table/aggregate.inc").read_text().strip()
     payload = dict(fixed=b64encode((ROOT/"wide/proof-apps").read_bytes()[4096:]).decode(),
-                   pipe=b64encode((ROOT/"wide/proof-pipe").read_bytes()[4096:]).decode(),
+                   previous=b64encode((ROOT/"wide/proof-pipe").read_bytes()[4096:]).decode(),
+                   pipe=b64encode((ROOT/"table/proof-table").read_bytes()[4096:]).decode(),
+                   tableBase=TABLE_BASE,
                    source=templates, rules=RULES, base=BASE, language=LANGUAGE, examples=examples,
                    policies=policies, instructions=["Frame length", "Check length", "Header word",
                        "Minimum level", "Maximum level", "Device and event", "Subtract lower bounds",
@@ -43,6 +47,7 @@ def identities():
     from chain import prompt
     from chain_cases import panel
     from evidence import load
+    from table.panel import queries
     from support import h
     from wide_reader import source
     records = read("wide/validation.json")["fixed"]
@@ -53,20 +58,28 @@ def identities():
             ref = (records if k != "gate" else policies)[key]
             yield [command(k, bits, DEFAULTS[k][1]).decode(), ref["policy" if k == "gate" else "elf"], ref["source"]]
     for (_, _, spec, _), (elf, code) in zip(panel(), load(ROOT/"wide/queries.json.gz"), strict=True):
-        yield [prompt(*spec).decode(), elf, code]
+        yield [prompt(*spec).decode(), elf, code, True]
+    files = load(ROOT/"table/queries.json.gz")
+    recovery = load(ROOT/"table/recovery.json.gz")
+    for (_, spec, _, _), row, code in zip(queries(), files, recovery, strict=True):
+        yield [prompt(*spec).decode(), row[3], code]
+    for example in ("stats", "histogram", "annotate"):
+        folder = ROOT/"table"/example
+        yield [(folder/"prompt.txt").read_text().strip(), h((folder/"app").read_bytes()),
+               h((folder/"recovered.c").read_bytes())]
     for folder in sorted((ROOT/"examples").iterdir()):
         k = folder.name
         app = ROOT/("compact/admit.cbpf" if k == "gate" else f"wide/examples/{k}/app")
         raw = app.read_bytes()
-        yield [(folder/"prompt.txt").read_text().strip(), h(raw), h(source(raw))]
+        yield [(folder/"prompt.txt").read_text().strip(), h(raw), h(source(raw)), k == "pipe"]
 
 
 def test_engine(page):
     rows = list(identities())
     for i in range(0, len(rows), 128):
         result = page.evaluate("""async rows => {
-          for (const [q,h,c] of rows) {
-            const r=await predict(q), got=await sha(encoder.encode(r.source));
+          for (const [q,h,c,previous] of rows) {
+            const r=await predict(q,previous), got=await sha(encoder.encode(r.source));
             if(r.digest!==h||got!==c)return [q,r.digest,h,got,c,r.source.slice(0,340)];
           }
           return null;
@@ -98,12 +111,14 @@ def report():
     first = read("timing/results.json")["groups"]
     wide = read("wide/results.json")
     packed = read("compact/results.json")["results"]
+    tables = read("table/results.json")["groups"]
     stats = dict(first={k: dict(prompts=o["prompts"], median=o["median"]) for k, o in first.items()},
                  batch=read("many/results.json")["results"]["256"],
                  guest=wide["guest"]["changes"]["bundle"],
                  fresh=wide["host"]["fresh_bundle"]["original"],
                  symbols=wide["host"]["cases"]["fresh-symbols"]["speedup"]["original"],
                  pipeWins=wide["host"]["groups"]["pipe"]["ratios"]["gcc"]["faster"],
+                 table={key: tables[key] for key in ("primary", "all", "aggregate")},
                  sockets={k: dict(retained=x["retained"], packets=x["packets"],
                                   single={"compact_vs_none": x["single"]["compact_vs_none"]})
                           for k, x in packed.items()})
@@ -132,10 +147,15 @@ def browser_test(html, screenshots=None):
             tab.set_viewport_size({"width": 390, "height": 930})
             tab.screenshot(path=screenshots/"phone.png")
         test_engine(tab)
-        for p in sorted((ROOT/"examples").iterdir()):
-            k = p.name
+        samples = [(p.name, p) for p in sorted((ROOT/"examples").iterdir())]
+        samples += [("pipe", ROOT/"table"/x) for x in ("stats", "histogram")]
+        for k, p in samples:
             tab.locator(f'[data-key="{k}"]').click()
+            text = (p/"prompt.txt").read_text().strip()
+            if p.name in ("stats", "histogram"):
+                tab.locator("#prompt").fill(text)
             tab.wait_for_function("k=>completed?.info.key===k", arg=k)
+            tab.wait_for_function("q=>completed?.info.text===q", arg=text)
             for field in ("bytes", "c", "run"):
                 tab.locator(f'[data-mode="{field}"]').click()
                 require(len(tab.locator("#inspector").inner_text()) > 50, "short inspection")
@@ -145,6 +165,8 @@ def browser_test(html, screenshots=None):
                 dest = Path(d)/(k+button)
                 event.value.save_as(dest)
                 folder = ROOT/"compact" if k == "gate" else ROOT/"wide/examples"/k
+                if k == "pipe":
+                    folder = ROOT/"table/annotate" if p.name == "pipe" else p
                 expected = folder/("recovered.c" if button == "source" else
                                    "admit.cbpf" if k == "gate" else "app")
                 require(dest.read_bytes() == expected.read_bytes(), ("file download", k, button))
@@ -170,6 +192,11 @@ def browser_test(html, screenshots=None):
             tab.wait_for_selector("#native:disabled")
             require(tab.locator("#source").is_disabled() and not tab.locator("#digest").inner_text(),
                     "invalid prompt left stale downloads")
+        previous = ROOT/"wide/examples/pipe/app"
+        tab.locator("#image").set_input_files(previous)
+        tab.wait_for_function("()=>completed?.info.previous===true")
+        require(tab.locator("#digest").inner_text() == sha256(previous.read_bytes()).hexdigest(),
+                "import changed the earlier table program")
         tab.locator('[data-key="pipe"]').click()
         tab.wait_for_selector("#native:enabled")
         tab.locator('[data-mode="bytes"]').click()
@@ -199,7 +226,7 @@ def browser_test(html, screenshots=None):
             }""")
         require(not errors, errors)
         b.close()
-        print(checks, "responsive chart states, 12 matching downloads, no remote requests")
+        print(checks, "responsive chart states,", 2*len(samples), "matching downloads, no remote requests")
 
 
 def main():

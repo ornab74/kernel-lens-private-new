@@ -25,7 +25,7 @@ class Revised(unittest.TestCase):
     def test_known_sources(self):
         for folder in sorted((ROOT/"wide/examples").iterdir()):
             text = (ROOT/"examples"/folder.name/"prompt.txt").read_text().strip()
-            _, program = write(text)
+            _, program = write(text, second=True)
             self.assertEqual(program, (folder/"app").read_bytes())
             self.assertEqual(describe(program)[1].source(program), (folder/"recovered.c").read_bytes())
             for i in (0, 330, 4095, 4160, 4607):
