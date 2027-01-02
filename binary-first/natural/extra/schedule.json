@@ -1,0 +1,156 @@
+{
+  "attempts": 3,
+  "files": {
+    "PLAN.md": "402bcd93301f5d2e35d3fe7ca4a33b600dddb72f2ac4955902840c3d3290db2a",
+    "answers.py": "30bbc4b87256f154f21f4254e212755a3b286836b75e4381f8c0a5306170a338",
+    "assisted/initial.json": "1598a833208dc72f60430138482d3691dbf128a998340f15adadf3e07ec948af",
+    "baseline.py": "99d93f9ed3d6d31fbf195aca29834a3a0891513c9ceded44ecd66269c04810cf",
+    "cases.json": "2a762d7983bb99a2e1e70872dfa858dc8b1634cc891c26b8516fdde2ac121df9",
+    "collect.py": "1ea7193edf73a5ad68becbc60322807a59c812de0a402b8df3b938265cfa1bc3",
+    "data.py": "acbc44ab514221a4293be096a8e6e25eb960aa18879eae181a20332994dc0bc7",
+    "requests.py": "489ffa99caa95d21fc4be8e8df774b4f9728242aa9d3675e7585aa8814854df8",
+    "verify.py": "d5b3085f75b408ed9c7ebdbfc6c6a72ee8c5980b0585e7efe737c31966fd8f6b"
+  },
+  "order": [
+    "grayturn",
+    "routesum",
+    "footprint",
+    "bootgap",
+    "csvjson",
+    "transact",
+    "linediff",
+    "subtitles"
+  ],
+  "primary": "ebb2151d6292f2bf648ddb10a13921258c7bbe8ff41a3144abc4988abc316b7d",
+  "prompts": {
+    "bootgap": {
+      "language": "\u4e2d\u6587",
+      "payload": "96446b77d5fa4d2ec7e4caa275900452662344ae41f905a1a3129fcf1802cf83",
+      "visible": [
+        [
+          "cac7d679813684d39d41213633d21e7f990ed7e10af4f4cf2a27fd2be36be5ec",
+          0,
+          "afbb4f0f69f4393607fad63286814e972aef749aa38759e184c7a3a53677e0a6"
+        ],
+        [
+          "e2294a78c7fd235d7849bc43f7c04a5134b35fbe926e0909c5b6287b49dd0ee6",
+          0,
+          "bbfba3d5733cf18f757f2c3c15aea94076a5dd4d4f11345027fef1dcd3a39955"
+        ]
+      ]
+    },
+    "csvjson": {
+      "language": "English",
+      "payload": "09144e03fbe936e7391e98252ad356bcc63a39493b7a553064c23cb7f0a588b2",
+      "visible": [
+        [
+          "fb15a134451e868bed55ea1304a4a20dee2b6629848e91339dfa432c9ec28fd7",
+          0,
+          "11608adec82b601745efa1f0aa4152d25ae4ca2560d5a04ea093ce372dd73aa6"
+        ],
+        [
+          "7798cd0948603525457f3d713a618f1d4451f8d1f32d5ea769316d9648a46bb4",
+          0,
+          "921fccbac50d54bf73bb1536b92335643c26f68d397560102d14961838d9c00e"
+        ]
+      ]
+    },
+    "footprint": {
+      "language": "Fran\u00e7ais",
+      "payload": "0e47f6cc969e8c42a411eb1f9da885d7c6ff8099d2a6d18773205e0134e8a523",
+      "visible": [
+        [
+          "7aecfd91cefd10c96386dbbb93ea11fc03db03cf999c60a0a0f1bc272d799d61",
+          0,
+          "9f01928ceb7564c6a1801148ba6b2ea05dace14c49c431c135593048495ee61c"
+        ],
+        [
+          "11fc21c6005df15e0eedd27ff9e7394fa05ba9fcbb756f4a25a828c6f865436b",
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ]
+      ]
+    },
+    "grayturn": {
+      "language": "English",
+      "payload": "29b803a42eacb05c26fdb1248bf045217dfccb70db3e18e77f5c409c5eac82ae",
+      "visible": [
+        [
+          "b7a464a9032f045c93a1761df45bf2bf74461d7818fd9d44ccf8e0505011d9e8",
+          0,
+          "48b37610227e89674e9022f68936822c87f94f97e143315813cd06fb143a569a"
+        ],
+        [
+          "cee3d8d1b0a971ed3828b7c4b504e36809038b34b2d58af024f678f5e56a2a0e",
+          0,
+          "8752523e078cb31f85fe42e3d1bba9343a6162125b0118b656fc97c334ca1023"
+        ]
+      ]
+    },
+    "linediff": {
+      "language": "Deutsch",
+      "payload": "b62ce3e5fe2d943b01df28b44a2387af15bdfd970a87e3c87b03a43d9b9fecf9",
+      "visible": [
+        [
+          "3030b2d831641b61e69320978c88ae2d258805e8247977377c5ababbc2a41929",
+          0,
+          "c480bcf2df72583bf50f6016c6c2797acb8e82616fee56cbc87bb0a26797d2bf"
+        ],
+        [
+          "c2ee87af9481c9f59d7f1b73217f1f40a69aa67f86ea5a0c6b0744f60097aefa",
+          0,
+          "26257cc348e1bf53b952b61e76624606355bc5d603e85dc2ff8a8877bbb9d0a8"
+        ]
+      ]
+    },
+    "routesum": {
+      "language": "Espa\u00f1ol",
+      "payload": "cf81da6e593869cebd061474457428722f82401c6ab293ddd45bd3973b9c6208",
+      "visible": [
+        [
+          "87d19383c4ec617c383260a304985a2604113405a0390cf1ca4261e520d81b1e",
+          0,
+          "7a9eea7cbb887c7d0c93ed4124f66a6b4e0859a7c6db219d1b67f90a5c96f63b"
+        ],
+        [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ]
+      ]
+    },
+    "subtitles": {
+      "language": "English",
+      "payload": "7ca06167461fbed4ebcf0bd58a3ba4062586a86f22fe50f9f703255fc65f65cf",
+      "visible": [
+        [
+          "e1f78b291dc31335a1f11fd6bf93c0209f95e470b5390bd0951ecaef47259e18",
+          0,
+          "bdbc0c510b42c9311711692a27361e0378ff374c31952642677c1876652ccdd0"
+        ],
+        [
+          "0fc9834d8a6f0adb2ed5f13e65e3cad65e2c4b5d2519df039b388bd64c772896",
+          0,
+          "676d4a7aa3be2e719b40ae24cd690b9d1f5b2e5f086531f2a10360068c47d8c1"
+        ]
+      ]
+    },
+    "transact": {
+      "language": "English",
+      "payload": "7391ed565acecc87bdfafa17843a505be3905de844e044d06738fceb5a50c142",
+      "visible": [
+        [
+          "583b5810f83131e77ddbb28c3fc3032bd5610241cda52498446f8204afa537a8",
+          0,
+          "ac3dc235f4f022e88829a9e72e8663e578d94b2b9ae56b1a01b16aea1ae9a78a"
+        ],
+        [
+          "9a50e028da8510aead86386c351b7da8bc09d256ce14714014eb31ef183b8624",
+          0,
+          "50ccd8b8c22971bba242cd52f7bdf0d63882ec46dd4f64d8a4a329232272bd9f"
+        ]
+      ]
+    }
+  },
+  "workers": 4
+}

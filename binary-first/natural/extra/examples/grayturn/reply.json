@@ -1,0 +1,3 @@
+{
+  "text": "PROGRAM\nmagic = line()\ndims = line()\npeak = line()\nwidth = int(part(dims, \" \", 0))\nheight = int(part(dims, \" \", 1))\nbase = len(magic) + len(dims) + len(peak) + 3\nemit(\"P5\\n\")\nprint(height)\nput(32)\nprint(width)\nemit(\"\\n255\\n\")\nx = 0\nwhile x < width {\n    y = height - 1\n    while y >= 0 {\n        offset = base + 3 * (y * width + x)\n        value = 77 * byte(offset) + 150 * byte(offset + 1) + 29 * byte(offset + 2)\n        put((value + 128) / 256)\n        y = y - 1\n    }\n    x = x + 1\n}\nEND\n"
+}

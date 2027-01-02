@@ -1,0 +1,7 @@
+SET x 1
+BEGIN
+SET x 2
+GET x
+ROLLBACK
+GET x
+COUNT

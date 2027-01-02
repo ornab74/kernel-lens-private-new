@@ -1,0 +1,3 @@
+{
+  "text": "PROGRAM\nwhile true {\n    s = line()\n    if s == -1 {break}\n    put(91)\n    put(34)\n    i = 0\n    quoted = 0\n    while i < len(s) {\n        c = char(s,i)\n        i = i + 1\n        if c == 34 {\n            if quoted == 1 && char(s,i) == 34 {\n                put(92)\n                put(34)\n                i = i+1\n            } else {\n                quoted = 1 - quoted\n            }\n        } else if c == 44 && quoted == 0 {\n            put(34)\n            put(44)\n            put(34)\n        } else {\n            if c == 92 {put(92)}\n            put(c)\n        }\n    }\n    put(34)\n    put(93)\n    nl()\n}\nEND\n"
+}

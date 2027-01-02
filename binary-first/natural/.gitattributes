@@ -1,0 +1,5 @@
+# SRT records require a blank line after the final cue.
+**/subtitles/input whitespace=-blank-at-eof
+**/subtitles/expected whitespace=-blank-at-eof
+**/app binary
+lib/service.bin binary
