@@ -1,0 +1,223 @@
+{
+  "backend": "b13895-af9545a50",
+  "dependencies": {
+    "llama.tar.gz": [
+      "https://github.com/ggml-org/llama.cpp/releases/download/b13895/llama-b13895-bin-ubuntu-x64.tar.gz",
+      "81ceae9d635a396eb11a4e4d57249a70f5a59861aa32b8f43ff191abae753ae3"
+    ],
+    "q9.gguf": [
+      "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/resolve/3885219b6810b007914f3a7950a8d1b469d598a5/Qwen3.5-9B-Q4_K_M.gguf",
+      "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8"
+    ]
+  },
+  "order": [
+    "bins",
+    "draft",
+    "tickets",
+    "meter",
+    "canvas",
+    "median",
+    "calendar",
+    "lexicon"
+  ],
+  "prompts": {
+    "bins": {
+      "initial": "ff9711bf14e9a70836ca94ccc168c4567fc4a988ab924093ddfdd56720f68c99",
+      "request": "I need a little stockroom console that stays running. Each input line is one command. Keep an integer count per item name, initially zero. IN name n adds n, OUT name n subtracts n only if there is enough stock, and SHOW name just reads. Each replies with the resulting count for that item. MOVE source target n takes n from the first item and puts it on the second, replying with both resulting counts in that order separated by one space. The names in a MOVE are different. Any unsuccessful removal or move must leave everything untouched and reply with only SHORT. Names are ASCII words, n is a positive integer, all totals fit in 64 bits. Fields use single spaces. Reply immediately with one line per command, without prompts. Exit quietly at EOF.",
+      "sessions": [
+        {
+          "commands": 5,
+          "expected": "509d855c75f1b61e4b61423e15b6aa0f20eca676692dabba0694840aff46d2de",
+          "input": "9430d51b8aadc84f1f351de8b506bbae428bbe622fa08f6df32b2a4c25898851",
+          "length": 12,
+          "size": 62
+        },
+        {
+          "commands": 5,
+          "expected": "3eb04a1685df477911d5fc9a164bee5e9052279aa487c842b7edeb271b62009f",
+          "input": "d9295632c21657a5a1d2e0c1092b52fa444a07fe7a556a319e75b5ba1db0ae95",
+          "length": 18,
+          "size": 40
+        }
+      ]
+    },
+    "calendar": {
+      "initial": "19b7ac64f550cc34b7ef3512471455ae40370b0fe6bfa690b6405b0aacab2d79",
+      "request": "Can you implement a terminal booking calendar for a single room? Start with no reservations. BOOK id start end tries to reserve a half-open interval [start,end). Reply YES if it was added, or NO if it overlaps any existing booking. Adjacent bookings are fine. CANCEL id replies YES and removes an active booking with that id, otherwise NO. FREE start end replies YES if that interval could be booked now and NO otherwise, without changing anything. COUNT replies with the number of active bookings. Each BOOK uses a fresh positive integer id. Times are whole minutes 0 through 1000000 with start less than end. Single spaces separate fields. Up to 2000 lines. Send the reply for each line immediately followed by LF. No other output, including at EOF.",
+      "sessions": [
+        {
+          "commands": 6,
+          "expected": "d14003dddd1990a2722e96b543ae40d9c38eb9527c3774e5988b1184b486015b",
+          "input": "b43ae1d02ba1c9240f2189885ef533ff99bb1e58bd3f6f695dd76a74499d6c1b",
+          "length": 21,
+          "size": 60
+        },
+        {
+          "commands": 5,
+          "expected": "f2649452a2f897e2dbdb83ecd7aad5d43dc812d02cbfac107e8a7a56c29eeab8",
+          "input": "0358228e69af8e036b162b06ea7e1a5e173e9ba1e9d2d4a181bc235ab273388a",
+          "length": 16,
+          "size": 48
+        }
+      ]
+    },
+    "canvas": {
+      "initial": "7e1a06b34521a5bf2eecad19b6447e3e3329b8925e47fdca126a1ac96d8a641a",
+      "request": "Build an interactive monochrome pixel editor on an 8 by 8 canvas. All pixels start off. Commands come on stdin one per line, fields separated by one space. FLIP x y toggles one pixel. FILL x y w h turns ON all pixels in the rectangle of width w and height h whose top left is x y. Coordinates start at zero, x increases right and y down. Rectangles are positive and entirely inside the canvas. CLEAR turns everything off. For each of these three commands immediately output the total number of on pixels as a decimal line. For SHOW print the canvas as exactly eight lines of eight characters, top row first, using # for on and . for off. SHOW makes no changes. No blank separators or prompts. At EOF exit silently. At most 5000 commands.",
+      "sessions": [
+        {
+          "commands": 5,
+          "expected": "b1af55a5ab698582d621fa8241161404477a229ae13c3edae8d1368fc1d8ee3d",
+          "input": "e2a1b6629ff259711fa9c7382d36f2f78c33c0a0b946885f06e6bc808ac936d0",
+          "length": 80,
+          "size": 38
+        },
+        {
+          "commands": 4,
+          "expected": "906283c7e57f9a7e6201414c7f36edad310b5ab234d9102fd8470fd1fd7cd58b",
+          "input": "0f28b6e1fd33d0944cb8370a5e4a065a276da91a8884fb7b6de29cf5ce314396",
+          "length": 8,
+          "size": 41
+        }
+      ]
+    },
+    "draft": {
+      "initial": "78677fdacc6b59d45ce0b38756ceabe25ed23d72f5a731b7cba226cae5a7cdb3",
+      "request": "Make a one-line text editor for a terminal pipe. Start with the empty string. Commands arrive on separate lines. APPEND followed by one space appends everything after that space literally, including any extra spaces. CUT n discards the last n bytes, or all if shorter. Each APPEND and CUT saves the preceding text in undo history, even for a no-op, and clears redo history. UNDO moves back one edit and REDO reapplies the most recently undone edit. Ignore an UNDO or REDO that isn't possible. SHOW is read-only. After EVERY command print the entire current text then LF immediately, even when empty. At EOF, exit without a message. n is a nonnegative integer. Text contains printable ASCII characters. Up to 5000 commands and never more than 300 characters in the document.",
+      "sessions": [
+        {
+          "commands": 6,
+          "expected": "d15b832969148c03ba7a673b9af706e56180b95028269c5a4e8752342acfb00e",
+          "input": "137e37424792ad44fcd44ae51bbf1a507ba7bece3fdce41eb9ff001607039e07",
+          "length": 35,
+          "size": 44
+        },
+        {
+          "commands": 6,
+          "expected": "073fda0773f64a7fffd051f65d84fbe69079c1d2cd0024cb30fd1adac4dd667c",
+          "input": "64e89fabc21a447052a642b671d9663181365ac65225926669a1d170439a389c",
+          "length": 16,
+          "size": 40
+        }
+      ]
+    },
+    "lexicon": {
+      "initial": "8cfa24b7eff84985bed38f9a2c411287820b57100653a6475926de13ab1bcf78",
+      "request": "I'd like a tiny interactive autocomplete index. Each input line is ADD word, DROP word or FIND prefix. Words and prefixes are nonempty lowercase ASCII letters, with one separating space. Start with an empty set. ADD inserts a word if absent. DROP removes it if present. After ADD or DROP reply with the number of distinct words currently stored. FIND must reply with the lexicographically smallest stored word beginning with that prefix, or a single dash if none. The word may equal the prefix. FIND never alters the set. Answer each command with a single line before reading the next. Exit at EOF. No prompts. Up to 2000 commands, at most 500 distinct words ever added, at most 30 letters per word or prefix.",
+      "sessions": [
+        {
+          "commands": 5,
+          "expected": "e847313f38ccfc694a6a1f7a1049caed64b3767b13c644fc919f05a74873a1ae",
+          "input": "315ee3795fe773cc07450b1fe203361f35723959660f8f7a0110025ce0fcff82",
+          "length": 17,
+          "size": 41
+        },
+        {
+          "commands": 6,
+          "expected": "cc58071e92606fdbc7d4c86dd5185192a6589ad55f0040c6cb064f5a256221d5",
+          "input": "138a4f6b5ac3f4400a24c3f1f778d7de17306c4577db9767b399d2392477518f",
+          "length": 13,
+          "size": 40
+        }
+      ]
+    },
+    "median": {
+      "initial": "b49f541b702f0e949addb55cec0d6546c0f36df40cb11be0bd40dc701aa511ee",
+      "request": "Je veux une console qui suit la m\u00e9diane des mesures. Les commandes arrivent une par ligne. Au d\u00e9part la collection est vide. ADD n ajoute une occurrence de l'entier n. DEL n en enl\u00e8ve une seule si possible, sinon ne change rien. RESET efface toute la collection. GET ne la modifie pas. Apr\u00e8s chaque commande, m\u00eame GET, affiche imm\u00e9diatement sur une ligne la m\u00e9diane inf\u00e9rieure des nombres encore pr\u00e9sents. Pour un effectif pair, prends le plus petit des deux nombres du milieu apr\u00e8s tri. Une collection vide donne EMPTY. Les doublons comptent. Les nombres sont entre -100 et 100 inclus. Un seul espace entre la commande et n. Au plus 10000 commandes. Fin de fichier sans affichage suppl\u00e9mentaire.",
+      "sessions": [
+        {
+          "commands": 5,
+          "expected": "1a8106ac058866b215cc03898026ffc6ff89b29e4bf553440f287545cab5dfbb",
+          "input": "1615966a0f60e82edb9be922f127feef4040ee426401e4a2c8d16c10b8cb4b2d",
+          "length": 16,
+          "size": 30
+        },
+        {
+          "commands": 6,
+          "expected": "da37c989a1298e644daeda08f24b6bf6ab3ea01b9017f385e68cc26dbd92c34e",
+          "input": "0afff40f8b91384b00fdf098304e370c2135e1dc062244d05b1987863ac38146",
+          "length": 20,
+          "size": 34
+        }
+      ]
+    },
+    "meter": {
+      "initial": "1702ec3a6a1a17abd3454f3dceec01422a87c3ebc25410fd2eed90037bea297b",
+      "request": "Necesito un medidor interactivo para asignar turnos en un taller. Lee solicitudes, una por l\u00ednea, con un segundo entero no negativo y un nombre ASCII sin espacios separados por un espacio. Los segundos nunca disminuyen. Para cada nombre permite como m\u00e1ximo tres turnos aceptados en cualquier intervalo de diez segundos. Al llegar una solicitud en el segundo t cuenta solo las aceptadas del mismo nombre con tiempo estrictamente mayor que t menos 10. Si ya hay tres, contesta ESPERA y no guardes esta solicitud. En otro caso guarda el turno y contesta SI. Puede haber varias solicitudes en el mismo segundo. Empieza sin historial. Hasta 50000 solicitudes. Responde de inmediato con una l\u00ednea por solicitud sin mensajes adicionales. Termina al cerrarse la entrada.",
+      "sessions": [
+        {
+          "commands": 5,
+          "expected": "4053925dbe214231d3ffc105b1883e223dfaf7ca5636b13e5fc941afd46febc1",
+          "input": "7417bf08d7c8fc149cf03da35d5668788efed6f09a6c9efb2fcfc06e9652cdcc",
+          "length": 19,
+          "size": 32
+        },
+        {
+          "commands": 6,
+          "expected": "7eafcd7baaf214c4905a99c2333bfa99ab71d66170eae43376be5a51f58ec827",
+          "input": "723b57061862c563c85f5ab067e4cd9ce31a43a1b7d2733ac7b7b75d8e67f315",
+          "length": 22,
+          "size": 25
+        }
+      ]
+    },
+    "tickets": {
+      "initial": "a28b2ef79c1a1c435845fd21b8ec1d92eb09c15fdd8d3490ced7fcbf8db3f635",
+      "request": "Write a help desk dispatcher on stdin and stdout. Accept one line per command. OPEN id p adds a waiting ticket and replies with the current number waiting. IDs are unique positive integers and p is integer priority 0 through 9. CANCEL id removes that ticket if still waiting. Reply OK if removed and MISSING otherwise. PEEK and NEXT each reply with the id of the highest priority waiting ticket, choosing the earliest OPEN on ties, or NONE if empty. NEXT also removes that ticket. PEEK changes nothing. Start empty. One space between words. At most 2000 commands. Send one reply line immediately per command. No prompts or extra output on EOF.",
+      "sessions": [
+        {
+          "commands": 6,
+          "expected": "93e9a3a8c494a81217cb92dbac03ed4b66e3c8e1ee44071579a7746023040581",
+          "input": "81ef1484fe307d1bbd2769e6dc2d583bc0f8541781ddb288117706e9e39f7786",
+          "length": 14,
+          "size": 44
+        },
+        {
+          "commands": 5,
+          "expected": "9ba7bdeb987181b076b6906663fe11330a3758b48571e3d18743cc42b5d61f5b",
+          "input": "9fcb216f5d9f1c8979377e041b3c9be24d91347c81b62f89cd20f994f0b04bc6",
+          "length": 23,
+          "size": 37
+        }
+      ]
+    }
+  },
+  "selection": "bd6e14d7cd44fc4556684c1fe6ad0cdd48b60f8563c82ac3b01d37d913b570c4",
+  "server": [
+    "--alias",
+    "local",
+    "--offline",
+    "--no-ui",
+    "--no-slots",
+    "--reasoning",
+    "on",
+    "--reasoning-format",
+    "deepseek",
+    "--reasoning-budget",
+    "2048",
+    "--ctx-size",
+    "32768",
+    "--parallel",
+    "4",
+    "-t",
+    "4",
+    "-tb",
+    "4",
+    "-fa",
+    "on",
+    "--cache-ram",
+    "0"
+  ],
+  "sources": {
+    "baseline.py": "8b22861249b48b52933c2ef12a5f4ba004256299ca9ba021652324b38c5f2dd0",
+    "cases.json": "fd439ce6c9e1b839973ee8c65b1281d8a954f5034d9821020261fd2dfadc3f94",
+    "collect.py": "d88d8c64f98a4da0b25801255d25ba7cbdde5f8ae11bc6c4968bbf855f666f4d",
+    "examples.py": "dbca3861af17417bc6501011c88dafaf8aa41fe811d2af1b0d1c2a85526ec9a9",
+    "fixtures.py": "bbe63d0e85247d3c038b1309f6191f2f8fd7ad554461bbc13c8384b720107764",
+    "references.py": "63c32ce2ec50d7871fa8a1caf4478d5523cf3432d102a5aba438bb0964387a4a",
+    "requests.py": "fc7fff546aac365baa26fcfc31373c95e2157fceb3a85a3f431109a095bbbfde",
+    "score.py": "44f7fa7abaa936638ae16321e485ee1204a6fd10e2f50c557008a060dbddd480"
+  },
+  "steps": 2,
+  "workers": 4
+}

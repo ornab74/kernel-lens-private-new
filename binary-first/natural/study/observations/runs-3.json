@@ -1,0 +1,83 @@
+{
+  "index": 3,
+  "invocation": 1,
+  "model": {
+    "constraint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "elapsed_ns": 1670632274226,
+    "engine": "local",
+    "fingerprint": "b13895-af9545a50",
+    "finish": "stop",
+    "guide": "8d7e5e6b6d771b556bde457a6564dc2ebac117b3af3ed0d2ad066d6d0534a865",
+    "parameters": {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      },
+      "max_tokens": 3600,
+      "model": "local",
+      "seed": 135018,
+      "stream": false,
+      "temperature": 0.35
+    },
+    "payload": "a5825d268a3fcec60f4745383320ea85b3f5f51d4c8cb9f01e14152410b3858c",
+    "request": "Build me a byte run-length reporter. Consume stdin as raw bytes, including any spaces and newlines. For each maximal run of identical consecutive bytes, print one line containing the unsigned decimal byte value, one space, then the decimal run length. Empty input produces no lines.",
+    "text": "PROGRAM\ni = 0\nn = size()\nif n == 0 {\n  stop\n}\nprev = byte(i)\nrun = 1\nwhile i < n {\n  i = i + 1\n  if i < n {\n    curr = byte(i)\n    if curr == prev {\n      run = run + 1\n    } else {\n      print(prev)\n      emit(\" \")\n      print(run)\n      nl()\n      prev = curr\n      run = 1\n    }\n  } else {\n    print(prev)\n    emit(\" \")\n    print(run)\n    nl()\n    stop\n  }\n}\nstop\nEND",
+    "timings": {
+      "cache_n": 1272,
+      "predicted_ms": 1667881.023,
+      "predicted_n": 2202,
+      "predicted_per_second": 1.3196384931828558,
+      "predicted_per_token_ms": 757.7832907769196,
+      "prompt_ms": 1837.54,
+      "prompt_n": 4,
+      "prompt_per_second": 2.1768233616683172,
+      "prompt_per_token_ms": 459.385
+    },
+    "usage": {
+      "completion_tokens": 2202,
+      "prompt_tokens": 1276,
+      "prompt_tokens_details": {
+        "cached_tokens": 1272
+      },
+      "total_tokens": 3478
+    }
+  },
+  "name": "runs",
+  "outcome": {
+    "check_ns": 21719191,
+    "image": {
+      "actions": 28,
+      "application_bytes": 486,
+      "application_sha256": "d89344d473df4fc79e939a8684613971e28067a5cd7e15ca186280ff52c16c3c",
+      "branches": 7,
+      "file_bytes": 13314,
+      "library_bytes": 5122,
+      "literals": 1,
+      "sha256": "21bb352f2a91fcf9d01661b003b01e488649a4b42b6bcc6998fa48a5966a5c96",
+      "tables": 0
+    },
+    "status": "MATCH",
+    "visible": [
+      {
+        "expected": "30e7dc20ff49fa5c5ea4ac179fcab9519232dd9993a35cfbfcfd42bbeb866ae5",
+        "expected_status": 0,
+        "index": 0,
+        "ok": true,
+        "status": 0,
+        "stdin": "d857f2bc89a1b022112142f04099e99797b154f6524aa29ff3649e1edf3c9033",
+        "stdout": "30e7dc20ff49fa5c5ea4ac179fcab9519232dd9993a35cfbfcfd42bbeb866ae5"
+      },
+      {
+        "expected": "a900f52828f1018ccc9a616638f8c30f456496076c2fe8de52f8542f3935a8dc",
+        "expected_status": 0,
+        "index": 1,
+        "ok": true,
+        "status": 0,
+        "stdin": "b0ab9c575729367a0803fc088cfbe75d8c17b76f1d16d988f02fbc03c1e685dc",
+        "stdout": "a900f52828f1018ccc9a616638f8c30f456496076c2fe8de52f8542f3935a8dc"
+      }
+    ]
+  },
+  "schedule": "ebb2151d6292f2bf648ddb10a13921258c7bbe8ff41a3144abc4988abc316b7d",
+  "since_start_ns": 4277635983639,
+  "started_ns": 1462507
+}
