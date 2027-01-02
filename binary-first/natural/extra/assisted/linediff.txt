@@ -1,0 +1,50 @@
+PROGRAM
+header = line()
+n = int(part(header, " ", 0))
+m = int(part(header, " ", 1))
+width = m + 1
+i = 0
+while i < n {
+    a[i] = line()
+    i = i+1
+}
+j = 0
+while j < m {
+    b[j] = line()
+    j = j+1
+}
+i = n-1
+while i >= 0 {
+    j = m-1
+    while j >= 0 {
+        cell = i*width + j
+        if a[i] == b[j] {
+            length[cell] = 1 + length[cell+width+1]
+        } else {
+            length[cell] = max(length[cell+width],length[cell+1])
+        }
+        j = j-1
+    }
+    i = i-1
+}
+i = 0
+j = 0
+while i < n || j < m {
+    cell = i*width + j
+    if i < n && j < m && a[i] == b[j] {
+        put(61)
+        emit(a[i])
+        i = i+1
+        j = j+1
+    } else if j == m || (i < n && length[cell+width] >= length[cell+1]) {
+        put(45)
+        emit(a[i])
+        i = i+1
+    } else {
+        put(43)
+        emit(b[j])
+        j = j+1
+    }
+    nl()
+}
+END

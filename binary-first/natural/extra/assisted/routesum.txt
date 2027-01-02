@@ -1,0 +1,44 @@
+PROGRAM
+n = 0
+while true {
+    row = line()
+    if row == -1 {break}
+    code = int(part(row, "\t", 0))
+    bytes = int(part(row, "\t", 1))
+    path = part(row, "\t", 2)
+    cut = find(path, "?", 0)
+    if cut >= 0 { path = slice(path, 0, cut) }
+    if hits[path] == 0 {
+        names[n] = path
+        n = n + 1
+    }
+    hits[path] = hits[path] + 1
+    if code >= 400 { errors[path] = errors[path] + 1 }
+    total[path] = total[path] + bytes
+}
+rank = 0
+while rank < 10 && rank < n {
+    best = rank
+    j = rank + 1
+    while j < n {
+        a = names[j]
+        b = names[best]
+        if total[a] > total[b] || (total[a] == total[b] && cmp(a,b) < 0) {
+            best = j
+        }
+        j = j + 1
+    }
+    key = names[best]
+    names[best] = names[rank]
+    names[rank] = key
+    emit(key)
+    put(9)
+    print(hits[key])
+    put(9)
+    print(errors[key])
+    put(9)
+    print(total[key])
+    nl()
+    rank = rank + 1
+}
+END

@@ -1,0 +1,33 @@
+PROGRAM
+while true {
+    s = line()
+    if s == -1 {break}
+    put(91)
+    put(34)
+    i = 0
+    quoted = 0
+    while i < len(s) {
+        c = char(s,i)
+        i = i + 1
+        if c == 34 {
+            if quoted == 1 && char(s,i) == 34 {
+                put(92)
+                put(34)
+                i = i+1
+            } else {
+                quoted = 1 - quoted
+            }
+        } else if c == 44 && quoted == 0 {
+            put(34)
+            put(44)
+            put(34)
+        } else {
+            if c == 92 {put(92)}
+            put(c)
+        }
+    }
+    put(34)
+    put(93)
+    nl()
+}
+END

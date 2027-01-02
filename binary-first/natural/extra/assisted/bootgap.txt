@@ -1,0 +1,45 @@
+PROGRAM
+row = 0
+valid = 0
+best = -1
+prev = 0
+end = 0
+while true {
+    s = line()
+    if s == -1 {break}
+    row = row + 1
+    if char(s,0) != 91 {continue}
+    i = 1
+    while char(s,i) == 32 { i = i+1 }
+    first = i
+    t = 0
+    while i < first + 9 && char(s,i) >= 48 && char(s,i) <= 57 {
+        t = t*10 + char(s,i) - 48
+        i = i + 1
+    }
+    if i == first || char(s,i) != 46 {continue}
+    i = i + 1
+    finish = i + 6
+    while i < finish && char(s,i) >= 48 && char(s,i) <= 57 {
+        t = t*10 + char(s,i) - 48
+        i = i + 1
+    }
+    if i != finish || char(s,i) != 93 {continue}
+    if valid > 0 && t - prev > best {
+        best = t - prev
+        end = row
+    }
+    prev = t
+    valid = valid + 1
+}
+if best < 0 {
+    emit("NA\n")
+} else {
+    print(valid)
+    put(9)
+    print(best)
+    put(9)
+    print(end)
+    nl()
+}
+END

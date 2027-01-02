@@ -1,0 +1,24 @@
+PROGRAM
+magic = line()
+dims = line()
+peak = line()
+width = int(part(dims, " ", 0))
+height = int(part(dims, " ", 1))
+base = len(magic) + len(dims) + len(peak) + 3
+emit("P5\n")
+print(height)
+put(32)
+print(width)
+emit("\n255\n")
+x = 0
+while x < width {
+    y = height - 1
+    while y >= 0 {
+        offset = base + 3 * (y * width + x)
+        value = 77 * byte(offset) + 150 * byte(offset + 1) + 29 * byte(offset + 2)
+        put((value + 128) / 256)
+        y = y - 1
+    }
+    x = x + 1
+}
+END

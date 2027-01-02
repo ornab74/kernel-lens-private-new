@@ -1,0 +1,56 @@
+PROGRAM
+count = 0
+depth = 0
+top = 0
+while true {
+    s = line()
+    if s == -1 {break}
+    op = part(s, " ", 0)
+    if op == "COUNT" {
+        print(count)
+        nl()
+        continue
+    }
+    if op == "BEGIN" {
+        mark[depth] = top
+        depth = depth + 1
+        continue
+    }
+    if op == "ROLLBACK" {
+        depth = depth - 1
+        while top > mark[depth] {
+            top = top - 1
+            k = key_log[top]
+            count = count - exists[k] + presence_log[top]
+            exists[k] = presence_log[top]
+            value[k] = value_log[top]
+        }
+        continue
+    }
+    if op == "COMMIT" {
+        depth = depth - 1
+        if depth == 0 {top = 0}
+        continue
+    }
+    key = part(s, " ", 1)
+    if op == "GET" {
+        if exists[key] == 0 { emit("NULL") } else { print(value[key]) }
+        nl()
+        continue
+    }
+    if depth > 0 {
+        key_log[top] = key
+        presence_log[top] = exists[key]
+        value_log[top] = value[key]
+        top = top+1
+    }
+    count = count - exists[key]
+    if op == "SET" {
+        exists[key] = 1
+        value[key] = int(part(s, " ", 2))
+        count = count+1
+    } else {
+        exists[key] = 0
+    }
+}
+END
