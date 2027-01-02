@@ -1,0 +1,53 @@
+{
+  "index": 1,
+  "invocation": 1,
+  "model": {
+    "constraint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "elapsed_ns": 97567027014,
+    "engine": "local",
+    "fingerprint": "b13895-af9545a50",
+    "finish": "stop",
+    "guide": "8d7e5e6b6d771b556bde457a6564dc2ebac117b3af3ed0d2ad066d6d0534a865",
+    "parameters": {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      },
+      "max_tokens": 3600,
+      "model": "local",
+      "seed": 135016,
+      "stream": false,
+      "temperature": 0.15
+    },
+    "payload": "712cbf7f682b83d1b3981b84777504c956384c9f6bdfbfcef9acf0c5d34fbb03",
+    "request": "Convert these measurements to the units I normally use.",
+    "text": "CLARIFY",
+    "timings": {
+      "cache_n": 953,
+      "predicted_ms": 93740.446,
+      "predicted_n": 153,
+      "predicted_per_second": 1.6214985791725378,
+      "predicted_per_token_ms": 616.7134605263158,
+      "prompt_ms": 3219.922,
+      "prompt_n": 20,
+      "prompt_per_second": 6.2113305850265945,
+      "prompt_per_token_ms": 160.9961
+    },
+    "usage": {
+      "completion_tokens": 153,
+      "prompt_tokens": 973,
+      "prompt_tokens_details": {
+        "cached_tokens": 953
+      },
+      "total_tokens": 1126
+    }
+  },
+  "name": "convert",
+  "outcome": {
+    "check_ns": 98806,
+    "status": "CLARIFY",
+    "visible": []
+  },
+  "schedule": "ebb2151d6292f2bf648ddb10a13921258c7bbe8ff41a3144abc4988abc316b7d",
+  "since_start_ns": 15771406451188,
+  "started_ns": 15673838038031
+}

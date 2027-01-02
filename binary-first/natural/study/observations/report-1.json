@@ -1,0 +1,54 @@
+{
+  "index": 1,
+  "invocation": 1,
+  "model": {
+    "constraint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "elapsed_ns": 175885247718,
+    "engine": "local",
+    "fingerprint": "b13895-af9545a50",
+    "finish": "stop",
+    "guide": "8d7e5e6b6d771b556bde457a6564dc2ebac117b3af3ed0d2ad066d6d0534a865",
+    "parameters": {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      },
+      "max_tokens": 3600,
+      "model": "local",
+      "seed": 135016,
+      "stream": false,
+      "temperature": 0.15
+    },
+    "payload": "65574e24c928b92b819c44c7823683e0b5f6fafc56cfb57d845c910186289781",
+    "request": "Please generate the usual report. I haven't decided how the data will be laid out.",
+    "text": "CLARIFY\n\nI need more information to generate a program:\n\n1. **Input format**: How is the data structured? (e.g., CSV, JSON, space-separated, line-delimited records, etc.)\n\n2. **Output format**: What should the report contain? (e.g., summary statistics, list of values, counts, averages, etc.)\n\n3. **Report type**: What kind of report is needed? (e.g., summary, detailed listing, aggregated metrics, etc.)\n\nPlease specify the input data layout and desired output format so I can design an appropriate program.",
+    "timings": {
+      "cache_n": 953,
+      "predicted_ms": 171644.705,
+      "predicted_n": 278,
+      "predicted_per_second": 1.6137986895663343,
+      "predicted_per_token_ms": 619.6559747292418,
+      "prompt_ms": 3655.399,
+      "prompt_n": 28,
+      "prompt_per_second": 7.659902516797756,
+      "prompt_per_token_ms": 130.54996428571428
+    },
+    "usage": {
+      "completion_tokens": 278,
+      "prompt_tokens": 981,
+      "prompt_tokens_details": {
+        "cached_tokens": 953
+      },
+      "total_tokens": 1259
+    }
+  },
+  "name": "report",
+  "outcome": {
+    "check_ns": 81496,
+    "message": "incomplete response",
+    "status": "FORMAT",
+    "visible": []
+  },
+  "schedule": "ebb2151d6292f2bf648ddb10a13921258c7bbe8ff41a3144abc4988abc316b7d",
+  "since_start_ns": 15947300841284,
+  "started_ns": 15771414572034
+}

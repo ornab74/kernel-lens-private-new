@@ -1,0 +1,83 @@
+{
+  "index": 1,
+  "invocation": 1,
+  "model": {
+    "constraint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "elapsed_ns": 1563105188641,
+    "engine": "local",
+    "fingerprint": "b13895-af9545a50",
+    "finish": "stop",
+    "guide": "8d7e5e6b6d771b556bde457a6564dc2ebac117b3af3ed0d2ad066d6d0534a865",
+    "parameters": {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      },
+      "max_tokens": 3600,
+      "model": "local",
+      "seed": 135016,
+      "stream": false,
+      "temperature": 0.15
+    },
+    "payload": "1be1462e472771b17eab382e9a75728dc969290c2c04aeef4db1b57d797fb18f",
+    "request": "What's the largest total over a contiguous group of exactly K measurements? Read K first (1..10000), then all signed measurements. They are integers separated by whitespace. Write a single decimal result with newline. When there isn't a full group output NA on its own line.",
+    "text": "PROGRAM\nK = token()\nif K == -1 {\n  invalid\n}\nK = int(K)\nn = 0\nwhile true {\n  val = token()\n  if val == -1 {\n    break\n  }\n  measurements[n] = int(val)\n  n = n + 1\n}\nif n < K {\n  emit(\"NA\")\n  nl()\n  stop\n}\nmax_sum = 0\ncurrent_sum = 0\ni = 0\nwhile i < K {\n  current_sum = current_sum + measurements[i]\n  i = i + 1\n}\nmax_sum = current_sum\ni = K\nwhile i < n {\n  current_sum = current_sum - measurements[i - K] + measurements[i]\n  if current_sum > max_sum {\n    max_sum = current_sum\n  }\n  i = i + 1\n}\nprint(max_sum)\nnl()\nstop\nEND",
+    "timings": {
+      "cache_n": 953,
+      "predicted_ms": 1555541.365,
+      "predicted_n": 2262,
+      "predicted_per_second": 1.4535132596747113,
+      "predicted_per_token_ms": 687.9882198142415,
+      "prompt_ms": 6659.263,
+      "prompt_n": 70,
+      "prompt_per_second": 10.51167373927115,
+      "prompt_per_token_ms": 95.13232857142857
+    },
+    "usage": {
+      "completion_tokens": 2262,
+      "prompt_tokens": 1023,
+      "prompt_tokens_details": {
+        "cached_tokens": 953
+      },
+      "total_tokens": 3285
+    }
+  },
+  "name": "window-again",
+  "outcome": {
+    "check_ns": 22407148,
+    "image": {
+      "actions": 40,
+      "application_bytes": 824,
+      "application_sha256": "5aa8c57fd3aa9d19398ebf9075ed8719687b95150561107b2a559d2af310eadc",
+      "branches": 10,
+      "file_bytes": 13314,
+      "library_bytes": 5122,
+      "literals": 1,
+      "sha256": "97649c014ea116ee4c8137c7ad159cb261bc133d61e3660cd1233d6c530df068",
+      "tables": 1
+    },
+    "status": "MATCH",
+    "visible": [
+      {
+        "expected": "238903180cc104ec2c5d8b3f20c5bc61b389ec0a967df8cc208cdc7cd454174f",
+        "expected_status": 0,
+        "index": 0,
+        "ok": true,
+        "status": 0,
+        "stdin": "502e9d808578afab036775585da1002c436ebf1e18a54fa54bb3f115335d4b7c",
+        "stdout": "238903180cc104ec2c5d8b3f20c5bc61b389ec0a967df8cc208cdc7cd454174f"
+      },
+      {
+        "expected": "bbfba3d5733cf18f757f2c3c15aea94076a5dd4d4f11345027fef1dcd3a39955",
+        "expected_status": 0,
+        "index": 1,
+        "ok": true,
+        "status": 0,
+        "stdin": "ec74186eea8c097f6bc8c97ac4fd7367b231b806675f51ca4ed85afd6e73a3bf",
+        "stdout": "bbfba3d5733cf18f757f2c3c15aea94076a5dd4d4f11345027fef1dcd3a39955"
+      }
+    ]
+  },
+  "schedule": "ebb2151d6292f2bf648ddb10a13921258c7bbe8ff41a3144abc4988abc316b7d",
+  "since_start_ns": 15855444119458,
+  "started_ns": 14292315646651
+}

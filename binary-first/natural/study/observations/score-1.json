@@ -1,0 +1,53 @@
+{
+  "index": 1,
+  "invocation": 1,
+  "model": {
+    "constraint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "elapsed_ns": 87410367964,
+    "engine": "local",
+    "fingerprint": "b13895-af9545a50",
+    "finish": "stop",
+    "guide": "8d7e5e6b6d771b556bde457a6564dc2ebac117b3af3ed0d2ad066d6d0534a865",
+    "parameters": {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      },
+      "max_tokens": 3600,
+      "model": "local",
+      "seed": 135016,
+      "stream": false,
+      "temperature": 0.15
+    },
+    "payload": "6ca4613e4f5f6c3ef21dd09e216a9e7882b2f2af88992273374209f1a22918cf",
+    "request": "I need one score per applicant from my custom formula. I will supply the formula later.",
+    "text": "CLARIFY",
+    "timings": {
+      "cache_n": 953,
+      "predicted_ms": 82545.46,
+      "predicted_n": 135,
+      "predicted_per_second": 1.6233479103514594,
+      "predicted_per_token_ms": 616.0108955223881,
+      "prompt_ms": 4120.023,
+      "prompt_n": 28,
+      "prompt_per_second": 6.796078565580824,
+      "prompt_per_token_ms": 147.14367857142858
+    },
+    "usage": {
+      "completion_tokens": 135,
+      "prompt_tokens": 981,
+      "prompt_tokens_details": {
+        "cached_tokens": 953
+      },
+      "total_tokens": 1116
+    }
+  },
+  "name": "score",
+  "outcome": {
+    "check_ns": 214994,
+    "status": "CLARIFY",
+    "visible": []
+  },
+  "schedule": "ebb2151d6292f2bf648ddb10a13921258c7bbe8ff41a3144abc4988abc316b7d",
+  "since_start_ns": 15942857926230,
+  "started_ns": 15855446532488
+}

@@ -1,0 +1,53 @@
+{
+  "index": 1,
+  "invocation": 1,
+  "model": {
+    "constraint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "elapsed_ns": 132707005229,
+    "engine": "local",
+    "fingerprint": "b13895-af9545a50",
+    "finish": "stop",
+    "guide": "8d7e5e6b6d771b556bde457a6564dc2ebac117b3af3ed0d2ad066d6d0534a865",
+    "parameters": {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      },
+      "max_tokens": 3600,
+      "model": "local",
+      "seed": 135016,
+      "stream": false,
+      "temperature": 0.15
+    },
+    "payload": "deb8344bb4c243e64e91f4e83bc1ee266c4b92134b70b1b20a41e9ad3b672cba",
+    "request": "Create a desktop app with clickable checkboxes for the days of the week.",
+    "text": "UNSUPPORTED",
+    "timings": {
+      "cache_n": 953,
+      "predicted_ms": 128103.366,
+      "predicted_n": 215,
+      "predicted_per_second": 1.670525971971728,
+      "predicted_per_token_ms": 598.6138598130841,
+      "prompt_ms": 3826.632,
+      "prompt_n": 24,
+      "prompt_per_second": 6.271833821491066,
+      "prompt_per_token_ms": 159.443
+    },
+    "usage": {
+      "completion_tokens": 215,
+      "prompt_tokens": 977,
+      "prompt_tokens_details": {
+        "cached_tokens": 953
+      },
+      "total_tokens": 1192
+    }
+  },
+  "name": "windowed",
+  "outcome": {
+    "check_ns": 409192,
+    "status": "UNSUPPORTED",
+    "visible": []
+  },
+  "schedule": "ebb2151d6292f2bf648ddb10a13921258c7bbe8ff41a3144abc4988abc316b7d",
+  "since_start_ns": 15468220975216,
+  "started_ns": 15335511387488
+}
