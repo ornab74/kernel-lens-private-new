@@ -102,6 +102,8 @@ def replay():
              "live.distribute assistant","live.distribute local","study.bench verify","study.aggregate",
              "extra.measure summary","repair.measure summary","portable.latency summary",
              "live.measure summary","cached.bench summary","viewer.audit"])
+    for kind in ("batch","live"):
+        modules([f"paired.score {kind} native",f"paired.score {kind} rebuild",f"paired.measure {kind} summary"])
 
 
 def main():
@@ -128,13 +130,14 @@ def main():
             python("verify.py --images "+group,False)
         if not partial:
             modules(["portable.guest verify","portable.extended interactive verify","portable.extended repairs verify",
-                     "replication.examine audit all","dialect.evidence audit","viewer.bundle"])
+                     "replication.examine audit all","dialect.evidence audit","paired.collect verify",
+                     "paired.score batch audit","paired.score live audit","paired.compare","viewer.bundle"])
             python("scorecard.py")
         if args.phase in ("replay","extended"):
             replay()
         if args.phase=="extended":
             modules(["replication.corpus check"]+["replication.examine replay "+group for group in GROUPS])
-            modules(["dialect.evidence replicate"])
+            modules(["dialect.evidence replicate","paired.score batch replicate","paired.score live replicate"])
         if args.browser:
             python("-m viewer.test_ui"+(" --demo" if partial else ""))
         print("Completed",args.phase)

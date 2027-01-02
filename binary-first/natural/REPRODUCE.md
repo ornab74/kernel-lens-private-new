@@ -86,7 +86,8 @@ Follow [model setup](README.md#ask-the-model) or [restore both
 models](backup). Use the 9B weights and the exact server configuration in
 [model.py](model.py) for the reported prompt panels. Four requests can
 share the CPU at once. This can take hours. The 4B weights belong to the
-earlier [development study](development). To avoid changing published
+earlier [development study](development) and [a matched first-answer
+comparison](paired). To avoid changing published
 evidence, collect into entirely new folders. The following commands check
 that each observation belongs to its prompt, reconstruct the visible
 feedback and verify the stopping rule.

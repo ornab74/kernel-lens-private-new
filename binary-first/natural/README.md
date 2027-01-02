@@ -24,7 +24,7 @@ did not help select the answer.
 |---|---|
 | Check the 32 coding-assistant examples locally | `python3 -B verify.py examples` |
 | Run a terminal program that replies as you type | [Text editor, booking calendar and six other examples](live) |
-| Try a fresh English or multilingual request | [Prompt setup](#ask-the-model) |
+| Try a fresh English or multilingual request | [9B setup](#ask-the-model) or [4B setup](paired) |
 | Search for small changes to a failed model answer | [Automatic edits with example checks](repair) |
 | Read an answer that uses an inclusive counted loop | [Optional notation translator](dialect) |
 | Start with only the executable and reconstruct readable C | [Image-only round trip and local timings](ROUNDTRIP.md) |
@@ -57,8 +57,8 @@ during preparation, independent verification and benchmarking.
 
 The following commands fetch the pinned 9B model and inference server
 from upstream. See [backup](backup) to restore their exact bytes from
-the separate GitHub LFS branch. The smaller 4B model is preserved for
-[the development experiments](development).
+the separate GitHub LFS branch. You can also [launch the smaller 4B
+model](paired) used in [the development experiments](development).
 
 ```sh
 python3 -B model.py fetch "$HOME/.cache/proof-model"
