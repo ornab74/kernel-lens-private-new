@@ -22,7 +22,8 @@ def read(path):
 def data():
     all_policies = read("compact/validation.json")["results"]
     policies = {item["policy"]: {k: item["fields"][k] for k in COLUMNS} for item in all_policies.values()}
-    examples = {p.name: (p/"prompt.txt").read_text().strip() for p in (ROOT/"examples").iterdir()}
+    # Directory enumeration differs across Git, ZIP extraction and filesystems.
+    examples = {p.name: (p/"prompt.txt").read_text().strip() for p in sorted((ROOT/"examples").iterdir())}
     templates = {p.stem: p.read_text().strip() for p in sorted((ROOT/"source").glob("*.inc"))}
     payload = dict(fixed=b64encode((ROOT/"wide/proof-apps").read_bytes()[4096:]).decode(),
                    pipe=b64encode((ROOT/"wide/proof-pipe").read_bytes()[4096:]).decode(),
