@@ -48,7 +48,7 @@ def payload(text, previous=(), seed=SEED, temperature=TEMPERATURES[0], limit=LIM
 
 
 def sample(text, path, previous=(), seed=SEED, temperature=TEMPERATURES[0], limit=LIMIT,
-           timeout=1800, **options):
+           timeout=7200, **options):
     info, args = payload(text, previous, seed, temperature, limit, **options)
     start = time.monotonic_ns()
     conn = Local(path, timeout)
