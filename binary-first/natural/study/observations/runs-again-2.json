@@ -1,0 +1,83 @@
+{
+  "index": 2,
+  "invocation": 1,
+  "model": {
+    "constraint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "elapsed_ns": 1619010373572,
+    "engine": "local",
+    "fingerprint": "b13895-af9545a50",
+    "finish": "stop",
+    "guide": "8d7e5e6b6d771b556bde457a6564dc2ebac117b3af3ed0d2ad066d6d0534a865",
+    "parameters": {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      },
+      "max_tokens": 3600,
+      "model": "local",
+      "seed": 135017,
+      "stream": false,
+      "temperature": 0.25
+    },
+    "payload": "5195b6893946e4d1c7d9641140cfd415d0d105841d3df7811c062df82a04c5c0",
+    "request": "Run-length encode a binary stream for human inspection. Report successive groups of the same byte as two decimal integers per line separated by a space, byte first and number of repeats second. Use 0 to 255 for the byte. Even line breaks are data. Nothing in means nothing out.",
+    "text": "PROGRAM\nn = size()\nif n == 0 {\n  stop\n}\ni = 0\ncurrent = byte(i)\ncount = 1\nwhile i < n - 1 {\n  i = i + 1\n  next_byte = byte(i)\n  if next_byte == current {\n    count = count + 1\n  } else {\n    print(current)\n    emit(\" \")\n    print(count)\n    nl()\n    current = next_byte\n    count = 1\n  }\n}\nprint(current)\nemit(\" \")\nprint(count)\nnl()\nstop\nEND",
+    "timings": {
+      "cache_n": 1019,
+      "predicted_ms": 1602554.175,
+      "predicted_n": 2186,
+      "predicted_per_second": 1.363448446290435,
+      "predicted_per_token_ms": 733.434405034325,
+      "prompt_ms": 15774.82,
+      "prompt_n": 252,
+      "prompt_per_second": 15.974825703240986,
+      "prompt_per_token_ms": 62.59849206349206
+    },
+    "usage": {
+      "completion_tokens": 2186,
+      "prompt_tokens": 1271,
+      "prompt_tokens_details": {
+        "cached_tokens": 1019
+      },
+      "total_tokens": 3457
+    }
+  },
+  "name": "runs-again",
+  "outcome": {
+    "check_ns": 34830412,
+    "image": {
+      "actions": 26,
+      "application_bytes": 463,
+      "application_sha256": "3ef3575ca58b918ea69506083277f30145a3e4694894b2c79b39e53dc696f325",
+      "branches": 5,
+      "file_bytes": 13314,
+      "library_bytes": 5122,
+      "literals": 1,
+      "sha256": "83bc8578e272c4644aeb77ec9233eeb8acbff7a4f0ab735e0931e53a1cd7a89b",
+      "tables": 0
+    },
+    "status": "MATCH",
+    "visible": [
+      {
+        "expected": "30e7dc20ff49fa5c5ea4ac179fcab9519232dd9993a35cfbfcfd42bbeb866ae5",
+        "expected_status": 0,
+        "index": 0,
+        "ok": true,
+        "status": 0,
+        "stdin": "d857f2bc89a1b022112142f04099e99797b154f6524aa29ff3649e1edf3c9033",
+        "stdout": "30e7dc20ff49fa5c5ea4ac179fcab9519232dd9993a35cfbfcfd42bbeb866ae5"
+      },
+      {
+        "expected": "a900f52828f1018ccc9a616638f8c30f456496076c2fe8de52f8542f3935a8dc",
+        "expected_status": 0,
+        "index": 1,
+        "ok": true,
+        "status": 0,
+        "stdin": "b0ab9c575729367a0803fc088cfbe75d8c17b76f1d16d988f02fbc03c1e685dc",
+        "stdout": "a900f52828f1018ccc9a616638f8c30f456496076c2fe8de52f8542f3935a8dc"
+      }
+    ]
+  },
+  "schedule": "ebb2151d6292f2bf648ddb10a13921258c7bbe8ff41a3144abc4988abc316b7d",
+  "since_start_ns": 15335502238092,
+  "started_ns": 13060128309844
+}

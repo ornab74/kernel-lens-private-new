@@ -1,0 +1,54 @@
+{
+  "index": 3,
+  "invocation": 1,
+  "model": {
+    "constraint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "elapsed_ns": 804855059877,
+    "engine": "local",
+    "fingerprint": "b13895-af9545a50",
+    "finish": "stop",
+    "guide": "8d7e5e6b6d771b556bde457a6564dc2ebac117b3af3ed0d2ad066d6d0534a865",
+    "parameters": {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      },
+      "max_tokens": 3600,
+      "model": "local",
+      "seed": 135018,
+      "stream": false,
+      "temperature": 0.35
+    },
+    "payload": "4b330c241dfe2e1da66f6c13934a366ca0e19858846c277c5138b49968a07f96",
+    "request": "Reconcile a ledger of inventory changes. Each line has an item key, a tab and a signed decimal delta. For each item separately the starting balance is zero. Count the number of times its balance crossed from nonnegative to negative, and track its final balance. Print one line per item in order of first occurrence with key, final balance and crossing count separated by tabs. The inputs have no header and at most 1000 keys, including keys with spaces. Empty input gives empty output.",
+    "text": "PROGRAM\nkey_count = 0\nwhile line = line() {\n    if line == -1 {\n        stop\n    }\n    \n    tab_pos = find(line, \"\\t\", 0)\n    if tab_pos == -1 {\n        continue\n    }\n    \n    key = slice(line, 0, tab_pos)\n    delta_str = slice(line, tab_pos + 1, len(line) - (tab_pos + 1))\n    \n    delta = int(delta_str)\n    \n    found = 0\n    i = 0\n    while i < key_count {\n        if keys[i] == key {\n            found = 1\n            break\n        }\n        i = i + 1\n    }\n    \n    if found == 0 {\n        keys[key_count] = key\n        balances[key_count] = 0\n        crossings[key_count] = 0\n        key_count = key_count + 1\n    }\n    \n    idx = key_count - 1\n    \n    if balances[idx] >= 0 {\n        new_balance = balances[idx] + delta\n        if new_balance < 0 {\n            crossings[idx] = crossings[idx] + 1\n        }\n        balances[idx] = new_balance\n    } else {\n        balances[idx] = balances[idx] + delta\n    }\n}\n\ni = 0\nwhile i < key_count {\n    emit(keys[i])\n    emit(\"\\t\")\n    print(balances[i])\n    emit(\"\\t\")\n    print(crossings[i])\n    nl()\n    i = i + 1\n}\nEND",
+    "timings": {
+      "cache_n": 1061,
+      "predicted_ms": 779406.444,
+      "predicted_n": 1095,
+      "predicted_per_second": 1.4036322234975003,
+      "predicted_per_token_ms": 712.4373345521024,
+      "prompt_ms": 24451.084,
+      "prompt_n": 439,
+      "prompt_per_second": 17.954214218069026,
+      "prompt_per_token_ms": 55.69723006833713
+    },
+    "usage": {
+      "completion_tokens": 1095,
+      "prompt_tokens": 1500,
+      "prompt_tokens_details": {
+        "cached_tokens": 1061
+      },
+      "total_tokens": 2595
+    }
+  },
+  "name": "ledger",
+  "outcome": {
+    "check_ns": 1928648,
+    "message": "line 3: extra tokens in condition",
+    "status": "FORMAT",
+    "visible": []
+  },
+  "schedule": "ebb2151d6292f2bf648ddb10a13921258c7bbe8ff41a3144abc4988abc316b7d",
+  "since_start_ns": 14679013645338,
+  "started_ns": 10452679411805
+}
