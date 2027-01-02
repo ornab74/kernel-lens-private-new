@@ -1,0 +1,40 @@
+{
+  "constraint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "elapsed_ns": 26586405649,
+  "engine": "qwen4",
+  "fingerprint": "b13895-af9545a50",
+  "finish": "stop",
+  "guide": "9a6727a342b4ca8c8eedf5c8ecfe0db19fb692357d06cd772639e33302b18c1c",
+  "parameters": {
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "max_tokens": 570,
+    "model": "local",
+    "seed": 135016,
+    "stream": false,
+    "temperature": 0.15
+  },
+  "payload": "f342d98d03e8efef6ebc4f0fcce711a4da48a1c1ec8b136d86c52f5de4d5ebbf",
+  "request": "Make a command line tool that checks if the parentheses in each input line are balanced, ignoring every character except ( and ). Output OK or BAD for each line, each on its own line. A right parenthesis with nothing to close makes the line bad. Empty lines are balanced.",
+  "text": "PROGRAM\nx = token()\nwhile x != -1 {\n  if x == \"\" {\n    print(0)\n    nl()\n    x = token()\n    continue\n  }\n  count = 0\n  while x != -1 {\n    if x == \"(\" {\n      count = count + 1\n    } else if x == \")\" {\n      count = count - 1\n      if count < 0 {\n        print(1)\n        nl()\n        break\n      }\n    }\n    x = token()\n  }\n  if count != 0 {\n    print(1)\n    nl()\n  } else {\n    print(0)\n    nl()\n  }\n}\nEND",
+  "timings": {
+    "cache_n": 807,
+    "predicted_ms": 24070.885,
+    "predicted_n": 140,
+    "predicted_per_second": 5.774611112138171,
+    "predicted_per_token_ms": 173.17183453237408,
+    "prompt_ms": 2503.938,
+    "prompt_n": 60,
+    "prompt_per_second": 23.962254656465134,
+    "prompt_per_token_ms": 41.7323
+  },
+  "usage": {
+    "completion_tokens": 140,
+    "prompt_tokens": 867,
+    "prompt_tokens_details": {
+      "cached_tokens": 807
+    },
+    "total_tokens": 1007
+  }
+}

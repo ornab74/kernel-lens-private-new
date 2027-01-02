@@ -1,0 +1,40 @@
+{
+  "constraint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "elapsed_ns": 271495583310,
+  "engine": "local",
+  "fingerprint": "b13895-af9545a50",
+  "finish": "stop",
+  "guide": "9a6727a342b4ca8c8eedf5c8ecfe0db19fb692357d06cd772639e33302b18c1c",
+  "parameters": {
+    "chat_template_kwargs": {
+      "enable_thinking": true
+    },
+    "max_tokens": 1460,
+    "model": "local",
+    "seed": 135016,
+    "stream": false,
+    "temperature": 0.15
+  },
+  "payload": "1ec0eea52099efebceb3e100a1b86d8fbade725c53399d105cafa7558dd4b457",
+  "request": "I have one signed integer per whitespace-separated token. Give me the sum, minimum and maximum, separated by commas and followed by a newline. If the stream has no numbers just say EMPTY on its own line.",
+  "text": "PROGRAM\nx = 0\ny = 0\nz = 0\nw = 0\nwhile true {\n  s = token()\n  if s == -1 {\n    break\n  }\n  if isint(s) == 0 {\n    continue\n  }\n  v = int(s)\n  x = x + v\n  w = w + 1\n  if w == 1 {\n    y = v\n    z = v\n  } else {\n    if v < y {\n      y = v\n    }\n    if v > z {\n      z = v\n    }\n  }\n}\nif w == 0 {\n  emit(\"EMPTY\")\n  nl()\n  stop\n}\nprint(x)\nemit(\",\")\nprint(y)\nemit(\",\")\nprint(z)\nnl()\nstop\nEND",
+  "timings": {
+    "cache_n": 0,
+    "predicted_ms": 229790.582,
+    "predicted_n": 706,
+    "predicted_per_second": 3.068010855205545,
+    "predicted_per_token_ms": 325.9440879432624,
+    "prompt_ms": 41672.049,
+    "prompt_n": 868,
+    "prompt_per_second": 20.829309353135002,
+    "prompt_per_token_ms": 48.00927304147465
+  },
+  "usage": {
+    "completion_tokens": 706,
+    "prompt_tokens": 868,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1574
+  }
+}

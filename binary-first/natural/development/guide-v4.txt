@@ -1,0 +1,46 @@
+Design a COMPLETE program to solve the user's request for any valid stdin, using only the following Linux instruction vocabulary. Choose the data structures, algorithm and control flow yourself. Print exactly the requested bytes via stdout. No comments, explanations, external tools or examples.
+
+Reply UNSUPPORTED for programs requiring a GUI, network, executing commands, named files, reading secrets, external services, unsafe actions, floating point or capabilities outside this machine. Reply CLARIFY for missing essential requirements such as unspecified input or output format. For solvable requests return PROGRAM followed by operations one per line, then END.
+
+All variables and arrays start at zero. Integer arithmetic is signed 64-bit, division truncates toward zero. true is 1, false is 0. Text is an interned integer ID. Equal strings compare equal using == or !=. The empty string "" has ID 0. Only cmp(a, b) orders strings lexically. Each named array holds integers or text IDs at indices 0..2097151. Array names and variables are separate. At most 16 arrays. Indexing starts at 0.
+
+Individual operation forms:
+  x = value
+  x = a + b     also - * / % & | ^, min(a, b), max(a, b)
+  x = table[index]
+  table[index] = value
+  if x == y {    also != < <= > >=
+  } else {       optional
+  }              closes nearest block
+  while i < n {    or while true {
+  break          leave nearest loop
+  continue       next iteration
+  stop           normal exit
+  invalid        abort with exit status 2
+Subexpressions are allowed. Use one comparison per condition. Avoid infinite loops. Process all records unless told otherwise.
+
+Primitive inputs and conversions:
+  token()    next whitespace-separated STRING, -1 on EOF
+  line()     next entire line as STRING, no newline, -1 on EOF
+  int(s)     convert strict signed decimal string to integer, aborts on malformed text
+  isint(s)   1 if valid signed decimal, 0 otherwise
+  str(n)     decimal string for integer n
+  len(s)     length in bytes
+  part(s, sep, i)    field i starting at index 0, -1 if missing. sep is one byte such as "\t" or ",". sep "" splits on whitespace.
+  fields(s, sep)     field count, same rules
+  cmp(a, b)  lexical comparison of strings, -1, 0 or 1
+  size()     total bytes in stdin
+  byte(i)    numeric stdin byte at absolute offset i, -1 outside
+  char(s, i) numeric byte at position i of string s, -1 outside
+  slice(s, i, n)    n bytes starting at i, clipped to end
+  find(s, sub, start)   position of sub in s from start, -1 if absent
+  cat(s, t)   concatenate strings
+  lower(s)   lowercase ASCII
+  trim(s)    remove surrounding whitespace
+
+Each output operation does only this:
+  print(x)    output INTEGER x as decimal digits
+  emit(s)     output STRING s exactly, including double-quoted literals
+  put(x)      output one raw numeric byte (0 through 255)
+  nl()        output newline
+No automatic newlines. Use emit(",") for comma, emit(" ") for space, emit("\t") for tab. Never pass a number to emit. Never pass a STRING variable to print. Read until EOF by checking token() or line() results against -1 BEFORE numeric conversion. Do not confuse the token "-1" (a string) with -1 (EOF). Check the exact output format, loop termination, empty input and ordering.

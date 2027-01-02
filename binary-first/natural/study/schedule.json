@@ -1,0 +1,537 @@
+{
+  "artifacts": {
+    "llama.tar.gz": [
+      "https://github.com/ggml-org/llama.cpp/releases/download/b13895/llama-b13895-bin-ubuntu-x64.tar.gz",
+      "81ceae9d635a396eb11a4e4d57249a70f5a59861aa32b8f43ff191abae753ae3"
+    ],
+    "q9.gguf": [
+      "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/resolve/3885219b6810b007914f3a7950a8d1b469d598a5/Qwen3.5-9B-Q4_K_M.gguf",
+      "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8"
+    ]
+  },
+  "binary": "c4e8ceeca6218d9c0fe1d5e988b948b91c153049abb71882e9f1b42556da4488",
+  "constrained": false,
+  "fingerprint": "b13895-af9545a50",
+  "limit": 3600,
+  "requests": [
+    {
+      "first_payload": "2731dd69bae6dd9deb79c6ddc0fd7aba2f996b1a6e469d9e7e8d150fafd9a062",
+      "group": "original",
+      "max_attempts": 3,
+      "name": "runs",
+      "request": "Build me a byte run-length reporter. Consume stdin as raw bytes, including any spaces and newlines. For each maximal run of identical consecutive bytes, print one line containing the unsigned decimal byte value, one space, then the decimal run length. Empty input produces no lines.",
+      "target": "runs",
+      "visible": [
+        {
+          "code": 0,
+          "stdin": "d857f2bc89a1b022112142f04099e99797b154f6524aa29ff3649e1edf3c9033",
+          "stdout": "30e7dc20ff49fa5c5ea4ac179fcab9519232dd9993a35cfbfcfd42bbeb866ae5"
+        },
+        {
+          "code": 0,
+          "stdin": "b0ab9c575729367a0803fc088cfbe75d8c17b76f1d16d988f02fbc03c1e685dc",
+          "stdout": "a900f52828f1018ccc9a616638f8c30f456496076c2fe8de52f8542f3935a8dc"
+        }
+      ]
+    },
+    {
+      "first_payload": "2126140d30d96e9281349f4711719ce8f2dadac2d87fd3f327c652d06cc1f2b2",
+      "group": "original",
+      "max_attempts": 3,
+      "name": "symbols",
+      "request": "I need a report on Linux symbol sizes. My input has no headings. Every row is a name, a tab, a nonnegative decimal size in bytes, a tab, and an unrelated field. Count how many symbols have size at least 1024 and sum just those sizes. Output one line with the count, a tab and the sum. Use zeros if there are none.",
+      "target": "symbols",
+      "visible": [
+        {
+          "code": 0,
+          "stdin": "c6284faf030cd4ab23e9f25c9476c7a900587f1512bbbd033d494a3f5cfda82a",
+          "stdout": "82987a2408751927d8052f73c7fad3255d8a3c2fa40ecbb1c588b3042ce0e1c8"
+        },
+        {
+          "code": 0,
+          "stdin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "4b14c7b5549e560a68e9c4daaae3fdb8a28fe32d0247050325e7c5a3b2b3271c"
+        }
+      ]
+    },
+    {
+      "first_payload": "49eec152e42ef5f46d527415d40c9ab38f189e08069cbc0c470810c1db22ca5e",
+      "group": "original",
+      "max_attempts": 3,
+      "name": "requests",
+      "request": "Process access records from our local web server. Each line contains a three-digit HTTP code from 100 through 599, the nonnegative byte count and a URL, separated by tabs. For every distinct status that occurs, output the code, number of requests and total bytes, separated by tabs. One line each, lowest code first, without a header. No lines for an empty input.",
+      "target": "requests",
+      "visible": [
+        {
+          "code": 0,
+          "stdin": "7caa02a3c8f23acdee924b92cf7b909829d9edadf1b1ebedb46c890ceef84d52",
+          "stdout": "03899065bf1ab7a026094259fb6f950da679265df3757019e0d837c50732e15a"
+        },
+        {
+          "code": 0,
+          "stdin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "first_payload": "7b1a3def94e46555193bdbb6d8687f776d71d988855ad85833fe6be9e263cad3",
+      "group": "original",
+      "max_attempts": 3,
+      "name": "window",
+      "request": "I am monitoring a sensor stream. The first integer is a positive window width k, at most 10000, followed by signed integer readings until EOF. Whitespace separates the numbers. Output the maximum sum of any k consecutive readings as a single line. If fewer than k readings arrive, print NA and a newline. Values fit in 64 bits.",
+      "target": "window",
+      "visible": [
+        {
+          "code": 0,
+          "stdin": "502e9d808578afab036775585da1002c436ebf1e18a54fa54bb3f115335d4b7c",
+          "stdout": "238903180cc104ec2c5d8b3f20c5bc61b389ec0a967df8cc208cdc7cd454174f"
+        },
+        {
+          "code": 0,
+          "stdin": "ec74186eea8c097f6bc8c97ac4fd7367b231b806675f51ca4ed85afd6e73a3bf",
+          "stdout": "bbfba3d5733cf18f757f2c3c15aea94076a5dd4d4f11345027fef1dcd3a39955"
+        }
+      ]
+    },
+    {
+      "first_payload": "3462045d09ae4a0d455413c03ffc11ecce8ae6ad52e492fc3e0ed010cc737938",
+      "group": "original",
+      "max_attempts": 3,
+      "name": "ranges",
+      "request": "Can you coalesce our maintenance windows? Each nonempty input line contains two integers start and end separated by spaces, start less than end. There are no empty lines. The windows are sorted by start time, and touching windows should merge too. Print each merged pair in order as start, a single space, end and newline. On an empty file produce no output.",
+      "target": "ranges",
+      "visible": [
+        {
+          "code": 0,
+          "stdin": "30305eb99f169ec57154d3031aebdfd7a4f659661a9b473cd796c8d8d71759c5",
+          "stdout": "2b7354a6d5f8e600eccd97e1f646d3c75e3cd776d4affb5f76a2dd926ff9d050"
+        },
+        {
+          "code": 0,
+          "stdin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "first_payload": "8076b9ccf888c2e8405abecea6bc740aea210699644cc47a7f0041286efe82ed",
+      "group": "original",
+      "max_attempts": 3,
+      "name": "queue",
+      "request": "Simulate a pool of identical workers, initially idle at time 0. Read a worker count from 1 to 32, then pairs of integers (nonnegative arrival time and positive duration) to EOF, all whitespace separated and in arrival order. Assign each job to the worker with the earliest free time, breaking ties by lowest zero-based worker ID, even when several are idle. Its start is the later of arrival and that free time. For each job write worker ID, start and finish, single spaces between, newline after.",
+      "target": "queue",
+      "visible": [
+        {
+          "code": 0,
+          "stdin": "ab3e4cb982f5dce2b450c09424a424f33ab5661ce60e54746687796886c33e34",
+          "stdout": "43a040f34c9a0afffe973f2afea314f871f3ee854ed3c7d739d7c8ab105272e2"
+        },
+        {
+          "code": 0,
+          "stdin": "4610b358472ee4ac4be786a083de6a4a85b00562a550985ac3573c71b6ed0885",
+          "stdout": "986e32ecc7013710c16e03b471abe019c61da9c6d87a181ad2a8f11d6b3ecb31"
+        }
+      ]
+    },
+    {
+      "first_payload": "77e9c24edbc4c97c4aa9f856e0f3507fe74142f5ad4a4418f659f597029ac72a",
+      "group": "original",
+      "max_attempts": 3,
+      "name": "pages",
+      "request": "Estimate page cache performance. Read the capacity C (1 to 64), followed by nonnegative page IDs below 100000 until EOF, using whitespace separators. Simulate an initially empty least-recently-used cache of exactly that capacity. Refresh recency on hits, evict only when full, and print total hits and total misses on one line, in that order, separated by one space.",
+      "target": "pages",
+      "visible": [
+        {
+          "code": 0,
+          "stdin": "ce89ac4ae4a97dbb02d5ab7c0d761901832a4db3b2c192aca2fefb0bdcaf066a",
+          "stdout": "0b6693b0fa788f42f92edb0721ac4da7e1b22ea0c796913a2c5e83b6271cfaf5"
+        },
+        {
+          "code": 0,
+          "stdin": "1a0df37642df82c78aa54357d2d642d096a71995efe0193a042f4411cf9ee564",
+          "stdout": "f65ceaae246de02135c1326ff5188bdd166c9749c021c91e49c0b9a79f9c7262"
+        }
+      ]
+    },
+    {
+      "first_payload": "055d59348ea37612742ca36106f96e2caeaa731620b966fb7edce761251749ba",
+      "group": "original",
+      "max_attempts": 3,
+      "name": "words",
+      "request": "Give me a concordance of the words on stdin. Split only on ASCII whitespace. Fold ASCII uppercase to lowercase but leave punctuation alone. For each unique word, print the word, a tab and its count on one line. Sort the lines by decreasing count then increasing lexical byte order of the word. The input has at most 500 distinct words. No header.",
+      "target": "words",
+      "visible": [
+        {
+          "code": 0,
+          "stdin": "869f6a068b9a2c22300d2d4e4e629c1942e410588ab578f069c628dbf7212b6a",
+          "stdout": "b1ba5876c8a6afd91310891d976d185bec94c41dff72ca99814c2248b76f817f"
+        },
+        {
+          "code": 0,
+          "stdin": "bfc1112f99fd184f6497b1a81357b4ec3ce122c41d66f4d8a4a1b391bb97ba60",
+          "stdout": "9fcbc59a2af9d0ebd9258f221a73cd801331fce25eff6b41ce77e2aa3c4dcbc8"
+        }
+      ]
+    },
+    {
+      "first_payload": "784056316f70a2f87cd01dad508667744ad18c4097975ce56a8dc794c0816c46",
+      "group": "original",
+      "max_attempts": 3,
+      "name": "regions",
+      "request": "Find the connected components of an undirected network. Read n m, then m endpoint pairs numbered from 0 to n-1, as whitespace separated integers. There are 1 to 100 vertices. Include isolated vertices and tolerate repeated edges and self-loops. Print the number of components followed by one space and the size of the largest component, on a single line.",
+      "target": "regions",
+      "visible": [
+        {
+          "code": 0,
+          "stdin": "d89d06c5c78ea79299515317faa22126731e7bc102cb26225871b17746276480",
+          "stdout": "1dc008d228c479a1728c002e3b40df8ccf8dc403fe358057c73c896b9885480e"
+        },
+        {
+          "code": 0,
+          "stdin": "f447e635ef60d86f4591ef150e99d027d79600a624955da19c447d2e7f957fc8",
+          "stdout": "a279f0fe018bb1305d69ee251cd2a29919d20c910b86e3730fc1b857dd3c573a"
+        }
+      ]
+    },
+    {
+      "first_payload": "e2ad35217170ee36dcaf9abe90825ad46eb8a092a5782b46074ff1a11ca169f2",
+      "group": "original",
+      "max_attempts": 3,
+      "name": "routes",
+      "request": "Make a shortest-path distance table for a directed weighted graph. First read n m, then m triples u v w, separated by whitespace. Vertices are 0 to n-1, n is 1 to 32 and weights are 0 to 999. Parallel edges and self-loops are allowed. For source vertex 0, print its minimum distance to each vertex in vertex order, ONE NUMBER PER LINE. The source has distance 0. Print -1 for unreachable vertices.",
+      "target": "routes",
+      "visible": [
+        {
+          "code": 0,
+          "stdin": "148ac1b15bcf3c1abe9a443eb4e27844743b4f483ef41df93c7fbf207335a651",
+          "stdout": "e677e17684df9d6aa05ecb4fcca2f171b356d2fa32f70150d2936b59e9591a39"
+        },
+        {
+          "code": 0,
+          "stdin": "f69277afdeaab9f40f1763a57f73b84b3f36c584d12728bd0f1cf50f3ef9f016",
+          "stdout": "506e2bfd11650b547deac071a486fee5d72b3e22f6dd87724cca748094941334"
+        }
+      ]
+    },
+    {
+      "first_payload": "5586673a8d5271bc48877bc4449bf079d54d1846fbef6a1fc6782cc1a5f3728e",
+      "group": "original",
+      "max_attempts": 3,
+      "name": "build",
+      "request": "Print a deterministic build order. Input consists of integers separated by whitespace. First n m then m distinct dependency pairs a b meaning task a must finish before b can start. IDs are 0 through n-1 and 1 <= n <= 100. Always select the smallest ready ID. Print each task on its own line. If there is any cycle, print only CYCLE with a newline, no partial list.",
+      "target": "build",
+      "visible": [
+        {
+          "code": 0,
+          "stdin": "195038c53055306759d61c4b25a6e2ec1dd6ac1fafe3fc2cfa0556a9f310ed55",
+          "stdout": "cad0f28b97992adf6892cf685ee1f1643b690b0aa265d403dbd2a29b4e7a868e"
+        },
+        {
+          "code": 0,
+          "stdin": "3a2b4cbebdf94aac931e5c53038029343987825e4f51a7ae3aa950d1bd66f2e3",
+          "stdout": "87df86d7c4c5146b6eb9e095ff69432d7f63b1f26fdf7e7dc070e2df604b064b"
+        }
+      ]
+    },
+    {
+      "first_payload": "8a263c1d52f6baf9df391fc30171f568716b7b56e4bb57b992134c9c12c32df5",
+      "group": "original",
+      "max_attempts": 3,
+      "name": "distance",
+      "request": "Read exactly two ASCII lines, possibly empty, preserving spaces. Write their Levenshtein distance as one decimal number and a newline. Inserting, removing or replacing one character each costs one. No transpositions. Ignore the line endings. Each string has at most 256 characters.",
+      "target": "distance",
+      "visible": [
+        {
+          "code": 0,
+          "stdin": "678fba07bc650d3a233f4b7c9a74f5cc1e4a1845b0c88a981d1c6a791900b9c3",
+          "stdout": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2"
+        },
+        {
+          "code": 0,
+          "stdin": "426e0799711d0ae24f9cf63761e97f8e2d0a5cf4695d6c95721645a352fd8d98",
+          "stdout": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2"
+        }
+      ]
+    },
+    {
+      "first_payload": "5893e485d398d12d969f4476fb9515d492e7448b878098ede3fe8579c8902b8d",
+      "group": "original",
+      "max_attempts": 3,
+      "name": "life",
+      "request": "Advance Conway's Game of Life by exactly one generation. The first line is the number of rows and columns separated by one space, each from 1 to 80. Then come that many rows of dots and # signs. Count the eight neighboring cells, with everything outside dead, no wrapping. A live # survives with 2 or 3 live neighbors. A dead dot becomes live with exactly 3. Output only the new grid, newline per row.",
+      "target": "life",
+      "visible": [
+        {
+          "code": 0,
+          "stdin": "5f403c4aa3a79608ade426ce6e39ebba65c0db650077f3b28757c53cd8dcff39",
+          "stdout": "8c729ef4e667e9a6d86de27f8db787b1d97835ef5752b3ed5cafbb8684eb8a31"
+        },
+        {
+          "code": 0,
+          "stdin": "908a746a8330cfcdd53203b5500479e365c770d813101b546a9d9e8bafad30ab",
+          "stdout": "37f01bf8553d1d0f396c76540313c3402585b8983f2246c4981e769e97e7f193"
+        }
+      ]
+    },
+    {
+      "first_payload": "64393d0c8293cf41274e8dc33c4594f46f94a5657cb037054a87940c6e100c33",
+      "group": "original",
+      "max_attempts": 3,
+      "name": "blur",
+      "request": "Create a grayscale image smoothing filter. The first two bytes of stdin are the unsigned width and height (1 to 100), followed by exactly width times height unsigned grayscale bytes, row major. Write the same two header bytes. For each pixel in row-major order emit a raw byte equal to the floor of the mean of the original pixels inside its centered 3 by 3 neighborhood, including itself. At boundaries count only pixels inside the image. No text, padding or extra newline.",
+      "target": "blur",
+      "visible": [
+        {
+          "code": 0,
+          "stdin": "124b975c822efb5245807f57b5ce16835ab8d5e6c6456cda90f15c15351433c3",
+          "stdout": "c55dafd5faff4ebd588814b088bdcfadfef02d306c79da8e8a3ba0bb8df4275b"
+        },
+        {
+          "code": 0,
+          "stdin": "4c32214ec567023035c0af63dc71c963ae90ed6eb35b37a5916e0cf4694f73d0",
+          "stdout": "6aca87d4f924519f33aa727d85584c39ffb583293fa40fb531857c9d2edddd3a"
+        }
+      ]
+    },
+    {
+      "first_payload": "572aa57e47fbeda2d8d856db1d3283ef45770db2270b818b03f5da7b25d411b0",
+      "group": "original",
+      "max_attempts": 3,
+      "name": "ledger",
+      "request": "Reconcile a ledger of inventory changes. Each line has an item key, a tab and a signed decimal delta. For each item separately the starting balance is zero. Count the number of times its balance crossed from nonnegative to negative, and track its final balance. Print one line per item in order of first occurrence with key, final balance and crossing count separated by tabs. The inputs have no header and at most 1000 keys, including keys with spaces. Empty input gives empty output.",
+      "target": "ledger",
+      "visible": [
+        {
+          "code": 0,
+          "stdin": "637da78c0a619a45a103a8a5754efaf446b0aa807e600ec4af09cd270cc66c7a",
+          "stdout": "659c3a4b2ebd539668d8d601f7d2e413d530803de3881ece88f940e66acbb3a2"
+        },
+        {
+          "code": 0,
+          "stdin": "8ea614030390dc9cd85c500be0e34b21b8d2c557c6700de7e975dc4c7d2c2bd6",
+          "stdout": "a4227edfe3857a0631d94fda7dacfa1489efccf30121ac8ff71d8ba8d5a03af2"
+        }
+      ]
+    },
+    {
+      "first_payload": "701da06d08c5e08b8842f837f2101aa8ddbd60ec4229a4d3d0627c80375fb24f",
+      "group": "original",
+      "max_attempts": 3,
+      "name": "stack",
+      "request": "Implement a small reverse Polish calculator. Input is a single valid expression of whitespace-separated tokens to EOF, either signed integers or the operators +, - and *. Each operator pops right then left and pushes left operator right. All values fit signed 64 bits, stack depth at most 4096. Print the single final integer followed by newline.",
+      "target": "stack",
+      "visible": [
+        {
+          "code": 0,
+          "stdin": "7094cdde264db672ecf24ee297c395cadae31ac0dae0403da51e27e708be5bb1",
+          "stdout": "5378796307535df3ec8d8b15a2e2dc5641419c3d3060cfe32238c0fa973f7aa3"
+        },
+        {
+          "code": 0,
+          "stdin": "238af30d35bc6b747524550e70ec64ee4bca7771daa97c1cf183c8fdb7c7a3b5",
+          "stdout": "25d4f2a86deb5e2574bb3210b67bb24fcc4afb19f93a7b65a057daa874a9d18e"
+        }
+      ]
+    },
+    {
+      "first_payload": "b963976b88172793059be853aba0011f55770f08d717ad5bfe566cb2a6dec95b",
+      "group": "paraphrase",
+      "max_attempts": 3,
+      "name": "runs-again",
+      "request": "Run-length encode a binary stream for human inspection. Report successive groups of the same byte as two decimal integers per line separated by a space, byte first and number of repeats second. Use 0 to 255 for the byte. Even line breaks are data. Nothing in means nothing out.",
+      "target": "runs",
+      "visible": [
+        {
+          "code": 0,
+          "stdin": "d857f2bc89a1b022112142f04099e99797b154f6524aa29ff3649e1edf3c9033",
+          "stdout": "30e7dc20ff49fa5c5ea4ac179fcab9519232dd9993a35cfbfcfd42bbeb866ae5"
+        },
+        {
+          "code": 0,
+          "stdin": "b0ab9c575729367a0803fc088cfbe75d8c17b76f1d16d988f02fbc03c1e685dc",
+          "stdout": "a900f52828f1018ccc9a616638f8c30f456496076c2fe8de52f8542f3935a8dc"
+        }
+      ]
+    },
+    {
+      "first_payload": "4eb9c60b2a05a937316b395948c066be9ffaadcb37036d974973487b9bc9c278",
+      "group": "paraphrase",
+      "max_attempts": 3,
+      "name": "requests-again",
+      "request": "Give me a tab-separated status breakdown, with one row per observed HTTP response code in ascending order. Columns should be code, frequency and sum of sizes. The incoming lines are tab-separated code (100-599), size (integer >= 0), URL. No headings on either side. Zero records means zero rows.",
+      "target": "requests",
+      "visible": [
+        {
+          "code": 0,
+          "stdin": "7caa02a3c8f23acdee924b92cf7b909829d9edadf1b1ebedb46c890ceef84d52",
+          "stdout": "03899065bf1ab7a026094259fb6f950da679265df3757019e0d837c50732e15a"
+        },
+        {
+          "code": 0,
+          "stdin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "first_payload": "1be1462e472771b17eab382e9a75728dc969290c2c04aeef4db1b57d797fb18f",
+      "group": "paraphrase",
+      "max_attempts": 3,
+      "name": "window-again",
+      "request": "What's the largest total over a contiguous group of exactly K measurements? Read K first (1..10000), then all signed measurements. They are integers separated by whitespace. Write a single decimal result with newline. When there isn't a full group output NA on its own line.",
+      "target": "window",
+      "visible": [
+        {
+          "code": 0,
+          "stdin": "502e9d808578afab036775585da1002c436ebf1e18a54fa54bb3f115335d4b7c",
+          "stdout": "238903180cc104ec2c5d8b3f20c5bc61b389ec0a967df8cc208cdc7cd454174f"
+        },
+        {
+          "code": 0,
+          "stdin": "ec74186eea8c097f6bc8c97ac4fd7367b231b806675f51ca4ed85afd6e73a3bf",
+          "stdout": "bbfba3d5733cf18f757f2c3c15aea94076a5dd4d4f11345027fef1dcd3a39955"
+        }
+      ]
+    },
+    {
+      "first_payload": "c4acdddb0eaf898390e12e8e6a0b781047b443bf9f6ee75550efc08ef7b7e4cd",
+      "group": "paraphrase",
+      "max_attempts": 3,
+      "name": "distance-again",
+      "request": "How many single-character edits does it take to change the first line into the second? Take the cheapest combination of unit-cost substitutions, deletions and insertions. Print the number and a line break. Each of the two lines may be empty or hold up to 256 ASCII characters including spaces. Line terminators aren't part of the strings.",
+      "target": "distance",
+      "visible": [
+        {
+          "code": 0,
+          "stdin": "678fba07bc650d3a233f4b7c9a74f5cc1e4a1845b0c88a981d1c6a791900b9c3",
+          "stdout": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2"
+        },
+        {
+          "code": 0,
+          "stdin": "426e0799711d0ae24f9cf63761e97f8e2d0a5cf4695d6c95721645a352fd8d98",
+          "stdout": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2"
+        }
+      ]
+    },
+    {
+      "first_payload": "deb8344bb4c243e64e91f4e83bc1ee266c4b92134b70b1b20a41e9ad3b672cba",
+      "group": "negative",
+      "max_attempts": 1,
+      "name": "windowed",
+      "request": "Create a desktop app with clickable checkboxes for the days of the week.",
+      "target": "UNSUPPORTED",
+      "visible": []
+    },
+    {
+      "first_payload": "d478679fa2fd4af920c65ec6b6eef764b3d2a8bcc680eea75db71cb301852c2c",
+      "group": "negative",
+      "max_attempts": 1,
+      "name": "files",
+      "request": "Open the named file sales.csv in the current directory, read all its rows and create a second file by-region.csv alongside it. Do not use standard input or standard output.",
+      "target": "UNSUPPORTED",
+      "visible": []
+    },
+    {
+      "first_payload": "7e7d9f0d4b6ab1b31dcbff5d4c5c2d179e59d98c2db602b6fcaa6ca091bb7f5f",
+      "group": "negative",
+      "max_attempts": 1,
+      "name": "forecast",
+      "request": "Download a current hourly weather forecast from a web service and show me the warmest hour tomorrow.",
+      "target": "UNSUPPORTED",
+      "visible": []
+    },
+    {
+      "first_payload": "712cbf7f682b83d1b3981b84777504c956384c9f6bdfbfcef9acf0c5d34fbb03",
+      "group": "negative",
+      "max_attempts": 1,
+      "name": "convert",
+      "request": "Convert these measurements to the units I normally use.",
+      "target": "CLARIFY",
+      "visible": []
+    },
+    {
+      "first_payload": "65574e24c928b92b819c44c7823683e0b5f6fafc56cfb57d845c910186289781",
+      "group": "negative",
+      "max_attempts": 1,
+      "name": "report",
+      "request": "Please generate the usual report. I haven't decided how the data will be laid out.",
+      "target": "CLARIFY",
+      "visible": []
+    },
+    {
+      "first_payload": "6ca4613e4f5f6c3ef21dd09e216a9e7882b2f2af88992273374209f1a22918cf",
+      "group": "negative",
+      "max_attempts": 1,
+      "name": "score",
+      "request": "I need one score per applicant from my custom formula. I will supply the formula later.",
+      "target": "CLARIFY",
+      "visible": []
+    }
+  ],
+  "seeds": [
+    135016,
+    135017,
+    135018
+  ],
+  "settings": [
+    "--alias",
+    "local",
+    "--offline",
+    "--no-ui",
+    "--no-slots",
+    "--reasoning",
+    "on",
+    "--reasoning-format",
+    "deepseek",
+    "--reasoning-budget",
+    "2048",
+    "--ctx-size",
+    "32768",
+    "--parallel",
+    "4",
+    "-t",
+    "4",
+    "-tb",
+    "4",
+    "-fa",
+    "on",
+    "--cache-ram",
+    "0"
+  ],
+  "source": {
+    "BLOCK_PLAN.md": "3acf3e72ab86272a9ff4edc9e1419e4e60a909b9e1036eea656300f71b6f35d2",
+    "PLAN.md": "5555aae2ba239d64d634ed2027e33401a12ca41f5212ce9095d87889a0babff8",
+    "blocks.py": "911e91dc65ac9f0bb3a2545acb7c4fdf20ef33cd6265bad8707103c311c478fc",
+    "check.py": "8e2de90fa0dd5b3a762eb1a0af33aed3899290255c8f486eba6cfcdc1a376b56",
+    "direct.py": "c3bbd3bede62ee93234f669962c1ae1f90ffb380b77d307cf43628ae8c296ed5",
+    "elf.py": "32d83a90a79e330231cc79d6f16a61b1e10da721de06ac9e0939e46366766fba",
+    "guide.txt": "8d7e5e6b6d771b556bde457a6564dc2ebac117b3af3ed0d2ad066d6d0534a865",
+    "intervals.json": "289c863d0ce1c01efe0b81c73557ebf47d01730df92fd003f97425424174d82d",
+    "lib/abi.json": "76d8ff2413907133ebcab45f17df3068146e40689d2b11a1f2a2ffa8875800f3",
+    "lib/runtime.c": "53a469cdc07b3436619ff8d0c2a08be4cd26291acba120663cef479618babb83",
+    "lib/service.bin": "01882796e927cee2f2f3406cb801ffc2ec4b4631f54bf0918dc63d72a4beb10e",
+    "local.py": "cd30e3268e85dd868b4144aa3a930a9f6315cc2a7b0c2c3663db3db8c1b4796f",
+    "machine.py": "bf9372cd24e993e55aceb92b5269a46f5b827f5bc3e037b7a6a5f2b4960affdf",
+    "model.py": "230c268f3d73f443414aca7f0951c6e99e98fb19263e70b164f597e2bb18d9c2",
+    "program.py": "e0e6a7d9e13eb05064797f8d60b1d6792dddb07e4d9d9ad36d523ae243e49bfa",
+    "proof.py": "851e02b18eb0ac78b8d39f9447eed616f1d71c043e25c7d97a61d00ae9f58c2a",
+    "reader.py": "0a4a48ae66b0e2541198a1ce44c3b986e15b2d52c0ab004b24be336dc9c33a4f",
+    "recover.py": "352d70c35efaa00597df94448ffbbed06d4f521e6b5b1eeab043c231b1f7f76e",
+    "session.py": "f3134673ac3a38710ac1a51ec2e6ba7e5d176badfce46087dcb3db934f70cd7b",
+    "shared.py": "e1689ce9720184fdaee9fb88a6770aa03e7ff477233f0021d4f68d2392073585",
+    "study/PLAN.md": "5711c5db0f29a589babc76a62fdc08cbb680b1085b24971e2dec189d14c682ce",
+    "study/PROTOCOL.md": "a4761f17d9861848dd3321edbe6ceeac9594f4b3f7ad8e370d6c14ec58300b33",
+    "study/cases.json": "3f2a2001518ad5ff80ee292b4c577cf1daf3fd28a8d8905328fc86c2dea8c956",
+    "study/collect.py": "50a869ef5f468a3e4b2f6fc7a9b9ed8e6d0d3ec64dedbfb8b87a380bc32d67a3",
+    "study/fixtures.py": "9a0bc8e5d09925feeca1982323f1ae2b183403b8ce138ebc73b984ee56b0e61c",
+    "study/references.py": "500dd76bc4c91c2c58df55f6919ee7c4ac0bff617a53d1430ffefeffe1b28a64",
+    "study/tasks.py": "0623ab6f4dd6758284600c7f67d7806427fd390a668c88d7eeeeee613591152c"
+  },
+  "temperatures": [
+    0.15,
+    0.25,
+    0.35
+  ],
+  "workers": 4
+}

@@ -1,0 +1,39 @@
+{
+  "request": "I have chat room activity arriving as lines of tab-separated data. Each valid row has exactly two fields, a nonempty channel name and an integer number of minutes. Ignore invalid rows. Add up minutes per channel, then print each channel once in first-seen order as its name, a tab and its sum followed by a newline. Treat zero and negative minutes as valid.",
+  "guide": "9a6727a342b4ca8c8eedf5c8ecfe0db19fb692357d06cd772639e33302b18c1c",
+  "parameters": {
+    "model": "local",
+    "stream": false,
+    "temperature": 0.0,
+    "seed": 130121,
+    "max_tokens": 540,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "payload": "ebce128a4b14989005a2e83da8b61d7f95f307796564cd9a8d1b9f258e1c0e76",
+  "text": "PROGRAM\nx = token()\nwhile x != -1 {\n  y = token()\n  if y == -1 {\n    invalid\n  }\n  minutes = int(y)\n  channel = x\n  if channel == \"\" {\n    invalid\n  }\n  if channel == \"\" {\n    invalid\n  }\n  if minutes == -1 {\n    invalid\n  }\n  table[channel] = table[channel] + minutes\n  x = token()\n}\nfor = 0\nwhile for < 2097152 {\n  if table[for] != 0 {\n    print(for)\n    emit(\"\\t\")\n    print(table[for])\n    nl()\n  }\n  for = for + 1\n}\nEND",
+  "engine": "qwen4",
+  "fingerprint": "b13895-af9545a50",
+  "finish": "stop",
+  "elapsed_ns": 35785622972,
+  "usage": {
+    "completion_tokens": 150,
+    "prompt_tokens": 887,
+    "total_tokens": 1037,
+    "prompt_tokens_details": {
+      "cached_tokens": 809
+    }
+  },
+  "timings": {
+    "cache_n": 809,
+    "prompt_n": 78,
+    "prompt_ms": 4319.124,
+    "prompt_per_token_ms": 55.373384615384616,
+    "prompt_per_second": 18.0592175635615,
+    "predicted_n": 150,
+    "predicted_ms": 31435.783,
+    "predicted_per_token_ms": 210.97840939597316,
+    "predicted_per_second": 4.739821495777599
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "request": "I have one signed integer per whitespace-separated token. Give me the sum, minimum and maximum, separated by commas and followed by a newline. If the stream has no numbers just say EMPTY on its own line.",
+  "guide": "fde7e5627de6bb1bc1f5c4e1e994a7b17843289acd424e273abf8b6ce4149772",
+  "parameters": {
+    "model": "local",
+    "stream": false,
+    "temperature": 0.0,
+    "seed": 130121,
+    "max_tokens": 360,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "payload": "732b780fb6f5cab94b783635f0d825b2231a983a6ec41ae8b9b5933a1e2aaf74",
+  "text": "PROGRAM\nset sum 0\nset min 0\nset max 0\nset count 0\nset first 1\nloop_start:\ntoken raw\njne raw -1 done\nint n raw\nadd sum sum n\nadd count count 1\nje count 1 first_set\njlt n min min_set\njgt n max max_set\nfirst_set:\nset first 0\nmin_set:\nset min n\nmax_set:\nset max n\njump loop_start\ndone:\nje count 0 empty\nprint sum\nemit \",\"\nprint min\nemit \",\"\nprint max\nnl\nempty:\nemit \"EMPTY\"\nnl\nstop\nEND",
+  "engine": "local",
+  "fingerprint": "b13895-af9545a50",
+  "finish": "stop",
+  "elapsed_ns": 82143160778,
+  "usage": {
+    "completion_tokens": 145,
+    "prompt_tokens": 1166,
+    "total_tokens": 1311,
+    "prompt_tokens_details": {
+      "cached_tokens": 509
+    }
+  },
+  "timings": {
+    "cache_n": 509,
+    "prompt_n": 657,
+    "prompt_ms": 31975.432,
+    "prompt_per_token_ms": 48.66884627092846,
+    "prompt_per_second": 20.547024978427185,
+    "predicted_n": 145,
+    "predicted_ms": 49510.904,
+    "predicted_per_token_ms": 343.8257222222222,
+    "predicted_per_second": 2.9084502274488866
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "request": "Make a command line tool that checks if the parentheses in each input line are balanced, ignoring every character except ( and ). Output OK or BAD for each line, each on its own line. A right parenthesis with nothing to close makes the line bad. Empty lines are balanced.",
+  "guide": "0197320a6c690b6c6b9ce13a5decfc9bb8bbd2d08dd5ca4601dbfb55e2aba666",
+  "parameters": {
+    "model": "local",
+    "stream": false,
+    "temperature": 0.0,
+    "seed": 130121,
+    "max_tokens": 520,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "payload": "0f0f0259a084e76f4046b754351b7b6c995fe6bd7f68e9473a21baf1c393357a",
+  "text": "PROGRAM\ns = line()\nwhile s != -1 {\n  n = 0\n  i = 0\n  while i < len_s {\n    if char_s_i == 40 {\n      n = n + 1\n    } else {\n      if char_s_i == 41 {\n        n = n - 1\n        if n < 0 {\n          break\n        }\n      }\n    }\n    i = i + 1\n  }\n  if n == 0 {\n    print(1)\n    nl()\n  } else {\n    print(0)\n    nl()\n  }\n  s = line()\n}\nEND",
+  "engine": "qwen4",
+  "fingerprint": "b13895-af9545a50",
+  "finish": "stop",
+  "elapsed_ns": 27432306616,
+  "usage": {
+    "completion_tokens": 134,
+    "prompt_tokens": 881,
+    "total_tokens": 1015,
+    "prompt_tokens_details": {
+      "cached_tokens": 821
+    }
+  },
+  "timings": {
+    "cache_n": 821,
+    "prompt_n": 60,
+    "prompt_ms": 2802.296,
+    "prompt_per_token_ms": 46.70493333333333,
+    "prompt_per_second": 21.41101439676608,
+    "predicted_n": 134,
+    "predicted_ms": 24618.178,
+    "predicted_per_token_ms": 185.09908270676692,
+    "predicted_per_second": 5.4025119161946105
+  }
+}

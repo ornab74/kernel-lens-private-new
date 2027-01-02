@@ -1,0 +1,39 @@
+{
+  "request": "I have chat room activity arriving as lines of tab-separated data. Each valid row has exactly two fields, a nonempty channel name and an integer number of minutes. Ignore invalid rows. Add up minutes per channel, then print each channel once in first-seen order as its name, a tab and its sum followed by a newline. Treat zero and negative minutes as valid.",
+  "guide": "0197320a6c690b6c6b9ce13a5decfc9bb8bbd2d08dd5ca4601dbfb55e2aba666",
+  "parameters": {
+    "model": "local",
+    "stream": false,
+    "temperature": 0.0,
+    "seed": 130121,
+    "max_tokens": 680,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "payload": "f7a75d8f785482effd9430f6495bee59048b393903097b1f7f6222524273de36",
+  "text": "PROGRAM\ns = token()\nwhile s != -1 {\n  fields = part(s, \"\\t\", 1)\n  if fields == -1 {\n    break\n  }\n  channel = fields\n  minutes_str = part(s, \"\\t\", 2)\n  if minutes_str == -1 {\n    break\n  }\n  minutes = int(minutes_str)\n  if minutes == -1 {\n    s = token()\n    continue\n  }\n  if channel == \"\" {\n    s = token()\n    continue\n  }\n  table[channel] = minutes\n  s = token()\n}\ni = 0\nwhile i < size_of_table {\n  channel = keys[i]\n  if channel == \"\" {\n    i = i + 1\n    continue\n  }\n  sum = table[channel]\n  print(channel)\n  put(9)\n  print(sum)\n  nl()\n  i = i + 1\n}\nEND",
+  "engine": "qwen4",
+  "fingerprint": "b13895-af9545a50",
+  "finish": "stop",
+  "elapsed_ns": 38362995487,
+  "usage": {
+    "completion_tokens": 190,
+    "prompt_tokens": 901,
+    "total_tokens": 1091,
+    "prompt_tokens_details": {
+      "cached_tokens": 823
+    }
+  },
+  "timings": {
+    "cache_n": 823,
+    "prompt_n": 78,
+    "prompt_ms": 2522.836,
+    "prompt_per_token_ms": 32.34405128205128,
+    "prompt_per_second": 30.917586398798814,
+    "predicted_n": 190,
+    "predicted_ms": 35818.514,
+    "predicted_per_token_ms": 189.5159470899471,
+    "predicted_per_second": 5.276600810407712
+  }
+}

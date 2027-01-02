@@ -8,7 +8,7 @@ import time
 from blocks import native
 from check import generated, run
 from local import LIMIT, SEED, TEMPERATURES, sample
-from program import Refusal
+from program import BRANCH, Refusal
 from reader import describe
 from shared import check, save, sha
 
@@ -16,6 +16,33 @@ from shared import check, save, sha
 def preview(data):
     s = data[:800].decode("utf-8", errors="backslashreplace")
     return json.dumps(s, ensure_ascii=True)+(" (truncated)" if len(data) > 800 else "")
+
+
+def diagnostics(plan, observations):
+    """Generic reachability and runtime facts. Never choose an application repair."""
+    pending, visited = [0], set()
+    while pending:
+        pc = pending.pop()
+        if pc in visited:
+            continue
+        visited.add(pc)
+        step = plan.code[pc]
+        if step.op in BRANCH or step.op == "jump":
+            pending.append(step.args[-1][1])
+        if step.op not in ("jump", "invalid", "stop"):
+            pending.append(pc+1)
+    sinks = {pc for pc, step in enumerate(plan.code) if step.op in ("emit","print","put","nl")}
+    hints = []
+    if sinks and not sinks & visited:
+        hints.append("All output operations are unreachable. stop exits the program. break exits a loop.")
+    elif sinks - visited:
+        hints.append("At least one output operation is unreachable along any control-flow path.")
+    failure = next((r for r in observations if not r["ok"]), {})
+    if failure.get("status") == 2:
+        hints.append("Exit 2 indicates invalid data, conversion, index, division, byte or explicit invalid.")
+    if failure.get("status") == 3 or failure.get("error") == "timeout":
+        hints.append("The program exceeded a resource bound. Check loop progress and total work.")
+    return hints
 
 
 def screen(answer, examples):
@@ -46,6 +73,8 @@ def screen(answer, examples):
                         row["observed"] = preview(result[1])
                 record["visible"].append(row)
         record["status"] = "MATCH" if all(row["ok"] for row in record["visible"]) else "MISMATCH"
+        if record["status"] == "MISMATCH":
+            record["diagnostics"] = diagnostics(plan, record["visible"])
     record["check_ns"] = time.monotonic_ns()-start
     return record, raw
 
@@ -62,6 +91,7 @@ def feedback(report, examples):
         detail = row.get("error") or f'exit {row["status"]} with stdout {row["observed"]}'
         fields.append(f"stdin {preview(data)} should give exit {code} and stdout {preview(out)}. Found {detail}.")
         break
+    fields.extend(report.get("diagnostics", []))
     fields.append("Check all branches, loop counters and data types. Include PROGRAM and END.")
     return "\n".join(fields).replace("<|", "< |")
 

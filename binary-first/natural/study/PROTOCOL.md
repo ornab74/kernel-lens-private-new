@@ -23,6 +23,10 @@ workers. Their start and finish order may vary.
 * On the 20 positive requests, check a proposed image against two fixed
   input/answer pairs. Require both exact byte strings and successful
   exit. Submit one syntax error or the first failed example for repair.
+  Include generic facts about statically unreachable output and the
+  meaning of resource or data failures when applicable. No repair code
+  is supplied. These diagnostics were motivated by the development
+  pilot's unreachable report.
   For each retry send the manual, initial request, most recent answer
   and its feedback. Temperatures are 0.25 and 0.35, seeds 135017 and
   135018. There are at most three attempts total. Stop on the first

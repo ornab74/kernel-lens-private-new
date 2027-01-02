@@ -78,6 +78,14 @@ if ((false && int("") == 0) || true) && (1 == 1 || token() == "oops") {
 if false && 1/0 {invalid}
 ''', [(b"word test",b"word")])
 
+    def test_disconnected_output(self):
+        text = program("while true { if token() == -1 {stop} }\nprint(5)")
+        info, _ = screen(text, [(b"a", (0,b"5"))])
+        self.assertIn("unreachable", info["diagnostics"][0])
+        text = program("while true { if token() == -1 {break} }\nprint(5)")
+        info, _ = screen(text, [(b"a", (0,b"9"))])
+        self.assertEqual(info["diagnostics"], [])
+
     def test_implicit_end_and_fence(self):
         body = 'i=1\nif i {emit("match")} else if i == 2 {invalid}\nprint(i)'
         text = program(body)

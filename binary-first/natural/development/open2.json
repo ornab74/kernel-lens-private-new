@@ -1,0 +1,40 @@
+{
+  "constraint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "elapsed_ns": 43220350282,
+  "engine": "qwen4",
+  "fingerprint": "b13895-af9545a50",
+  "finish": "stop",
+  "guide": "9a6727a342b4ca8c8eedf5c8ecfe0db19fb692357d06cd772639e33302b18c1c",
+  "parameters": {
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "max_tokens": 570,
+    "model": "local",
+    "seed": 135016,
+    "stream": false,
+    "temperature": 0.15
+  },
+  "payload": "f11c8af27fadd60ff2d4431949a53d1eaabdf2b3f64ca88874db064342db33fa",
+  "request": "I have chat room activity arriving as lines of tab-separated data. Each valid row has exactly two fields, a nonempty channel name and an integer number of minutes. Ignore invalid rows. Add up minutes per channel, then print each channel once in first-seen order as its name, a tab and its sum followed by a newline. Treat zero and negative minutes as valid.",
+  "text": "PROGRAM\nx = token()\nwhile x != -1 {\n  y = token()\n  if y == -1 {\n    invalid\n  }\n  minutes = int(y)\n  if minutes == -1 {\n    invalid\n  }\n  channel = x\n  if channel == \"\" {\n    invalid\n  }\n  if channels == 0 {\n    channels[0] = channel\n    sums[0] = minutes\n  } else {\n    found = 0\n    i = 0\n    while i < channels {\n      if channels[i] == channel {\n        sums[i] = sums[i] + minutes\n        found = 1\n        break\n      }\n      i = i + 1\n    }\n    if found == 0 {\n      channels[channels] = channel\n      sums[channels] = minutes\n      channels = channels + 1\n    }\n  }\n  x = token()\n}\ni = 0\nwhile i < channels {\n  print(channels[i])\n  put('\\t')\n  print(sums[i])\n  nl()\n  i = i + 1\n}\nEND",
+  "timings": {
+    "cache_n": 809,
+    "predicted_ms": 40791.732,
+    "predicted_n": 230,
+    "predicted_per_second": 5.613882734864015,
+    "predicted_per_token_ms": 178.1298340611354,
+    "prompt_ms": 2417.343,
+    "prompt_n": 78,
+    "prompt_per_second": 32.266831806657144,
+    "prompt_per_token_ms": 30.99157692307692
+  },
+  "usage": {
+    "completion_tokens": 230,
+    "prompt_tokens": 887,
+    "prompt_tokens_details": {
+      "cached_tokens": 809
+    },
+    "total_tokens": 1117
+  }
+}

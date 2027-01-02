@@ -1,0 +1,39 @@
+{
+  "elapsed_ns": 48004974720,
+  "engine": "qwen4",
+  "fingerprint": "b13895-af9545a50",
+  "finish": "stop",
+  "guide": "9a6727a342b4ca8c8eedf5c8ecfe0db19fb692357d06cd772639e33302b18c1c",
+  "parameters": {
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "max_tokens": 680,
+    "model": "local",
+    "seed": 130122,
+    "stream": false,
+    "temperature": 0.25
+  },
+  "payload": "ace821bb421088769f3dcc964ab5b65d09645b2c75be3141469c4546ad8e5913",
+  "request": "I have chat room activity arriving as lines of tab-separated data. Each valid row has exactly two fields, a nonempty channel name and an integer number of minutes. Ignore invalid rows. Add up minutes per channel, then print each channel once in first-seen order as its name, a tab and its sum followed by a newline. Treat zero and negative minutes as valid.",
+  "text": "PROGRAM\nx = token()\nchannels = 0\nwhile x != -1 {\n  y = token()\n  if y == -1 {\n    break\n  }\n  minutes = int(y)\n  if minutes == -1 {\n    x = token()\n    continue\n  }\n  if x == \"\" {\n    x = token()\n    continue\n  }\n  channel = x\n  if channel == \"\" {\n    x = token()\n    continue\n  }\n  if table[channel] == 0 {\n    table[channels] = channel\n    channels = channels + 1\n  }\n  table[channel] = table[channel] + minutes\n  x = token()\n}\nfor = 0\nwhile for < channels {\n  channel = table[for]\n  if channel != \"\" {\n    print(channel)\n    emit(\"\\t\")\n    print(table[channel])\n    nl()\n  }\n  for = for + 1\n}\nEND",
+  "timings": {
+    "cache_n": 809,
+    "predicted_ms": 38044.414,
+    "predicted_n": 191,
+    "predicted_per_second": 4.994162875001834,
+    "predicted_per_token_ms": 200.23375789473684,
+    "prompt_ms": 9945.085,
+    "prompt_n": 329,
+    "prompt_per_second": 33.08166797971058,
+    "prompt_per_token_ms": 30.228221884498478
+  },
+  "usage": {
+    "completion_tokens": 191,
+    "prompt_tokens": 1138,
+    "prompt_tokens_details": {
+      "cached_tokens": 809
+    },
+    "total_tokens": 1329
+  }
+}

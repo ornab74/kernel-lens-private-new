@@ -1,0 +1,39 @@
+{
+  "request": "I have one signed integer per whitespace-separated token. Give me the sum, minimum and maximum, separated by commas and followed by a newline. If the stream has no numbers just say EMPTY on its own line.",
+  "guide": "0197320a6c690b6c6b9ce13a5decfc9bb8bbd2d08dd5ca4601dbfb55e2aba666",
+  "parameters": {
+    "model": "local",
+    "stream": false,
+    "temperature": 0.0,
+    "seed": 130121,
+    "max_tokens": 480,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "payload": "676fe7849022196354533d5923c6c5cc66bde62b696bf04accebc79d598afd0a",
+  "text": "PROGRAM\ns = token()\nsum = 0\nmin_val = 0\nmax_val = 0\nfirst = true\nwhile s != -1 {\n    if isint == 0 {\n        s = token()\n        continue\n    }\n    n = int(s)\n    if first == true {\n        sum = n\n        min_val = n\n        max_val = n\n        first = false\n    } else {\n        sum = sum + n\n        if n < min_val {\n            min_val = n\n        }\n        if n > max_val {\n            max_val = n\n        }\n    }\n    s = token()\n}\nif first == true {\n    print(\"EMPTY\")\n} else {\n    print(sum)\n    print(\",\")\n    print(min_val)\n    print(\",\")\n    print(max_val)\n    nl()\n}\nEND",
+  "engine": "qwen4",
+  "fingerprint": "b13895-af9545a50",
+  "finish": "stop",
+  "elapsed_ns": 57131151512,
+  "usage": {
+    "completion_tokens": 173,
+    "prompt_tokens": 868,
+    "total_tokens": 1041,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 868,
+    "prompt_ms": 23145.644,
+    "prompt_per_token_ms": 26.665488479262674,
+    "prompt_per_second": 37.501656899242036,
+    "predicted_n": 173,
+    "predicted_ms": 33969.492,
+    "predicted_per_token_ms": 197.4970465116279,
+    "predicted_per_second": 5.063366858709574
+  }
+}

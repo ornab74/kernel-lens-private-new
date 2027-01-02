@@ -1,0 +1,68 @@
+"""Local text-only inference through a llama.cpp Unix socket. No tools or server-side files."""
+from argparse import ArgumentParser
+import hashlib
+import http.client
+import json
+from pathlib import Path
+import socket
+import time
+
+ROOT = Path(__file__).resolve().parent
+MODEL = "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8"
+
+
+def digest(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+class Local(http.client.HTTPConnection):
+    def __init__(self, path, timeout):
+        self.path = str(path)
+        super().__init__("localhost", timeout=timeout)
+
+    def connect(self):
+        self.sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+        self.sock.settimeout(self.timeout)
+        self.sock.connect(self.path)
+
+
+def sample(text, path, previous=(), seed=130121, temperature=0.0, limit=2600, timeout=1800):
+    if not text.strip() or len(text.encode()) > 8192 or "<|" in text:
+        raise ValueError("provide a plain, nonempty request up to 8192 UTF-8 bytes")
+    guide = (ROOT/"guide.txt").read_text()
+    messages = [dict(role="system", content=guide), dict(role="user", content=text)]
+    for answer, correction in previous:
+        messages.extend((dict(role="assistant", content=answer), dict(role="user", content=correction)))
+    data = dict(model="local", messages=messages, stream=False, temperature=temperature, seed=seed,
+                max_tokens=limit, chat_template_kwargs=dict(enable_thinking=False))
+    args = json.dumps(data, ensure_ascii=True, separators=(",", ":")).encode()
+    start = time.monotonic_ns()
+    conn = Local(path, timeout)
+    try:
+        conn.request("POST", "/v1/chat/completions", body=args, headers={"Content-Type": "application/json"})
+        response = conn.getresponse()
+        raw = response.read(2**20)
+        if response.status != 200:
+            raise ValueError(("local model", response.status, raw[:200]))
+        reply = json.loads(raw)
+    finally:
+        conn.close()
+    elapsed = time.monotonic_ns()-start
+    choice = reply["choices"][0]
+    result = choice["message"]["content"]
+    if not isinstance(result, str) or len(result.encode()) > 48000:
+        raise ValueError("no compact answer")
+    return dict(request=text, guide=digest(guide.encode()), parameters={k: v for k, v in data.items()
+                if k != "messages"}, payload=digest(args), text=result,
+                engine=reply.get("model"), fingerprint=reply.get("system_fingerprint"),
+                finish=choice["finish_reason"], elapsed_ns=elapsed, usage=reply["usage"],
+                timings=reply.get("timings", {}))
+
+
+if __name__ == "__main__":
+    cli = ArgumentParser(description=__doc__)
+    cli.add_argument("socket", type=Path)
+    cli.add_argument("request")
+    cli.add_argument("--limit", type=int, default=2600)
+    args = cli.parse_args()
+    print(json.dumps(sample(args.request, args.socket, limit=args.limit), indent=2))

@@ -1,0 +1,331 @@
+{
+  "deep1": {
+    "cases": 4,
+    "correct": 4,
+    "engine": "local",
+    "guide": 4,
+    "image": "36857ec598402cd56193e6c6f36c61aeb4dee71435306885af28037a274e1460",
+    "matches": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "outcome": "MATCH",
+    "seconds": 271.496,
+    "sha256": "9febb340433b8b60b982d38db55625478ea62af3ee185c28eb8c30e6aa23b71e",
+    "task": "num",
+    "tokens": 706
+  },
+  "deep2": {
+    "cases": 3,
+    "correct": 1,
+    "engine": "local",
+    "guide": 4,
+    "image": "802f6bd75315bf824e458160fc7054caf25b065772b5ecc29610a3ec467fd621",
+    "matches": [
+      false,
+      true,
+      false
+    ],
+    "outcome": "MISMATCH",
+    "seconds": 256.29,
+    "sha256": "3aad6863867d05d99887ca33696c58ff1349718ca309fe75f92e233b21af5c9b",
+    "task": "channel",
+    "tokens": 788
+  },
+  "deep3": {
+    "cases": 3,
+    "correct": 0,
+    "engine": "local",
+    "guide": 4,
+    "message": "line 8: expected =",
+    "outcome": "FORMAT",
+    "seconds": 210.054,
+    "sha256": "2124698f8f14e5d43f8deb40a0afbb53fc35946a104522b5dfdaff0f4da8989c",
+    "task": "paren",
+    "tokens": 668
+  },
+  "e1": {
+    "cases": 4,
+    "correct": 0,
+    "engine": "qwen4",
+    "guide": 4,
+    "image": "f8bbd58d282175e1fb5bdf59838f3d489446210d1730c1660956008b2de40c58",
+    "matches": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "outcome": "MISMATCH",
+    "seconds": 115.245,
+    "sha256": "aa0197e3b69ab62cc06bd6606ed1137402beb6de6a3856ac2c8a82cba6f094ec",
+    "task": "num",
+    "tokens": 158
+  },
+  "e2": {
+    "cases": 3,
+    "correct": 1,
+    "engine": "qwen4",
+    "guide": 4,
+    "image": "292da58dbca889240fcbb209c6a6df30ccaa482eee6413477097ea3e894bbe37",
+    "matches": [
+      false,
+      true,
+      false
+    ],
+    "outcome": "MISMATCH",
+    "seconds": 35.786,
+    "sha256": "0ffbc165028684969cb9a4bdbd8d840e5c1b45100b4a2184835ddaa38a93384b",
+    "task": "channel",
+    "tokens": 150
+  },
+  "e3": {
+    "cases": 3,
+    "correct": 1,
+    "engine": "qwen4",
+    "guide": 4,
+    "image": "0858b4aa846a25526cf94ddcd972321bbe72d0ce9131cf9509802ef47de09710",
+    "matches": [
+      false,
+      true,
+      false
+    ],
+    "outcome": "MISMATCH",
+    "seconds": 28.837,
+    "sha256": "b2f3dceb98666c98f5814b053067c042995f6171dafec6055ce51bb7c8d27b1c",
+    "task": "paren",
+    "tokens": 144
+  },
+  "first": {
+    "cases": 4,
+    "correct": 0,
+    "engine": "local",
+    "guide": 1,
+    "message": "line 2: unknown action sum",
+    "outcome": "FORMAT",
+    "seconds": 115.386,
+    "sha256": "889d8770122c9098b914ae2d70d45fb93e7495f778b197da67fb9b6c4c362e70",
+    "task": "num",
+    "tokens": 204
+  },
+  "four1": {
+    "cases": 4,
+    "correct": 0,
+    "engine": "qwen4",
+    "guide": 3,
+    "message": "unassigned variables false, isint, true",
+    "outcome": "FORMAT",
+    "seconds": 57.131,
+    "sha256": "17ed0b4bc28b79986a3118465db9719325e7e8f0e387d04295462d627b28c51c",
+    "task": "num",
+    "tokens": 173
+  },
+  "four2": {
+    "cases": 3,
+    "correct": 0,
+    "engine": "qwen4",
+    "guide": 3,
+    "message": "unassigned variables size_of_table",
+    "outcome": "FORMAT",
+    "seconds": 38.363,
+    "sha256": "53f25bec793254587ae5f689ac4fa2d3713047c3b4289f099d5211dc4c19e3de",
+    "task": "channel",
+    "tokens": 190
+  },
+  "four3": {
+    "cases": 3,
+    "correct": 0,
+    "engine": "qwen4",
+    "guide": 3,
+    "message": "unassigned variables char_s_i, len_s",
+    "outcome": "FORMAT",
+    "seconds": 27.432,
+    "sha256": "22e913f36a1d3e4061b5c6f543ef0ba5967f46546eb03b9b12d5341bbfc5b122",
+    "task": "paren",
+    "tokens": 134
+  },
+  "long1": {
+    "cases": 4,
+    "correct": 4,
+    "engine": "local",
+    "guide": 5,
+    "image": "27024e5e48200519836f372da2993d6913eda4e63c226e4f62b63f39caa035ac",
+    "matches": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "outcome": "MATCH",
+    "seconds": 907.604,
+    "sha256": "7b14b308734609674ee5afdc4b7a4e5c449fadf83f8cc895c0a4ebc836874d1e",
+    "task": "num",
+    "tokens": 1178
+  },
+  "long2": {
+    "cases": 3,
+    "correct": 1,
+    "engine": "local",
+    "guide": 5,
+    "image": "48a850c80e5423635e23729bcbb1163769897e623bb56eb46d3ebd3aa420612a",
+    "matches": [
+      false,
+      true,
+      false
+    ],
+    "outcome": "MISMATCH",
+    "seconds": 949.608,
+    "sha256": "6cb4720705203fdc2fd15d5bf5f353cdf38bfa06cb327e2db529017f7901fcb7",
+    "task": "channel",
+    "tokens": 1304
+  },
+  "long3": {
+    "cases": 3,
+    "correct": 3,
+    "engine": "local",
+    "guide": 5,
+    "image": "73058fa6b12f64136494147461fca1b029c8e53f972970104b00448b9d19d7c5",
+    "matches": [
+      true,
+      true,
+      true
+    ],
+    "outcome": "MATCH",
+    "seconds": 647.707,
+    "sha256": "2d765414bdaa14080bfd2cf07003d2c9e2df633261e65ed51b551153e4420902",
+    "task": "paren",
+    "tokens": 768
+  },
+  "open1": {
+    "cases": 4,
+    "correct": 1,
+    "engine": "qwen4",
+    "guide": 4,
+    "image": "c977a6d7f30948ef3637655e99e84615947068988b65dc2d435307b4d41ea791",
+    "matches": [
+      false,
+      true,
+      false,
+      false
+    ],
+    "outcome": "MISMATCH",
+    "seconds": 28.614,
+    "sha256": "4a7ef8f4eb567b9a18523f4a5db28d0209e8523a27c0c1c158c922dde1753e2a",
+    "task": "num",
+    "tokens": 156
+  },
+  "open2": {
+    "cases": 3,
+    "correct": 0,
+    "engine": "qwen4",
+    "guide": 4,
+    "message": "line 41: unknown symbol",
+    "outcome": "FORMAT",
+    "seconds": 43.22,
+    "sha256": "dac908d643ec5345db08128ce16ffc412f2a811875198457ac35e93a12a713d6",
+    "task": "channel",
+    "tokens": 230
+  },
+  "open3": {
+    "cases": 3,
+    "correct": 0,
+    "engine": "qwen4",
+    "guide": 4,
+    "message": "line 14: invalid destination",
+    "outcome": "FORMAT",
+    "seconds": 26.586,
+    "sha256": "524929f686c6b6a4a73f36a579517a69d2acb2e0d820172c5076aa82b767965c",
+    "task": "paren",
+    "tokens": 140
+  },
+  "r1": {
+    "cases": 4,
+    "correct": 0,
+    "engine": "qwen4",
+    "guide": 4,
+    "image": "f8bbd58d282175e1fb5bdf59838f3d489446210d1730c1660956008b2de40c58",
+    "matches": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "outcome": "MISMATCH",
+    "seconds": 40.307,
+    "sha256": "e29d57ae49538eb45a9ef4377d04ffa710008ecaf4eddd119b6cb25b6fa1ed87",
+    "task": "num",
+    "tokens": 158
+  },
+  "r2": {
+    "cases": 3,
+    "correct": 1,
+    "engine": "qwen4",
+    "guide": 4,
+    "image": "6b0b890b4722e1df84ebf95e98112d3dc8d463db05c8d409cee73709695d7661",
+    "matches": [
+      false,
+      true,
+      false
+    ],
+    "outcome": "MISMATCH",
+    "seconds": 48.005,
+    "sha256": "aa704965324709820268bf86beef361d52c7de66a7b98be03a1e2e903e04d664",
+    "task": "channel",
+    "tokens": 191
+  },
+  "r3": {
+    "cases": 3,
+    "correct": 1,
+    "engine": "qwen4",
+    "guide": 4,
+    "image": "d0ba6210347a27c91005618858ce550443803e57897361125327b6aade627d02",
+    "matches": [
+      false,
+      true,
+      false
+    ],
+    "outcome": "MISMATCH",
+    "seconds": 39.689,
+    "sha256": "52a1f6487f53cd892c2cd99884549938c1b5bb89623b495557e69eb65145011d",
+    "task": "paren",
+    "tokens": 167
+  },
+  "second": {
+    "cases": 4,
+    "correct": 0,
+    "engine": "local",
+    "guide": 2,
+    "image": "0c98133d89dda209c6a2bb77f4dcdc21a8d4d8a83e2e78f1247101072950bbf7",
+    "matches": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "outcome": "MISMATCH",
+    "seconds": 82.143,
+    "sha256": "329d986980f56a1ec6da105ab0b04ef4bbb0d593d7c36916d4eec552efdb82cd",
+    "task": "num",
+    "tokens": 145
+  },
+  "third": {
+    "cases": 4,
+    "correct": 2,
+    "engine": "local",
+    "guide": 3,
+    "image": "a06a845beec186295ff53109f0a3723ef470b9c41d3ac377d6483b5a979e7850",
+    "matches": [
+      false,
+      true,
+      true,
+      false
+    ],
+    "outcome": "MISMATCH",
+    "seconds": 129.636,
+    "sha256": "5deaed07a71c2e293fba39a5b4eb9303dd974546d21bfaca50090f95cc68bea8",
+    "task": "num",
+    "tokens": 211
+  }
+}
