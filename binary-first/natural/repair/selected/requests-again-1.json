@@ -1,0 +1,3 @@
+{
+  "text": "PROGRAM\nwhile true {\nline = line()\nif line == -1 {\nbreak\n}\ncode_str = part(line, \"\\t\", 0)\nif code_str == -1 {\ncontinue\n}\nif isint(code_str) == 0 {\ncontinue\n}\ncode = int(code_str)\nif code < 100 || code > 599 {\ncontinue\n}\nsize_str = part(line, \"\\t\", 1)\nif size_str == -1 {\ncontinue\n}\nif isint(size_str) == 0 {\ncontinue\n}\nsize = int(size_str)\nif size < 0 {\ncontinue\n}\ncode_count[code] = code_count[code] + 1\ncode_size[code] = code_size[code] + size\n}\ni = 100\nwhile i < 600 {\nif code_count[i] > 0 {\nemit(str(i))\nemit(\"\\t\")\nprint(code_count[i])\nemit(\"\\t\")\nprint(code_size[i])\nnl()\n}\ni = i + 1\n}\nstop\nEND\n"
+}

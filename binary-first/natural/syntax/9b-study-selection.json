@@ -1,0 +1,365 @@
+{
+  "decisions": {
+    "9b-blur": {
+      "group": "original",
+      "model": "9b",
+      "model_ns": 1353460877173,
+      "name": "blur",
+      "panel": "study",
+      "reader_ns": 2679516,
+      "result": {
+        "changes": [
+          "implicit zeroed table"
+        ],
+        "decision": "TRANSLATED",
+        "image": "5ecc700ede60092ee2738a17e0930d66b33524c9c833cb692b1fbb56aaf109c5",
+        "original": "f8505d14ad1fabb90cb8a22efb73b167f54bac454f9aeaf078d7583b2b4f6932",
+        "rejected": "line 5: unknown input or value operation array",
+        "text": "PROGRAM\nw = byte(0)\nh = byte(1)\nn = w * h\nproof_capacity_3 = n\nif proof_capacity_3 < 0 || proof_capacity_3 > 2097152 {\ninvalid\n}\ni = 0\nwhile i < n {\npixels[i] = byte(2 + i)\ni = i + 1\n}\nput(w)\nput(h)\ni = 0\nwhile i < n {\nr = i / w\nc = i % w\nsum = 0\ncount = 0\ndr = -1\nwhile dr <= 1 {\ndc = -1\nwhile dc <= 1 {\nnr = r + dr\nnc = c + dc\nif nr >= 0 && nr < h && nc >= 0 && nc < w {\nsum = sum + pixels[nr * w + nc]\ncount = count + 1\n}\ndc = dc + 1\n}\ndr = dr + 1\n}\nresult = sum / count\nput(result)\ni = i + 1\n}\nstop\nEND\n"
+      },
+      "target": "blur",
+      "transcript": "6d16b27fab9d3c7ddaee07129dee52a7ac26695c69c42479444ffbcb9dce4b94"
+    },
+    "9b-build": {
+      "group": "original",
+      "model": "9b",
+      "model_ns": 1152408414960,
+      "name": "build",
+      "panel": "study",
+      "reader_ns": 958950,
+      "result": {
+        "decision": "FORMAT",
+        "failure": "line 4: expected =",
+        "original": "f64b6eb44100e5f819bc01885187fccef40d0a61dce484afb43ef2d42dc3a1ae",
+        "rejected": "line 4: expected ="
+      },
+      "target": "build",
+      "transcript": "75f3ffe38c2975d18aa57e275e2837d2deb73bbaa26e695a0f14cdc3485286c1"
+    },
+    "9b-distance": {
+      "group": "original",
+      "model": "9b",
+      "model_ns": 2150490857228,
+      "name": "distance",
+      "panel": "study",
+      "reader_ns": 4606923,
+      "result": {
+        "changes": [
+          "inclusive loop",
+          "inclusive loop",
+          "inclusive loop",
+          "inclusive loop"
+        ],
+        "decision": "TRANSLATED",
+        "image": "4d94ce6db0a37bc14de960117cc9e95ee634d8db905daed853a0a8db2415b09c",
+        "original": "64c477c5b6f07e0c4545018463b41d8c4bea7fb9da36be97541409387c1c2286",
+        "rejected": "line 22: expected =",
+        "text": "PROGRAM\ns1 = line()\ns2 = line()\nif s1 == -1 {\ninvalid\n}\nif s2 == -1 {\ninvalid\n}\nn = len(s1)\nm = len(s2)\nif n == 0 {\nprint(m)\nnl()\nstop\n}\nif m == 0 {\nprint(n)\nnl()\nstop\n}\nproof_counted_20_from = 0\nproof_counted_20_end = m\nj = proof_counted_20_from\nwhile j <= proof_counted_20_end {\narray1[j] = j\nif j == proof_counted_20_end {\nbreak\n}\nj = j + 1\n}\nproof_counted_23_from = 1\nproof_counted_23_end = n\ni = proof_counted_23_from\nwhile i <= proof_counted_23_end {\narray2[0] = i\nproof_counted_25_from = 1\nproof_counted_25_end = m\nj = proof_counted_25_from\nwhile j <= proof_counted_25_end {\nc1 = char(s1, i-1)\nc2 = char(s2, j-1)\nif c1 == c2 {\ncost = 0\n}\nelse {\ncost = 1\n}\ndelete = array1[j] + 1\ninsert = array2[j-1] + 1\nmatch = array1[j-1] + cost\nmin1 = min(delete, insert)\narray2[j] = min(min1, match)\nif j == proof_counted_25_end {\nbreak\n}\nj = j + 1\n}\nproof_counted_40_from = 0\nproof_counted_40_end = m\nj = proof_counted_40_from\nwhile j <= proof_counted_40_end {\narray1[j] = array2[j]\nif j == proof_counted_40_end {\nbreak\n}\nj = j + 1\n}\nif i == proof_counted_23_end {\nbreak\n}\ni = i + 1\n}\nprint(array1[m])\nnl()\nstop\nEND\n"
+      },
+      "target": "distance",
+      "transcript": "481a49fd02f77a52bcafed659d63fe72798c5eff358b99074a3b8cafb6b12293"
+    },
+    "9b-distance-again": {
+      "group": "paraphrase",
+      "model": "9b",
+      "model_ns": 1582159945126,
+      "name": "distance-again",
+      "panel": "study",
+      "reader_ns": 1306001,
+      "result": {
+        "decision": "FORMAT",
+        "failure": "line 45: missing operand",
+        "original": "d2dbc157734d27e77590c894e0c88597230be956f1484e82b60948d0d236cf23",
+        "rejected": "line 13: expected ="
+      },
+      "target": "distance",
+      "transcript": "153358575e031af070af72ab3b48914294424f57d6691247cebb6f3ba16280f7"
+    },
+    "9b-ledger": {
+      "group": "original",
+      "model": "9b",
+      "model_ns": 1867125805460,
+      "name": "ledger",
+      "panel": "study",
+      "reader_ns": 1438586,
+      "result": {
+        "decision": "FORMAT",
+        "failure": "line 3: extra tokens in condition",
+        "original": "49b463c44a6338e7ea905907d4099925499cc30e32956c8010b40ea60bf5164e",
+        "rejected": "line 3: invalid variable"
+      },
+      "target": "ledger",
+      "transcript": "54de452ecf50c93a8073de4d347f53007c3ed893e2a5bffa2335fb28a1fad8da"
+    },
+    "9b-life": {
+      "group": "original",
+      "model": "9b",
+      "model_ns": 2144198960436,
+      "name": "life",
+      "panel": "study",
+      "reader_ns": 4281805,
+      "result": {
+        "changes": [],
+        "decision": "TRANSLATED",
+        "image": "339e5be32ceb80f715c568a1c8773be24934ae791b2a4eee68255d98973836b3",
+        "original": "97b912139f0664838dc238409632c87e7a3727b7883e0d3600572b14d12c1d74",
+        "rejected": "line 41: extra tokens in condition",
+        "text": "PROGRAM\nrows = 0\ncols = 0\nline = line()\nif line == -1 {\nstop\n}\nparts = fields(line, \" \")\nrows = int(part(parts, \" \", 0))\ncols = int(part(parts, \" \", 1))\ngrid = array[rows * cols]\nnew_grid = array[rows * cols]\ni = 0\nwhile i < rows {\nline = line()\nif line == -1 {\ninvalid\n}\nj = 0\nwhile j < cols {\nif char(line, j) == 35 {\ngrid[i * cols + j] = 1\n}\nelse {\ngrid[i * cols + j] = 0\n}\nj = j + 1\n}\ni = i + 1\n}\ni = 0\nwhile i < rows {\nj = 0\nwhile j < cols {\nidx = i * cols + j\ncount = 0\ndi = -1\nwhile di <= 1 {\ndj = -1\nwhile dj <= 1 {\nif di == 0 && dj == 0 {\ndj = dj + 1\ncontinue\n}\nni = i + di\nnj = j + dj\nif ni >= 0 && ni < rows && nj >= 0 && nj < cols {\ncount = count + grid[ni * cols + nj]\n}\ndj = dj + 1\n}\ndi = di + 1\n}\nif grid[idx] == 1 {\nif count == 2 || count == 3 {\nnew_grid[idx] = 1\n}\nelse {\nnew_grid[idx] = 0\n}\n}\nelse {\nif count == 3 {\nnew_grid[idx] = 1\n}\nelse {\nnew_grid[idx] = 0\n}\n}\nj = j + 1\n}\ni = i + 1\n}\ni = 0\nwhile i < rows {\nj = 0\nwhile j < cols {\nidx = i * cols + j\nif new_grid[idx] == 1 {\nemit(\"#\")\n}\nelse {\nemit(\".\")\n}\nj = j + 1\n}\nnl()\ni = i + 1\n}\nstop\nEND\n"
+      },
+      "target": "life",
+      "transcript": "78e723eb61c75f16a52850e3142ce58505f458f754980e3a77b0fb6c4c5318e4"
+    },
+    "9b-pages": {
+      "group": "original",
+      "model": "9b",
+      "model_ns": 776433979123,
+      "name": "pages",
+      "panel": "study",
+      "reader_ns": 1714982,
+      "result": {
+        "decision": "ORIGINAL",
+        "image": "4d670b401cda617b0af5dd554ae85b261c0ad8e30d651ab612cacbfb16835f00",
+        "original": "f25a4a59e14fe71eb340e03f8f2b6287cf891e7e3bf09b65378369021b98f640"
+      },
+      "target": "pages",
+      "transcript": "a895c586ab1e02e49bbc43f1a80e46107ccd7751cc1a65a41398fe72eafa176b"
+    },
+    "9b-queue": {
+      "group": "original",
+      "model": "9b",
+      "model_ns": 1787483763308,
+      "name": "queue",
+      "panel": "study",
+      "reader_ns": 4468628,
+      "result": {
+        "changes": [
+          "implicit zeroed table",
+          "inclusive loop"
+        ],
+        "decision": "TRANSLATED",
+        "image": "d644f481440d3231e25a95f2b2d45efc7a55f9f42f3bf15a60702f457593cdbc",
+        "original": "a6f517c4a212ca78abf88c2dc2fefb28696e326722bca9a46a5cfce9b3e30601",
+        "rejected": "line 7: extra tokens in condition",
+        "text": "PROGRAM\nw = token()\nif w == -1 {\nstop\n}\nw = int(w)\nif w < 1 || w > 32 {\ninvalid\n}\nproof_capacity_8 = w\nif proof_capacity_8 < 0 || proof_capacity_8 > 2097152 {\ninvalid\n}\nwhile true {\narrival = token()\nif arrival == -1 {\nbreak\n}\narrival = int(arrival)\nduration = token()\nif duration == -1 {\ninvalid\n}\nduration = int(duration)\nmin_time = 999999999999999999\nmin_worker = -1\nproof_counted_25_from = 0\nproof_counted_25_end = w - 1\ni = proof_counted_25_from\nwhile i <= proof_counted_25_end {\nif worker_free[i] < min_time {\nmin_time = worker_free[i]\nmin_worker = i\n}\nif i == proof_counted_25_end {\nbreak\n}\ni = i + 1\n}\nstart = max(arrival, min_time)\nfinish = start + duration\nworker_free[min_worker] = finish\nprint(min_worker)\nemit(\" \")\nprint(start)\nemit(\" \")\nprint(finish)\nnl()\n}\nstop\nEND\n"
+      },
+      "target": "queue",
+      "transcript": "0e18ef95192d482314ed764ad9c0d411866d44df23b73dd8d87547e495692327"
+    },
+    "9b-ranges": {
+      "group": "original",
+      "model": "9b",
+      "model_ns": 712965711299,
+      "name": "ranges",
+      "panel": "study",
+      "reader_ns": 1213241,
+      "result": {
+        "decision": "ORIGINAL",
+        "image": "0b8190ef05fc65d6297d7703b55dbc2873ecfd4d4d15af991272940c3087387f",
+        "original": "15dd5570c1a8cf4942f992937f97ec1fe219c29dfb974241acd2a591debc2ac1"
+      },
+      "target": "ranges",
+      "transcript": "1515ea4ed4b0fa3c9d43da32131ca71d52f7ed98e8bc30be7440aeb6d304d4b9"
+    },
+    "9b-regions": {
+      "group": "original",
+      "model": "9b",
+      "model_ns": 1283686056362,
+      "name": "regions",
+      "panel": "study",
+      "reader_ns": 5747008,
+      "result": {
+        "changes": [
+          "inclusive loop",
+          "inclusive loop",
+          "inclusive loop"
+        ],
+        "decision": "TRANSLATED",
+        "image": "02a11c6016b3fb5d671183f08501fc7795f29ea71ec3fa7d5cfaab27890d428d",
+        "original": "e1d4782e40151c10421253f96569da12d1eebaa952f808c2f7f6709f62638019",
+        "rejected": "line 18: expected =",
+        "text": "PROGRAM\nn = -1\nm = -1\nwhile n == -1 {\ns = token()\nif s == -1 {\ninvalid\n}\nn = int(s)\n}\nwhile m == -1 {\ns = token()\nif s == -1 {\ninvalid\n}\nm = int(s)\n}\nproof_counted_16_from = 0\nproof_counted_16_end = n - 1\ni = proof_counted_16_from\nwhile i <= proof_counted_16_end {\nparent[i] = i\nsize[i] = 1\nif i == proof_counted_16_end {\nbreak\n}\ni = i + 1\n}\nproof_counted_20_from = 0\nproof_counted_20_end = m - 1\ni = proof_counted_20_from\nwhile i <= proof_counted_20_end {\nu = -1\nv = -1\nwhile u == -1 {\ns = token()\nif s == -1 {\ninvalid\n}\nu = int(s)\n}\nwhile v == -1 {\ns = token()\nif s == -1 {\ninvalid\n}\nv = int(s)\n}\nroot_u = u\nwhile parent[root_u] != root_u {\nroot_u = parent[root_u]\n}\nroot_v = v\nwhile parent[root_v] != root_v {\nroot_v = parent[root_v]\n}\nif root_u != root_v {\nparent[root_u] = root_v\nsize[root_v] = size[root_v] + size[root_u]\n}\nif i == proof_counted_20_end {\nbreak\n}\ni = i + 1\n}\nnum_components = 0\nmax_size = 0\nproof_counted_52_from = 0\nproof_counted_52_end = n - 1\ni = proof_counted_52_from\nwhile i <= proof_counted_52_end {\nif parent[i] == i {\nnum_components = num_components + 1\nif size[i] > max_size {\nmax_size = size[i]\n}\n}\nif i == proof_counted_52_end {\nbreak\n}\ni = i + 1\n}\nprint(num_components)\nemit(\" \")\nprint(max_size)\nnl()\nEND\n"
+      },
+      "target": "regions",
+      "transcript": "22411ff0f80db23f5dc039e2ec03f3f8679832f3c0b4a1f2276e4a40c079f933"
+    },
+    "9b-requests": {
+      "group": "original",
+      "model": "9b",
+      "model_ns": 1733135190549,
+      "name": "requests",
+      "panel": "study",
+      "reader_ns": 26804875,
+      "result": {
+        "changes": [
+          "implicit zeroed table",
+          "implicit zeroed table",
+          "implicit zeroed table"
+        ],
+        "decision": "TRANSLATED",
+        "image": "bfc0245043bbc5427e086ba2b4550acf9319a33ef9bcc5d20b4bae5e0dc484ff",
+        "original": "a9c6adeb4a1345be465be105df5cc750eac661ef38e8a0c89c9a95a5eeb3c202",
+        "rejected": "line 5: invalid variable",
+        "text": "PROGRAM\nx = 0\ny = 0\nz = 0\nnum_unique = 0\nwhile true {\nline = line()\nif line == -1 {\nbreak\n}\nstatus_str = part(line, \"\\t\", 0)\nbytes_str = part(line, \"\\t\", 1)\nurl = part(line, \"\\t\", 2)\nif status_str == -1 || bytes_str == -1 {\ncontinue\n}\nstatus = int(status_str)\nbytes_count = int(bytes_str)\nfound = 0\ni = 0\nwhile i < num_unique {\nif status_codes[i] == status {\nfound = 1\nbreak\n}\ni = i + 1\n}\nif found == 0 {\nstatus_codes[num_unique] = status\ncounts[num_unique] = 1\ntotal_bytes[num_unique] = bytes_count\nnum_unique = num_unique + 1\n}\nelse {\ncounts[i] = counts[i] + 1\ntotal_bytes[i] = total_bytes[i] + bytes_count\n}\n}\ni = 0\nj = 0\nwhile i < num_unique {\nj = i + 1\nwhile j < num_unique {\nif status_codes[i] > status_codes[j] {\ntemp = status_codes[i]\nstatus_codes[i] = status_codes[j]\nstatus_codes[j] = temp\ntemp = counts[i]\ncounts[i] = counts[j]\ncounts[j] = temp\ntemp = total_bytes[i]\ntotal_bytes[i] = total_bytes[j]\ntotal_bytes[j] = temp\n}\nj = j + 1\n}\ni = i + 1\n}\ni = 0\nwhile i < num_unique {\nemit(str(status_codes[i]))\nemit(\"\\t\")\nemit(str(counts[i]))\nemit(\"\\t\")\nemit(str(total_bytes[i]))\nnl()\ni = i + 1\n}\nstop\nEND\n"
+      },
+      "target": "requests",
+      "transcript": "8dbf48cceab5aaa4eca8a038a373cb27379344f2982556d1e54beb089f4fe68b"
+    },
+    "9b-requests-again": {
+      "group": "paraphrase",
+      "model": "9b",
+      "model_ns": 1757688117809,
+      "name": "requests-again",
+      "panel": "study",
+      "reader_ns": 2166838,
+      "result": {
+        "changes": [
+          "implicit zeroed table",
+          "implicit zeroed table"
+        ],
+        "decision": "TRANSLATED",
+        "image": "58382a3d5eec9f712b5d68aeec32d43ac1fa99f0c4ee446f8bc22d6285b8814d",
+        "original": "3234aa8282b13c4b2a6b94d86440c2406b409e3ed4393dba4cee64399cad1ee7",
+        "rejected": "line 2: invalid variable",
+        "text": "PROGRAM\nproof_capacity_0 = 500\nif proof_capacity_0 < 0 || proof_capacity_0 > 2097152 {\ninvalid\n}\nproof_capacity_1 = 500\nif proof_capacity_1 < 0 || proof_capacity_1 > 2097152 {\ninvalid\n}\nwhile true {\nline = line()\nif line == -1 {\nbreak\n}\ncode_str = part(line, \"\\t\", 0)\nif code_str == -1 {\ncontinue\n}\nif isint(code_str) == 0 {\ncontinue\n}\ncode = int(code_str)\nif code < 100 || code > 599 {\ncontinue\n}\nsize_str = part(line, \"\\t\", 1)\nif size_str == -1 {\ncontinue\n}\nif isint(size_str) == 0 {\ncontinue\n}\nsize = int(size_str)\nif size < 0 {\ncontinue\n}\ncode_count[code] = code_count[code] + 1\ncode_size[code] = code_size[code] + size\n}\ni = 100\nwhile i < 600 {\nif code_count[i] > 0 {\nemit(str(i))\nemit(\"\\t\")\nprint(code_count[i])\nemit(\"\\t\")\nprint(code_size[i])\nnl()\n}\ni = i + 1\n}\nstop\nEND\n"
+      },
+      "target": "requests",
+      "transcript": "bc8a2567e26605652a09874e21400972f7ae1520a7f05c0c804a8c916bc4bff7"
+    },
+    "9b-routes": {
+      "group": "original",
+      "model": "9b",
+      "model_ns": 2363810578289,
+      "name": "routes",
+      "panel": "study",
+      "reader_ns": 7515096,
+      "result": {
+        "changes": [
+          "inclusive loop",
+          "inclusive loop",
+          "inclusive loop",
+          "inclusive loop",
+          "inclusive loop",
+          "inclusive loop"
+        ],
+        "decision": "TRANSLATED",
+        "image": "65ff3bf992ca00edeb331c6c300c09420744ce4ab1008003e61e68b1f506a369",
+        "original": "89b2924ae870bbfff42c55fc28aee754b010a8a06234e3ab19ceed1d3b2da1e0",
+        "rejected": "line 15: expected =",
+        "text": "PROGRAM\nn = 0\nm = 0\ns = token()\nif s == -1 {\ninvalid\n}\nn = int(s)\ns = token()\nif s == -1 {\ninvalid\n}\nm = int(s)\ndist[0] = 0\nproof_counted_13_from = 1\nproof_counted_13_end = n - 1\ni = proof_counted_13_from\nwhile i <= proof_counted_13_end {\ndist[i] = -1\nif i == proof_counted_13_end {\nbreak\n}\ni = i + 1\n}\nwhile m > 0 {\ns = token()\nif s == -1 {\ninvalid\n}\nu = int(s)\ns = token()\nif s == -1 {\ninvalid\n}\nv = int(s)\ns = token()\nif s == -1 {\ninvalid\n}\nw = int(s)\nedge_u[m] = u\nedge_v[m] = v\nedge_w[m] = w\nm = m - 1\n}\nproof_counted_37_from = 0\nproof_counted_37_end = n - 1\ni = proof_counted_37_from\nwhile i <= proof_counted_37_end {\nvisited[i] = 0\nif i == proof_counted_37_end {\nbreak\n}\ni = i + 1\n}\nproof_counted_40_from = 0\nproof_counted_40_end = n - 1\niter = proof_counted_40_from\nwhile iter <= proof_counted_40_end {\nmin_dist = -1\nmin_idx = -1\nproof_counted_43_from = 0\nproof_counted_43_end = n - 1\ni = proof_counted_43_from\nwhile i <= proof_counted_43_end {\nif visited[i] == 0 {\nif min_dist == -1 || dist[i] < min_dist {\nmin_dist = dist[i]\nmin_idx = i\n}\n}\nif i == proof_counted_43_end {\nbreak\n}\ni = i + 1\n}\nif min_idx == -1 {\nbreak\n}\nvisited[min_idx] = 1\nproof_counted_55_from = 0\nproof_counted_55_end = m - 1\ne = proof_counted_55_from\nwhile e <= proof_counted_55_end {\nif edge_u[e] == min_idx {\nif dist[edge_v[e]] == -1 || dist[min_idx] + edge_w[e] < dist[edge_v[e]] {\ndist[edge_v[e]] = dist[min_idx] + edge_w[e]\n}\n}\nif e == proof_counted_55_end {\nbreak\n}\ne = e + 1\n}\nif iter == proof_counted_40_end {\nbreak\n}\niter = iter + 1\n}\nproof_counted_63_from = 0\nproof_counted_63_end = n - 1\ni = proof_counted_63_from\nwhile i <= proof_counted_63_end {\nprint(dist[i])\nnl()\nif i == proof_counted_63_end {\nbreak\n}\ni = i + 1\n}\nstop\nEND\n"
+      },
+      "target": "routes",
+      "transcript": "42e63e5ffc9f64e8bab05dfa44290b0bbb9c44598496fa1045980f46010052aa"
+    },
+    "9b-runs": {
+      "group": "original",
+      "model": "9b",
+      "model_ns": 932550587333,
+      "name": "runs",
+      "panel": "study",
+      "reader_ns": 45166552,
+      "result": {
+        "decision": "ORIGINAL",
+        "image": "40da70f482046344f21b7a91f1446096cb23691ef3ae0375187b854084385576",
+        "original": "6d54d0f7a566b29926b816966db4b28b7e71a167318046878595db10924d619a"
+      },
+      "target": "runs",
+      "transcript": "0deec51a6a3c08f70c82a4536f4d3eb96759f736a0cfb13cf01c682a95eb7603"
+    },
+    "9b-runs-again": {
+      "group": "paraphrase",
+      "model": "9b",
+      "model_ns": 656282796046,
+      "name": "runs-again",
+      "panel": "study",
+      "reader_ns": 908887,
+      "result": {
+        "decision": "ORIGINAL",
+        "image": "babd761f1974e8cc491b7431771ae84e904fc9638691ae4b405fba8bbf7a87ca",
+        "original": "b6e94e213295810fe09d5c2b39d210389b3943fce930dee0b0d25da97472f18d"
+      },
+      "target": "runs",
+      "transcript": "16de0f2919574f5eba0915a2ed4e07dbde03373aea476d999b52cba314768535"
+    },
+    "9b-stack": {
+      "group": "original",
+      "model": "9b",
+      "model_ns": 1129134510824,
+      "name": "stack",
+      "panel": "study",
+      "reader_ns": 1912399,
+      "result": {
+        "changes": [
+          "implicit zeroed table"
+        ],
+        "decision": "TRANSLATED",
+        "image": "e2c8860d849b8cc5fd569c2831fde0f04f220baec7acab63cbc32df3e42cf15d",
+        "original": "65e9b3c5b9ff5cf8224802e4041c6359702f6bef08babc71a7790d281335463d",
+        "rejected": "line 2: invalid variable",
+        "text": "PROGRAM\nproof_capacity_0 = 4096\nif proof_capacity_0 < 0 || proof_capacity_0 > 2097152 {\ninvalid\n}\nsp = 0\nwhile token() != -1 {\ns = token()\nif s == \"+\" {\nright = stack[sp - 1]\nsp = sp - 1\nleft = stack[sp - 1]\nsp = sp - 1\nstack[sp] = left + right\nsp = sp + 1\n}\nelse if s == \"-\" {\nright = stack[sp - 1]\nsp = sp - 1\nleft = stack[sp - 1]\nsp = sp - 1\nstack[sp] = left - right\nsp = sp + 1\n}\nelse if s == \"*\" {\nright = stack[sp - 1]\nsp = sp - 1\nleft = stack[sp - 1]\nsp = sp - 1\nstack[sp] = left * right\nsp = sp + 1\n}\nelse {\nstack[sp] = int(s)\nsp = sp + 1\n}\n}\nprint(stack[0])\nnl()\nstop\nEND\n"
+      },
+      "target": "stack",
+      "transcript": "aff794bf10315c38c100fb064031c540e2f7eae3445906e13b21bc3b1c31383a"
+    },
+    "9b-symbols": {
+      "group": "original",
+      "model": "9b",
+      "model_ns": 678718660063,
+      "name": "symbols",
+      "panel": "study",
+      "reader_ns": 1073446,
+      "result": {
+        "decision": "ORIGINAL",
+        "image": "31ac37a4bdb8adcdf6c2fcfa2c1a556bd7a26e0937d9c54aab5f4c96fcad797c",
+        "original": "5e48722767c28ea58b3a6bb953267c4794599faa97bc38a380247f83f8391492"
+      },
+      "target": "symbols",
+      "transcript": "507c3e10956f5b6c976639f9db73c31cac36f6c040b291a063f662adf9219fad"
+    },
+    "9b-window": {
+      "group": "original",
+      "model": "9b",
+      "model_ns": 1001876267466,
+      "name": "window",
+      "panel": "study",
+      "reader_ns": 1447714,
+      "result": {
+        "decision": "ORIGINAL",
+        "image": "d358c606f361aab9aad05102f55a53c0bf368dc2519594e23e9cc9383e4b9bf5",
+        "original": "1cb254e7c24f1d46adef5eadd9459d0effcbddfa901c727f39aa2962d280b47d"
+      },
+      "target": "window",
+      "transcript": "9c209fa5f68b3317f59632707eb3c0e7722dfc06748f1c359cf76f662246223d"
+    },
+    "9b-window-again": {
+      "group": "paraphrase",
+      "model": "9b",
+      "model_ns": 1563105188641,
+      "name": "window-again",
+      "panel": "study",
+      "reader_ns": 1214853,
+      "result": {
+        "decision": "ORIGINAL",
+        "image": "97649c014ea116ee4c8137c7ad159cb261bc133d61e3660cd1233d6c530df068",
+        "original": "0f850d788f7870db3371875e9c8bef526424ad71becb51bee376eb9a412adc8c"
+      },
+      "target": "window",
+      "transcript": "a395b14b4039139f532a5f57d1ca73c3d20f039470ebb55237d6c5a83c211d21"
+    },
+    "9b-words": {
+      "group": "original",
+      "model": "9b",
+      "model_ns": 1919193732802,
+      "name": "words",
+      "panel": "study",
+      "reader_ns": 2126148,
+      "result": {
+        "decision": "ORIGINAL",
+        "image": "90dff725a1fb2fbf220173afa6df0de2de5bfa6fc33d15fcbe70b8708eaaa590",
+        "original": "ee9dc2d88a061e4003fa87fb50612c10936936e99a48622aaefec6d9e1cd3d88"
+      },
+      "target": "words",
+      "transcript": "0bc55a2771db0d9f553608e64fb023d42b89bbfe08b51975e3594ee852930cc0"
+    }
+  },
+  "protocol": "c7960030859c26a2b3b5f6b06d9534d5173fb1ccdb7310db8ac7d104a2b6a880"
+}

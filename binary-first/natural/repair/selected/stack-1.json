@@ -1,0 +1,3 @@
+{
+  "text": "PROGRAM\nsp = 0\nwhile true {\ns = token()\nif s == -1 {\nbreak\n}\nif s == \"+\" {\nright = stack[sp - 1]\nsp = sp - 1\nleft = stack[sp - 1]\nsp = sp - 1\nstack[sp] = left + right\nsp = sp + 1\n}\nelse if s == \"-\" {\nright = stack[sp - 1]\nsp = sp - 1\nleft = stack[sp - 1]\nsp = sp - 1\nstack[sp] = left - right\nsp = sp + 1\n}\nelse if s == \"*\" {\nright = stack[sp - 1]\nsp = sp - 1\nleft = stack[sp - 1]\nsp = sp - 1\nstack[sp] = left * right\nsp = sp + 1\n}\nelse {\nstack[sp] = int(s)\nsp = sp + 1\n}\n}\nprint(stack[0])\nnl()\nstop\nEND\n"
+}

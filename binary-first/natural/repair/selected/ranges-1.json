@@ -1,0 +1,3 @@
+{
+  "text": "PROGRAM\nif size() == 0 {\nstop\n}\nfirst = 1\nwhile true {\nparts = line()\nif parts == -1 {\nbreak\n}\ns = part(parts, \" \", 0)\ne = part(parts, \" \", 1)\nif s == -1 || e == -1 {\ninvalid\n}\nstart = int(s)\nend = int(e)\nif first == 1 {\nfirst = 0\ncur_start = start\ncur_end = end\ncontinue\n}\nif start <= cur_end {\ncur_end = max(cur_end, end)\n}\nelse {\nprint(cur_start)\nemit(\" \")\nprint(cur_end)\nnl()\ncur_start = start\ncur_end = end\n}\n}\nprint(cur_start)\nemit(\" \")\nprint(cur_end)\nnl()\nstop\nEND\n"
+}
