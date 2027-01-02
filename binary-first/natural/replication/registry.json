@@ -1,0 +1,344 @@
+{
+  "commands": 194560,
+  "specification": {
+    "backup/manifest.json": "838abc7b1e8fc5d2c0b0c7ca14c229cf4f6228290d0c5c32450171b53583f844",
+    "extra/answers.py": "30bbc4b87256f154f21f4254e212755a3b286836b75e4381f8c0a5306170a338",
+    "extra/cases.json": "2a762d7983bb99a2e1e70872dfa858dc8b1634cc891c26b8516fdde2ac121df9",
+    "extra/data.py": "acbc44ab514221a4293be096a8e6e25eb960aa18879eae181a20332994dc0bc7",
+    "extra/requests.py": "489ffa99caa95d21fc4be8e8df774b4f9728242aa9d3675e7585aa8814854df8",
+    "live/cases.json": "fd439ce6c9e1b839973ee8c65b1281d8a954f5034d9821020261fd2dfadc3f94",
+    "live/fixtures.py": "bbe63d0e85247d3c038b1309f6191f2f8fd7ad554461bbc13c8384b720107764",
+    "live/protocol.py": "e54c056870c3e566f69118dda6286b666e2712e1ea49c3b3d1dc84ba946abf39",
+    "live/references.py": "63c32ce2ec50d7871fa8a1caf4478d5523cf3432d102a5aba438bb0964387a4a",
+    "live/requests.py": "fc7fff546aac365baa26fcfc31373c95e2157fceb3a85a3f431109a095bbbfde",
+    "replication/PLAN.md": "92888021d7b4e01a47f6db764ca31b975f7f5c7c8127701aa550baf74bcf4655",
+    "replication/corpus.py": "7c15865a282ef82d213f45cab86dadb04c4d398da51e11fdcf1cc25bcac644ca",
+    "study/cases.json": "3f2a2001518ad5ff80ee292b4c577cf1daf3fd28a8d8905328fc86c2dea8c956",
+    "study/fixtures.py": "9a0bc8e5d09925feeca1982323f1ae2b183403b8ce138ebc73b984ee56b0e61c",
+    "study/references.py": "500dd76bc4c91c2c58df55f6919ee7c4ac0bff617a53d1430ffefeffe1b28a64",
+    "study/tasks.py": "0623ab6f4dd6758284600c7f67d7806427fd390a668c88d7eeeeee613591152c"
+  },
+  "tasks": {
+    "extra/bootgap": {
+      "commands": 0,
+      "count": 4096,
+      "duplicates": 0,
+      "excluded": 32,
+      "input_bytes": 1651602,
+      "output_bytes": 55900,
+      "seed": "3be9eb2b7d9ab3c4386e4c59c2b0439463ff6eeb8c7ffad3502566de66aaf8f5",
+      "stream": "7e63264c2106d539960c9a6c9add4d76467010d013a2381e7d135baffecbaffb"
+    },
+    "extra/csvjson": {
+      "commands": 0,
+      "count": 4096,
+      "duplicates": 0,
+      "excluded": 32,
+      "input_bytes": 2973407,
+      "output_bytes": 3324490,
+      "seed": "07b9bfdb3bacddad26d88ea6e598ff5272495db789d328afbaac8183e756fce0",
+      "stream": "426d8ee34dcb7fe22cd49d831448059c4de98204f005aa8a0514e125c755e8ee"
+    },
+    "extra/footprint": {
+      "commands": 0,
+      "count": 4096,
+      "duplicates": 0,
+      "excluded": 31,
+      "input_bytes": 823472,
+      "output_bytes": 132700,
+      "seed": "28c0f33adb8bd96b244ccf9a9556dcdd77ee105ec0a9f7e2cf9fdd97d1ac2bda",
+      "stream": "c731127371dc5dfacd37066b994b58c14d73f50f98ca7d17df493572f276e339"
+    },
+    "extra/grayturn": {
+      "commands": 0,
+      "count": 4096,
+      "duplicates": 0,
+      "excluded": 31,
+      "input_bytes": 733066,
+      "output_bytes": 276318,
+      "seed": "f81746cc5f22b512b44039a66994252db72909c3b59f64714d2b1edbc3421fc5",
+      "stream": "ed0a7497d300bc660ba22176c98dc1c69903e57cbea5e18b464f25a36b304a6f"
+    },
+    "extra/linediff": {
+      "commands": 0,
+      "count": 4096,
+      "duplicates": 0,
+      "excluded": 32,
+      "input_bytes": 482603,
+      "output_bytes": 468142,
+      "seed": "25903699aa99791f6139faed7b5177ca369740f2ff5d6f7eb942f32e14fbc3b4",
+      "stream": "e63b5873d6f8407f7b98dbd42647a49e4ecf325f3da0313adb5f058d8aba2274"
+    },
+    "extra/routesum": {
+      "commands": 0,
+      "count": 4096,
+      "duplicates": 0,
+      "excluded": 31,
+      "input_bytes": 3380800,
+      "output_bytes": 595047,
+      "seed": "99222459b527a3f6f937027af1a33366d32f9ec0e184657f02026e30ef8e9524",
+      "stream": "6f4e24614e08ed029c46b5bb2b076c04764386081c6bea32145642a219cae27a"
+    },
+    "extra/subtitles": {
+      "commands": 0,
+      "count": 4096,
+      "duplicates": 0,
+      "excluded": 32,
+      "input_bytes": 2704379,
+      "output_bytes": 2565513,
+      "seed": "9e8bd7ca1377bcf8c92f9199188cdc022e03794570cb45b059bcef33294c903b",
+      "stream": "4f6d9052850592231dfacca5d26c0666fa7606728253548ada9f6e7dec75547e"
+    },
+    "extra/transact": {
+      "commands": 0,
+      "count": 4096,
+      "duplicates": 0,
+      "excluded": 32,
+      "input_bytes": 3197636,
+      "output_bytes": 557924,
+      "seed": "59eedfc33f372ff4b44f6044bfa772a322e693d4351fdc7356eb038836b46149",
+      "stream": "1c1d5c29357aef1aa23564240aeed32492c35b9928f850ba87fb585ba1a0ef7a"
+    },
+    "live/bins": {
+      "commands": 24320,
+      "count": 512,
+      "duplicates": 0,
+      "excluded": 22,
+      "input_bytes": 365823,
+      "output_bytes": 117543,
+      "seed": "0f66ae531a8f3ef184f8f3e78e23fdd78bc175db40df40d6f6bc16f6b6242a51",
+      "stream": "a71d0f7436140f391e893731e7d125aec08d623544e7c3b508a2bbfba00fe26c"
+    },
+    "live/calendar": {
+      "commands": 24320,
+      "count": 512,
+      "duplicates": 0,
+      "excluded": 22,
+      "input_bytes": 305422,
+      "output_bytes": 78258,
+      "seed": "f1ceb27e2b7692b1e579f84609ede4c6da8c72b18bff550ed317bf70f9edc8f3",
+      "stream": "fd3f8d50602d3732180411aa1a331c4d264958429d40f0f322c5c0570e632017"
+    },
+    "live/canvas": {
+      "commands": 24320,
+      "count": 512,
+      "duplicates": 0,
+      "excluded": 22,
+      "input_bytes": 222620,
+      "output_bytes": 342792,
+      "seed": "754e0c03786ea52e164697c2bf115248c5c66e23bac52dbed828561c1765e595",
+      "stream": "dfafd4cb122eaf6dc08ee984e7a7b9f6689cb37e13bbeba560b09f802aa1ab8b"
+    },
+    "live/draft": {
+      "commands": 24320,
+      "count": 512,
+      "duplicates": 0,
+      "excluded": 22,
+      "input_bytes": 225564,
+      "output_bytes": 1091539,
+      "seed": "37b1e72b5d9630e92cd0660c186e81ca73b6b16ddfb2f3810953b2eff0c798c8",
+      "stream": "27f4d9b3f5d86c1e42a846b3a1eb29a7e379f0a3230528d9833ae74a1c61d119"
+    },
+    "live/lexicon": {
+      "commands": 24320,
+      "count": 512,
+      "duplicates": 0,
+      "excluded": 22,
+      "input_bytes": 249606,
+      "output_bytes": 70517,
+      "seed": "91b13c8e2a650f17aa14496f18bd9224011cba1e83c68d34b7aa396a24f7933b",
+      "stream": "ebd482af6d517ab74dbbd8ec7076fcc170fb1127e4e7d45597e81a57cbdb634e"
+    },
+    "live/median": {
+      "commands": 24320,
+      "count": 512,
+      "duplicates": 0,
+      "excluded": 22,
+      "input_bytes": 166489,
+      "output_bytes": 88625,
+      "seed": "057d9f4a6424614e50f67b727e823a8b0fabf42418edb3dd71fc8ae77e48879f",
+      "stream": "d7bae00549a4d6401276543ba27d6e1592927521eddccfb316b5402028842dfe"
+    },
+    "live/meter": {
+      "commands": 24320,
+      "count": 512,
+      "duplicates": 0,
+      "excluded": 22,
+      "input_bytes": 141841,
+      "output_bytes": 143416,
+      "seed": "e642fcb9e0840c12c9fff6cd3d1a88d1c9958ed48e9781253d030a274135b83c",
+      "stream": "1e7aeb05292df3cb00da9837709795e6d8b777e9edbff45c24dcc8a382c3f7ec"
+    },
+    "live/tickets": {
+      "commands": 24320,
+      "count": 512,
+      "duplicates": 0,
+      "excluded": 22,
+      "input_bytes": 238867,
+      "output_bytes": 92958,
+      "seed": "32381dc1071dae0736aa7f1a9c565990f8692e7ce2cfd9c4348e09a6acc238a1",
+      "stream": "ac1812d2718696f15ff0a233546175640700d0d4da120efa02fc06aed4a5dd4f"
+    },
+    "study/blur": {
+      "commands": 0,
+      "count": 4096,
+      "duplicates": 3,
+      "excluded": 30,
+      "input_bytes": 112315,
+      "output_bytes": 112315,
+      "seed": "e87c477ccb8228ef3d776fb2e670e480b98e979f19fa0fba4da1525e2ec32d28",
+      "stream": "f2235207b0edad76f92ee8cad513ad21da308008455da47d70d9b07d40713873"
+    },
+    "study/build": {
+      "commands": 0,
+      "count": 4096,
+      "duplicates": 353,
+      "excluded": 32,
+      "input_bytes": 807826,
+      "output_bytes": 91026,
+      "seed": "56be25ed602caa2e57ee52355515ca3dcca74411175880e42010fcbee130ff91",
+      "stream": "da2a6e287816f05d73fdf66d8141fcab47b8dd4161a8d25f40163a886148ef8b"
+    },
+    "study/distance": {
+      "commands": 0,
+      "count": 4096,
+      "duplicates": 0,
+      "excluded": 32,
+      "input_bytes": 124051,
+      "output_bytes": 11533,
+      "seed": "167677a1e7e9478b1e886199a63e8738544564ea84368dcbd4308572e19471e9",
+      "stream": "5e2270c8ba0732848aa41902dc8abf6ac62077e39b25b5eb9ef4acb1fce00044"
+    },
+    "study/ledger": {
+      "commands": 0,
+      "count": 4096,
+      "duplicates": 0,
+      "excluded": 30,
+      "input_bytes": 1269217,
+      "output_bytes": 291903,
+      "seed": "cbafbf970077441e46ee7273bc10f303ab1427b992687bbbe6cb7630ae1e211e",
+      "stream": "2d7ebb57a340e17f89d47bead23a605d868b2ecb105a8aa08c7a0a84e816b2c1"
+    },
+    "study/life": {
+      "commands": 0,
+      "count": 4096,
+      "duplicates": 272,
+      "excluded": 31,
+      "input_bytes": 183255,
+      "output_bytes": 166043,
+      "seed": "909fc4c9b2f7f48e37affdcb39332bdff021366048f9703bbf02be3645577114",
+      "stream": "7b2e86ab8b0b37be38b711c08679174808588150dd27f50be9d088107313cf07"
+    },
+    "study/pages": {
+      "commands": 0,
+      "count": 4096,
+      "duplicates": 0,
+      "excluded": 30,
+      "input_bytes": 465896,
+      "output_bytes": 22880,
+      "seed": "6aa18d5bdf2b6d953a232778128d5e409900972effccafe405177cd6856b5ade",
+      "stream": "ca0cfc1992919a9d81e5fc89e97bfe1cbcaef7d00b4c7f7068dc7de996f74025"
+    },
+    "study/queue": {
+      "commands": 0,
+      "count": 4096,
+      "duplicates": 0,
+      "excluded": 30,
+      "input_bytes": 690264,
+      "output_bytes": 947198,
+      "seed": "2563dd9747da31f4cbf249ccd0f14ebf0c12378c833a2e171138da33b1dc7387",
+      "stream": "af9f457033927e7c5d33ba0a5a1d7ae73d00213806135eaee3773fee251f9a37"
+    },
+    "study/ranges": {
+      "commands": 0,
+      "count": 4096,
+      "duplicates": 79,
+      "excluded": 30,
+      "input_bytes": 323238,
+      "output_bytes": 114467,
+      "seed": "c1c8fb0cbc1527b64c8aff4cce2159a69453ff004de512b916b7a2e1891240e4",
+      "stream": "f933d7604a1f8249623b589333f23fce8bebea9133a7571106de35c6dbddb01d"
+    },
+    "study/regions": {
+      "commands": 0,
+      "count": 4096,
+      "duplicates": 260,
+      "excluded": 30,
+      "input_bytes": 423111,
+      "output_bytes": 18590,
+      "seed": "3f5de075a4db8a930d128c9c90c0899c75370b70fbcf2b45e949d07643419c84",
+      "stream": "f39390880758d2f81c71f5ea3d245369827be868601239f8da83ad02b20996fc"
+    },
+    "study/requests": {
+      "commands": 0,
+      "count": 4096,
+      "duplicates": 0,
+      "excluded": 30,
+      "input_bytes": 679199,
+      "output_bytes": 549474,
+      "seed": "cf5d618e9c93bd119779bbc675d5a7f94c78958960fa69cbf384605f9d3d177c",
+      "stream": "6fd0b3401ca4493ede4c338a11b31a135c7c59c704ab6acc67f441bc5774cba4"
+    },
+    "study/routes": {
+      "commands": 0,
+      "count": 4096,
+      "duplicates": 106,
+      "excluded": 31,
+      "input_bytes": 950261,
+      "output_bytes": 180285,
+      "seed": "27c8607faf7c3869c0071ec011d456eea1ba036f899f43fd87afb02b44ba4058",
+      "stream": "bf2a9ae26b608caa15ccbfeeafc03365704390bd7ce76beed174fff9b44d6ed0"
+    },
+    "study/runs": {
+      "commands": 0,
+      "count": 4096,
+      "duplicates": 1,
+      "excluded": 32,
+      "input_bytes": 786516,
+      "output_bytes": 306684,
+      "seed": "f5370207f2e3a1d578d62b412b467547e8438905a05b34a4eefcea518583989d",
+      "stream": "e155688d3e9e049ad1b0ce40442c893739783060698230501fa262b51290a648"
+    },
+    "study/stack": {
+      "commands": 0,
+      "count": 4096,
+      "duplicates": 1,
+      "excluded": 31,
+      "input_bytes": 540846,
+      "output_bytes": 14647,
+      "seed": "4df53076e682ee792ceca73f022b22dd8aede46398d9a84e111be9e82c2e8556",
+      "stream": "c9509aa39e9e7f61d10bfe4f19025b440038bd45dc57a17ba40c434629f181c5"
+    },
+    "study/symbols": {
+      "commands": 0,
+      "count": 4096,
+      "duplicates": 6,
+      "excluded": 30,
+      "input_bytes": 647242,
+      "output_bytes": 30726,
+      "seed": "7e2a15def09c421475816757be9267badad93df056d996274dfdf3854b491b8f",
+      "stream": "dec4d3e627f7262f7d768b434ba49f8b1eb3d17c092825393b9044fff152c1dd"
+    },
+    "study/window": {
+      "commands": 0,
+      "count": 4096,
+      "duplicates": 0,
+      "excluded": 32,
+      "input_bytes": 284967,
+      "output_bytes": 19365,
+      "seed": "645eccb3687e953df904d46682509274ee872183919e8023e3106b254a461589",
+      "stream": "e57bff555a7021dec9d12f9adf61e3fabb0596dd035fcdc46d9e981e44083f30"
+    },
+    "study/words": {
+      "commands": 0,
+      "count": 4096,
+      "duplicates": 6,
+      "excluded": 32,
+      "input_bytes": 455595,
+      "output_bytes": 130144,
+      "seed": "90805ac25615e688fce0c9c978557e7bb2ecda0127cd346e4b31e5f607f21d99",
+      "stream": "18cfda09b9085015b74b1a65ab1f004c477567d791da17c118ea0b48bb4cd3ed"
+    }
+  },
+  "tests": 102400
+}
