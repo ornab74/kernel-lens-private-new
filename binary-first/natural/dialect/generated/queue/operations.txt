@@ -1,0 +1,59 @@
+PROGRAM
+token v0
+jne v0 -1 L3
+stop
+L3:
+int v0 v0
+jlt v0 1 L6
+jle v0 32 L7
+L6:
+invalid
+L7:
+set v1 v0
+jlt v1 0 L10
+jle v1 2097152 L11
+L10:
+invalid
+L11:
+token v2
+jne v2 -1 L14
+jump L43
+L14:
+int v2 v2
+token v3
+jne v3 -1 L18
+invalid
+L18:
+int v3 v3
+set v4 999999999999999999
+set v5 -1
+set v6 0
+sub v7 v0 1
+set v8 v6
+L24:
+jgt v8 v7 L33
+load v9 A0 v8
+jge v9 v4 L29
+load v4 A0 v8
+set v5 v8
+L29:
+jne v8 v7 L31
+jump L33
+L31:
+add v8 v8 1
+jump L24
+L33:
+max v10 v2 v4
+add v11 v10 v3
+store A0 v5 v11
+print v5
+emit " "
+print v10
+emit " "
+print v11
+nl
+jump L11
+L43:
+stop
+stop
+END

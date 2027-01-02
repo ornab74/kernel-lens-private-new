@@ -1,0 +1,61 @@
+{
+  "applications": {
+    "queue": {
+      "cases": 30,
+      "files": {
+        "operations.txt": "f3058d23c538a449b4ffae8c56414123fa16a33035184345c12674b4aae21804",
+        "plan.act": "4066e910f1c8ca96a9e211ef4fced3a71ddf6d0064d0b887ef9ccb99ad06cf04",
+        "readable.c": "96e5dc67856fdbb5234d6a72ad445bb09b4d25b1489fbd5f00bd535b64dbcb4a",
+        "recovered.c": "a8b5f33de3baf75ba3f66c87735b977322615cc171cb56518009b3997d43a27d"
+      },
+      "graph": {
+        "actions": 45,
+        "breaks": 3,
+        "charged": 14,
+        "continues": 0,
+        "decisions": 7,
+        "edges": 49,
+        "gotos": 2,
+        "loops": 2,
+        "two_arms": 0
+      },
+      "image": "d644f481440d3231e25a95f2b2d45efc7a55f9f42f3bf15a60702f457593cdbc",
+      "panel": "study",
+      "plan": "4066e910f1c8ca96a9e211ef4fced3a71ddf6d0064d0b887ef9ccb99ad06cf04",
+      "target": "queue"
+    },
+    "regions": {
+      "cases": 30,
+      "files": {
+        "operations.txt": "16762c7bb777f62713d27db118ca9c1be121fbda68a32de4dab9cd6b7d170be7",
+        "plan.act": "3dd0811ad11514b8213bdf0850e548ea60363fca9f14739351ac1b69b39e4915",
+        "readable.c": "fd8fccc260369667530459c7539b2faf6a5d64a8d5060ed6c11d6691254e88b0",
+        "recovered.c": "794e923b113eea16cd2e4ae61775a1f14a0f0e11d77bb35297406f36a9326995"
+      },
+      "graph": {
+        "actions": 83,
+        "breaks": 12,
+        "charged": 31,
+        "continues": 0,
+        "decisions": 10,
+        "edges": 97,
+        "gotos": 0,
+        "loops": 9,
+        "two_arms": 0
+      },
+      "image": "02a11c6016b3fb5d671183f08501fc7795f29ea71ec3fa7d5cfaab27890d428d",
+      "panel": "study",
+      "plan": "3dd0811ad11514b8213bdf0850e548ea60363fca9f14739351ac1b69b39e4915",
+      "target": "regions"
+    }
+  },
+  "counts": {
+    "evaluator": 58,
+    "readable-gcc": 60,
+    "readable-tcc": 60,
+    "recovered-gcc": 60,
+    "recovered-tcc": 60
+  },
+  "native": "f589cc77feb32ab7ceace163abb77e9a249f5c026bfb98ca2a63275cf23eeedd",
+  "observations_sha256": "f43a222e44d30ae877c56b320453c7f8216d48bdda382b7d4402320728d4e3a9"
+}
