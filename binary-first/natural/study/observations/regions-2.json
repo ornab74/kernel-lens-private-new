@@ -1,0 +1,83 @@
+{
+  "index": 2,
+  "invocation": 1,
+  "model": {
+    "constraint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "elapsed_ns": 887645576921,
+    "engine": "local",
+    "fingerprint": "b13895-af9545a50",
+    "finish": "stop",
+    "guide": "8d7e5e6b6d771b556bde457a6564dc2ebac117b3af3ed0d2ad066d6d0534a865",
+    "parameters": {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      },
+      "max_tokens": 3600,
+      "model": "local",
+      "seed": 135017,
+      "stream": false,
+      "temperature": 0.25
+    },
+    "payload": "138d53034682e782633408668e33ad4fdffb2fd5cfe088e3891f63c7cd23bdd7",
+    "request": "Find the connected components of an undirected network. Read n m, then m endpoint pairs numbered from 0 to n-1, as whitespace separated integers. There are 1 to 100 vertices. Include isolated vertices and tolerate repeated edges and self-loops. Print the number of components followed by one space and the size of the largest component, on a single line.",
+    "text": "PROGRAM\nn = -1\nm = -1\nwhile n == -1 {\n  s = token()\n  if s == -1 { invalid }\n  n = int(s)\n}\nwhile m == -1 {\n  s = token()\n  if s == -1 { invalid }\n  m = int(s)\n}\ni = 0\nwhile i < n {\n  parent[i] = i\n  size[i] = 1\n  i = i + 1\n}\ni = 0\nwhile i < m {\n  u = -1\n  v = -1\n  while u == -1 {\n    s = token()\n    if s == -1 { invalid }\n    u = int(s)\n  }\n  while v == -1 {\n    s = token()\n    if s == -1 { invalid }\n    v = int(s)\n  }\n  root_u = u\n  while parent[root_u] != root_u {\n    root_u = parent[root_u]\n  }\n  root_v = v\n  while parent[root_v] != root_v {\n    root_v = parent[root_v]\n  }\n  if root_u != root_v {\n    parent[root_u] = root_v\n    size[root_v] = size[root_v] + size[root_u]\n  }\n  i = i + 1\n}\nnum_components = 0\nmax_size = 0\ni = 0\nwhile i < n {\n  if parent[i] == i {\n    num_components = num_components + 1\n    if size[i] > max_size {\n      max_size = size[i]\n    }\n  }\n  i = i + 1\n}\nprint(num_components)\nemit(\" \")\nprint(max_size)\nnl()\nEND",
+    "timings": {
+      "cache_n": 1036,
+      "predicted_ms": 852919.478,
+      "predicted_n": 956,
+      "predicted_per_second": 1.1196836567027022,
+      "predicted_per_token_ms": 893.1094010471204,
+      "prompt_ms": 33545.379,
+      "prompt_n": 453,
+      "prompt_per_second": 13.504095452312523,
+      "prompt_per_token_ms": 74.05160927152318
+    },
+    "usage": {
+      "completion_tokens": 956,
+      "prompt_tokens": 1489,
+      "prompt_tokens_details": {
+        "cached_tokens": 1036
+      },
+      "total_tokens": 2445
+    }
+  },
+  "name": "regions",
+  "outcome": {
+    "check_ns": 26670012,
+    "image": {
+      "actions": 71,
+      "application_bytes": 1572,
+      "application_sha256": "af36f92f28781964f026331e361b34248bc755b249f05b1378f9b78a3ce5da8f",
+      "branches": 25,
+      "file_bytes": 13314,
+      "library_bytes": 5122,
+      "literals": 1,
+      "sha256": "bacb9a31af7e5cadc0af615614346789df3a81cb070c854c14630dd79555d485",
+      "tables": 2
+    },
+    "status": "MATCH",
+    "visible": [
+      {
+        "expected": "1dc008d228c479a1728c002e3b40df8ccf8dc403fe358057c73c896b9885480e",
+        "expected_status": 0,
+        "index": 0,
+        "ok": true,
+        "status": 0,
+        "stdin": "d89d06c5c78ea79299515317faa22126731e7bc102cb26225871b17746276480",
+        "stdout": "1dc008d228c479a1728c002e3b40df8ccf8dc403fe358057c73c896b9885480e"
+      },
+      {
+        "expected": "a279f0fe018bb1305d69ee251cd2a29919d20c910b86e3730fc1b857dd3c573a",
+        "expected_status": 0,
+        "index": 1,
+        "ok": true,
+        "status": 0,
+        "stdin": "f447e635ef60d86f4591ef150e99d027d79600a624955da19c447d2e7f957fc8",
+        "stdout": "a279f0fe018bb1305d69ee251cd2a29919d20c910b86e3730fc1b857dd3c573a"
+      }
+    ]
+  },
+  "schedule": "ebb2151d6292f2bf648ddb10a13921258c7bbe8ff41a3144abc4988abc316b7d",
+  "since_start_ns": 6449006404423,
+  "started_ns": 4277639084459
+}

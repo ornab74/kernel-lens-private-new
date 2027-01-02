@@ -95,7 +95,8 @@ def replay():
              "live.collect verify","repair.collect study","repair.collect extra",
              "study.evaluate native","study.evaluate rebuild","study.readability autonomous",
              "extra.verify autonomous native","extra.verify autonomous rebuild",
-             "repair.evaluate native","repair.evaluate rebuild","live.score local native",
+             "repair.evaluate native","repair.evaluate rebuild","dialect.freeze","dialect.evidence native",
+             "dialect.evidence rebuild","dialect.measure summary","live.score local native",
              "live.score local rebuild","portable.export build","live.distribute build",
              "portable.catalog assistant","portable.catalog autonomous","portable.catalog supplement",
              "live.distribute assistant","live.distribute local","study.bench verify","study.aggregate",
@@ -127,11 +128,12 @@ def main():
             python("verify.py --images "+group,False)
         if not partial:
             modules(["portable.guest verify","portable.extended interactive verify","portable.extended repairs verify",
-                     "replication.examine audit all","viewer.bundle"])
+                     "replication.examine audit all","dialect.evidence audit","viewer.bundle"])
         if args.phase in ("replay","extended"):
             replay()
         if args.phase=="extended":
             modules(["replication.corpus check"]+["replication.examine replay "+group for group in GROUPS])
+            modules(["dialect.evidence replicate"])
         if args.browser:
             python("-m viewer.test_ui"+(" --demo" if partial else ""))
         print("Completed",args.phase)

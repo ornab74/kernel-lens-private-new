@@ -123,7 +123,7 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 d=$(mktemp -d)
 python3 -B -m study.bench collect --raw "$d/main.gz"
 python3 -B -m study.aggregate --raw "$d/main.gz" --summary "$d/main.json" --create
-for runner in extra.measure portable.latency repair.measure live.measure cached.bench
+for runner in extra.measure portable.latency repair.measure live.measure cached.bench dialect.measure
 do
     python3 -B -m "$runner" collect --raw "$d/$runner.gz"
     python3 -B -m "$runner" summary --raw "$d/$runner.gz" --summary "$d/$runner.json" --create

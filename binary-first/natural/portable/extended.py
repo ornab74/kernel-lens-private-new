@@ -8,6 +8,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
+from dialect.evidence import APPS as COUNTED,REBUILD as COUNTED_INDEX
 from live.examples import visible as live_examples
 from live.fixtures import contracts as live_data
 from live.score import output as live_folder
@@ -51,11 +52,13 @@ def jobs(target,smoke):
                 check(sha(answer)==entry["file"] and sha(plan)==entry["plan"],"changed interactive program")
                 yield group+"-"+name,name,"live",plan,answer
     else:
-        for key,entry in json.loads(REBUILD.read_bytes())["applications"].items():
-            raw = read_program(DEST/key/"app")
-            plan = (DEST/key/"plan.act").read_bytes()
-            check(sha(raw)==entry["image"] and sha(plan)==entry["plan"],"changed searched program")
-            yield "search-"+key,entry["target"],entry["panel"],plan,raw
+        catalogs = (("search",REBUILD,DEST),("dialect",COUNTED_INDEX,COUNTED))
+        for prefix,registry,parent in catalogs:
+            for key,entry in json.loads(registry.read_bytes())["applications"].items():
+                raw = read_program(parent/key/"app")
+                plan = (parent/key/"plan.act").read_bytes()
+                check(sha(raw)==entry["image"] and sha(plan)==entry["plan"],"changed additional program")
+                yield prefix+"-"+key,entry["target"],entry["panel"],plan,raw
 
 
 def inventory(target,large,smoke=False):
@@ -98,7 +101,8 @@ def settings(target):
         used.extend(["live/"+name for name in ("assistant-portable.json","local-portable.json","distribute.py",
                                                "build.json","emit.c","cases.json")])
     else:
-        used.extend(["repair/rebuild.json","repair/native.json","portable/build.json"])
+        used.extend(["repair/rebuild.json","repair/native.json","dialect/rebuild.json","dialect/native.json",
+                     "portable/build.json"])
     return dict(target=target,source={k:filehash(ROOT/k) for k in used},options=OPTIONS,flags=FLAGS)
 
 

@@ -14,9 +14,12 @@ of the same task remain separate jobs.
   output and checks exit status zero. Linux 6.12.123 gets both short
   visible sessions plus the registered long session. The other kernels
   get the short sessions and generated session 15.
-* For each verified batch repair, use the unchanged [batch supervisor](init.c)
+* For each verified batch repair and the separate [counted-loop
+  examples](../dialect/PLAN.md), use the unchanged [batch supervisor](init.c)
   with both visible inputs and one further contract. Use the full workload
-  on 6.12.123 and generated input 23 on all other releases.
+  on 6.12.123 and generated input 23 on all other releases. The guest
+  inventory identifies automatic searches with `search-` and translators
+  with `dialect-`. The two experiments share one boot per kernel.
 
 The generator cannot see a completed application in the initial
 filesystem. The supervisor checks its SHA-256 before enabling execution.
