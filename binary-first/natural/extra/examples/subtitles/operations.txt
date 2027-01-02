@@ -1,0 +1,103 @@
+PROGRAM
+line v0
+int v1 v0
+set v2 0
+L3:
+line v3
+jne v3 -1 L6
+jump L81
+L6:
+line v4
+set v5 0
+L8:
+jge v5 2 L32
+mul v6 v5 17
+slice v0 v4 v6 2
+int v7 v0
+add v0 v6 3
+slice v8 v4 v0 2
+int v9 v8
+add v0 v6 6
+slice v8 v4 v0 2
+int v10 v8
+add v0 v6 9
+slice v8 v4 v0 3
+int v11 v8
+mul v0 v7 60
+add v8 v0 v9
+mul v12 v8 60
+add v13 v12 v10
+mul v14 v13 1000
+add v15 v14 v11
+add v16 v15 v1
+max v17 0 v16
+store A0 v5 v17
+add v5 v5 1
+jump L8
+L32:
+load v0 A0 1
+jle v0 0 L68
+add v2 v2 1
+print v2
+nl
+set v5 0
+L38:
+jge v5 2 L67
+jne v5 1 L41
+emit " --> "
+L41:
+load v18 A0 v5
+div v7 v18 3600000
+div v0 v18 60000
+mod v9 v0 60
+div v0 v18 1000
+mod v10 v0 60
+mod v11 v18 1000
+jge v7 10 L50
+put 48
+L50:
+print v7
+put 58
+jge v9 10 L54
+put 48
+L54:
+print v9
+put 58
+jge v10 10 L58
+put 48
+L58:
+print v10
+put 44
+jge v11 100 L62
+put 48
+L62:
+jge v11 10 L64
+put 48
+L64:
+print v11
+add v5 v5 1
+jump L38
+L67:
+nl
+L68:
+line v19
+je v19 -1 L71
+jne v19 "" L72
+L71:
+jump L77
+L72:
+load v0 A0 1
+jle v0 0 L76
+emit v19
+nl
+L76:
+jump L68
+L77:
+load v0 A0 1
+jle v0 0 L80
+nl
+L80:
+jump L3
+L81:
+stop
+END

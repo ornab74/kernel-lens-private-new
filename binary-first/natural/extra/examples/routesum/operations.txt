@@ -1,0 +1,78 @@
+PROGRAM
+set v0 0
+L1:
+line v1
+jne v1 -1 L4
+jump L27
+L4:
+part v2 v1 "\t" 0
+int v3 v2
+part v2 v1 "\t" 1
+int v4 v2
+part v5 v1 "\t" 2
+find v6 v5 "?" 0
+jlt v6 0 L12
+slice v5 v5 0 v6
+L12:
+load v2 A0 v5
+jne v2 0 L16
+store A1 v0 v5
+add v0 v0 1
+L16:
+load v2 A0 v5
+add v7 v2 1
+store A0 v5 v7
+jlt v3 400 L23
+load v2 A2 v5
+add v7 v2 1
+store A2 v5 v7
+L23:
+load v2 A3 v5
+add v7 v2 v4
+store A3 v5 v7
+jump L1
+L27:
+set v8 0
+L28:
+jge v8 10 L63
+jge v8 v0 L63
+set v9 v8
+add v10 v8 1
+L32:
+jge v10 v0 L46
+load v11 A1 v10
+load v12 A1 v9
+load v2 A3 v11
+load v7 A3 v12
+jgt v2 v7 L43
+load v13 A3 v11
+load v14 A3 v12
+jne v13 v14 L44
+cmp v15 v11 v12
+jge v15 0 L44
+L43:
+set v9 v10
+L44:
+add v10 v10 1
+jump L32
+L46:
+load v16 A1 v9
+load v2 A1 v8
+store A1 v9 v2
+store A1 v8 v16
+emit v16
+put 9
+load v2 A0 v16
+print v2
+put 9
+load v2 A2 v16
+print v2
+put 9
+load v2 A3 v16
+print v2
+nl
+add v8 v8 1
+jump L28
+L63:
+stop
+END

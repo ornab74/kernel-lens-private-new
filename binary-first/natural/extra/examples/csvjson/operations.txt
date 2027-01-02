@@ -1,0 +1,49 @@
+PROGRAM
+L0:
+line v0
+jne v0 -1 L3
+jump L35
+L3:
+put 91
+put 34
+set v1 0
+set v2 0
+L7:
+len v3 v0
+jge v1 v3 L31
+char v4 v0 v1
+add v1 v1 1
+jne v4 34 L21
+jne v2 1 L19
+char v3 v0 v1
+jne v3 34 L19
+put 92
+put 34
+add v1 v1 1
+jump L20
+L19:
+sub v2 1 v2
+L20:
+jump L30
+L21:
+jne v4 44 L27
+jne v2 0 L27
+put 34
+put 44
+put 34
+jump L30
+L27:
+jne v4 92 L29
+put 92
+L29:
+put v4
+L30:
+jump L7
+L31:
+put 34
+put 93
+nl
+jump L0
+L35:
+stop
+END

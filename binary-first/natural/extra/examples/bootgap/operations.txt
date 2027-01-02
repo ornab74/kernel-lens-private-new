@@ -1,0 +1,89 @@
+PROGRAM
+set v0 0
+set v1 0
+set v2 -1
+set v3 0
+set v4 0
+L5:
+line v5
+jne v5 -1 L8
+jump L60
+L8:
+add v0 v0 1
+char v6 v5 0
+je v6 91 L12
+jump L5
+L12:
+set v7 1
+L13:
+char v6 v5 v7
+jne v6 32 L17
+add v7 v7 1
+jump L13
+L17:
+set v8 v7
+set v9 0
+L19:
+add v6 v8 9
+jge v7 v6 L31
+char v10 v5 v7
+jlt v10 48 L31
+char v11 v5 v7
+jgt v11 57 L31
+mul v6 v9 10
+char v10 v5 v7
+add v11 v6 v10
+sub v9 v11 48
+add v7 v7 1
+jump L19
+L31:
+je v7 v8 L34
+char v6 v5 v7
+je v6 46 L35
+L34:
+jump L5
+L35:
+add v7 v7 1
+add v12 v7 6
+L37:
+jge v7 v12 L48
+char v6 v5 v7
+jlt v6 48 L48
+char v10 v5 v7
+jgt v10 57 L48
+mul v6 v9 10
+char v10 v5 v7
+add v11 v6 v10
+sub v9 v11 48
+add v7 v7 1
+jump L37
+L48:
+jne v7 v12 L51
+char v6 v5 v7
+je v6 93 L52
+L51:
+jump L5
+L52:
+jle v1 0 L57
+sub v6 v9 v3
+jle v6 v2 L57
+sub v2 v9 v3
+set v4 v0
+L57:
+set v3 v9
+add v1 v1 1
+jump L5
+L60:
+jge v2 0 L63
+emit "NA\n"
+jump L69
+L63:
+print v1
+put 9
+print v2
+put 9
+print v4
+nl
+L69:
+stop
+END
