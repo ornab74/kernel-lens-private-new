@@ -1,0 +1,505 @@
+{
+  "checks": {
+    "boots": 6,
+    "controls": 12,
+    "intervals": 114,
+    "matched_policy_decisions": 98304,
+    "predictions": 48,
+    "rejected_prompts": 6,
+    "retained_records": 34404,
+    "seccomp_denied": 36,
+    "seccomp_permitted": 12,
+    "worker_outputs": 42
+  },
+  "counts": {
+    "6.12.100": {
+      "bad-prompt": {
+        "kernel": 507132,
+        "user": 1687
+      },
+      "create-find": {
+        "kernel": 479078,
+        "user": 15705
+      },
+      "create-gate": {
+        "kernel": 456058,
+        "user": 1092
+      },
+      "create-hist": {
+        "kernel": 547927,
+        "user": 1630
+      },
+      "create-http": {
+        "kernel": 585221,
+        "user": 15732
+      },
+      "create-png": {
+        "kernel": 482876,
+        "user": 16336
+      },
+      "create-query": {
+        "kernel": 548165,
+        "user": 1898
+      },
+      "create-sort": {
+        "kernel": 491286,
+        "user": 14524
+      },
+      "create-stats": {
+        "kernel": 548330,
+        "user": 1617
+      },
+      "first": {
+        "kernel": 0,
+        "user": 2
+      },
+      "last": {
+        "kernel": 0,
+        "user": 3
+      },
+      "route": {
+        "kernel": 65464198,
+        "user": 3044068
+      },
+      "run-find": {
+        "kernel": 2416422,
+        "user": 12038597
+      },
+      "run-hist": {
+        "kernel": 15421319,
+        "user": 57131763
+      },
+      "run-http": {
+        "kernel": 1280862,
+        "user": 2389133
+      },
+      "run-png": {
+        "kernel": 19063526,
+        "user": 44573931
+      },
+      "run-query": {
+        "kernel": 15865150,
+        "user": 52432983
+      },
+      "run-sort": {
+        "kernel": 5292192,
+        "user": 17057717
+      },
+      "run-stats": {
+        "kernel": 15151726,
+        "user": 58632265
+      }
+    },
+    "6.12.122": {
+      "bad-prompt": {
+        "kernel": 503008,
+        "user": 1687
+      },
+      "create-find": {
+        "kernel": 482870,
+        "user": 15705
+      },
+      "create-gate": {
+        "kernel": 466276,
+        "user": 1092
+      },
+      "create-hist": {
+        "kernel": 550375,
+        "user": 1630
+      },
+      "create-http": {
+        "kernel": 576290,
+        "user": 15732
+      },
+      "create-png": {
+        "kernel": 486238,
+        "user": 16335
+      },
+      "create-query": {
+        "kernel": 544441,
+        "user": 1898
+      },
+      "create-sort": {
+        "kernel": 495622,
+        "user": 14524
+      },
+      "create-stats": {
+        "kernel": 547010,
+        "user": 1617
+      },
+      "first": {
+        "kernel": 0,
+        "user": 2
+      },
+      "last": {
+        "kernel": 0,
+        "user": 3
+      },
+      "route": {
+        "kernel": 65418522,
+        "user": 3044068
+      },
+      "run-find": {
+        "kernel": 2379787,
+        "user": 12038597
+      },
+      "run-hist": {
+        "kernel": 15441664,
+        "user": 57131763
+      },
+      "run-http": {
+        "kernel": 1284750,
+        "user": 2389133
+      },
+      "run-png": {
+        "kernel": 19087822,
+        "user": 44573931
+      },
+      "run-query": {
+        "kernel": 15859349,
+        "user": 52432983
+      },
+      "run-sort": {
+        "kernel": 5332244,
+        "user": 17057717
+      },
+      "run-stats": {
+        "kernel": 15140715,
+        "user": 58632265
+      }
+    },
+    "6.12.123": {
+      "bad-prompt": {
+        "kernel": 506676,
+        "user": 1687
+      },
+      "create-find": {
+        "kernel": 490640,
+        "user": 15705
+      },
+      "create-gate": {
+        "kernel": 481559,
+        "user": 1092
+      },
+      "create-hist": {
+        "kernel": 553954,
+        "user": 1630
+      },
+      "create-http": {
+        "kernel": 589173,
+        "user": 15732
+      },
+      "create-png": {
+        "kernel": 497968,
+        "user": 16336
+      },
+      "create-query": {
+        "kernel": 546775,
+        "user": 1898
+      },
+      "create-sort": {
+        "kernel": 483153,
+        "user": 14523
+      },
+      "create-stats": {
+        "kernel": 562452,
+        "user": 1617
+      },
+      "first": {
+        "kernel": 0,
+        "user": 2
+      },
+      "last": {
+        "kernel": 0,
+        "user": 3
+      },
+      "route": {
+        "kernel": 65420236,
+        "user": 3044068
+      },
+      "run-find": {
+        "kernel": 2381226,
+        "user": 12038597
+      },
+      "run-hist": {
+        "kernel": 15436574,
+        "user": 57131763
+      },
+      "run-http": {
+        "kernel": 1289062,
+        "user": 2389133
+      },
+      "run-png": {
+        "kernel": 19078445,
+        "user": 44573931
+      },
+      "run-query": {
+        "kernel": 15844610,
+        "user": 52432983
+      },
+      "run-sort": {
+        "kernel": 5328602,
+        "user": 17057717
+      },
+      "run-stats": {
+        "kernel": 15149450,
+        "user": 58632265
+      }
+    },
+    "6.12.124": {
+      "bad-prompt": {
+        "kernel": 501329,
+        "user": 1687
+      },
+      "create-find": {
+        "kernel": 485078,
+        "user": 15705
+      },
+      "create-gate": {
+        "kernel": 459874,
+        "user": 1092
+      },
+      "create-hist": {
+        "kernel": 553621,
+        "user": 1630
+      },
+      "create-http": {
+        "kernel": 593713,
+        "user": 15732
+      },
+      "create-png": {
+        "kernel": 501249,
+        "user": 16336
+      },
+      "create-query": {
+        "kernel": 544055,
+        "user": 1898
+      },
+      "create-sort": {
+        "kernel": 496294,
+        "user": 14524
+      },
+      "create-stats": {
+        "kernel": 550433,
+        "user": 1617
+      },
+      "first": {
+        "kernel": 0,
+        "user": 2
+      },
+      "last": {
+        "kernel": 0,
+        "user": 3
+      },
+      "route": {
+        "kernel": 65420295,
+        "user": 3044068
+      },
+      "run-find": {
+        "kernel": 2380922,
+        "user": 12038597
+      },
+      "run-hist": {
+        "kernel": 15430657,
+        "user": 57131763
+      },
+      "run-http": {
+        "kernel": 1271716,
+        "user": 2389133
+      },
+      "run-png": {
+        "kernel": 19103072,
+        "user": 44573932
+      },
+      "run-query": {
+        "kernel": 15857892,
+        "user": 52432983
+      },
+      "run-sort": {
+        "kernel": 5324160,
+        "user": 17057717
+      },
+      "run-stats": {
+        "kernel": 15154658,
+        "user": 58632265
+      }
+    },
+    "6.13.12": {
+      "bad-prompt": {
+        "kernel": 501181,
+        "user": 1544
+      },
+      "create-find": {
+        "kernel": 472880,
+        "user": 15705
+      },
+      "create-gate": {
+        "kernel": 478688,
+        "user": 1092
+      },
+      "create-hist": {
+        "kernel": 543876,
+        "user": 1630
+      },
+      "create-http": {
+        "kernel": 576173,
+        "user": 15731
+      },
+      "create-png": {
+        "kernel": 491316,
+        "user": 16335
+      },
+      "create-query": {
+        "kernel": 544369,
+        "user": 1898
+      },
+      "create-sort": {
+        "kernel": 492760,
+        "user": 14524
+      },
+      "create-stats": {
+        "kernel": 552376,
+        "user": 1617
+      },
+      "first": {
+        "kernel": 0,
+        "user": 2
+      },
+      "last": {
+        "kernel": 0,
+        "user": 3
+      },
+      "route": {
+        "kernel": 65163941,
+        "user": 3044068
+      },
+      "run-find": {
+        "kernel": 2398601,
+        "user": 12038597
+      },
+      "run-hist": {
+        "kernel": 15416565,
+        "user": 57131763
+      },
+      "run-http": {
+        "kernel": 1293256,
+        "user": 2389133
+      },
+      "run-png": {
+        "kernel": 19050896,
+        "user": 44573931
+      },
+      "run-query": {
+        "kernel": 15806840,
+        "user": 52432983
+      },
+      "run-sort": {
+        "kernel": 5298632,
+        "user": 17057717
+      },
+      "run-stats": {
+        "kernel": 15154029,
+        "user": 58632265
+      }
+    },
+    "6.14.11": {
+      "bad-prompt": {
+        "kernel": 470217,
+        "user": 1544
+      },
+      "create-find": {
+        "kernel": 465668,
+        "user": 15705
+      },
+      "create-gate": {
+        "kernel": 456133,
+        "user": 1092
+      },
+      "create-hist": {
+        "kernel": 549111,
+        "user": 1630
+      },
+      "create-http": {
+        "kernel": 558313,
+        "user": 15732
+      },
+      "create-png": {
+        "kernel": 485453,
+        "user": 16336
+      },
+      "create-query": {
+        "kernel": 524731,
+        "user": 1898
+      },
+      "create-sort": {
+        "kernel": 490316,
+        "user": 14524
+      },
+      "create-stats": {
+        "kernel": 529037,
+        "user": 1617
+      },
+      "first": {
+        "kernel": 0,
+        "user": 2
+      },
+      "last": {
+        "kernel": 0,
+        "user": 3
+      },
+      "route": {
+        "kernel": 64961295,
+        "user": 3044068
+      },
+      "run-find": {
+        "kernel": 2373931,
+        "user": 12038597
+      },
+      "run-hist": {
+        "kernel": 15422905,
+        "user": 57131763
+      },
+      "run-http": {
+        "kernel": 1288026,
+        "user": 2389133
+      },
+      "run-png": {
+        "kernel": 19057829,
+        "user": 44573931
+      },
+      "run-query": {
+        "kernel": 15840576,
+        "user": 52432983
+      },
+      "run-sort": {
+        "kernel": 5322701,
+        "user": 17057717
+      },
+      "run-stats": {
+        "kernel": 15161378,
+        "user": 58632265
+      }
+    }
+  },
+  "environment": {
+    "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+    "gcc_hash": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+    "qemu": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+    "tools": {
+      "counter.so": "1f098b27e73a5f997487079442bf8e7f08b99c8d4292d01c5160401ab03a56a5",
+      "guest.cpio": "ef771224e4791d6028b5692a345b10435d27d7afe9081d9911292df9613ba16b",
+      "init": "0f1e041d013953ff9cc7765e21389e4e06645adf0879b18c6aa1909c81f722c1",
+      "qboot.rom": "5c9c4b12c4438e3cf11d087263afe6519c8c05dd5896727b8b169b8f5dbf9877",
+      "qemu-system-x86_64": "d3c1a558ad220e77a4412048c8d96b44f8c2b41c7ad2a4ecfe522a4b122fe067"
+    }
+  },
+  "observations": {
+    "6.12.100": "e3f799f2dbe83b656b8de2a510b39d174e2dd05103d6c70abc91e15c7131660d",
+    "6.12.122": "c5ecaa28fbd118ac67516b4b54dbac7e24b9219409a0f35b80e0028a0b09ba07",
+    "6.12.123": "035fcca90c4430b6e23cde068b8b8eb5f0d5843e4aa5130306ca199fe696f220",
+    "6.12.124": "29882ba42caeee882fbdb11574a06d65ce73324c6279a1f710b408c6b9ed82d5",
+    "6.13.12": "189780d6e1a53300a7ab2f1dfe11c27a7e6bd563b4792d11bcbc3b88321e0ce3",
+    "6.14.11": "0098348d1a5151d6a059c8ee45a1edec320332f425d08fe41d589e027c2f077c"
+  },
+  "schedule": "dcee2f91f48dabe5d72100355c67fc3561d6a485ce809126be4021283ccea54c"
+}
