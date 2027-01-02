@@ -1,0 +1,54 @@
+{
+  "index": 1,
+  "invocation": 1,
+  "model": {
+    "constraint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "elapsed_ns": 1353460877173,
+    "engine": "local",
+    "fingerprint": "b13895-af9545a50",
+    "finish": "stop",
+    "guide": "8d7e5e6b6d771b556bde457a6564dc2ebac117b3af3ed0d2ad066d6d0534a865",
+    "parameters": {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      },
+      "max_tokens": 3600,
+      "model": "local",
+      "seed": 135016,
+      "stream": false,
+      "temperature": 0.15
+    },
+    "payload": "64393d0c8293cf41274e8dc33c4594f46f94a5657cb037054a87940c6e100c33",
+    "request": "Create a grayscale image smoothing filter. The first two bytes of stdin are the unsigned width and height (1 to 100), followed by exactly width times height unsigned grayscale bytes, row major. Write the same two header bytes. For each pixel in row-major order emit a raw byte equal to the floor of the mean of the original pixels inside its centered 3 by 3 neighborhood, including itself. At boundaries count only pixels inside the image. No text, padding or extra newline.",
+    "text": "PROGRAM\nw = byte(0)\nh = byte(1)\nn = w * h\npixels = array(n)\ni = 0\nwhile i < n {\n  pixels[i] = byte(2 + i)\n  i = i + 1\n}\nput(w)\nput(h)\ni = 0\nwhile i < n {\n  r = i / w\n  c = i % w\n  sum = 0\n  count = 0\n  dr = -1\n  while dr <= 1 {\n    dc = -1\n    while dc <= 1 {\n      nr = r + dr\n      nc = c + dc\n      if nr >= 0 && nr < h && nc >= 0 && nc < w {\n        sum = sum + pixels[nr * w + nc]\n        count = count + 1\n      }\n      dc = dc + 1\n    }\n    dr = dr + 1\n  }\n  result = sum / count\n  put(result)\n  i = i + 1\n}\nstop\nEND",
+    "timings": {
+      "cache_n": 953,
+      "predicted_ms": 1345413.108,
+      "predicted_n": 1752,
+      "predicted_per_second": 1.3014590013939422,
+      "predicted_per_token_ms": 768.3684226156482,
+      "prompt_ms": 7389.741,
+      "prompt_n": 109,
+      "prompt_per_second": 14.750178659847482,
+      "prompt_per_token_ms": 67.79578899082568
+    },
+    "usage": {
+      "completion_tokens": 1752,
+      "prompt_tokens": 1062,
+      "prompt_tokens_details": {
+        "cached_tokens": 953
+      },
+      "total_tokens": 2814
+    }
+  },
+  "name": "blur",
+  "outcome": {
+    "check_ns": 1128475,
+    "message": "line 5: unknown input or value operation array",
+    "status": "FORMAT",
+    "visible": []
+  },
+  "schedule": "ebb2151d6292f2bf648ddb10a13921258c7bbe8ff41a3144abc4988abc316b7d",
+  "since_start_ns": 11713319559274,
+  "started_ns": 10359855256188
+}

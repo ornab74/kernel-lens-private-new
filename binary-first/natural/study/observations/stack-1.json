@@ -1,0 +1,54 @@
+{
+  "index": 1,
+  "invocation": 1,
+  "model": {
+    "constraint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "elapsed_ns": 1129134510824,
+    "engine": "local",
+    "fingerprint": "b13895-af9545a50",
+    "finish": "stop",
+    "guide": "8d7e5e6b6d771b556bde457a6564dc2ebac117b3af3ed0d2ad066d6d0534a865",
+    "parameters": {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      },
+      "max_tokens": 3600,
+      "model": "local",
+      "seed": 135016,
+      "stream": false,
+      "temperature": 0.15
+    },
+    "payload": "701da06d08c5e08b8842f837f2101aa8ddbd60ec4229a4d3d0627c80375fb24f",
+    "request": "Implement a small reverse Polish calculator. Input is a single valid expression of whitespace-separated tokens to EOF, either signed integers or the operators +, - and *. Each operator pops right then left and pushes left operator right. All values fit signed 64 bits, stack depth at most 4096. Print the single final integer followed by newline.",
+    "text": "PROGRAM\nstack = [0] * 4096\nsp = 0\nwhile token() != -1 {\n  s = token()\n  if s == \"+\" {\n    right = stack[sp - 1]\n    sp = sp - 1\n    left = stack[sp - 1]\n    sp = sp - 1\n    stack[sp] = left + right\n    sp = sp + 1\n  } else if s == \"-\" {\n    right = stack[sp - 1]\n    sp = sp - 1\n    left = stack[sp - 1]\n    sp = sp - 1\n    stack[sp] = left - right\n    sp = sp + 1\n  } else if s == \"*\" {\n    right = stack[sp - 1]\n    sp = sp - 1\n    left = stack[sp - 1]\n    sp = sp - 1\n    stack[sp] = left * right\n    sp = sp + 1\n  } else {\n    stack[sp] = int(s)\n    sp = sp + 1\n  }\n}\nprint(stack[0])\nnl()\nstop\nEND",
+    "timings": {
+      "cache_n": 953,
+      "predicted_ms": 1118999.553,
+      "predicted_n": 1488,
+      "predicted_per_second": 1.3288655889212853,
+      "predicted_per_token_ms": 752.521555480834,
+      "prompt_ms": 9100.075,
+      "prompt_n": 81,
+      "prompt_per_second": 8.901025540998287,
+      "prompt_per_token_ms": 112.34660493827161
+    },
+    "usage": {
+      "completion_tokens": 1488,
+      "prompt_tokens": 1034,
+      "prompt_tokens_details": {
+        "cached_tokens": 953
+      },
+      "total_tokens": 2522
+    }
+  },
+  "name": "stack",
+  "outcome": {
+    "check_ns": 1252125,
+    "message": "line 2: invalid variable",
+    "status": "FORMAT",
+    "visible": []
+  },
+  "schedule": "ebb2151d6292f2bf648ddb10a13921258c7bbe8ff41a3144abc4988abc316b7d",
+  "since_start_ns": 11593793714463,
+  "started_ns": 10464651953196
+}
