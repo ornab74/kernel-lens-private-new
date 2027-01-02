@@ -18,11 +18,18 @@ we build or run the next one.
 The latest experiment learns byte encodings for search, sorting, HTTP
 reports, PNG encoding, table queries and a Linux socket filter. The
 native writers turn structured prompts into files without calling a
-compiler. The reader recovers equivalent C for those families. All 4,096
-held-out table programs matched their reference outputs. The revised
-workers ran a six-workload bundle 1.55× as fast as the originals. A local
-filter reduced time by 16.15% on an error-log replay and added 15.21%
-when every message was valid. The 168 guest boots used stock kernels.
+compiler. The reader recovers equivalent C for those families. All 4,608
+[current table programs](binary-first/apps/table/README.md) matched
+their reference outputs. Their summed execution time was close to GCC
+on 31 jobs, with a 1.026× paired ratio in favor of the direct writer.
+
+The [confined batch writer](binary-first/apps/bulk/README.md) created
+and exported 256 programs with digest checks in 5.26 ms on one host,
+down from 73.78 ms with one invocation per program. The same task used
+92.33% fewer guest kernel instructions. A local socket filter saved
+16.15% elapsed time on an error-log replay and added 15.21% when every
+message was valid. The 180 boots across six stock Linux releases
+include [six that generated and ran the applications inside the guest](binary-first/apps/boot/README.md).
 
 For an overview of the earlier work, download the [interactive progress report](docs/Progress.html)
 and open the saved file in a browser. Compare single and batch generation

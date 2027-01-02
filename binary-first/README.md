@@ -6,7 +6,12 @@ The latest writers generate standalone Linux x86-64 search, sort,
 HTTP, PNG and table programs plus a classic BPF filter for one local
 socket. A separate reader checks the files and produces equivalent C.
 Start with `cd binary-first/apps` from the repository root and run
-`sh demo.sh`. The original desktop and neural experiments follow.
+`sh demo.sh`. The [current table predictor](apps/table/README.md)
+supports six output modes. The [confined batch writer](apps/bulk/README.md)
+emits up to 256 Linux programs at once. A [minimal guest test](apps/boot/README.md)
+starts with the trained writers and a supervisor and checks the files
+and outputs produced inside Linux. The original desktop and neural
+experiments follow.
 
 **[Twenty ways to write a program before its source exists](INNOVATIONS.md)**
 · **[Get the small checkout](CHECKOUT.md)**

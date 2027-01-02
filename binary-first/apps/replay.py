@@ -47,7 +47,9 @@ def inventory():
                         ("compact/validation", "dependencies"), ("wide/training", "sources"),
                         ("wide/validation", "sources"), ("table/training", "sources"),
                         ("table/predictions", "sources"), ("table/verification", "sources"),
-                        ("table/schedule", "sources")):
+                        ("table/schedule", "sources"), ("boot/schedule", "input"),
+                        ("bulk/model", "sources"), ("bulk/validation", "sources"),
+                        ("bulk/schedule", "input")):
         for name, digest in load(file+".json")[field].items():
             require(files[name] == digest, file+" differs from "+name)
     print("Verified", len(files), "files and registered source hashes")
@@ -86,8 +88,11 @@ def history(files):
         ["table/training.json", "table/data.json", "table/schedule.json", "table/host.json.gz"],
         ["table/stats/app", "table/stats/recovered.c"],
         ["table/histogram/app", "table/histogram/recovered.c"],
+        ["boot/PLAN.md", "boot/schedule.json", "boot/results.json",
+         "bulk/PLAN.md", "bulk/model.json", "bulk/validation.json", "bulk/schedule.json",
+         "bulk/results.json"],
     ]
-    for directory in ("kernel", "compact", "wide"):
+    for directory in ("kernel", "compact", "wide", "boot", "bulk"):
         names = [p for p in files if p.startswith(directory+"/observations/")]
         require(names, "missing raw evidence")
         chains.extend([[directory+"/schedule.json", p] for p in names])
@@ -119,6 +124,8 @@ def evidence():
     import wide_results
     from table import data as table_data, results as table_results
     from table.panel import queries
+    from boot import run as guest_check
+    from bulk import results as batch_results
     from support import store
     corpus()
     for key in NAMES:
@@ -150,6 +157,8 @@ def evidence():
         require(row[:3] == [i, sha(prompt(*spec)), sha(raw)] and len(code) == 64 and
                 (parent is None or row[4] == parent), "table inputs")
     table_results.main()
+    guest_check.replay()
+    batch_results.main()
     require(studio.OUTPUT.read_bytes() == studio.report().encode(), "browser presentation")
     print("Verified all saved execution counts, host comparisons and the offline studio")
 
@@ -196,6 +205,7 @@ def main():
     for script in ("writer.py", "chain_writer.py", "packed_writer.py", "many_writer.py", "wide_train.py"):
         run(script)
     run("-m", "table.train")
+    run("-m", "bulk.train")
     run("-m", "unittest", "test_apps", "test_revised", "test_table")
     run("certify.py")
     evidence()
@@ -210,7 +220,7 @@ def main():
                     ("wide_validate.py", "--rebuild", "--workers", workers),
                     ("many_validate.py",), ("benchmark.py", "fixtures"),
                     ("-m", "table.panel"), ("-m", "table.verify", "--rebuild", "--workers", workers),
-                    ("-m", "table.external")):
+                    ("-m", "table.external"), ("-m", "bulk.validate")):
             run(*cmd)
     print("Proof replay passed")
 

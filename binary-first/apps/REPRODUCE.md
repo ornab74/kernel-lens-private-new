@@ -17,7 +17,8 @@ large kernel builds. Run from a new directory.
 git clone --single-branch --branch main --no-tags --no-checkout \
   --filter=blob:none https://github.com/ornab74/kernel-lens-private-new.git proof-linux
 cd proof-linux
-git sparse-checkout set --no-cone '/LICENSE' '/binary-first/apps/'
+git sparse-checkout set --no-cone '/LICENSE' '/binary-first/apps/' \
+  '/kernel-system/tools/counter.c' '/kernel-system/vendor/qemu-plugin.h'
 git checkout main
 cd binary-first/apps
 git rev-parse HEAD
@@ -31,17 +32,18 @@ checking the hashes, restore the writer modes with
 
 ```sh
 chmod 700 proof-apps proof-pipe compact/proof-apps \
-  many/proof-dense many/proof-many wide/proof-apps wide/proof-pipe
+  many/proof-dense many/proof-many wide/proof-apps wide/proof-pipe \
+  table/proof-table bulk/proof-batch
 ```
 
 The shell demo uses only the native writers, a POSIX shell, `cmp` and
 core utilities. It verifies five worker files, their actual outputs
 and the first policy. The [examples](README.md#three-ways-to-try-it)
-show the second version and the kernel test. With Python 3.12 the quick
+show the current versions and the kernel test. With Python 3.12 the quick
 integration tests use only the standard library.
 
 ```sh
-python3 -B -m unittest test_apps test_revised
+python3 -B -m unittest test_apps test_revised test_table
 ```
 
 ## Replay the evidence
@@ -49,8 +51,8 @@ python3 -B -m unittest test_apps test_revised
 Install NumPy in your test environment. The reported setup used
 CPython 3.12.14 and NumPy 2.3.5. The first command checks the saved
 files, retrains the predictors, tests the examples, authenticates the
-linked inputs against recorded digests, recalculates the five sets
-of measurements and regenerates the offline HTML in memory. It runs
+linked inputs against recorded digests, recalculates the measurements
+from the raw records and regenerates the offline HTML in memory. It runs
 native programs. It does not start QEMU or collect new timings.
 
 ```sh
@@ -68,7 +70,7 @@ by the project itself proves who authored it.
 **Optional browser check.** Install Python Playwright and Chromium.
 Use a system `chromium` executable or Playwright's Chromium installation.
 The test runs offline in a browser context with Web Crypto, intercepting
-one in-memory document load. It compares 4,262 binary and C hash pairs,
+one in-memory document load. It compares 8,873 binary and C hash pairs,
 checks downloads, reimports samples, rejects damaged inputs and tests
 390 chart and viewport states.
 
@@ -88,10 +90,15 @@ python3 -B replay.py --history --full --workers 3 --browser
 git status --short
 ```
 
-This repeats both original and revised input checks, exact capacity
-tests, the two socket policy families, all 4,096 held-out queries,
-both C rebuilds of each query for each revision, both batch paths and
-the 103 timing fixtures. Use fewer workers for a small machine. Omit
+This repeats the original and revised input checks, exact capacity
+tests, the two socket policy families and the 103 timing fixtures.
+It includes 4,096 table jobs on each of the first two releases and
+4,608 on the third, rebuilding each recovered query with both
+compilers. The first 4,096 jobs overlap across releases. It also
+exercises both initial batch paths, the confined six-mode batch
+writer and the ten additional `awk` reports. To rerun just the final
+batch validation use `python3 -B -m bulk.validate` with NumPy.
+Use fewer workers for a small machine. Omit
 `--browser` to run without Chromium. The compilers check **recovered C**
 after direct prediction. They also build the optional measurement
 supervisors below.
@@ -127,16 +134,21 @@ python3 -B benchmark_results.py --path "$out/host.json.gz" \
 python3 -B many_bench.py collect --path "$out/batches.json.gz"
 python3 -B many_bench.py report --path "$out/batches.json.gz" \
   --output "$out/batch-results.json"
+python3 -B -m table.bench collect --path "$out/table.json.gz"
+python3 -B -m table.results --path "$out/table.json.gz" \
+  --output "$out/table-results.json" --create
 ```
 
 Compare local values with [the first study](timing/results.json) and
-[the batch study](many/results.json). The revised-worker and admission
-studies below combine native host data and guest observations.
+[the initial batch study](many/results.json), and [the table study](table/results.json).
+The other studies below combine native host data and guest observations
+or check functionality in a guest.
 
 ## Rebuild the input data
 
-This section and the VM section require files outside the small
-checkout. A full worktree of main works. To expand the small checkout
+This optional step requires files outside the small checkout.
+For a smaller VM-only checkout skip to the next section.
+A full worktree of main works. To expand the small checkout
 in place, run `git sparse-checkout disable` at its repository root
 with several GiB free. Keep the same commit. Return to
 `binary-first/apps` and run
@@ -145,6 +157,7 @@ with several GiB free. Keep the same commit. Return to
 python3 -B datasets.py
 python3 -B chain_cases.py
 python3 -B wide_data.py
+python3 -B -m table.data
 ```
 
 This verifies the datasets against the archived Linux console logs,
@@ -158,8 +171,20 @@ server build can change the resulting receipts.
 
 ## Rerun the guest experiments
 
+If you started with the small Git checkout above, add these files
+to restore the six images. The base image is about 14 MiB. A full
+checkout already has them. The ZIP supports replay of the saved
+measurements. Use a Git checkout for fresh VM runs.
+
+```sh
+(cd ../.. && git sparse-checkout add \
+  '/restore.py' '/hyperscale/*.py' '/hyperscale/*/*.py' \
+  '/hyperscale/*/evidence/deltas-*.json' '/kernel-system/tools/*.py' \
+  '/kernel-system/guest/cases.tsv' '/kernel-system/builds/base/bzImage')
+```
+
 Use a fresh directory and keep one copy of the reference images for
-all three panels. Install `bsdiff4==1.2.6` and GNU gzip to restore the
+all five panels. Install `bsdiff4==1.2.6` and GNU gzip to restore the
 six original images. The commands read only the needed files from the
 pinned data commit, in a separate partial Git database. The restoration
 checks the hashes of the base, deltas and reconstructed files.
@@ -180,7 +205,9 @@ python3 -B guest_images.py "$d/images" --artifacts "$d/kernels.git"
 
 Use QEMU with TCG plugins (tested on `qemu-system-x86_64` 10.0.13),
 `qboot.rom`, GLib development headers, GNU binutils and static libc
-development files. The repository supplies the matching plugin header
+development files. For the last two studies also install the OpenSSL
+development headers and static libcrypto (Debian `libssl-dev`).
+The repository supplies the matching plugin header
 and [counter source](../../kernel-system/tools/counter.c). The default
 firmware directory is `/usr/share/qemu`. Override it with `QEMU_DATA`
 if needed. `GLIB_ROOT` defaults to `/` and is the prefix above
@@ -208,11 +235,19 @@ python3 -B wide_bench.py guests --images "$d/images" --folder "$d/second" --work
 python3 -B wide_bench.py host --folder "$d/second"
 python3 -B wide_results.py --folder "$d/second" \
   --output "$d/second-results.json" --create
+
+python3 -B -m boot.run guests --images "$d/images" --folder "$d/end" --workers 2
+python3 -B -m boot.run report --folder "$d/end" --output "$d/end.json"
+
+python3 -B -m bulk.bench guests --images "$d/images" --folder "$d/bulk" --workers 2
+python3 -B -m bulk.bench host --folder "$d/bulk"
+python3 -B -m bulk.results --folder "$d/bulk" --output "$d/bulk.json" --create
 ```
 
-Read the three plans before interpreting differences across machines.
-The [first](kernel/PLAN.md), [compact](compact/METHODS.md) and
-[revised application](wide/TIMING.md) experiments specify which
+Read the plans before interpreting differences across machines.
+The [first](kernel/PLAN.md), [compact](compact/METHODS.md),
+[revised application](wide/TIMING.md), [functional boot](boot/PLAN.md)
+and [checked export](bulk/PLAN.md) experiments specify which
 comparisons are paired, which costs are included and which outcomes
 count as improvements. A new machine can produce different elapsed
 times and counts. Validation of outputs, identities, order and controls

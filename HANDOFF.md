@@ -8,14 +8,21 @@ follow the [Linux quick start](binary-first/apps/README.md). From
 `python3 -B replay.py --history` to retrain the writers, verify publication
 order and regenerate the measurements from the raw records. The
 [reproduction guide](binary-first/apps/REPRODUCE.md) explains the full
-native and C replay and how to repeat all 168 guest boots.
+native and C replay and how to repeat the 180 guest boots. The
+[clean-checkout logs](binary-first/verification/README.md) record the
+rebuilds of each version.
 
-Use `app.py write` for the revised release and `app.py recover` to
-obtain a C equivalent. Preserve the first and revised observations.
-Use a new directory and schedule for follow-up trials. The
-[results](binary-first/apps/RESULTS.md) identify two useful targets
-for further work. GCC won 15 of 16 primary table comparisons, and
-kernel admission added time when most packets were delivered.
+Use `app.py write` for the latest release and `app.py recover` to
+obtain a C equivalent. Use `python3 -B -m bulk.write` for
+[up to 256 table applications at once](binary-first/apps/bulk/README.md).
+Existing experiments depend on exact hashes. Preserve their files
+and use a new directory and schedule for follow-up trials.
+
+The [third table writer](binary-first/apps/table/README.md) reversed
+the earlier loss to GCC on most primary queries. GCC still won seven
+of eight workflows on the complete large symbol index. Other open
+questions include kernel admission cost when most messages are valid
+and the cost of independent validation for previously unseen batches.
 
 ## Earlier overview
 

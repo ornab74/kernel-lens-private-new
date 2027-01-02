@@ -3,7 +3,7 @@
 **[Download the offline studio](Studio.html)** · **[Results and limitations](RESULTS.md)** · **[Reproduce the experiments](REPRODUCE.md)** · **[Read the original plan](PLAN.md)**
 
 Type `column 2 | at least 256 | plus 63 | divide 64 | times 64 | annotate`.
-A 12,944-byte native predictor reads the prompt and writes a new Linux
+A 13,328-byte native predictor reads the prompt and writes a new Linux
 executable. The program reads tab-separated rows, skips rows smaller than
 256 in the chosen column and prefixes the remaining rows with that value
 rounded up to a multiple of 64, using unsigned 32-bit arithmetic.
@@ -14,6 +14,12 @@ The five applications cover table processing, search, signed integer
 sorting, HTTP access reports and P6-to-PNG conversion. A sixth output is a
 classic BPF data filter that the Linux kernel can run on a private socket.
 The CPU applications target **Linux x86-64**, 4 KiB pages and SSE2.
+
+**[Inside the Linux guest](boot/README.md)**. In a separate
+integration check, each guest starts with just the two writers and
+a static test supervisor. The writers generate and run the requested
+applications inside the guest. The supervisor checks each file against
+a predeclared digest. See [the initial filesystem](boot/schedule.json).
 
 **Scope of the learning.** The models are small supervised regressions
 fit to human-designed encodings. The application runtimes, vocabulary,
@@ -39,7 +45,7 @@ and makes no online inference calls. It never executes a downloaded ELF.
 
 A repository preview that disables scripts, local files or Web Crypto
 may require downloading the HTML and opening it in a regular browser.
-The command line below supports both generations of files.
+The command line below supports all three generations of files.
 
 ### Use only Linux and a shell
 
@@ -59,8 +65,8 @@ making it executable. Use a shell with an executable temporary directory.
 set -eu
 work=$(mktemp -d)
 printf '%s\n' 'column 2 | at least 64 | plus 63 | divide 64 | annotate' \
-  | ./wide/proof-pipe > "$work/report"
-cmp "$work/report" wide/examples/pipe/app
+  | ./table/proof-table > "$work/report"
+cmp "$work/report" table/annotate/app
 chmod 700 "$work/report"
 "$work/report" < examples/pipe/input.tsv
 ```
@@ -84,7 +90,9 @@ The second handles table queries.
 | `sort integers ascending, unique, plain, reject blanks in 4k blocks` | `./wide/proof-apps` | Linux ELF |
 | `summarize http by status as csv with ranges, strict in 64k blocks` | `./wide/proof-apps` | Linux ELF |
 | `encode ppm as gray png, original, mirror, top down in 64k blocks` | `./wide/proof-apps` | Linux ELF |
-| `column 2 \| at least 1024 \| count` | `./wide/proof-pipe` | Linux ELF |
+| `column 2 \| at least 1024 \| count` | `./table/proof-table` | Linux ELF |
+| `column 2 \| plus 0 \| stats` | `./table/proof-table` | Linux ELF |
+| `column 2 \| divide 64 \| histogram` | `./table/proof-table` | Linux ELF |
 | `accept telemetry version 1, 256 bytes, level 5 or higher, devices 1 to 16, events 1 to 32` | `./wide/proof-apps` | Linux classic BPF |
 
 A generated worker is 4,608 bytes on disk. Its zero-filled working memory
@@ -122,8 +130,9 @@ gcc -std=c11 -O2 "$work/symbols.c" -o "$work/from-c"
 cmp "$work/report.tsv" "$work/rebuilt.tsv"
 ```
 
-Use `app.py write --original` to generate the first release. `app.py read`
-and `app.py recover` automatically recognize either release. Unrecognized
+Use `app.py write --original` to generate the first release. Use
+`app.py write --second` for the earlier table runtime. `app.py read`
+and `app.py recover` automatically recognize all releases. Unrecognized
 code, inconsistent operands or unexpected padding cause rejection.
 The C implementations may use equivalent algorithms. For example,
 the revised sorter skips constant digits and its reference C makes all
@@ -150,12 +159,34 @@ no leading zeroes except the number zero itself.
 | `at least N`, `at most N`, `above N`, `below N` | Inclusive or strict selection on the current value |
 | `values`, `annotate` | Print each surviving value alone or before the input row |
 | `count`, `sum` | Print one checked unsigned 64-bit total |
+| `stats` | Print count, sum, minimum and maximum separated by tabs |
+| `histogram` | Print each nonempty bin and its count, ordered by result value |
 
 The selected column must be a nonempty unsigned 32-bit decimal field.
 Other columns are bytes. A terminal carriage return is stripped.
 The last record can lack a newline. Filtering is ordered. Once a row
 fails a condition, subsequent operations for that row are skipped.
 For example, `column 1 | plus 1 | below 10 | sum` transforms before testing.
+
+The last two modes use the [third table writer](table/README.md).
+For an empty input or selection, `stats` prints zero count and sum
+followed by two dashes. Histogram keys must lie between 0 and 65,535
+after all transformations. A larger surviving key or a counter
+overflow returns status 2. The histogram uses an array of 65,536
+unsigned 64-bit counters and writes only after the input is complete.
+
+Try a summary over the Linux symbol index. The output columns are
+`395561`, `100662124`, `2` and `31975`. Some symbols share code,
+so the sum of lengths does not measure the kernel's file size.
+
+```sh
+set -eu
+work=$(mktemp -d)
+python3 -B app.py write 'column 2 | plus 0 | stats' "$work/lengths"
+gzip -dc table/symbols.tsv.gz > "$work/large.tsv"
+"$work/lengths" < "$work/large.tsv"
+python3 -B app.py recover "$work/lengths" "$work/lengths.c"
+```
 
 **Search** uses `print` or `count`, then `matching` or `nonmatching`,
 `lines` or `nul records`, and `case sensitive` or `ignoring case`. Add a
@@ -193,18 +224,18 @@ record limit is 1 MiB for the row-oriented programs.
 
 ## Generate many programs
 
-A batch accepts 1–256 TSV queries, one per line, with a required final
-LF. The raw native writer [many/proof-many](many/proof-many) writes
-consecutive 4,608-byte ELF files. It rejects the entire request on a
-syntax error. As with any stream, discard the output after an I/O error.
-This is the first TSV runtime with a specialized representation of the
-learned coefficients. The full-matrix comparison is [proof-dense](many/proof-dense).
+The [current batch writer](bulk/README.md) accepts 1–256 TSV queries
+and up to 1 MiB of prompt data. Put one request on each line and end
+every line with LF. The writer installs a seccomp filter before reading
+input, supports all six outputs and writes consecutive 4,608-byte ELF
+files. It rejects an entire malformed batch before writing any of them.
+Discard the stream after any I/O error.
 
 ```sh
 set -eu
 work=$(mktemp -d)
-./many/proof-many < many/prompts.txt > "$work/images.bin"
-python3 -B batch_apps.py many/prompts.txt "$work/programs" --sources
+./bulk/proof-batch < many/prompts.txt > "$work/images.bin"
+python3 -B -m bulk.write many/prompts.txt "$work/programs" --sources
 cat "$work/programs/manifest.json"
 gzip -dc wide/inputs/symbols.gz | "$work/programs/app-002"
 ```
@@ -213,15 +244,22 @@ The wrapper checks every individual image before creating the destination.
 A complete export has a final `manifest.json`. A storage failure can
 leave an incomplete directory, so check the exit status.
 
+These commands show two alternative ways of making the same programs.
+The second also recovers C. The original four-output batch writers
+[proof-many](many/proof-many) and [proof-dense](many/proof-dense)
+remain available through [batch_apps.py](batch_apps.py) to reproduce
+the first [batch study](RESULTS.md#batch-experiment).
+
 ## Run a policy in the Linux kernel
 
 Each worker first sets `no_new_privs` and installs a seccomp filter
 that permits only reading descriptor 0, writing descriptor 1 and exiting
 on the expected architecture. The process stops if policy installation
 fails. Streams must be provided by the caller. There is no control over
-the trustworthiness of an inherited file descriptor. The generator,
-Python tools, caller and measurement harness are separate processes
-and do not share this worker restriction.
+the trustworthiness of an inherited file descriptor. The new
+`bulk/proof-batch` writer applies the same restrictions to itself.
+They do not extend to the other writers, Python tools, caller or
+measurement harness.
 
 The other kernel target is a local socket admission filter. Its five
 choices are schema version, exact length, minimum level, device bound
@@ -274,8 +312,11 @@ timings use a separate C harness with the identical filter bytes.
   replacement, CVE fix or fleet-wide performance claim is part of this lab.
 
 The initial measurement included 80 primary prompts. **0.432 ms** was
-the median creation cost. In a separate comparison the revised programs
+the median creation cost. In a separate comparison the second release
 completed a six-workload bundle **1.55× as fast** as the originals.
+The current table writer beat its predecessor on 24 of 25 comparable
+jobs. Its ratio of summed times relative to GCC was **1.026×** across
+31 table jobs, including six new reductions.
 The compact kernel policy saved **16.15% of host elapsed time** on a
 local error-routing replay and added **15.21%** with all-valid traffic.
 See [the denominators, uncertainty and losses](RESULTS.md) before using

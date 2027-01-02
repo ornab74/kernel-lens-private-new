@@ -1,5 +1,28 @@
 # A clean replay from GitHub
 
+## Linux applications
+
+We cloned the main branch with full commit history and a sparse
+worktree. From `binary-first/apps` we verified the file inventory,
+ran the native examples and ran
+`python3 -B replay.py --history --full --workers 3 --browser`.
+Each replay finished with an empty `git status --short`.
+
+| Revision | Evidence |
+|---|---|
+| [a87e2206](https://github.com/ornab74/kernel-lens-private-new/commit/a87e2206c276485964a83b2a8e9332c84dcee130) | [First two releases and the local kernel policies](apps-replay.txt) |
+| [74c12763](https://github.com/ornab74/kernel-lens-private-new/commit/74c12763ca6d6b215e14276a8f4bc6657164224d) | [Third table release, 16 integration tests and 8,873 browser comparisons](table-replay.txt) |
+
+The latter replay includes 4,096 table queries per early release and
+4,608 for the third release. Each was rebuilt and run using GCC and
+TinyCC, for 25,600 comparisons with compiler output across versions.
+The 4,096 earlier queries recur in all three tests. The logs cover
+the revisions named here. The [in-guest writer test](../apps/boot/README.md)
+and [confined batch study](../apps/bulk/README.md) arrived later.
+See [the replay instructions](../apps/REPRODUCE.md) for the current
+verification commands. Recalculating measurements from preserved
+observations and collecting new observations are separate steps.
+
 ## Full replay including the independent batch checker
 
 On 1 January 2027 we repeated the six-option run on a clean GitHub

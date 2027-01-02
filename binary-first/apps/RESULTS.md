@@ -10,7 +10,7 @@
    22.92× relative to GCC and 2.87× relative to TinyCC. Both compilers
    started with prepared C. A resident hand-written encoder took only
    0.266 ms to create a file from already parsed inputs.
-2. **The largest generalization test composes known operations.** From
+2. **The first sequence test composes known operations.** From
    256 one-operation training files, the TSV model wrote 4,096 distinct
    programs containing two through 128 steps. All files and results
    matched their registered references. A single successful output can
@@ -26,10 +26,26 @@
    host time fell 16.15%. With all records valid the filter increased
    time by 15.21%. The protection is local to the receiver. A sender
    can still consume resources and a valid record can be unauthenticated.
+5. **A second pass on table performance paid off.** The [third
+   version](table/README.md) matched 4,608 programs and the behavior of
+   their C equivalents in 9,216 compiler checks. On the original 16
+   prompts it improved on the previous worker in every case. It beat
+   GCC at `-O2` on 21 of 31 jobs. The ratio of summed times across
+   all 31 was 1.026×. GCC won seven of eight jobs on the largest table.
+6. **Launching fewer writers saved the most kernel work.** Creating,
+   checking and saving the same 256 table programs in one launch
+   took a median 5.26 ms, down from 73.78 ms in one launch per
+   program. Guest kernel instructions for this task fell 92.33%.
+   The [paired test](bulk/README.md) used a known list of digests
+   and included the per-file write. It excluded C recovery and
+   execution of the new programs.
 
-These are local research results. The three guest panels together made
-**168 measured boots** of six stock references and recorded **7,488
-intervals** including empty controls. They test Linux interfaces and
+These are local research results. Across six stock Linux references,
+the first three guest panels made 168 measured boots and recorded
+7,488 intervals. A separate [in-guest generation check](boot/README.md)
+added six functional boots and 114 intervals. The last batch comparison
+added six measured boots and 228 intervals. The **180 boots** include
+**7,830 intervals**, with 360 empty controls. They test Linux interfaces and
 subject worker programs. They do not establish a change in the speed
 of Linux in general, repair a CVE or qualify a production release.
 
@@ -298,6 +314,9 @@ below come from a separate, pinned Linux process. They exclude QEMU.
 | [Revised applications](wide/TIMING.md) | 48 | 672 | 96 |
 | **Total** | **168** | **7,488** | **336** |
 
+This table covers the first three registered studies. The two later
+studies measured different work and are described below.
+
 The initial pilot is excluded. The [first panel](kernel/results.json)
 ran 480 unprivileged applications and offered 5,505,024 guest frames,
 plus 5,046,272 host frames including warm-ups. Changing only the I/O
@@ -444,6 +463,47 @@ boot. On each of the six releases the combined instruction count fell,
 with release medians ranging from −20.87% to −20.72%. Kernel-only
 changes ranged from −1.34% to −0.44%. Both parts of the registered
 bundle criterion passed. [Per-workflow and release results](wide/results.json)
+
+## From the first table results to a new implementation
+
+In the second release, GCC beat our table programs on 15 of the
+16 original comparisons. We kept those measurements and changed
+the runtime, with bounded 16-byte tab searches, a two-digit table
+for decimal output and a separate tail for short or split records.
+Training on 384 single-operation files let the third writer compose
+the existing steps and also select summary statistics and histograms.
+The resulting [4,608 queries](table/predictions.json) include the
+original 4,096. Rebuilding with two compilers gave 9,216 matching
+checks. The new model was faster than GCC on 13 of the original
+16 jobs. On all 31 eligible workloads the median job ratio was
+1.342×, and the ratio of summed times was only 1.026×. Large jobs
+weigh heavily in the latter measure. [Timing results including losses](table/README.md#linux-data-and-benchmarks)
+
+## Starting from prompts in the guest
+
+Each of six additional guests started with just the two trained
+writers and a static supervisor as executable files. All 48 requested
+files were generated inside Linux. All 42 CPU programs produced
+the expected output, the six generated policies matched 98,304
+decisions and six unsupported requests failed with an empty result.
+No C toolchain ran inside these guests. The [initial inventory and
+limits](boot/README.md) describe the prebuilt components.
+
+For the eight successful generation intervals per boot the median
+kernel share of instructions was 98.38%. The [next measurement](bulk/README.md)
+changed the number of launches for one fixed 256-file job. It
+held the prompt order, policy, coefficients, image identities and
+final file count constant. The confined batch predictor and its
+individual outputs require `no_new_privs` and seccomp. All 4,608
+programs and their C sources were unchanged under this new writer.
+Compared with size one, the paired size-256 host time changed by
+−92.90% (local 95% block interval −93.39% to −92.45%). All six
+release medians showed a reduction in kernel instructions. The
+median change across releases was −92.33% for kernel instructions,
+−2.81% for userspace and −89.30% combined. These numbers cover
+file creation and digest-checked export, with executable tmpfs on
+the host. This saves Linux work by changing how the application
+uses the kernel. The underlying kernel image stayed fixed in each pair.
 
 ## What would change our conclusion?
 
