@@ -1,0 +1,1 @@
+Give me a concordance of the words on stdin. Split only on ASCII whitespace. Fold ASCII uppercase to lowercase but leave punctuation alone. For each unique word, print the word, a tab and its count on one line. Sort the lines by decreasing count then increasing lexical byte order of the word. The input has at most 500 distinct words. No header.

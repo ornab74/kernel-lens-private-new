@@ -1,0 +1,1 @@
+Process access records from our local web server. Each line contains a three-digit HTTP code from 100 through 599, the nonnegative byte count and a URL, separated by tabs. For every distinct status that occurs, output the code, number of requests and total bytes, separated by tabs. One line each, lowest code first, without a header. No lines for an empty input.

@@ -1,0 +1,1 @@
+Print a deterministic build order. Input consists of integers separated by whitespace. First n m then m distinct dependency pairs a b meaning task a must finish before b can start. IDs are 0 through n-1 and 1 <= n <= 100. Always select the smallest ready ID. Print each task on its own line. If there is any cycle, print only CYCLE with a newline, no partial list.

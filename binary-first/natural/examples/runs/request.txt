@@ -1,0 +1,1 @@
+Build me a byte run-length reporter. Consume stdin as raw bytes, including any spaces and newlines. For each maximal run of identical consecutive bytes, print one line containing the unsigned decimal byte value, one space, then the decimal run length. Empty input produces no lines.

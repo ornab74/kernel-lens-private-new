@@ -1,0 +1,1 @@
+Estimate page cache performance. Read the capacity C (1 to 64), followed by nonnegative page IDs below 100000 until EOF, using whitespace separators. Simulate an initially empty least-recently-used cache of exactly that capacity. Refresh recency on hits, evict only when full, and print total hits and total misses on one line, in that order, separated by one space.
