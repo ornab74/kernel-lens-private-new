@@ -6,12 +6,12 @@ import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 
+from direct import image
 from machine import evaluate
 from program import parse
 from reader import decode
 from recover import recover
 from shared import check, save, sha
-from writer import image
 
 
 def generated(answer):

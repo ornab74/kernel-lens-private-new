@@ -7,10 +7,8 @@ import subprocess
 import sys
 
 from program import display
-from local import LIMIT
 from reader import decode, describe
 from recover import recover
-from session import generate, screen
 from shared import check, encode, read_program, save, sha
 
 
@@ -46,6 +44,8 @@ def run(args):
             print(json.dumps(describe(blob), indent=2))
             print(display(decode(blob)), end="")
         return 0
+    from local import LIMIT
+    from session import generate, screen
     cases = [(example(a), (0, example(b))) for a, b in args.case]
     output = args.directory
     output.mkdir(mode=0o700)
@@ -69,7 +69,8 @@ def run(args):
             save(output/f"attempt-{i+1}.json", encode(row))
             print(f'Attempt {i+1} {row["outcome"]["status"]}', file=sys.stderr, flush=True)
 
-        reports, raw = generate(prompt, args.socket, cases, args.attempts, args.limit, keep)
+        limit = args.limit if args.limit is not None else LIMIT
+        reports, raw = generate(prompt, args.socket, cases, args.attempts, limit, keep)
         status = reports[-1]["outcome"]["status"]
         if raw is None:
             print(status, "No accepted file. See the saved attempts.", file=sys.stderr)
@@ -85,7 +86,7 @@ def main():
     ask.add_argument("request", help="a natural-language request, or - for stdin")
     ask.add_argument("--socket", required=True, type=Path)
     ask.add_argument("--attempts", default=1, type=int, choices=(1, 2, 3, 4))
-    ask.add_argument("--limit", type=int, default=LIMIT, help="maximum generated tokens, including deliberation")
+    ask.add_argument("--limit", type=int, help="maximum generated tokens, including deliberation")
     replay = sub.add_parser("replay", help="reproduce an earlier model answer with the local byte model")
     replay.add_argument("response", type=Path)
     for command in (ask, replay):
