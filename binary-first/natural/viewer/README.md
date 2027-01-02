@@ -1,0 +1,42 @@
+# Inspect an application offline
+
+Open the released `Proof.html` in a recent browser with Web Crypto and
+JavaScript enabled. The file has no external assets, makes no requests
+and never starts a program. Choose an application and try either example
+or your own short input. The preview uses a separate 64-bit interpreter
+with a 16 KiB input limit and a one-million-action budget. A failed
+preview on a large example can reflect a browser limit. On saved text
+examples it uses the original bytes, including CRLF. Editing a text area
+uses the browser's normalized line endings. Binary inputs use hexadecimal
+pairs.
+
+The page carries compact typed actions, learned intervals, a shared
+primitive library, expected hashes, answers and recovered C. It has no
+complete ELF files. [writer.js](writer.js) predicts the action bytes
+and reconstructs the selected image in the browser. Only after the
+ELF and both complete C files have the expected digests does the page
+enable downloads. Inspect the instructions, branch destinations and
+C forms, or export the typed plan to the [portable writer](../portable).
+Check the hash against an independently trusted checkout as well. A
+digest stored alongside the data cannot establish the file's origin.
+
+The **Model results** view contains the local model's saved answers and
+errors. **Use a new prompt** shows commands for the separate Linux model
+process. The offline viewer has no language model weights.
+
+From `binary-first/natural` run these checks.
+
+```sh
+python3 -B -m viewer.bundle
+python3 -B -m viewer.audit
+python3 -B -m viewer.test_ui
+```
+
+The audit needs Node.js with BigInt and the built-in byte APIs. It
+independently reproduces the ELF and C hashes and checks every short
+success case. The last command uses Python Playwright and Chromium
+with an intercepted test origin and network access disabled. It tests
+browser downloads, controls, mobile layouts, the model records and the
+behavior on a changed digest. To render an assistant-only development
+snapshot give the first command `--demo --create --output new.html` and
+the others `--demo`.
