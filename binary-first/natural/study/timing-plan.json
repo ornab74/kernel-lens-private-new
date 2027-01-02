@@ -1,0 +1,64 @@
+{
+  "block": 4,
+  "files": {
+    "blocks.py": "911e91dc65ac9f0bb3a2545acb7c4fdf20ef33cd6265bad8707103c311c478fc",
+    "check.py": "8e2de90fa0dd5b3a762eb1a0af33aed3899290255c8f486eba6cfcdc1a376b56",
+    "direct.py": "c3bbd3bede62ee93234f669962c1ae1f90ffb380b77d307cf43628ae8c296ed5",
+    "elf.py": "32d83a90a79e330231cc79d6f16a61b1e10da721de06ac9e0939e46366766fba",
+    "intervals.json": "289c863d0ce1c01efe0b81c73557ebf47d01730df92fd003f97425424174d82d",
+    "lib/abi.json": "76d8ff2413907133ebcab45f17df3068146e40689d2b11a1f2a2ffa8875800f3",
+    "lib/runtime.c": "53a469cdc07b3436619ff8d0c2a08be4cd26291acba120663cef479618babb83",
+    "lib/service.bin": "01882796e927cee2f2f3406cb801ffc2ec4b4631f54bf0918dc63d72a4beb10e",
+    "predict.py": "33f8db2f0a2d0e126c8a86ea31281bf493cff049dbd0d57aae32fa0a35e4a417",
+    "program.py": "e0e6a7d9e13eb05064797f8d60b1d6792dddb07e4d9d9ad36d523ae243e49bfa",
+    "proof.py": "851e02b18eb0ac78b8d39f9447eed616f1d71c043e25c7d97a61d00ae9f58c2a",
+    "reader.py": "0a4a48ae66b0e2541198a1ce44c3b986e15b2d52c0ab004b24be336dc9c33a4f",
+    "recover.py": "352d70c35efaa00597df94448ffbbed06d4f521e6b5b1eeab043c231b1f7f76e",
+    "study/TIMING.md": "9182948042b570ac165613bc1e721e74ae504db4278fc0009c0c921dfd68f6af",
+    "study/aggregate.py": "8c30c1ded0d7ce0328b5b25232eeee39a3a2ac5ac02c5276095a380fd2b74688",
+    "study/bench.py": "e70fc02a94cd7a8929d53bab37e7b50bfe51fb61b24a341e525f871bc2246edc",
+    "study/cases.json": "3f2a2001518ad5ff80ee292b4c577cf1daf3fd28a8d8905328fc86c2dea8c956",
+    "study/fixtures.py": "9a0bc8e5d09925feeca1982323f1ae2b183403b8ce138ebc73b984ee56b0e61c",
+    "study/references.py": "500dd76bc4c91c2c58df55f6919ee7c4ac0bff617a53d1430ffefeffe1b28a64",
+    "weights.json": "39fed443531706715b9913110deef431e87fae527f71ab27fcdda2905309dcc6",
+    "writer.py": "c0a9e9a00cfc80dd812beb51c18854e9b05f248a262cfe1170dbe6e4ba9880ff"
+  },
+  "measured": 24,
+  "phases": [
+    [
+      "direct",
+      "teacher"
+    ],
+    [
+      "gcc",
+      "tcc"
+    ],
+    [
+      "direct",
+      "gcc",
+      "tcc"
+    ]
+  ],
+  "resamples": 2000,
+  "seed": 290181,
+  "timer_keys": [
+    "parse",
+    "predict",
+    "image",
+    "decode",
+    "recover",
+    "write_direct",
+    "write_teacher",
+    "build_gcc",
+    "build_tcc",
+    "run_direct",
+    "run_gcc",
+    "run_tcc"
+  ],
+  "tracks": [
+    "assistant",
+    "original",
+    "paraphrase"
+  ],
+  "warmups": 2
+}
